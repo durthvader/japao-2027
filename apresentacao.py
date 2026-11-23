@@ -300,8 +300,48 @@ NOTAS = {
 }
 
 
+ATRACOES_GRATUITAS = (
+    'namba yasaka jinja',
+    'higashi e nishi honganji',
+    'gion: hanami-koji + shirakawa canal',
+    'santuário yasaka',
+    'arashiyama — floresta de bambu',
+    'fushimi inari taisha',
+    'caminho dos filósofos',
+    'oishi park',
+    'pagode chureito',
+    'observatório do governo',
+    'sensoji',
+    'sumida park',
+    'ueno park',
+    'meiji jingu + yoyogi park',
+    'shibuya crossing',
+)
+
+
+def _eh_atracao_gratuita(nome):
+    baixo = (nome or '').lower()
+    return any(termo in baixo for termo in ATRACOES_GRATUITAS)
+
+
+def _normalizar_ingressos(dados):
+    for dia in dados.get('dias', []):
+        for a in dia.get('atividades', []):
+            ing = a.get('ingresso')
+            if isinstance(ing, (int, float)) and not isinstance(ing, bool) and ing > 0:
+                a['ingresso'] = ing
+                a['ingressoGratis'] = False
+            elif _eh_atracao_gratuita(a.get('nome', '')):
+                a['ingresso'] = 0
+                a['ingressoGratis'] = True
+            else:
+                a['ingresso'] = None
+                a['ingressoGratis'] = False
+
+
 def preparar(dados):
     dados = limpar_textos(copy.deepcopy(dados))
+    _normalizar_ingressos(dados)
     for nota in dados.get('notas', []):
         atual = NOTAS.get(int(nota['n']))
         if atual:

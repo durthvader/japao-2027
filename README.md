@@ -5,9 +5,11 @@ As regras de escrita do roteiro e do painel financeiro estão em [core/regras.md
 Site do roteiro da viagem ao Japão de 15/03 a 01/04/2027 — 18 dias e 17 noites
 entre Osaka, Kyoto, Kawaguchiko e Tokyo, para 13 pessoas.
 
-O site tem 12 páginas temáticas e 18 páginas diárias, geradas pelo mesmo template
-e dados consolidados. `index.html` é o portal. O conteúdo principal é embutido no
-HTML; fotos são arquivos locais. Mapas Leaflet/tiles precisam de internet.
+O site tem 6 páginas geradas do roteiro (`index.html`, `roteiro.html`, `logistica.html`,
+`mapa.html`, `guias.html` e `preparacao.html`), o painel `financeiro/index.html` (7 áreas
+no menu) e 18 páginas diárias (`dia-01.html` a `dia-18.html`). O gerador embute os dados,
+o CSS compartilhado e o JavaScript compartilhado no HTML; as fotos ficam em arquivos locais.
+Mapas Leaflet carregam tiles pela internet.
 
 ## Viagem atual
 
@@ -18,11 +20,12 @@ Bases: Osaka 15–18/03, Kyoto 18–22/03, Kawaguchiko 22–23/03, Tóquio 23–
 e Osaka 30/03–01/04. Tempo livre em Kyoto após o transfer de 18/03 e em Osaka
 em 01/04 até a saída ao aeroporto.
 
-A página `remarcacao.html` mostra “Viagem” no menu e reúne as datas e as
-pendências atuais. Na Logística, o “Histórico de reservas” fica recolhido;
-registros cancelados continuam disponíveis para conferência de cobranças ou
-reembolsos. `apresentacao.py` prepara os textos do site e preserva os dados e
-o histórico nos arquivos de origem. As planilhas mantêm sua formatação.
+A página `index.html` abre como “Visão geral” no menu e reúne datas, bases,
+pendências atuais e números da viagem. Em `logistica.html` (“Voos e hospedagens”),
+o “Histórico de reservas” fica recolhido; registros cancelados continuam disponíveis
+para conferir cobranças e reembolsos. `apresentacao.py` prepara os textos do site
+e preserva os dados e o histórico nos arquivos de origem. As planilhas mantêm sua
+formatação.
 
 <details>
 <summary>Histórico de edição do roteiro</summary>
@@ -60,23 +63,22 @@ Custos sem cotação ficam explícitos. O subtotal de hotéis reúne referência
 antigas e não representa 17 noites cotadas. A alimentação usa 18 dias. O histórico
 do radar de agosto foi identificado separadamente e não orienta os voos atuais.
 
-As páginas `dia-NN.html` (o mapa de cada dia) são a única exceção: elas puxam o Leaflet e
-os tiles do mapa da internet. Sem conexão o mapa some e o resto da página — hora a hora,
-custos, alternativas — continua funcionando.
+`mapa.html` e as páginas `dia-NN.html` carregam o Leaflet e os tiles do mapa pela
+internet. Sem conexão, os mapas interativos param de carregar; os horários, custos,
+deslocamentos e alternativas continuam funcionando offline.
 
 ## O que tem dentro
 
-| Seção | O que mostra |
-|---|---|
-| Números | Distância, tempo, custo total por adulto |
-| Mapa | Rota Osaka → Kyoto → Kawaguchiko → Tokyo → Osaka, com as pernas detalhadas |
-| Timelapse | Os 18 dias num scrubber: arraste ou dê play |
-| Roteiro | Atividades com distância, tempo, ingresso, horário e acesso com carrinho |
-| Viagem | Datas, hospedagens e providências atuais |
-| Comer / Compras | Curadoria por bairro, com os horários que importam |
-| Plano B | Alternativas cobertas, trocas mapeadas e as 14 decisões da planilha |
-| Logística | Voos, hospedagens atuais e histórico recolhido de reservas |
-| Mapa do dia | Uma página por dia: rota no mapa, hora a hora, transporte, custos, must-see, comidas, compras, alternativas e uma foto por parada |
+| Área | Arquivo | O que mostra |
+|---|---|---|
+| Visão geral | `index.html` | Datas, bases, pendências atuais, números estimados de distância e custos e estimativa da sakura |
+| Dia a dia | `roteiro.html` | Lista dos 18 dias em 5 etapas, alternativas de Plano B e notas do roteiro |
+| Páginas diárias | `dia-01.html`–`dia-18.html` | Roteiro de cada dia com horários, deslocamentos, mapa, alternativas, custos e fotos ao abrir uma parada |
+| Voos e hospedagens | `logistica.html` | Voos via Doha, reservas confirmadas, orientações de chegada e saída e histórico recolhido |
+| Mapa da viagem | `mapa.html` | Percurso entre bases, atlas de paradas em Leaflet com filtros e timelapse dos 18 dias |
+| Guias | `guias.html` | Lugares para comer por bairro, etiqueta à mesa, lojas e orientações de tax-free |
+| Preparar a viagem | `preparacao.html` | Prazos de ingressos e transportes, documentos exigidos e lista de bagagem |
+| Financeiro | `financeiro/index.html` | Aplicação separada com acesso autenticado para o acerto entre famílias |
 
 ## Financeiro restrito
 
@@ -180,14 +182,17 @@ incluir o financeiro nas seções ou no payload de dados do roteiro.
 ## Revisar textos
 
 Leia [core/regras.md](core/regras.md). Os textos do roteiro ficam nos templates e
-na camada de apresentação. Para regerar com o extrato existente:
+na camada de apresentação. Para regerar e validar com o extrato existente:
 
 ```bash
 python gerar_site.py --usar-extrato-existente
+node checar.js
 ```
 
-Esse comando usa o arquivo local dados.json. O financeiro tem sua própria
-interface na pasta financeiro/ e recebe os dados pela API privada.
+Esse comando usa o arquivo local `dados.json`. `node checar.js` verifica o JavaScript
+embutido, os links internos, a navegação unificada, os payloads `DADOS` e `GEO` e
+bloqueia termos privados. O financeiro tem sua própria interface na pasta
+`financeiro/` e recebe os dados pela API privada.
 
 ## Regerar depois de mexer na planilha
 
@@ -198,12 +203,15 @@ e por isso não é versionada aqui.
 ```bash
 pip install openpyxl
 python gerar_site.py
+node checar.js
 ```
 
-`gerar_site.py` percebe sozinho se a planilha mudou, chama `extrair.py` para regravar
-`dados.json`, reescreve `index.html` e regera um `dia-NN.html` para cada dia que tiver
-camada geográfica em `mapa/pontos.json`. Depois é só commitar e dar push — o GitHub Pages
-publica em seguida.
+`gerar_site.py` verifica se a planilha mudou, chama `extrair.py` para atualizar
+`dados.json`, gera as 6 páginas do roteiro (`index.html`, `roteiro.html`,
+`logistica.html`, `mapa.html`, `guias.html` e `preparacao.html`) e regera um
+`dia-NN.html` para cada dia que tiver camada geográfica em `mapa/pontos.json`.
+Depois de validar com `node checar.js`, o conteúdo pode ir para o repositório
+publicado pelo GitHub Pages.
 
 ### Mudar o roteiro sem mexer na planilha
 
@@ -235,10 +243,10 @@ textos revisados, e o gerador preserva esses textos ao extrair novamente.
 A análise em si não se perde: ela mora em `ajustes.json` e `mapa/lista.json`, que são
 documentos de trabalho e nunca chegam ao HTML.
 
-Sumir com um bloco da tela não basta: o `index.html` embute o roteiro inteiro como
-constante JS, e por um tempo os campos `motivo` e `ajustes` foram junto — invisíveis na
-página, visíveis em ver-código-fonte. Hoje `gerar_site.py` poda essas chaves antes de
-serializar, e a poda é por nome de chave, então operação nova já nasce podada.
+Ocultar um bloco da tela não impede a leitura no código-fonte: cada página gerada embute
+seu recorte de dados como constante JS, e os campos `motivo` e `ajustes` acabavam
+indo junto. Hoje `gerar_site.py` poda essas chaves antes de serializar por nome de
+chave, mantendo operações futuras fora do HTML.
 
 ### O que não entra no repositório
 
@@ -268,27 +276,31 @@ primeira rodada a busca por "Kuromon Ichiba Market" trouxe uma réplica do merca
 shopping, e "Nakazakicho" trouxe a plataforma do metrô. Quando vier ruim, troque o termo
 pelo `File:` certo e rode de novo.
 
-As fotos só são baixadas pelo navegador quando o card da parada é aberto; até lá aparece
-o placeholder borrado que já vem embutido no HTML.
+As fotos das paradas são carregadas pelo navegador quando a pessoa abre o detalhe da
+parada em `dia-NN.html` ou o marcador no Atlas em `mapa.html`; em `dia-NN.html`, o
+placeholder borrado embutido no HTML aparece até o carregamento.
 
 ### Mapear um dia novo
 
 Abra `mapa/pontos.json` e acrescente uma chave com a data (`"2027-03-20": { ... }`).
 Cada parada com `"ai": N` aponta para a atividade N daquele dia em `dados.json` — nome,
-horário, ingresso e observações vêm de lá e não se repetem aqui. O que se escreve à mão é
-a geografia (`lat`/`lng`), o ritmo (`hora`/`fim`), as `pernas` entre as paradas e a
-curadoria (`must`, `comidas`, `compras`, `alerta`, `alternativas`, `passe`). Regere e o
-botão "Ver o mapa deste dia" aparece sozinho no card daquele dia.
+horário, ingresso e observações vêm de lá e ficam concentrados na planilha. O que se
+escreve à mão é a geografia (`lat`/`lng`), o ritmo (`hora`/`fim`), as `pernas` entre as
+paradas e a curadoria (`must`, `comidas`, `compras`, `alerta`, `alternativas`, `passe`).
+Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
+`roteiro.html` passe a apontar para o novo `dia-NN.html`.
 
 ## Arquivos
 
-- `index.html` — o site pronto, é o que o Pages serve. **Gerado, não edite à mão.**
-- `template.html` — o HTML, CSS e JS de verdade. É aqui que se mexe no layout.
-- `dia_template.html` — o layout das páginas de mapa do dia. Também é fonte, não gerado.
+- `index.html`, `roteiro.html`, `logistica.html`, `mapa.html`, `guias.html`, `preparacao.html` — páginas geradas do roteiro. **Não edite à mão.**
+- `dia-01.html`–`dia-18.html` — páginas diárias geradas. **Não edite à mão.**
+- `template.html` — HTML, CSS e JS base das 6 páginas do roteiro.
+- `dia_template.html` — HTML, CSS e JS base das páginas diárias.
+- `core/shared.css` e `core/shared.js` — estilos, tema claro/escuro e menu móvel embutidos em todas as páginas pelo gerador.
 - `mapa/pontos.json` — coordenadas, horários, trechos e curadoria de cada dia mapeado.
-- `dia-NN.html` — os mapas do dia prontos. **Gerados, não edite à mão.**
 - `extrair.py` — lê a planilha e grava `dados.json`.
-- `gerar_site.py` — junta `template.html` + `dados.json` e escreve `index.html`.
+- `gerar_site.py` — junta os templates, `core/shared.css`, `core/shared.js`, `dados.json` e `mapa/pontos.json` para gerar as 6 páginas do roteiro e os `dia-NN.html`.
+- `checar.js` — valida JavaScript, links internos, navegação unificada, payloads e regras de privacidade após a geração.
 - `dados.json` — o roteiro extraído da planilha. **Fora do repositório.**
 - `ajustes.py` / `ajustes.json` — a camada de decisões por cima do extrato; o
   `.json` fica **fora do repositório** porque guarda o motivo de cada uma.
@@ -296,37 +308,32 @@ botão "Ver o mapa deste dia" aparece sozinho no card daquele dia.
   na pasta acima. A planilha original consolidada fornece os passeios; o arquivo
   FINAL é uma exportação. O marcador de revisão evita repetir os ajustes históricos.
 - `fotos.py` — baixa as fotos do Commons e grava `fotos/` + `creditos.json`.
-- `fotos/` — as imagens em dois tamanhos, mais os créditos.
+- `fotos/` — as imagens em WebP, mais os créditos em `creditos.json` e `paradas.json`.
 
 ## Sobre as fotos
 
-O fundo é uma camada fixa de papel de parede que faz cross-fade entre cinco fotos
-conforme você percorre a página — cada cidade tem a sua, e o roteiro troca a foto
-a cada dia. As mesmas fotos aparecem nas miniaturas dos dias, nos cards e no timelapse.
+`index.html` exibe a foto de abertura na capa; as páginas internas usam fundo uniforme.
+As fotos das paradas aparecem quando a pessoa abre o detalhe de um lugar em `dia-NN.html`
+ou o marcador no Atlas em `mapa.html`.
 
-Todas vêm do **Wikimedia Commons**, com licença que permite redistribuição, e estão
+As imagens vêm do **Wikimedia Commons**, com licença que permite redistribuição, e ficam
 reduzidas e recomprimidas em WebP dentro de `fotos/`:
 
 | Uso | Foto | Autor | Licença |
 |---|---|---|---|
-| Hero | Fuji refletido no lago Kawaguchi | Marion & Christoph Aistleitner | CC0 |
-| Fuji | Pagode Chureito com sakura | bruchez (Flickr) | CC BY-SA 2.0 |
-| Osaka | Dotonbori da ponte Ebisu | Type specimen | CC BY-SA 3.0 |
-| Kyoto | Túnel de torii de Fushimi Inari | Luka Peternel | CC BY-SA 4.0 |
-| Tokyo | Cruzamento de Shibuya | Benh Lieu Song | CC BY-SA 2.0 |
+| Abertura (`index.html`) | Fuji refletido no lago Kawaguchi | Marion & Christoph Aistleitner | CC0 |
+| Arquivo `fuji` (reserva) | Pagode Chureito com sakura | bruchez (Flickr) | CC BY-SA 2.0 |
+| Arquivo `osaka` (reserva) | Dotonbori da ponte Ebisu | Type specimen | CC BY-SA 3.0 |
+| Arquivo `kyoto` (reserva) | Túnel de torii de Fushimi Inari | Luka Peternel | CC BY-SA 4.0 |
+| Arquivo `tokyo` (reserva) | Cruzamento de Shibuya | Benh Lieu Song | CC BY-SA 2.0 |
 
 Os créditos completos, com link para a página de origem e para a licença, ficam no
-rodapé do site — CC BY-SA exige atribuição, então não removam.
+rodapé de `index.html` e dentro do detalhe de cada parada — CC BY-SA exige atribuição.
 
-Para trocar por fotos de vocês depois da viagem: ponha os arquivos em `fotos/` seguindo
-o padrão `<cidade>-lg.webp` (1800px, para o fundo) e `<cidade>-sm.webp` (720px, para as
-miniaturas), com as chaves `hero`, `osaka`, `kyoto`, `fuji` e `tokyo`. O script
-`fotos.py` mostra a compressão usada (`pip install Pillow`, depois `python fotos.py`). Depois é só atualizar
-`fotos/creditos.json`, que é o que alimenta a legenda e o placeholder borrado.
-
-Como a luminância das fotos varia muito (Fuji ao amanhecer contra Dotonbori à noite),
-a camada de fundo passa por um filtro de brilho por tema — sem ele, o véu teria de ser
-forte o bastante para o pior caso e toda foto viraria cinza.
+Para trocar a foto de abertura ou as fotos das paradas depois da viagem: atualize os
+arquivos em `fotos/` seguindo o padrão `hero-lg.webp` / `hero-sm.webp` (ou
+`fotos/paradas/` para paradas) e atualize `fotos/creditos.json` ou `fotos/paradas.json`.
+O script `fotos.py` mostra a compressão usada (`pip install Pillow`, depois `python fotos.py`).
 
 ## GRAND PIA 2 confirmado
 

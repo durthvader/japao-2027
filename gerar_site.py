@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Gera index.html (a partir de template.html + dados.json) e um dia-NN.html
-para cada dia que tiver camada geografica em mapa/pontos.json.
+"""Gera as páginas temáticas do roteiro (a partir de template.html + dados.json)
+e um dia-NN.html para cada dia que tiver camada geográfica em mapa/pontos.json.
 
 Uso:  python gerar_site.py
 Reextrai a planilha sozinho se ela estiver mais nova que dados.json.
 """
 import os, io, json, subprocess, sys, re, argparse
+from html import escape as html_esc
 if sys.stdout and hasattr(sys.stdout, 'reconfigure'):
     try:
         sys.stdout.reconfigure(encoding='utf-8')
@@ -18,6 +19,8 @@ DADOS = os.path.join(BASE, 'dados.json')
 TPL = os.path.join(BASE, 'template.html')
 GEO_F = os.path.join(BASE, 'mapa', 'pontos.json')
 DTPL = os.path.join(BASE, 'dia_template.html')
+SHARED_CSS_F = os.path.join(BASE, 'core', 'shared.css')
+SHARED_JS_F = os.path.join(BASE, 'core', 'shared.js')
 OUT = os.path.join(BASE, 'index.html')
 
 parser = argparse.ArgumentParser(description='Gera as páginas do roteiro Japão 2027.')
@@ -34,6 +37,8 @@ if not args.usar_extrato_existente and (not os.path.exists(DADOS) or os.path.get
 dados = io.open(DADOS, encoding='utf-8').read()
 fotos = io.open(os.path.join(BASE, 'fotos', 'creditos.json'), encoding='utf-8').read()
 tpl = io.open(TPL, encoding='utf-8').read()
+shared_css = io.open(SHARED_CSS_F, encoding='utf-8').read() if os.path.exists(SHARED_CSS_F) else ''
+shared_js = io.open(SHARED_JS_F, encoding='utf-8').read() if os.path.exists(SHARED_JS_F) else ''
 # dados.json e o extrato cru da planilha; as decisoes tomadas depois vivem em
 # ajustes.json e entram aqui, em memoria. dados.json nunca e reescrito.
 import ajustes
@@ -58,9 +63,9 @@ def podar(o):
 # verdade por uma operacao em ajustes.json, escrita para quem le o roteiro.
 dados = json.dumps(podar(djs), ensure_ascii=False, indent=1)
 
-DESC = ('Roteiro da viagem ao Japão em março de 2027: 18 dias entre Osaka, Kyoto, '
-        'Kawaguchiko e Tokyo, com roteiro diário, distâncias, custos, mapa, restaurantes, '
-        'compras e plano B.')
+DESC = ('Roteiro da viagem ao Japão de 15/03 a 01/04/2027: 18 dias entre Osaka, '
+        'Kyoto, Kawaguchiko e Tóquio, com programação diária, voos, hospedagens, '
+        'mapa e guias.')
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'"
         "%3E%3Ctext y='26' font-size='26'%3E%F0%9F%97%BB%3C/text%3E%3C/svg%3E")
 
@@ -88,6 +93,8 @@ def montar(pagina, head_extra, body_classe=''):
     """Corta o template em <head> (title + style) e <body> e embrulha no documento."""
     corte = pagina.index('</style>') + len('</style>')
     cabeca, corpo = pagina[:corte].strip(), pagina[corte:].strip()
+    cabeca = cabeca.replace('/* __SHARED_CSS__ */', shared_css).replace('// __SHARED_JS__', shared_js)
+    corpo = corpo.replace('/* __SHARED_CSS__ */', shared_css).replace('// __SHARED_JS__', shared_js)
     b_cls = f' class="{body_classe}"' if body_classe else ''
     return f'''<!doctype html>
 <html lang="pt-BR">
@@ -112,12 +119,249 @@ def montar(pagina, head_extra, body_classe=''):
 # ------------------------------------------------- mapas do dia (dia-NN.html)
 # Cada pagina sai autocontida, com os dados embutidos: funciona no GitHub Pages
 # e tambem aberta direto do disco, sem servidor.
+CIDADE_NOMES = {
+    'osaka': 'Osaka',
+    'kyoto': 'Kyoto',
+    'fuji': 'Kawaguchiko',
+    'tokyo': 'Tóquio',
+}
+
+ETAPAS_DEF = [
+    {
+        'id': 'osaka',
+        'nome': 'Osaka',
+        'cidade': 'osaka',
+        'cidadeNome': 'Osaka',
+        'periodo': '15–17/03 · Dias 1–3',
+        'inicio': '2027-03-15',
+        'fim': '2027-03-17',
+    },
+    {
+        'id': 'kyoto',
+        'nome': 'Kyoto',
+        'cidade': 'kyoto',
+        'cidadeNome': 'Kyoto',
+        'periodo': '18–21/03 · Dias 4–7',
+        'inicio': '2027-03-18',
+        'fim': '2027-03-21',
+    },
+    {
+        'id': 'fuji',
+        'nome': 'Kawaguchiko',
+        'cidade': 'fuji',
+        'cidadeNome': 'Kawaguchiko',
+        'periodo': '22–23/03 · Dias 8–9',
+        'inicio': '2027-03-22',
+        'fim': '2027-03-23',
+    },
+    {
+        'id': 'tokyo',
+        'nome': 'Tóquio',
+        'cidade': 'tokyo',
+        'cidadeNome': 'Tóquio',
+        'periodo': '24–29/03 · Dias 10–15',
+        'inicio': '2027-03-24',
+        'fim': '2027-03-29',
+    },
+    {
+        'id': 'osaka_final',
+        'nome': 'Osaka final',
+        'cidade': 'osaka',
+        'cidadeNome': 'Osaka',
+        'periodo': '30/03–01/04 · Dias 16–18',
+        'inicio': '2027-03-30',
+        'fim': '2027-04-01',
+    },
+]
+
+geo = (podar(apresentacao.limpar_textos(json.loads(io.open(GEO_F, encoding='utf-8').read())))
+       if os.path.exists(GEO_F) else {})
+
+
+def resolver_etapa(data_iso):
+    for et in ETAPAS_DEF:
+        if et['inicio'] <= data_iso <= et['fim']:
+            return et
+    raise ValueError('Data sem etapa definida: %s' % data_iso)
+
+
+def montar_hospedagem_base(et):
+    b = geo.get('_bases', {}).get(et['id'], {})
+    return podar({
+        'nome': b.get('nome', ''),
+        'aprox': bool(b.get('aprox', False)),
+        'gmaps': b.get('gmaps', ''),
+        'endereco': b.get('endereco', ''),
+        'etapaNome': et['nome'],
+        'cidadeNome': et['cidadeNome'],
+    })
+
+
+def montar_etapas():
+    res = []
+    for et in ETAPAS_DEF:
+        b = geo.get('_bases', {}).get(et['id'], {})
+        res.append({
+            'id': et['id'],
+            'nome': et['nome'],
+            'cidade': et['cidade'],
+            'cidadeNome': et['cidadeNome'],
+            'periodo': et['periodo'],
+            'hospedagem': podar({
+                'nome': b.get('nome', ''),
+                'aprox': bool(b.get('aprox', False)),
+                'gmaps': b.get('gmaps', ''),
+                'endereco': b.get('endereco', ''),
+            }),
+        })
+    return res
+
+
+# ------------------------------------------------------------------- paginas do site
+PAGINAS = [
+    {
+        'id': 'inicio',
+        'arquivo': 'index.html',
+        'label': 'Visão geral',
+        'titulo': 'Japão 2027 — Visão geral da viagem',
+        'desc': 'Datas, bases, pendências atuais, custos estimados e acessos do roteiro Japão 2027 (15/03 a 01/04/2027).',
+    },
+    {
+        'id': 'roteiro',
+        'arquivo': 'roteiro.html',
+        'label': 'Dia a dia',
+        'titulo': 'Dia a dia · Japão 2027',
+        'desc': 'Lista dos 18 dias em 5 etapas (Osaka, Kyoto, Kawaguchiko, Tóquio e Osaka final), com alternativas de Plano B e notas da viagem.',
+    },
+    {
+        'id': 'logistica',
+        'arquivo': 'logistica.html',
+        'label': 'Voos e hospedagens',
+        'titulo': 'Voos e hospedagens · Japão 2027',
+        'desc': 'Voos via Doha, reservas confirmadas, orientações de chegada e saída e histórico de alterações.',
+    },
+    {
+        'id': 'mapa',
+        'arquivo': 'mapa.html',
+        'label': 'Mapa da viagem',
+        'titulo': 'Mapa da viagem · Japão 2027',
+        'desc': 'Percurso entre bases, atlas de paradas com filtros e timelapse dos 18 dias.',
+    },
+    {
+        'id': 'guias',
+        'arquivo': 'guias.html',
+        'label': 'Guias',
+        'titulo': 'Guias de alimentação e compras · Japão 2027',
+        'desc': 'Onde comer por bairro, horários, regras à mesa, lojas e orientações de tax-free.',
+    },
+    {
+        'id': 'preparacao',
+        'arquivo': 'preparacao.html',
+        'label': 'Preparar a viagem',
+        'titulo': 'Preparar a viagem · Japão 2027',
+        'desc': 'Prazos de ingressos e transportes, documentos exigidos e lista de bagagem.',
+    },
+]
+
+PAGINAS.sort(key=lambda p: 0 if p['id'] == 'inicio' else 1)
+# O financeiro possui aplicação própria e API autenticada. Este item só cria o
+# acesso no menu; ele não faz parte das seções nem dos dados do roteiro público.
+NAVEGACAO = PAGINAS + [
+    {'id': 'financeiro', 'arquivo': 'financeiro/index.html', 'label': 'Financeiro'},
+]
+
+MOBILE_PRIMARY = [
+    ('inicio', 'index.html', 'Início'),
+    ('roteiro', 'roteiro.html', 'Roteiro'),
+    ('mapa', 'mapa.html', 'Mapa'),
+    ('preparacao', 'preparacao.html', 'Preparar'),
+]
+MOBILE_DRAWER = [
+    ('logistica', 'logistica.html', 'Voos e hospedagens'),
+    ('guias', 'guias.html', 'Guias (Comer e Compras)'),
+    ('financeiro', 'financeiro/index.html', 'Financeiro'),
+]
+
+
+def render_nav(active_id):
+    side_links = ''.join(
+        f'<a href="{p["arquivo"]}"'
+        f'{" class=\"active\" aria-current=\"page\"" if p["id"] == active_id else ""}>'
+        f'{html_esc(p["label"])}</a>'
+        for p in NAVEGACAO
+    )
+    nav_sidebar = (
+        '<aside class="sidebar" aria-label="Navegação principal">\n'
+        '  <a class="brand" href="index.html">\n'
+        '    <span class="brandmark" aria-hidden="true">日</span>\n'
+        '    <span>Japão 2027<span class="brand-sub">ROTEIRO DE VIAGEM</span></span>\n'
+        '  </a>\n'
+        '  <p class="nav-label">SEU ROTEIRO</p>\n'
+        '  <nav class="sidebar-nav" aria-label="Seções do site">\n'
+        f'    {side_links}\n'
+        '  </nav>\n'
+        '  <div class="sidebar-bottom">\n'
+        '    <button type="button" class="sidebar-theme-btn" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro">\n'
+        '      <span aria-hidden="true">◐</span>\n'
+        '      <span data-theme-label>Tema escuro</span>\n'
+        '    </button>\n'
+        '    <span class="side-date">15 MAR — 01 ABR 2027</span>\n'
+        '  </div>\n'
+        '</aside>'
+    )
+
+    drawer_active = any(pid == active_id for pid, _, _ in MOBILE_DRAWER)
+    bot_links = ''.join(
+        f'<a href="{href}"'
+        f'{" class=\"active\" aria-current=\"page\"" if pid == active_id else ""}>'
+        f'<span>{html_esc(label)}</span></a>'
+        for pid, href, label in MOBILE_PRIMARY
+    )
+    more_cls = ' class="has-active"' if drawer_active else ''
+    drawer_links = ''.join(
+        f'<a href="{href}"'
+        f'{" class=\"active\" aria-current=\"page\"" if pid == active_id else ""}>'
+        f'{html_esc(label)}</a>'
+        for pid, href, label in MOBILE_DRAWER
+    )
+    nav_mobile = (
+        '<nav class="bottom-nav" aria-label="Navegação no celular">\n'
+        f'  {bot_links}\n'
+        f'  <button type="button" id="moreNavBtn"{more_cls} aria-expanded="false" aria-controls="mobile-more-drawer"><span>Mais</span></button>\n'
+        '</nav>\n'
+        '<div class="more-drawer-backdrop" id="moreDrawerBackdrop" hidden></div>\n'
+        '<div class="more-drawer" id="mobile-more-drawer" role="dialog" aria-modal="true" aria-labelledby="moreDrawerTitle" hidden>\n'
+        '  <div class="more-drawer-head">\n'
+        '    <h2 id="moreDrawerTitle">Mais opções</h2>\n'
+        '    <button type="button" class="more-drawer-close" id="moreDrawerClose" aria-label="Fechar menu">✕</button>\n'
+        '  </div>\n'
+        '  <nav class="more-drawer-links" aria-label="Outras seções">\n'
+        f'    {drawer_links}\n'
+        '  </nav>\n'
+        '  <div class="more-drawer-footer">\n'
+        '    <button type="button" class="sidebar-theme-btn" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro">\n'
+        '      <span aria-hidden="true">◐</span>\n'
+        '      <span data-theme-label>Tema escuro</span>\n'
+        '    </button>\n'
+        '  </div>\n'
+        '</div>'
+    )
+    return nav_sidebar, nav_mobile
+
+
 mapeados = []
-atlas = []      # todas as paradas dos 18 dias, para a pagina Atlas
-if os.path.exists(GEO_F) and os.path.exists(DTPL):
-    geo = apresentacao.limpar_textos(json.loads(io.open(GEO_F, encoding='utf-8').read()))
-    tokens = tpl[tpl.index('/* ============ TOKENS'):
-                 tpl.index('/* ============ PAPEL DE PAREDE')].strip()
+atlas = []      # todas as paradas dos 18 dias, para o Atlas em mapa.html
+
+
+def gerar_dias():
+    if not (geo and os.path.exists(DTPL)):
+        return
+    tok_ini = tpl.index('/* ============ TOKENS')
+    if '/* === TOKENS_END === */' in tpl:
+        tok_fim = tpl.index('/* === TOKENS_END === */')
+    else:
+        tok_fim = tpl.index('/* ============ PAPEL DE PAREDE')
+    tokens = tpl[tok_ini:tok_fim].strip()
     dtpl = io.open(DTPL, encoding='utf-8').read()
     fpar_f = os.path.join(BASE, 'fotos', 'paradas.json')
     fpar = json.loads(io.open(fpar_f, encoding='utf-8').read()) if os.path.exists(fpar_f) else {}
@@ -154,6 +398,8 @@ if os.path.exists(GEO_F) and os.path.exists(DTPL):
                 continue
             a = dia['atividades'][par['ai']]
             chave = '%s-%s' % (dia['data'], par['id'])
+            info_foto = fpar.get(chave, {})
+            tem_foto = bool(info_foto.get('arq'))
             atlas.append({
                 'nome': a['nome'],
                 'lat': par['lat'], 'lng': par['lng'],
@@ -165,159 +411,83 @@ if os.path.exists(GEO_F) and os.path.exists(DTPL):
                 'dia': n,
                 'data': dia['data'],
                 'url': 'dia-%02d.html' % n,
-                'foto': ('fotos/' + fpar[chave]['arq']) if chave in fpar else '',
+                'foto': ('fotos/' + info_foto['arq']) if tem_foto else '',
+                'autor': info_foto.get('autor', '') if tem_foto else '',
+                'lic': info_foto.get('lic', '') if tem_foto else '',
+                'licurl': info_foto.get('licurl', '') if tem_foto else '',
+                'pagina': info_foto.get('pagina', '') if tem_foto else '',
             })
 
         # Navegacao dia anterior / proximo dia
-        prev_btn = ""
-        prev_card = ""
-        if n > 1:
-            p_dia = dias_list[n - 2]
-            p_data = p_dia['data']
-            if p_data in geo:
-                p_url = 'dia-%02d.html' % (n - 1)
-                p_tit = geo[p_data]['titulo']
+        def _step_nav(idx, direcao):
+            is_prev = (direcao == 'prev')
+            cls_dir = 'prev previous' if is_prev else 'next'
+            label = 'Dia anterior' if is_prev else 'Próximo dia'
+            chev = '<i class="day-step-chevron" aria-hidden="true" style="font-style:normal">%s</i>' % ('‹' if is_prev else '›')
+            if idx < 0 or idx >= len(dias_list):
+                sub = 'Início da viagem' if is_prev else 'Fim da viagem'
+                return (
+                    f'<span class="day-step {cls_dir} nav-disabled" aria-disabled="true">'
+                    f'<span><strong>{label}</strong><small>{sub}</small></span>{chev}'
+                    f'</span>'
+                )
+            alvo_dia = dias_list[idx]
+            alvo_data = alvo_dia['data']
+            alvo_num = idx + 1
+            if alvo_data in geo:
+                url = 'dia-%02d.html' % alvo_num
+                tit = geo[alvo_data]['titulo']
             else:
-                p_url = 'roteiro.html#dia%d' % (n - 1)
-                p_tit = 'Dia %d · %s' % (n - 1, p_dia.get('cidade', '').title())
-            prev_btn = (
-                f'<a class="btn-dia prev" href="{p_url}" title="Dia anterior: {p_tit}">'
-                f'<b>‹ D{n-1:02d}</b></a>'
-            )
-            prev_card = (
-                f'<a class="nav-dia-card prev" href="{p_url}">'
-                f'<div class="ndc-sub">‹ DIA ANTERIOR · DIA {n-1}</div>'
-                f'<div class="ndc-tit"><span>{p_tit}</span></div>'
+                url = 'roteiro.html#dia%d' % alvo_num
+                tit = 'Dia %d · %s' % (alvo_num, CIDADE_NOMES.get(alvo_dia.get('cidade', ''), alvo_dia.get('cidade', '').title()))
+            dm = '%s/%s' % (alvo_data[8:10], alvo_data[5:7])
+            cid_nome = CIDADE_NOMES.get(alvo_dia.get('cidade', ''), resolver_etapa(alvo_data)['cidadeNome'])
+            tit_esc = html_esc(tit, quote=True)
+            rel = 'prev' if is_prev else 'next'
+            return (
+                f'<a class="day-step {cls_dir}" rel="{rel}" href="{url}" title="{label}: {tit_esc}">'
+                f'<span><strong>{label}</strong><small>{dm} · {html_esc(cid_nome)}</small></span>{chev}'
                 f'</a>'
             )
 
-        next_btn = ""
-        next_card = ""
-        if n < len(dias_list):
-            nx_dia = dias_list[n]
-            nx_data = nx_dia['data']
-            if nx_data in geo:
-                nx_url = 'dia-%02d.html' % (n + 1)
-                nx_tit = geo[nx_data]['titulo']
-            else:
-                nx_url = 'roteiro.html#dia%d' % (n + 1)
-                nx_tit = 'Dia %d · %s' % (n + 1, nx_dia.get('cidade', '').title())
-            next_btn = (
-                f'<a class="btn-dia next" href="{nx_url}" title="Próximo dia: {nx_tit}">'
-                f'<span>Próximo dia</span> <b>D{n+1:02d} ›</b></a>'
-            )
-            next_card = (
-                f'<a class="nav-dia-card next" href="{nx_url}">'
-                f'<div class="ndc-sub">PRÓXIMO DIA · DIA {n+1} DE {len(dias_list)}</div>'
-                f'<div class="ndc-tit"><span>{nx_tit}</span> <span class="ndc-arr">→</span></div>'
-                f'</a>'
-            )
+        prev_step = _step_nav(n - 2, 'prev')
+        next_step = _step_nav(n, 'next')
+        topo_nav = f'{prev_step}{next_step}'
+        fim_dia_nav = (
+            f'<nav class="day-pagination day-pagination-bottom" aria-label="Navegar pelos dias">'
+            f'{prev_step}{next_step}</nav>'
+        )
 
-        topo_nav = f'{prev_btn}{next_btn}'
-        tem_ambos = ' tem-ambos' if (prev_card and next_card) else ''
-        fim_dia_nav = f'<div class="painel-dia-nav{tem_ambos}">{prev_card}{next_card}</div>' if (prev_card or next_card) else ''
+        et_dia = resolver_etapa(dia['data'])
+        dia_payload = podar(dia)
+        dia_payload['hospedagemBase'] = montar_hospedagem_base(et_dia)
+        nav_sidebar, nav_mobile = render_nav('roteiro')
 
         pag = (dtpl.replace('__TOKENS__', tokens)
                    .replace('__TITULO__', g['titulo'])
                    .replace('__CIDADE__', dia['cidade'])
                    .replace('__NDIA__', str(n))
-                      .replace('__TOTAL_DIAS__', str(len(dias_list)))
+                   .replace('__TOTAL_DIAS__', str(len(dias_list)))
+                   .replace('<!-- __NAV_SIDEBAR__ -->', nav_sidebar)
+                   .replace('<!-- __NAV_MOBILE__ -->', nav_mobile)
                    .replace('__TOPO_NAV__', topo_nav)
                    .replace('__FIM_DIA_NAV__', fim_dia_nav)
-                   .replace('__DIA__', json.dumps(podar(dia), ensure_ascii=False))
+                   .replace('__DIA__', json.dumps(dia_payload, ensure_ascii=False))
                    .replace('__GEO__', json.dumps(g, ensure_ascii=False))
                    .replace('__FOTOS__', json.dumps(
                        {k.split('-', 3)[3]: v for k, v in fpar.items()
                         if k.startswith(dia['data'] + '-')}, ensure_ascii=False)))
         head = ('<meta name="description" content="Mapa do dia %d da viagem ao Japão: %s.">'
-                % (n, g['titulo']))
+                % (n, html_esc(g['titulo'], quote=True)))
         alvo = os.path.join(BASE, 'dia-%02d.html' % n)
         _html = _travar(montar(pag, head), 'dia-%02d.html' % n)
         io.open(alvo, 'w', encoding='utf-8', newline='\n').write(_html)
         mapeados.append(n)
         print('OK  dia-%02d.html  %s bytes' % (n, os.path.getsize(alvo)))
 
-# ------------------------------------------------------------------- paginas do site
-PAGINAS = [
-    {'id': 'remarcacao', 'arquivo': 'remarcacao.html', 'label': 'Viagem', 'titulo': 'Viagem Atual · Japão 2027', 'desc': 'Datas, hospedagens, documentos e providências da viagem ao Japão de 15/03 a 01/04/2027, via Doha.'},
-    {
-        'id': 'inicio',
-        'arquivo': 'index.html',
-        'label': 'Início',
-        'titulo': 'Japão 2027 — 18 dias de Osaka a Tokyo',
-        'desc': 'Roteiro da viagem ao Japão em março de 2027: 18 dias entre Osaka, Kyoto, Kawaguchiko e Tokyo, com roteiro diário, distâncias, custos, mapa, restaurantes, compras e plano B.',
-    },
-    {
-        'id': 'roteiro',
-        'arquivo': 'roteiro.html',
-        'label': 'Roteiro',
-        'titulo': 'Roteiro dos 18 Dias · Japão 2027',
-        'desc': 'Cronograma detalhado dos 18 dias, horários, ritmo, transportes, custos e filtros de atividade.',
-    },
-    {
-        'id': 'mapa',
-        'arquivo': 'mapa.html',
-        'label': 'Mapa',
-        'titulo': 'Mapa da Rota · Japão 2027',
-        'desc': 'Percursos entre Osaka, Kyoto, Kawaguchiko e Tokyo, com transportes e conexões.',
-    },
-    {
-        'id': 'atlas',
-        'arquivo': 'atlas.html',
-        'label': 'Atlas',
-        'titulo': 'Atlas de Paradas · Japão 2027',
-        'desc': 'Paradas dos 18 dias no mapa, com filtros por cidade, tipo de lugar e acesso com carrinho.',
-    },
-    {
-        'id': 'timelapse',
-        'arquivo': 'timelapse.html',
-        'label': 'Timelapse',
-        'titulo': 'Timelapse · Japão 2027',
-        'desc': 'Percorra os 18 dias no mapa e consulte as distâncias e o tempo de cada etapa.',
-    },
-    {
-        'id': 'numeros',
-        'arquivo': 'numeros.html',
-        'label': 'Números',
-        'titulo': 'A Viagem em Números · Japão 2027',
-        'desc': 'Indicadores, distâncias totais, custos em ienes e reais por adulto, e estimativa da florada da sakura.',
-    },
-    {
-        'id': 'comer',
-        'arquivo': 'comer.html',
-        'label': 'Comer',
-        'titulo': 'Onde Comer · Japão 2027',
-        'desc': 'Guia gastronômico por bairro: Kuromon, Dotonbori, Pontocho, Toyosu e regras de etiqueta à mesa.',
-    },
-    {
-        'id': 'compras',
-        'arquivo': 'compras.html',
-        'label': 'Compras',
-        'titulo': 'Guia de Compras · Japão 2027',
-        'desc': 'Lojas de eletrônicos, anime, atacado Senba Center e regras práticas para aproveitar o tax-free.',
-    },
-    {
-        'id': 'planob',
-        'arquivo': 'planob.html',
-        'label': 'Plano B',
-        'titulo': 'Plano B & Alternativas · Japão 2027',
-        'desc': 'Alternativas para dias de chuva, fuga de multidões com bebês e as 14 notas do roteiro.',
-    },
-    {
-        'id': 'logistica',
-        'arquivo': 'logistica.html',
-        'label': 'Logística',
-        'titulo': 'Logística & Hospedagem · Japão 2027',
-        'desc': 'Voos via Doha, hospedagens da viagem, valores e instruções de chegada e saída.',
-    },
-    {
-        'id': 'preparacao',
-        'arquivo': 'preparacao.html',
-        'label': 'Preparação',
-        'titulo': 'Preparação & Checklist · Japão 2027',
-        'desc': 'Prazos de compras e reservas para teamLab, DisneySea, Sumô e transportes, além dos documentos e da lista de bagagem.',
-    },
-]
+
+gerar_dias()
+
 
 def podar_dias_mapa(dias):
     res = []
@@ -329,6 +499,7 @@ def podar_dias_mapa(dias):
             res.append({'cidade': d.get('cidade'), 'transicao': d.get('transicao'), 'atividades': ativs})
     return res
 
+
 def podar_dias_timelapse(dias):
     res = []
     for d in dias:
@@ -339,41 +510,37 @@ def podar_dias_timelapse(dias):
         })
     return res
 
+
 def obter_dados_pagina(pid):
     if pid == 'inicio':
-        return {}
-    elif pid == 'numeros':
-        # Os cards precisam de duas contagens alem do resumo. Elas vao como escalar de
-        # proposito: mandar 'dias' inteiro so para contar parada dobraria a pagina — e
-        # foi justamente um DADOS.dias.reduce() aqui, sem 'dias' no payload, que derrubava
-        # o bloco de cards inteiro, porque a lista e montada numa expressao so.
         return {'resumo': podar(djs.get('resumo', [])),
                 'nDias': len(djs.get('dias', [])),
                 'nParadas': sum(len(d.get('atividades', [])) for d in djs.get('dias', []))}
-    elif pid == 'atlas':
-        return {'pontos': atlas}
-    elif pid == 'mapa':
-        return {'dias': podar_dias_mapa(podar(djs.get('dias', [])))}
-    elif pid == 'timelapse':
-        return {'dias': podar_dias_timelapse(podar(djs.get('dias', [])))}
     elif pid == 'roteiro':
-        return {'dias': podar(djs.get('dias', []))}
-    elif pid == 'comer' or pid == 'compras':
-        return {}
-    elif pid == 'planob':
-        return {'notas': podar(djs.get('notas', []))}
+        dias_roteiro = []
+        for d in podar(djs.get('dias', [])):
+            d_copy = dict(d)
+            g = geo.get(d_copy.get('data', ''), {})
+            et = resolver_etapa(d_copy['data'])
+            d_copy['tituloDia'] = g.get('titulo', d_copy.get('base', ''))
+            d_copy['resumoDia'] = g.get('resumo', '')
+            d_copy['etapaId'] = et['id']
+            d_copy['etapaNome'] = et['nome']
+            dias_roteiro.append(d_copy)
+        return {'dias': dias_roteiro, 'etapas': montar_etapas(), 'notas': podar(djs.get('notas', []))}
     elif pid == 'logistica':
         return {'voos': podar(djs.get('voos', [])),
                 'voosNotas': podar(djs.get('voosNotas', [])),
                 'hospedagem': podar(djs.get('hospedagem', {}))}
+    elif pid == 'mapa':
+        dias_p = podar(djs.get('dias', []))
+        return {'dias': podar_dias_timelapse(dias_p),
+                'pernasDias': podar_dias_mapa(dias_p),
+                'pontos': atlas}
+    elif pid == 'guias' or pid == 'preparacao':
+        return {}
     return {}
 
-PAGINAS.sort(key=lambda p: 0 if p['id'] == 'inicio' else 1)
-# O financeiro possui aplicação própria e API autenticada. Este item só cria o
-# acesso no menu; ele não faz parte das seções nem dos dados do roteiro público.
-NAVEGACAO = PAGINAS + [
-    {'id': 'financeiro', 'arquivo': 'financeiro/index.html', 'label': 'Financeiro'},
-]
 
 for marca in ('__DADOS__', '__FOTOS__', '__MAPAS__'):
     assert marca in tpl, 'template.html perdeu o marcador ' + marca
@@ -389,32 +556,25 @@ for p in PAGINAS:
 shell = re.sub(r'<!-- SECOES_INICIO -->[\s\S]*?<!-- SECOES_FIM -->', '__CONTEUDO__', tpl)
 
 for pag in PAGINAS:
-    nav_top = ''.join(
-        f'<a href="{p["arquivo"]}"{" aria-current=\"page\"" if p["id"] == pag["id"] else ""}>{p["label"]}</a>'
-        for p in NAVEGACAO
-    )
-    nav_bot = ''.join(
-        f'<a href="{p["arquivo"]}"{" aria-current=\"page\"" if p["id"] == pag["id"] else ""}>{p["label"]}</a>'
-        for p in NAVEGACAO
-    )
+    nav_sidebar, nav_mobile = render_nav(pag['id'])
     conteudo = secoes[pag['id']]
     dados_pag_str = json.dumps(obter_dados_pagina(pag['id']), ensure_ascii=False)
     mapas_pag_str = json.dumps(mapeados) if pag['id'] == 'roteiro' else '[]'
 
     pag_tpl = (shell.replace('__CONTEUDO__', conteudo)
                     .replace('__TITULO__', pag['titulo'])
-                    .replace('__NAV_TOP__', nav_top)
-                    .replace('__NAV_BOT__', nav_bot)
+                    .replace('<!-- __NAV_SIDEBAR__ -->', nav_sidebar)
+                    .replace('<!-- __NAV_MOBILE__ -->', nav_mobile)
                     .replace('__DADOS__', dados_pag_str)
                     .replace('__MAPAS__', mapas_pag_str))
-    head = f'''<meta name="description" content="{pag['desc']}">
-<meta property="og:type" content="website">
-<meta property="og:title" content="{pag['titulo']}">
-<meta property="og:description" content="{pag['desc']}">
-<meta property="og:locale" content="pt_BR">
-<link rel="apple-touch-icon" href="{ICON}">'''
-    # so o Atlas precisa de Leaflet; as demais paginas nao carregam nada extra
-    if pag['id'] == 'atlas':
+    head = (f'<meta name="description" content="{pag["desc"]}">\n'
+            f'<meta property="og:type" content="website">\n'
+            f'<meta property="og:title" content="{pag["titulo"]}">\n'
+            f'<meta property="og:description" content="{pag["desc"]}">\n'
+            f'<meta property="og:locale" content="pt_BR">\n'
+            f'<link rel="apple-touch-icon" href="{ICON}">')
+    # mapa.html inclui o Atlas em Leaflet; as demais paginas nao carregam nada extra
+    if pag['id'] == 'mapa':
         LF = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/'
         head += ('<link rel="stylesheet" href="' + LF + 'leaflet.min.css">'
                  '<script src="' + LF + 'leaflet.min.js"></script>')

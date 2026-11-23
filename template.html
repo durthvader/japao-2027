@@ -8,8 +8,6 @@
   --c-fuji:#1D53A6;  --t-fuji:#153E7E;  --c-tokyo:#E58200; --t-tokyo:#995500;
   --sakura:#D66D85; --ok:#1B7A4B; --warn:#9E5B0E; --crit:#B81414;
   --panel:rgba(255,255,255,.94); --panel-2:rgba(240,243,248,.80);
-  --veu:linear-gradient(180deg,rgba(244,245,247,.72) 0%,rgba(244,245,247,.84) 40%,rgba(244,245,247,.93) 100%);
-  --wall-filtro:brightness(1.08) contrast(.95) saturate(.90);
   --halo:rgba(244,245,247,.95);
   --shadow:0 1px 3px rgba(17,22,34,.05),0 8px 24px -6px rgba(17,22,34,.10);
   --shadow-sm:0 1px 2px rgba(17,22,34,.05),0 2px 6px -1px rgba(17,22,34,.08);
@@ -27,8 +25,6 @@
   --c-fuji:#639CE8;  --t-fuji:#8EB6F1;  --c-tokyo:#FFB338; --t-tokyo:#FFC76E;
   --sakura:#F09FB1; --ok:#4ECB86; --warn:#F0B346; --crit:#FF858F;
   --panel:rgba(21,26,35,.92); --panel-2:rgba(15,19,27,.75);
-  --veu:linear-gradient(180deg,rgba(11,14,20,.72) 0%,rgba(11,14,20,.84) 40%,rgba(11,14,20,.93) 100%);
-  --wall-filtro:brightness(.54) contrast(1.06) saturate(1.02);
   --halo:rgba(11,14,20,.95);
   --shadow:0 1px 3px rgba(0,0,0,.45),0 10px 30px -10px rgba(0,0,0,.7);
   --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 4px 12px -4px rgba(0,0,0,.5);
@@ -40,25 +36,20 @@
   --c-fuji:#639CE8;  --t-fuji:#8EB6F1;  --c-tokyo:#FFB338; --t-tokyo:#FFC76E;
   --sakura:#F09FB1; --ok:#4ECB86; --warn:#F0B346; --crit:#FF858F;
   --panel:rgba(21,26,35,.92); --panel-2:rgba(15,19,27,.75);
-  --veu:linear-gradient(180deg,rgba(11,14,20,.72) 0%,rgba(11,14,20,.84) 40%,rgba(11,14,20,.93) 100%);
-  --wall-filtro:brightness(.54) contrast(1.06) saturate(1.02);
   --halo:rgba(11,14,20,.95);
   --shadow:0 1px 3px rgba(0,0,0,.45),0 10px 30px -10px rgba(0,0,0,.7);
   --shadow-sm:0 1px 2px rgba(0,0,0,.4),0 4px 12px -4px rgba(0,0,0,.5);
 }
 .c-osaka{--c:var(--c-osaka);--t:var(--t-osaka)} .c-kyoto{--c:var(--c-kyoto);--t:var(--t-kyoto)}
 .c-fuji{--c:var(--c-fuji);--t:var(--t-fuji)}    .c-tokyo{--c:var(--c-tokyo);--t:var(--t-tokyo)}
+/* === TOKENS_END === */
+/* __SHARED_CSS__ */
 
 /* ============ BASE ============ */
 *{box-sizing:border-box}
-html{background:var(--paper);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
-body{margin:0;background:transparent;color:var(--ink);font-family:var(--f-ui);
-  font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;overflow-x:hidden;
-  padding-bottom:calc(74px + env(safe-area-inset-bottom))}
-@media(min-width:900px){
-  body{padding-top:60px;padding-bottom:20px}
-  body.has-hero{padding-top:0}
-}
+html{background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);
+  font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
 h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 p{margin:0} ul{margin:0;padding:0}
 a{color:var(--t);text-underline-offset:2px}
@@ -73,16 +64,8 @@ img,canvas,svg{max-width:100%;display:block}
 .sec-head .sub{color:var(--ink-2);font-size:.95rem;max-width:62ch;line-height:1.55}
 .rule{height:2.5px;width:38px;background:var(--c);border-radius:2px;margin-top:4px;opacity:.9}
 
-/* ============ PAPEL DE PAREDE ============ */
-.wall{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--paper)}
-.wall i{position:absolute;inset:-2px;background-size:cover;background-position:center;
-  filter:var(--wall-filtro);
-  opacity:0;transition:opacity 1s cubic-bezier(.4,0,.2,1);will-change:opacity}
-.wall i.on{opacity:1}
-.scrim{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--veu)}
-
 /* ============ SEÇÃO ============ */
-.sec{padding-block:clamp(40px,8vw,68px);scroll-margin-top:68px}
+.sec{padding-block:clamp(28px,5vw,44px);scroll-margin-top:24px}
 
 /* ============ HERO ============ */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
@@ -142,11 +125,12 @@ img,canvas,svg{max-width:100%;display:block}
   font-variant-numeric:tabular-nums;color:var(--ink-3);margin-top:5px}
 .num i{display:block;font-style:normal;font-size:.74rem;color:var(--ink-2);margin-top:5px;line-height:1.42}
 
-#remarcacao p{margin-bottom:1rem;font-size:1rem;line-height:1.65}
-#remarcacao h3{font-size:1.2rem}
-#remarcacao ol,#remarcacao ul{padding-left:1.4rem;line-height:1.7}
-#remarcacao li{margin-bottom:.7rem}
-#remarcacao table{min-width:680px}
+#pendencias p{margin-bottom:1rem;font-size:1rem;line-height:1.65}
+#pendencias .rem-metricas .num p{margin:6px 0 0;font-size:.84rem;color:var(--ink-2);line-height:1.4}
+#pendencias h3{font-size:1.2rem;margin-bottom:10px}
+#pendencias ol,#pendencias ul{padding-left:1.4rem;line-height:1.7;margin-bottom:1rem}
+#pendencias li{margin-bottom:.7rem}
+#pendencias table{min-width:680px}
 @media(min-width:680px){.rem-metricas{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:679px){.rem-metricas .num:last-child{grid-column:1/-1}}
 .historico{margin-top:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
@@ -186,26 +170,19 @@ img,canvas,svg{max-width:100%;display:block}
 
 /* ============ TIMELAPSE ============ */
 .tl{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;box-shadow:var(--shadow)}
+  overflow:hidden;box-shadow:var(--shadow-sm)}
 @media(min-width:1024px){
-  .tl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(380px,1fr);align-items:stretch}
-  .tl-art{aspect-ratio:auto!important;height:100%;min-height:360px}
+  .tl{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(380px,1fr);align-items:stretch}
   .tl-body{display:flex;flex-direction:column;justify-content:space-between}
 }
-.tl-art{position:relative;aspect-ratio:16/10;background:var(--sunken);background-size:cover;background-position:center}
-.tl-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,15,.10),rgba(6,9,15,.82))}
-.tl-over{position:absolute;inset:auto 0 0 0;padding:16px 18px;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.tl-city{font-family:var(--f-jp);font-size:clamp(2rem,9vw,2.9rem);font-weight:800;color:#fff;line-height:.92;
-  text-shadow:0 3px 24px rgba(0,0,0,.7)}
+.tl-over{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.tl-city{font-family:var(--f-jp);font-size:clamp(2rem,8vw,2.8rem);font-weight:800;color:var(--ink);line-height:.95}
 .tl-city small{display:block;font-family:var(--f-ui);font-size:.70rem;font-weight:800;letter-spacing:.15em;
-  text-transform:uppercase;color:rgba(255,255,255,.86);margin-top:8px;text-shadow:none}
+  text-transform:uppercase;color:var(--t);margin-top:8px}
 .tl-daynum{text-align:right;flex:none}
-.tl-daynum b{display:block;font-family:var(--f-mono);font-size:2.4rem;font-weight:800;color:#fff;line-height:.85;
-  text-shadow:0 3px 20px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}
-.tl-daynum u{display:block;text-decoration:none;font-family:var(--f-mono);font-size:.68rem;color:rgba(255,255,255,.86);margin-top:6px}
-.tl-map{position:absolute;top:12px;left:12px;width:min(40%,160px);z-index:2;
-  background:rgba(10,13,19,.52);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:6px;backdrop-filter:blur(8px)}
-.tl-map .coast{fill:rgba(255,255,255,.16);stroke:rgba(255,255,255,.34);stroke-width:1.3}
+.tl-daynum b{display:block;font-family:var(--f-mono);font-size:2.4rem;font-weight:800;color:var(--t);line-height:.85;
+  font-variant-numeric:tabular-nums}
+.tl-daynum u{display:block;text-decoration:none;font-family:var(--f-mono);font-size:.68rem;color:var(--ink-3);margin-top:6px}
 .tl-map .est-lbl,.tl-map .est-sub{display:none}
 .tl-body{padding:16px 18px 18px}
 .tl-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
@@ -233,111 +210,18 @@ img,canvas,svg{max-width:100%;display:block}
 .tl-range::-moz-range-thumb{width:20px;height:20px;border-radius:99px;background:var(--surface);border:3px solid var(--c);
   box-shadow:0 2px 6px rgba(0,0,0,.25)}
 
-/* ============ TRILHO / ROTEIRO ============ */
-.dia-nav-wrap{margin-bottom:14px}
-.prep-banner{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--radius-sm);
-  background:color-mix(in srgb,var(--warn) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);
-  text-decoration:none;margin-bottom:14px;transition:background .15s}
-.prep-banner:hover{background:color-mix(in srgb,var(--warn) 18%,var(--surface))}
-.prep-banner-icon{font-size:1.3rem;flex:none}
-.prep-banner-txt{flex:1;font-size:.83rem;color:var(--ink);line-height:1.4}
-.prep-banner-txt b{color:var(--warn);font-weight:800}
-.prep-banner-cta{flex:none;font-size:.76rem;font-weight:800;color:var(--warn);white-space:nowrap}
-.dia-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-@media(min-width:680px){
-  .dia-nav{grid-template-columns:repeat(8,1fr);gap:7px}
-}
-.dia-chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
-  border-radius:9px;padding:7px 5px;font-size:.71rem;font-weight:750;text-decoration:none;
-  display:flex;align-items:center;justify-content:center;gap:5px;
-  box-shadow:var(--shadow-sm);transition:all .15s}
-.dia-chip s{width:7px;height:7px;border-radius:99px;background:var(--c);text-decoration:none;flex:none}
-.dia-chip b{font-family:var(--f-mono);font-weight:800}
-.dia-chip span{font-family:var(--f-mono);font-size:.65rem;color:var(--ink-3);font-weight:600}
-.dia-chip:hover{border-color:var(--c);color:var(--t);background:var(--surface-2);transform:translateY(-1px)}
-.filtros{display:flex;gap:7px;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.filtros::-webkit-scrollbar{display:none}
-@media(min-width:680px){
-  .filtros{flex-wrap:wrap}
-}
-.chip{flex:none;border:1px solid var(--line-2);background:var(--surface);
-  color:var(--ink-2);border-radius:99px;padding:7px 14px;font-size:.76rem;font-weight:700;
-  cursor:pointer;white-space:nowrap;font-family:inherit;box-shadow:var(--shadow-sm);
-  transition:background .15s,color .15s,border-color .15s}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.vazio{padding:28px 4px;color:var(--ink-3);font-size:.88rem}
-.trilho{position:relative;padding-left:38px}
-.trilho::before{content:"";position:absolute;left:12px;top:12px;bottom:12px;width:3px;border-radius:2px;
-  background:linear-gradient(180deg,var(--c-osaka) 0%,var(--c-osaka) 16%,var(--c-kyoto) 21%,var(--c-kyoto) 36%,
-    var(--c-fuji) 41%,var(--c-fuji) 45%,var(--c-tokyo) 50%,var(--c-tokyo) 85%,var(--c-osaka) 91%,var(--c-osaka) 100%)}
-.dia{position:relative;margin-bottom:20px;scroll-margin-top:72px}
-.dia.oculto{display:none}
-.dia-mark{position:absolute;left:-38px;top:16px;width:28px;height:28px;border-radius:99px;
-  background:var(--surface);border:2.5px solid var(--c);display:grid;place-items:center;
-  font-family:var(--f-mono);font-size:.68rem;font-weight:800;color:var(--t);z-index:2;box-shadow:var(--shadow-sm)}
-.dia-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;box-shadow:var(--shadow)}
-.dia-art{height:94px;background:var(--sunken);background-size:cover;background-position:center 46%;position:relative}
-.dia-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,9,15,.76),rgba(6,9,15,.16))}
-.dia-art b{position:absolute;left:16px;bottom:12px;z-index:2;font-family:var(--f-jp);font-size:1.55rem;color:#fff;
-  font-weight:800;text-shadow:0 2px 16px rgba(0,0,0,.6)}
-.dia-art i{position:absolute;right:16px;bottom:14px;z-index:2;font-style:normal;font-family:var(--f-mono);
-  font-size:.70rem;color:rgba(255,255,255,.92)}
-.dia-head{padding:14px 16px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-.dia-head h3{font-size:1.02rem;color:var(--ink)}
-.dia-head .base{font-size:.74rem;color:var(--ink-3);margin-top:3px;font-weight:600}
-.badge-tr{flex:none;font-size:.56rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--t);
-  background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
-  border-radius:99px;padding:4px 9px}
-.dia-stats{display:flex;gap:12px;flex-wrap:wrap;padding:10px 16px;background:var(--surface-2);
-  font-family:var(--f-mono);font-size:.70rem;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.dia-stats b{color:var(--ink);font-weight:800}
-.per{padding:12px 16px 0}
-.per:last-of-type{padding-bottom:14px}
-.per-lbl{font-size:.58rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--t);margin-bottom:8px}
-.ativ{border-top:1px solid var(--line);padding:12px 0}
-.per .ativ:first-of-type{border-top:none;padding-top:2px}
-.ativ.oculta{display:none}
-.ativ-top{width:100%;display:flex;gap:12px;align-items:flex-start;background:none;border:none;padding:0;
-  text-align:left;cursor:pointer;font-family:inherit;color:inherit;transition:opacity .15s}
-.ativ-top:hover{opacity:.9}
-.ativ-txt{flex:1;min-width:0}
-.ativ-txt h4{font-size:.92rem;font-weight:700;letter-spacing:-.012em;line-height:1.32;color:var(--ink)}
-.ativ-meta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-family:var(--f-mono);font-size:.68rem;
-  color:var(--ink-3);font-variant-numeric:tabular-nums}
-.ativ-meta s{text-decoration:none;color:var(--t);font-weight:750}
-.caret{flex:none;width:18px;height:18px;margin-top:4px;color:var(--ink-3);transition:transform .22s}
-.ativ-top[aria-expanded="true"] .caret{transform:rotate(90deg);color:var(--c)}
-.ativ-det{display:none;margin-top:11px;padding:13px 14px;background:var(--surface-2);border-radius:var(--radius-sm);
-  border-left:3px solid var(--c);box-shadow:var(--shadow-sm)}
-.ativ-det.on{display:block;animation:fade .26s ease}
-@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.det-row{display:flex;gap:10px;font-size:.82rem;line-height:1.52;color:var(--ink-2);margin-bottom:9px}
-.det-row:last-child{margin-bottom:0}
-.det-row b{flex:none;width:66px;font-size:.56rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--ink-3);padding-top:3px}
-.bebe{display:inline-block;font-size:.56rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-  border-radius:99px;padding:3px 8px;margin-top:7px;white-space:nowrap}
-.bebe.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--ok) 26%,transparent)}
-.bebe.esf{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent);border:1px solid color-mix(in srgb,var(--warn) 28%,transparent)}
-.bebe.can{color:var(--crit);background:color-mix(in srgb,var(--crit) 12%,transparent);border:1px solid color-mix(in srgb,var(--crit) 26%,transparent)}
-.dia-nota{padding:10px 16px;border-top:1px solid var(--line);font-family:var(--f-mono);font-size:.70rem;color:var(--t);font-weight:700}
-
-.dia-mapa{display:flex;align-items:center;gap:12px;margin:12px 16px 4px;padding:12px 14px;
-  text-decoration:none;color:var(--t);background:color-mix(in srgb,var(--c) 8%,var(--surface));
-  border:1px solid color-mix(in srgb,var(--c) 28%,transparent);border-radius:12px;transition:background .15s,border-color .15s}
-.dia-mapa:hover{background:color-mix(in srgb,var(--c) 14%,var(--surface));border-color:var(--c)}
-.dia-mapa svg{flex:none;width:20px;height:20px}
-.dia-mapa span{flex:1;min-width:0;font-size:.82rem;font-weight:800;line-height:1.25}
-.dia-mapa span u{display:block;text-decoration:none;font-weight:600;font-size:.68rem;
-  color:var(--ink-3);margin-top:2px}
-.dia-mapa i{flex:none;font-style:normal;font-size:1.1rem;opacity:.7}
+/* ============ ROTEIRO COMPACTO ============ */
+body:has(#roteiro),
+body.pag-roteiro{background:var(--bg);overflow-x:clip}
+body:has(#roteiro) .sec,
+body.pag-roteiro .sec{padding-block:clamp(16px,3vw,28px) clamp(28px,5vw,44px)}
+.roteiro-compact .day-card{scroll-margin-top:24px}
 
 /* ============ CARROSSEL ============ */
 .carro-wrap{position:relative}
 .carro-ctrl{display:none;position:absolute;top:50%;transform:translateY(-50%);z-index:10;
   width:38px;height:38px;border-radius:99px;border:1px solid var(--line);background:var(--surface);
-  color:var(--ink);box-shadow:var(--shadow);cursor:pointer;font-size:1.2rem;place-items:center;transition:background .15s,transform .15s}
+  color:var(--ink);box-shadow:var(--shadow-sm);cursor:pointer;font-size:1.2rem;place-items:center;transition:background .15s,transform .15s}
 .carro-ctrl:hover{background:var(--surface-2)}
 .carro-ctrl:active{transform:translateY(-50%) scale(.92)}
 .carro-ctrl.prev{left:-14px}
@@ -351,15 +235,9 @@ img,canvas,svg{max-width:100%;display:block}
 .carro::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(82%,310px);scroll-snap-align:start;background:var(--surface);
   border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;
-  flex-direction:column;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
-.card:hover{box-shadow:var(--shadow)}
-.card-art{height:114px;background:var(--sunken);background-size:cover;background-position:center 60%;position:relative;flex:none}
-.card-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,15,.04),rgba(6,9,15,.72))}
-.card-art s{position:absolute;left:12px;bottom:10px;z-index:2;text-decoration:none;font-size:.56rem;font-weight:800;
-  letter-spacing:.11em;text-transform:uppercase;color:#fff;background:var(--c);padding:4px 9px;border-radius:99px}
-.card-art u{position:absolute;right:12px;bottom:11px;z-index:2;text-decoration:none;font-family:var(--f-mono);
-  font-size:.65rem;color:rgba(255,255,255,.94)}
-.card-in{padding:14px 15px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  flex-direction:column;transition:border-color .15s}
+.card:hover{border-color:var(--line-2)}
+.card-in{padding:12px 15px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card-in h4{font-size:.95rem;line-height:1.25;font-weight:750;color:var(--ink)}
 .card-in p{font-size:.82rem;color:var(--ink-2);line-height:1.52}
 .card-in .tag{margin-top:auto;font-family:var(--f-mono);font-size:.66rem;color:var(--t);font-weight:700;padding-top:4px}
@@ -368,17 +246,7 @@ img,canvas,svg{max-width:100%;display:block}
 .swipe-hint::after{content:"";flex:1;height:1px;background:var(--line)}
 
 /* ============ NOTAS ============ */
-.acc{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);
-  margin-bottom:9px;box-shadow:var(--shadow-sm)}
-.acc-btn{width:100%;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:none;border:none;
-  cursor:pointer;text-align:left;font-family:inherit;color:inherit;transition:background .15s}
-.acc-btn:hover{background:var(--surface-2)}
-.acc-btn s{flex:none;text-decoration:none;font-family:var(--f-mono);font-size:.68rem;font-weight:800;color:var(--t);
-  width:20px;padding-top:3px}
-.acc-btn h4{flex:1;font-size:.88rem;font-weight:750;line-height:1.35;letter-spacing:-.01em;color:var(--ink)}
-.acc-body{display:none;padding:0 16px 16px 48px;font-size:.85rem;line-height:1.62;color:var(--ink-2)}
-.acc-body.on{display:block;animation:fade .26s ease}
-.kind{display:inline-block;font-size:.54rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+.kind{display:inline-block;font-size:.58rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
   border-radius:99px;padding:3px 8px;margin-bottom:8px}
 .kind.dec{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);border:1px solid color-mix(in srgb,var(--ok) 25%,transparent)}
 .kind.pen{color:var(--crit);background:color-mix(in srgb,var(--crit) 12%,transparent);border:1px solid color-mix(in srgb,var(--crit) 25%,transparent)}
@@ -424,40 +292,46 @@ td.h{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-n
 .callout h4{font-size:.88rem;margin-bottom:5px;font-weight:800;color:var(--ink)}
 .callout p{font-size:.83rem;color:var(--ink-2);line-height:1.55}
 
-/* ============ TOP NAV & BOTTOM NAV ============ */
-.top-nav{display:none}
-@media(min-width:900px){
-  .top-nav{display:block;position:fixed;top:0;left:0;right:0;z-index:90;
-    background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(16px);
-    border-bottom:1px solid var(--line)}
-  .top-nav-in{max-width:var(--wrap-wide);margin:0 auto;padding:0 var(--pad);height:56px;
-    display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .nav-brand{text-decoration:none;color:var(--ink);font-size:.92rem;font-weight:800;display:flex;align-items:baseline;gap:6px}
-  .nav-brand b{color:var(--c-osaka);font-family:var(--f-jp)}
-  .nav-brand small{font-size:.68rem;font-weight:600;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
-  .top-links{display:flex;align-items:center;gap:4px}
-  .top-links a{text-decoration:none;color:var(--ink-3);font-size:.75rem;font-weight:700;padding:6px 12px;
-    border-radius:99px;transition:background .15s,color .15s}
-  .top-links a:hover{color:var(--ink);background:var(--sunken)}
-  .top-links a[aria-current="true"],.top-links a[aria-current="page"]{background:var(--ink);color:var(--paper)}
-  .nav{display:none!important}
-}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:80;background:color-mix(in srgb,var(--surface) 94%,transparent);
-  backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid var(--line);
-  padding:8px var(--pad) calc(8px + env(safe-area-inset-bottom))}
-.nav-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:var(--wrap);margin:0 auto}
-.nav-in::-webkit-scrollbar{display:none}
-.nav a{flex:none;text-decoration:none;color:var(--ink-3);font-size:.72rem;font-weight:750;padding:8px 13px;
-  border-radius:99px;white-space:nowrap;transition:background .15s,color .15s}
-.nav a[aria-current="true"],.nav a[aria-current="page"]{background:var(--ink);color:var(--paper)}
-.themeBtn{width:36px;height:36px;border-radius:99px;border:1px solid var(--line);
-  background:var(--surface);color:var(--ink);font-size:.92rem;cursor:pointer;
-  display:grid;place-items:center;box-shadow:var(--shadow-sm);transition:border-color .15s}
-.themeBtn:hover{border-color:var(--line-2)}
-.themeBtn-mobile{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:85}
-@media(min-width:900px){
-  .themeBtn-mobile{display:none}
-}
+/* ============ ATLAS & MAPA ============ */
+.atl-filtros{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.atl-linha{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.atl-rot{font:650 .64rem/1 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-3);min-width:74px;padding-top:5px}
+.atl-chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  border-radius:999px;padding:6px 12px;min-height:36px;font:600 .76rem/1.25 var(--f-ui);cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:.14s}
+.atl-chip:hover{border-color:var(--line-2);color:var(--ink)}
+.atl-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.atl-chip .pt{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.atl-chip .qt{font:600 .66rem var(--f-mono);opacity:.72}
+.atl-mapa{height:clamp(380px,58vh,640px);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);background:var(--sunken);display:grid;place-items:center}
+.atl-barra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
+  gap:10px;margin:12px 0 8px}
+.atl-conta{font:650 .8rem var(--f-ui);color:var(--ink-2)}
+.atl-conta b{color:var(--ink);font-family:var(--f-mono)}
+.atl-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:8px}
+.atl-card{text-align:left;border:1px solid var(--line);background:var(--surface);
+  border-radius:var(--radius-sm);padding:10px 12px;min-height:44px;cursor:pointer;transition:.14s;
+  display:flex;gap:9px;align-items:flex-start}
+.atl-card:hover{border-color:var(--line-2);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.atl-card .bar{width:3px;align-self:stretch;border-radius:2px;flex:0 0 auto}
+.atl-card .d{font:650 .62rem var(--f-mono);color:var(--ink-3);letter-spacing:.05em}
+.atl-card .n{font:640 .82rem/1.3 var(--f-ui);color:var(--ink);margin:1px 0 2px}
+.atl-card .m{font:.68rem/1.35 var(--f-ui);color:var(--ink-3)}
+.atl-vazio{padding:26px;text-align:center;color:var(--ink-3);font-size:.86rem;max-width:44ch}
+.atl-pino{border-radius:50%;border:2px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.leaflet-container{font-family:var(--f-ui);background:var(--sunken)}
+.leaflet-popup-content-wrapper{background:var(--surface);color:var(--ink);border-radius:12px}
+.leaflet-popup-tip{background:var(--surface)}
+.leaflet-popup-content{margin:11px 13px;font-size:.78rem;line-height:1.45}
+.leaflet-popup-content b{display:block;font-size:.86rem;margin-bottom:3px;color:var(--ink)}
+.leaflet-popup-content img{width:100%;border-radius:8px;margin:7px 0 4px;display:block}
+.atl-pop-credit{font-size:11px;line-height:1.35;color:var(--ink-3);margin:2px 0 6px}
+.atl-pop-link{display:inline-block;margin-top:4px;font-weight:700}
+.leaflet-control-attribution{background:var(--panel)!important;color:var(--ink-3)!important;
+  font-size:9px!important}
+@media(max-width:640px){.atl-rot{min-width:0;width:100%;padding-top:2px}}
 footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-size:.73rem;line-height:1.75}
 .creditos{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
   font-size:.66rem;line-height:1.85;color:var(--ink-3);max-width:64ch;margin-inline:auto}
@@ -513,21 +387,9 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
 }
 </style>
 
-<div class="wall" id="wall" aria-hidden="true"></div>
-<div class="scrim" aria-hidden="true"></div>
-
-<header class="top-nav" id="topNav">
-  <div class="top-nav-in">
-    <a class="nav-brand" href="index.html"><b>日本</b> 2027 <small>Roteiro</small></a>
-    <nav class="top-links" aria-label="Seções do site">
-      __NAV_TOP__
-    </nav>
-    <button class="themeBtn" id="themeBtn" aria-label="Alternar tema claro e escuro">◐</button>
-  </div>
-</header>
-<button class="themeBtn themeBtn-mobile" id="themeBtnMobile" aria-label="Alternar tema claro e escuro">◐</button>
-
-<aside class="wrap" style="margin:20px auto" aria-label="Datas da viagem"><div class="callout c-kyoto"><s>↗</s><div><h4>Japão de 15/03 a 01/04/2027</h4><p>18 dias e 17 noites. Voos via Doha para os 13 viajantes. Tempo livre em Kyoto em 18/03 e em Osaka em 01/04 até a saída ao aeroporto. <a href="remarcacao.html">Ver datas e pendências da viagem</a>.</p></div></div></aside>
+<a class="skip-link" href="#main">Ir para o conteúdo</a>
+<!-- __NAV_SIDEBAR__ -->
+<div class="shell">
 <!-- SECOES_INICIO -->
 <!-- SECAO:inicio -->
 <header class="hero" id="inicio" data-foto="hero">
@@ -546,85 +408,123 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
   <div class="scroll-hint">role</div>
 </header>
 
-<main class="sec wrap-wide" id="portal" data-foto="hero">
+<main id="main">
+<section class="sec wrap-wide" id="portal">
   <div class="sec-head" style="text-align:center;align-items:center">
     <p class="eyebrow">Planejamento da viagem</p>
     <h2>Explore cada parte do roteiro</h2>
     <div class="rule"></div>
-    <p class="sub">Consulte o roteiro de cada dia, os mapas, os lugares para comer e as informações da viagem.</p>
+    <p class="sub">Consulte a programação de cada dia, as pendências do grupo, os mapas e as informações práticas.</p>
   </div>
   <div class="hub-grid">
-    <a class="hub-card c-kyoto" href="remarcacao.html"><s></s><span class="hub-badge">Atualizado em 07/10/2026</span><h3>Datas e pendências da viagem</h3><p>Osaka inicial confirmada de 15–18/03. Laon confirmado em Kyoto 18–22/03. Osaka final confirmada no GRAND PIA 2. Períodos livres em Kyoto e Osaka.</p><span class="hub-link">Ver a viagem atual →</span></a>
+    <a class="hub-card c-kyoto" href="#pendencias">
+      <s></s>
+      <span class="hub-badge">Atualizado em 07/10/2026</span>
+      <h3>Datas e pendências da viagem</h3>
+      <p>Estadias confirmadas em Osaka, Kyoto, Kawaguchiko e Tóquio, períodos livres e pendências atuais do grupo.</p>
+      <span class="hub-link">Ver datas e pendências <i>→</i></span>
+    </a>
     <a class="hub-card c-osaka" href="roteiro.html">
       <s></s>
       <span class="hub-badge">D01 — D18</span>
-      <h3>Roteiro dos 18 Dias</h3>
-      <p>Cronograma dia a dia com horários, transportes, custos, filtros por tema e mapas diários interativos.</p>
+      <h3>Dia a dia</h3>
+      <p>Os 18 dias agrupados em 5 etapas, com acesso às páginas diárias, ao Plano B e às 14 notas do roteiro.</p>
       <span class="hub-link">Abrir roteiro <i>→</i></span>
-    </a>
-    <a class="hub-card c-fuji" href="mapa.html">
-      <s></s>
-      <span class="hub-badge">Percurso entre bases</span>
-      <h3>Mapa Geral da Rota</h3>
-      <p>Percurso entre Osaka, Kyoto, Kawaguchiko e Tokyo, com shinkansen e conexões.</p>
-      <span class="hub-link">Ver mapa geral <i>→</i></span>
-    </a>
-    <a class="hub-card c-tokyo" href="timelapse.html">
-      <s></s>
-      <span class="hub-badge">Dia a dia</span>
-      <h3>Timelapse da Viagem</h3>
-      <p>Percorra os dias no mapa e consulte as distâncias e o tempo de cada etapa.</p>
-      <span class="hub-link">Assistir timelapse <i>→</i></span>
-    </a>
-    <a class="hub-card c-kyoto" href="numeros.html">
-      <s></s>
-      <span class="hub-badge">Custos & Métricas</span>
-      <h3>A Viagem em Números</h3>
-      <p>Resumo de transporte, ingressos por adulto, conversão de moedas (¥ e R$) e previsão da sakura.</p>
-      <span class="hub-link">Conferir números <i>→</i></span>
-    </a>
-    <a class="hub-card c-osaka" href="comer.html">
-      <s></s>
-      <span class="hub-badge">Gastronomia</span>
-      <h3>Onde Comer</h3>
-      <p>Mercados de rua, takoyaki em Dotonbori, sushi em Toyosu, becos tradicionais e etiquetas locais.</p>
-      <span class="hub-link">Explorar restaurantes <i>→</i></span>
-    </a>
-    <a class="hub-card c-tokyo" href="compras.html">
-      <s></s>
-      <span class="hub-badge">Lojas & Tax-Free</span>
-      <h3>Guia de Compras</h3>
-      <p>Eletrônicos e anime em Akihabara e Den Den Town, atacado Senba e regras de tax-free.</p>
-      <span class="hub-link">Ver dicas de compras <i>→</i></span>
-    </a>
-    <a class="hub-card c-fuji" href="planob.html">
-      <s></s>
-      <span class="hub-badge">Contingências</span>
-      <h3>Plano B & Alternativas</h3>
-      <p>Opções para dias de chuva ou cansaço com bebês, alternativas para o Fuji e as 14 notas do roteiro.</p>
-      <span class="hub-link">Ver plano B <i>→</i></span>
     </a>
     <a class="hub-card c-kyoto" href="logistica.html">
       <s></s>
-      <span class="hub-badge">Voos & Hotéis</span>
-      <h3>Logística & Hospedagem</h3>
-      <p>Os seis trechos, de Fortaleza a Kansai e de volta, com as conexões e o comparativo entre os conjuntos A e B de hotéis.</p>
-      <span class="hub-link">Ver logística <i>→</i></span>
+      <span class="hub-badge">Voos e estadias</span>
+      <h3>Voos e hospedagens</h3>
+      <p>Seis trechos via Guarulhos e Doha, reservas confirmadas, orientações de chegada e histórico.</p>
+      <span class="hub-link">Ver voos e hospedagens <i>→</i></span>
+    </a>
+    <a class="hub-card c-fuji" href="mapa.html">
+      <s></s>
+      <span class="hub-badge">Rota · Atlas · Timelapse</span>
+      <h3>Mapa da viagem</h3>
+      <p>Percurso entre bases, Atlas de paradas com filtros por carrinho e o timelapse dos 18 dias.</p>
+      <span class="hub-link">Abrir mapa <i>→</i></span>
+    </a>
+    <a class="hub-card c-kyoto" href="#numeros">
+      <s></s>
+      <span class="hub-badge">Custos e métricas</span>
+      <h3>A viagem em números</h3>
+      <p>Resumo de transporte, ingressos por adulto, conversão de moedas (¥ e R$) e previsão da sakura.</p>
+      <span class="hub-link">Conferir números <i>→</i></span>
+    </a>
+    <a class="hub-card c-osaka" href="guias.html">
+      <s></s>
+      <span class="hub-badge">Alimentação e compras</span>
+      <h3>Guias de alimentação e compras</h3>
+      <p>Onde comer por bairro, regras à mesa, lojas em Osaka e Tóquio e orientações de tax-free.</p>
+      <span class="hub-link">Explorar guias <i>→</i></span>
     </a>
     <a class="hub-card c-sakura" href="preparacao.html" style="--c:var(--sakura);--t:var(--sakura)">
       <s></s>
-      <span class="hub-badge">O que fazer antes</span>
-      <h3>Preparação & Checklist</h3>
-      <p>Consulte os prazos para comprar ingressos, reservar transportes e preparar os documentos.</p>
+      <span class="hub-badge">Prazos e bagagem</span>
+      <h3>Preparar a viagem</h3>
+      <p>Prazos para comprar ingressos, reservar transportes, conferir documentos e organizar as malas.</p>
       <span class="hub-link">Ver checklist <i>→</i></span>
     </a>
+    <a class="hub-card c-tokyo" href="financeiro/index.html">
+      <s></s>
+      <span class="hub-badge">Pagamentos do grupo</span>
+      <h3>Financeiro</h3>
+      <p>Acompanhamento de parcelas, pagamentos registrados e saldos do grupo.</p>
+      <span class="hub-link">Abrir financeiro <i>→</i></span>
+    </a>
   </div>
-</main>
-<!-- /SECAO:inicio -->
+</section>
 
-<!-- SECAO:numeros -->
-<main>
-<section class="sec wrap" id="numeros" data-foto="hero">
+<section class="sec wrap" id="pendencias">
+  <div class="sec-head">
+    <p class="eyebrow">Viagem atual · março e abril de 2027</p>
+    <h2>Datas e pendências da viagem</h2>
+    <div class="rule"></div>
+    <p class="sub">13 viajantes, com voos via Guarulhos e Doha. Japão de 15/03 a 01/04, entre Osaka, Kyoto, Kawaguchiko e Tóquio.</p>
+  </div>
+  <div class="nums rem-metricas">
+    <div class="num"><b>18 dias</b><p>15/03 a 01/04 no Japão</p></div>
+    <div class="num"><b>17 noites</b><p>Entre cinco estadias</p></div>
+    <div class="num"><b>13 pessoas</b><p>Incluindo três bebês</p></div>
+  </div>
+  <h3 style="margin-top:30px">Chegada e retorno</h3>
+  <p>Chegada ao KIX em <b>15/03 às 16h25</b>. Saída do KIX em <b>01/04 às 18h55</b>. Chegada a Fortaleza em <b>02/04 às 16h55</b>. Horários locais. <a href="logistica.html">Ver os seis voos e as conexões</a>.</p>
+  <h3 style="margin-top:30px">Onde vamos ficar</h3>
+  <div class="tbl-scroll"><table><thead><tr><th>Base</th><th>Datas</th><th>Noites</th><th>Hospedagem e valor do grupo</th></tr></thead><tbody>
+    <tr><td>Osaka</td><td>15–18/03</td><td>3</td><td>Perto de Namba, Tengachaya. R$4.054,89.</td></tr>
+    <tr><td>Kyoto</td><td>18–22/03</td><td>4</td><td>Laon Inn Gion Nawate, quatro quartos. Pago ¥282.616 (aproximadamente R$10.295).</td></tr>
+    <tr><td>Kawaguchiko</td><td>22–23/03</td><td>1</td><td>La Vista Fujikawaguchiko, quatro quartos. R$8.727.</td></tr>
+    <tr><td>Tóquio</td><td>23–30/03</td><td>7</td><td>Airbnb em Ojima. Referência de R$13.698,04; reconferir valor e ocupação no comprovante.</td></tr>
+    <tr><td>Osaka</td><td>30/03–01/04</td><td>2</td><td>GRAND PIA 2, Bentencho. R$2.043,22 pagos integralmente. Check-in 15h; checkout 10h.</td></tr>
+  </tbody></table></div>
+  <p style="margin-top:12px"><a href="logistica.html#hospLista">Ver endereços, instruções e condições das estadias</a>.</p>
+  <h3 style="margin-top:30px">Períodos livres</h3>
+  <ul>
+    <li><b>18/03, Kyoto:</b> tempo livre após o deslocamento de Osaka e os procedimentos da hospedagem.</li>
+    <li><b>01/04, Osaka:</b> checkout até 10h e tempo livre até a ida ao aeroporto. Solicitar guarda-volumes. Referência: sair do GRAND PIA 2 até 13h30, embarcar no JR em Bentencho por volta de 14h e chegar ao KIX até 15h30. Conferir o horário do trem.</li>
+  </ul>
+  <p><a href="roteiro.html">Abrir o roteiro completo dos 18 dias</a>.</p>
+  <h3 style="margin-top:30px">O que ainda precisa de ação</h3>
+  <ol class="rem-pendencias">
+    <li><b>Bilhetes e conexões:</b> conferir os e-tickets dos 13, o vínculo e a proteção dos trechos domésticos, franquias, assentos, berços e entrega dos carrinhos. Na volta, Doha tem 1h20 e GRU tem 2h55 para os procedimentos da conexão.</li>
+    <li><b>Hospedagens:</b> conferir a política da tarifa do Laon e o comprovante de Tóquio. Preparar códigos de acesso, recebimento de malas enviadas e guarda-volumes após o checkout do GRAND PIA 2.</li>
+    <li><b>Serviços:</b> conferir seguro até o retorno em 02/04, internet no Japão de 15/03 a 01/04, Visit Japan Web e transfers.</li>
+    <li><b>Descanso em GRU:</b> avaliar day use para a espera de 11h25 na ida. O embarque internacional de 14/03 às 02h10 exige preparação na noite de 13/03.</li>
+    <li><b>Transportes e atrações:</b> conferir calendários e tarifas de 2027. Venda de sumô prevista em 06/02; venda padrão do trem de 22/03 em 22/02 às 10h do Japão; do trem de 30/03 em 01/03 às 10h. Coordenar o ônibus de Mishima com o trem e conferir as regras dos assentos infantis e das malas.</li>
+  </ol>
+  <p><a href="preparacao.html">Abrir o checklist com os prazos e as providências</a>.</p>
+  <h3 id="documentos" style="margin-top:30px">Documentos da rota atual</h3>
+  <p><b>Doha:</b> não há visto de trânsito a solicitar para permanecer na área internacional nas conexões de 3h30 e 1h20. Seguir Transfers; na volta, ir diretamente ao portão, que Hamad informa fechar 20 minutos antes.</p>
+  <p><b>Japão:</b> brasileiros com passaporte comum com chip têm isenção de turismo até 90 dias. O passaporte deve cobrir toda a estada; a orientação consular não exige seis meses adicionais. O Japão não exige certificado de vacinação para entrada. Conferir documentos dos menores e autorização de saída do Brasil conforme os acompanhantes.</p>
+  <details class="historico"><summary>Se for preciso entrar no Qatar</summary><div class="historico-conteudo"><p><b>Se houver imigração no Qatar:</b> hotel fora da área internacional ou reacomodação com entrada no país exige nova conferência. O acordo Brasil–Qatar prevê seis meses de validade para entrada com passaporte comum. Conferir condições sanitárias e CIVP para chegada procedente do Brasil; não foi comprovada obrigação de CIVP para a conexão airside planejada. Avaliar idade e registros dos bebês individualmente com o pediatra. Não há fundamento nas fontes consultadas para comprar seguro local obrigatório para essas conexões; conferir a cobertura do seguro de viagem para Qatar, Japão e 13/03 a 02/04.</p></div></details>
+  <details class="historico"><summary>Fontes sobre documentos e conexões</summary><div class="historico-conteudo"><p>Fontes: <a href="https://dohahamadairport.com/airport-guide/at-the-airport/transfers">Hamad</a>, <a href="https://www.br.emb-japan.go.jp/itpr_pt/11_000001_00627.html">Embaixada do Japão</a>, <a href="https://www.milano.it.emb-japan.go.jp/itpr_it/japanvisa_faq.html">FAQ consular japonesa</a>, <a href="https://aplicacao.itamaraty.gov.br/ApiConcordia/Documento/download/30207">acordo Brasil–Qatar</a>, <a href="https://www.gov.uk/foreign-travel-advice/qatar/entry-requirements">entrada no Qatar</a>, <a href="https://visitqatar.com/intl-en/plan-your-trip/healthcare/health-insurance">seguro no Qatar</a> e <a href="https://www.gov.br/pf/pt-br/assuntos/passaporte/ajuda/duvidas_/documentacao/documentacao-autorizacao-para-menor-informacoes-e">Polícia Federal: menores</a>. Consulta em 26/09/2026; reconferir perto do embarque.</p></div></details>
+  <h3 style="margin-top:30px">Referências do orçamento</h3>
+  <p><b>Alimentação por adulto:</b> ¥6.000 por dia × 18 dias = ¥108.000, aproximadamente R$3.564 ao câmbio de planejamento de R$0,033/iene. A alimentação dos bebês depende das necessidades de cada família.</p>
+  <p><b>Valores registrados das hospedagens:</b> R$38.818,15 para o grupo. O total inclui a conversão aproximada do Laon e a referência de Tóquio. Alguns acessos de transporte, guarda-volumes, seguro, internet e compras ainda precisam de cotação. <a href="#numeros">Ver transporte e ingressos</a>.</p>
+</section>
+
+<section class="sec wrap" id="numeros">
   <div class="sec-head">
     <p class="eyebrow">A viagem em números</p>
     <h2>Estimativas do roteiro de referência</h2>
@@ -640,404 +540,159 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
   </div>
 </section>
 </main>
-<!-- /SECAO:numeros -->
+<!-- /SECAO:inicio -->
 
 <!-- SECAO:mapa -->
-<main>
-<section class="sec wrap-wide" id="mapa" data-foto="fuji">
+<main id="main">
+<section class="sec wrap-wide" id="mapa">
   <div class="sec-head">
-    <p class="eyebrow">Mapa</p>
-    <h2>Percurso entre bases</h2>
+    <p class="eyebrow">Mapa da viagem</p>
+    <h2>Rota, Atlas e Timelapse</h2>
     <div class="rule"></div>
-    <p class="sub">Percurso entre bases somando shinkansen, ônibus rodoviário, metrô e trem urbano. A linha se desenha conforme você rola a página.</p>
+    <p class="sub">Consulte o percurso entre as bases, filtre todas as paradas no Atlas e percorra os 18 dias no Timelapse.</p>
   </div>
-  <div class="mapa-grid">
-    <div>
-      <div class="mapa-box"><div id="mapaSlot"></div></div>
-      <div class="mapa-leg" id="mapaLeg"></div>
+
+  <div class="mapa-tabs" role="tablist" aria-label="Visualizações do mapa">
+    <button type="button" role="tab" id="tab-rota" aria-selected="true" aria-controls="panel-rota" tabindex="0">Percurso entre bases</button>
+    <button type="button" role="tab" id="tab-atlas" aria-selected="false" aria-controls="panel-atlas" tabindex="-1">Atlas de paradas</button>
+    <button type="button" role="tab" id="tab-timelapse" aria-selected="false" aria-controls="panel-timelapse" tabindex="-1">Timelapse (18 dias)</button>
+  </div>
+
+  <div role="tabpanel" id="panel-rota" aria-labelledby="tab-rota">
+    <p class="sub" style="margin-bottom:16px">Trechos entre bases somando shinkansen, ônibus rodoviário, metrô e trem urbano.</p>
+    <div class="mapa-grid">
+      <div>
+        <div class="mapa-box"><div id="mapaSlot"></div></div>
+        <div class="mapa-leg" id="mapaLeg"></div>
+      </div>
+      <div id="mapaPernas"></div>
     </div>
-    <div id="mapaPernas"></div>
+  </div>
+
+  <div role="tabpanel" id="panel-atlas" aria-labelledby="tab-atlas" hidden>
+    <p class="sub" style="margin-bottom:16px">Filtre as paradas dos 18 dias por cidade, tipo de lugar ou acesso com carrinho. Selecione um ponto para abrir o roteiro do dia.</p>
+    <div class="atl-filtros">
+      <div class="atl-linha"><span class="atl-rot">Cidade</span><span id="atlCidades"></span></div>
+      <div class="atl-linha"><span class="atl-rot">O que é</span><span id="atlTipos"></span></div>
+      <div class="atl-linha"><span class="atl-rot">Carrinho</span><span id="atlBebe"></span></div>
+    </div>
+    <div class="atl-mapa" id="atlMapa"></div>
+    <div class="atl-barra">
+      <span class="atl-conta" id="atlConta"></span>
+      <button class="atl-chip" id="atlTudo" type="button">Limpar filtros</button>
+    </div>
+    <div class="atl-lista" id="atlLista"></div>
+  </div>
+
+  <div role="tabpanel" id="panel-timelapse" aria-labelledby="tab-timelapse" hidden>
+    <p class="sub" style="margin-bottom:16px">Arraste a barra ou aperte reproduzir para percorrer os 18 dias no mapa.</p>
+    <div class="tl" id="tl">
+      <div class="tl-panel" id="tlArt">
+        <div class="tl-map" id="tlMap"></div>
+        <div class="tl-over">
+          <div class="tl-city" id="tlCity">大阪<small id="tlBase">Osaka</small></div>
+          <div class="tl-daynum"><b id="tlNum">01</b><u id="tlDate">15/03</u></div>
+        </div>
+      </div>
+      <div class="tl-body">
+        <div>
+          <div class="tl-stats">
+            <div><b id="tlKm">—</b><u>km</u></div>
+            <div><b id="tlMin">—</b><u>min transp.</u></div>
+            <div><b id="tlPe">—</b><u>km a pé</u></div>
+            <div><b id="tlYen">—</b><u>¥ no dia</u></div>
+          </div>
+          <ul class="tl-list" id="tlList"></ul>
+        </div>
+        <div class="tl-ctrl">
+          <button type="button" class="tl-play" id="tlPlay" aria-label="Reproduzir o timelapse">▶</button>
+          <input class="tl-range" id="tlRange" type="range" min="0" max="17" value="0" step="1" aria-label="Escolher o dia da viagem">
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 </main>
 <!-- /SECAO:mapa -->
 
-<!-- SECAO:atlas -->
-<main>
-<section class="sec wrap-wide" id="atlas" data-foto="tokyo">
-  <div class="sec-head">
-    <p class="eyebrow">Atlas</p>
-    <h2>As paradas no mapa</h2>
-    <div class="rule"></div>
-    <p class="sub">Filtre as paradas dos 18 dias por cidade, tipo de lugar ou acesso com carrinho. Clique em um ponto para abrir o roteiro daquele dia.</p>
-  </div>
-
-  <style>
-  .atl-filtros{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
-  .atl-linha{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-  .atl-rot{font:650 .64rem/1 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;
-    color:var(--ink-3);min-width:74px;padding-top:5px}
-  .atl-chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
-    border-radius:999px;padding:5px 12px;font:600 .76rem/1.25 var(--f-ui);cursor:pointer;
-    display:inline-flex;align-items:center;gap:6px;transition:.14s}
-  .atl-chip:hover{border-color:var(--line-2);color:var(--ink)}
-  .atl-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-  .atl-chip .pt{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
-  .atl-chip .qt{font:600 .66rem var(--f-mono);opacity:.6}
-  .atl-mapa{height:clamp(380px,58vh,640px);border-radius:var(--radius);overflow:hidden;
-    border:1px solid var(--line);background:var(--sunken)}
-  .atl-barra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;
-    gap:10px;margin:12px 0 8px}
-  .atl-conta{font:650 .8rem var(--f-ui);color:var(--ink-2)}
-  .atl-conta b{color:var(--ink);font-family:var(--f-mono)}
-  .atl-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:8px}
-  .atl-card{text-align:left;border:1px solid var(--line);background:var(--surface);
-    border-radius:var(--radius-sm);padding:9px 11px;cursor:pointer;transition:.14s;
-    display:flex;gap:9px;align-items:flex-start}
-  .atl-card:hover{border-color:var(--line-2);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
-  .atl-card .bar{width:3px;align-self:stretch;border-radius:2px;flex:0 0 auto}
-  .atl-card .d{font:650 .62rem var(--f-mono);color:var(--ink-3);letter-spacing:.05em}
-  .atl-card .n{font:640 .82rem/1.3 var(--f-ui);color:var(--ink);margin:1px 0 2px}
-  .atl-card .m{font:.68rem/1.35 var(--f-ui);color:var(--ink-3)}
-  .atl-vazio{padding:26px;text-align:center;color:var(--ink-3);font-size:.86rem}
-  .atl-pino{border-radius:50%;border:2px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.35)}
-  .leaflet-container{font-family:var(--f-ui);background:var(--sunken)}
-  .leaflet-popup-content-wrapper{background:var(--surface);color:var(--ink);border-radius:12px}
-  .leaflet-popup-tip{background:var(--surface)}
-  .leaflet-popup-content{margin:11px 13px;font-size:.78rem;line-height:1.45}
-  .leaflet-popup-content b{display:block;font-size:.86rem;margin-bottom:3px;color:var(--ink)}
-  .leaflet-popup-content img{width:100%;border-radius:8px;margin:7px 0 2px;display:block}
-  .leaflet-control-attribution{background:var(--panel)!important;color:var(--ink-3)!important;
-    font-size:9px!important}
-  @media(max-width:640px){.atl-rot{min-width:0;width:100%;padding-top:2px}}
-  </style>
-
-  <div class="atl-filtros">
-    <div class="atl-linha"><span class="atl-rot">Cidade</span><span id="atlCidades"></span></div>
-    <div class="atl-linha"><span class="atl-rot">O que é</span><span id="atlTipos"></span></div>
-    <div class="atl-linha"><span class="atl-rot">Carrinho</span><span id="atlBebe"></span></div>
-  </div>
-
-  <div class="atl-mapa" id="atlMapa"></div>
-
-  <div class="atl-barra">
-    <span class="atl-conta" id="atlConta"></span>
-    <button class="atl-chip" id="atlTudo" type="button">Limpar filtros</button>
-  </div>
-  <div class="atl-lista" id="atlLista"></div>
-</section>
-</main>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  var slot = document.getElementById('atlMapa');
-  if (!slot || typeof DADOS === 'undefined' || !DADOS.pontos || !window.L) return;
-  var PTS = DADOS.pontos;
-
-  var CIDADES = [
-    {id:'osaka', rot:'Osaka',       cor:'--c-osaka'},
-    {id:'kyoto', rot:'Kyoto',       cor:'--c-kyoto'},
-    {id:'fuji',  rot:'Kawaguchiko', cor:'--c-fuji'},
-    {id:'tokyo', rot:'Tokyo',       cor:'--c-tokyo'}
-  ];
-  // os tipos vindos da planilha sao muitos e finos demais para virar filtro;
-  // aqui viram cinco baldes que respondem a pergunta "o que e este lugar?"
-  var BALDES = [
-    {id:'ver',     rot:'Templo e marco', tipos:['templo','monumento','vista','mirante','passeio']},
-    {id:'comer',   rot:'Comer',          tipos:['comida']},
-    {id:'comprar', rot:'Comprar',        tipos:['compras']},
-    {id:'natureza',rot:'Parque',         tipos:['parque']},
-    {id:'museu',   rot:'Museu e parque temático', tipos:['museu']},
-    {id:'show',    rot:'Espetáculo',      tipos:['espetaculo']},
-    {id:'ir',      rot:'Trajeto',        tipos:['evento','hospedagem','apoio','estacao','outro']}
-  ];
-  var BEBE = [
-    {id:'ok',      rot:'Carrinho passa',    teste:function(b){return b.indexOf('OK')>=0}},
-    {id:'esforco', rot:'Passa com esforço', teste:function(b){return b.indexOf('ESFOR')>=0}},
-    {id:'nao',     rot:'Canguru ou não entra',
-      teste:function(b){return b.indexOf('CANGURU')>=0||b.indexOf('NÃO')>=0}}
-  ];
-
-  var css = getComputedStyle(document.documentElement);
-  function cor(c){ return (css.getPropertyValue(c)||'#888').trim(); }
-  function corDe(p){
-    var c = CIDADES.filter(function(x){return x.id===p.cidade})[0];
-    return cor(c ? c.cor : '--ink-3');
-  }
-  function baldeDe(p){
-    for (var i=0;i<BALDES.length;i++) if (BALDES[i].tipos.indexOf(p.tipo)>=0) return BALDES[i].id;
-    return 'ir';
-  }
-  function bebeDe(p){
-    var b = (p.bebe||'').toUpperCase();
-    for (var i=0;i<BEBE.length;i++) if (BEBE[i].teste(b)) return BEBE[i].id;
-    return '';
-  }
-  PTS.forEach(function(p){ p._b = baldeDe(p); p._c = bebeDe(p); });
-
-  var sel = {cidade:{}, balde:{}, bebe:{}};
-  function ativo(g){ return Object.keys(sel[g]).filter(function(k){return sel[g][k]}); }
-  function passa(p){
-    var a = ativo('cidade'), b = ativo('balde'), c = ativo('bebe');
-    if (a.length && a.indexOf(p.cidade)<0) return false;
-    if (b.length && b.indexOf(p._b)<0) return false;
-    if (c.length && c.indexOf(p._c)<0) return false;
-    return true;
-  }
-
-  function chip(rot, qtd, corPonto){
-    var b = document.createElement('button');
-    b.type='button'; b.className='atl-chip'; b.setAttribute('aria-pressed','false');
-    if (corPonto){ var s=document.createElement('span'); s.className='pt';
-      s.style.background=corPonto; b.appendChild(s); }
-    b.appendChild(document.createTextNode(rot));
-    var q=document.createElement('span'); q.className='qt'; q.textContent=qtd;
-    b.appendChild(q);
-    return b;
-  }
-  function monta(destino, itens, grupo, chave, corFn){
-    var alvo = document.getElementById(destino);
-    itens.forEach(function(it){
-      var n = PTS.filter(function(p){ return p[chave]===it.id }).length;
-      if (!n) return;
-      var b = chip(it.rot, n, corFn ? corFn(it) : null);
-      b.addEventListener('click', function(){
-        sel[grupo][it.id] = !sel[grupo][it.id];
-        b.setAttribute('aria-pressed', sel[grupo][it.id] ? 'true' : 'false');
-        desenhar();
-      });
-      alvo.appendChild(b);
-    });
-  }
-  monta('atlCidades', CIDADES, 'cidade', 'cidade', function(c){ return cor(c.cor) });
-  monta('atlTipos',   BALDES,  'balde',  '_b');
-  monta('atlBebe',    BEBE,    'bebe',   '_c');
-
-  // roda do mouse dando zoom, igual aos mapas de cada dia. wheelPxPerZoomLevel alto deixa
-  // o passo mais macio: sem ele um giro do trackpad atravessa tres niveis de uma vez.
-  var map = L.map(slot, {scrollWheelZoom:true, wheelPxPerZoomLevel:90, zoomControl:true})
-             .setView([35.2, 137.2], 6);
-  // mesmo fundo das paginas de dia: base clara/escura + a camada de rotulos por
-  // cima, que e o que faz o mapa ter nome de bairro e de estacao
-  var escuro = matchMedia('(prefers-color-scheme:dark)').matches
-            && document.documentElement.getAttribute('data-theme') !== 'light';
-  var ESRI = 'https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/'
-           + 'World_{t}_Gray_{c}/MapServer/tile/{z}/{y}/{x}';
-  var tom = escuro ? 'Dark' : 'Light';
-  L.tileLayer(ESRI.replace('{t}', tom).replace('{c}', 'Base'),
-    {maxNativeZoom:16, maxZoom:17, attribution:'Tiles &copy; Esri'}).addTo(map);
-  L.tileLayer(ESRI.replace('{t}', tom).replace('{c}', 'Reference'),
-    {maxNativeZoom:16, maxZoom:17, zIndex:5}).addTo(map);
-
-  var camada = L.layerGroup().addTo(map);
-  var marcas = {};
-
-  function popup(p){
-    var h = '<b>' + p.nome + '</b>';
-    h += 'Dia ' + p.dia + ' · ' + p.data.slice(8) + '/' + p.data.slice(5,7);
-    if (p.hora) h += ' · ' + p.hora;
-    if (p.area && p.area !== '—') h += '<br>' + p.area;
-    if (p.bebe && p.bebe !== '—') h += '<br>' + p.bebe;
-    if (p.foto) h += '<img src="' + p.foto + '" alt="" loading="lazy">';
-    h += '<a href="' + p.url + '">Abrir o dia ' + p.dia + ' →</a>';
-    return h;
-  }
-
-  function desenhar(){
-    camada.clearLayers(); marcas = {};
-    var vis = PTS.filter(passa), pts = [];
-    vis.forEach(function(p, i){
-      var m = L.marker([p.lat, p.lng], {icon: L.divIcon({
-        className:'', iconSize:[13,13], iconAnchor:[6,6],
-        html:'<div class="atl-pino" style="width:13px;height:13px;background:'
-             + corDe(p) + '"></div>'})});
-      m.bindPopup(popup(p));
-      m.bindTooltip('D' + (p.dia<10?'0':'') + p.dia + ' · ' + p.nome, {direction:'top'});
-      m.addTo(camada);
-      marcas[p.data + p.nome] = m;
-      pts.push([p.lat, p.lng]);
-    });
-    if (pts.length) map.fitBounds(pts, {padding:[34,34], maxZoom:14});
-
-    document.getElementById('atlConta').innerHTML =
-      '<b>' + vis.length + '</b> de ' + PTS.length + ' paradas' +
-      (vis.length === PTS.length ? ' · 18 dias' : '');
-
-    var lista = document.getElementById('atlLista');
-    lista.innerHTML = '';
-    if (!vis.length){
-      lista.innerHTML = '<p class="atl-vazio">Nenhuma parada com esses filtros juntos.</p>';
-      return;
-    }
-    vis.slice().sort(function(a,b){ return a.dia - b.dia }).forEach(function(p){
-      var c = document.createElement('button');
-      c.type='button'; c.className='atl-card';
-      c.innerHTML = '<span class="bar" style="background:' + corDe(p) + '"></span><span>'
-        + '<span class="d">DIA ' + p.dia + ' · ' + p.data.slice(8) + '/' + p.data.slice(5,7)
-        + '</span>'
-        + '<span class="n">' + p.nome + '</span>'
-        + '<span class="m">' + (p.area && p.area !== '—' ? p.area + ' · ' : '')
-        + (p.bebe && p.bebe !== '—' ? p.bebe : '') + '</span></span>';
-      c.addEventListener('click', function(){
-        var m = marcas[p.data + p.nome];
-        if (!m) return;
-        map.setView([p.lat, p.lng], 15, {animate:true});
-        m.openPopup();
-        slot.scrollIntoView({behavior:'smooth', block:'center'});
-      });
-      lista.appendChild(c);
-    });
-  }
-
-  document.getElementById('atlTudo').addEventListener('click', function(){
-    sel = {cidade:{}, balde:{}, bebe:{}};
-    document.querySelectorAll('#atlCidades .atl-chip, #atlTipos .atl-chip, #atlBebe .atl-chip')
-      .forEach(function(b){ b.setAttribute('aria-pressed','false') });
-    desenhar();
-  });
-
-  desenhar();
-});
-</script>
-<!-- /SECAO:atlas -->
-
-<!-- SECAO:timelapse -->
-<main>
-<section class="sec wrap-wide" id="timelapse" data-foto="osaka">
-  <div class="sec-head">
-    <p class="eyebrow">Timelapse</p>
-    <h2>Dia a dia, em 18 quadros</h2>
-    <div class="rule"></div>
-    <p class="sub">Arraste a barra ou toque em play para atravessar a viagem inteira. O ponto anda no mapa, a cidade troca e os números do dia acompanham.</p>
-  </div>
-  <div class="tl" id="tl">
-    <div class="tl-art" id="tlArt">
-      <div class="tl-map" id="tlMap"></div>
-      <div class="tl-over">
-        <div class="tl-city" id="tlCity">大阪<small id="tlBase">Osaka</small></div>
-        <div class="tl-daynum"><b id="tlNum">01</b><u id="tlDate">15/03</u></div>
-      </div>
-    </div>
-    <div class="tl-body">
-      <div>
-        <div class="tl-stats">
-          <div><b id="tlKm">—</b><u>km</u></div>
-          <div><b id="tlMin">—</b><u>min transp.</u></div>
-          <div><b id="tlPe">—</b><u>km a pé</u></div>
-          <div><b id="tlYen">—</b><u>¥ no dia</u></div>
-        </div>
-        <ul class="tl-list" id="tlList"></ul>
-      </div>
-      <div class="tl-ctrl">
-        <button class="tl-play" id="tlPlay" aria-label="Reproduzir o timelapse">▶</button>
-        <input class="tl-range" id="tlRange" type="range" min="0" max="17" value="0" step="1" aria-label="Escolher o dia da viagem">
-      </div>
-    </div>
-  </div>
-</section>
-</main>
-<!-- /SECAO:timelapse -->
-
 <!-- SECAO:roteiro -->
-<main>
-<section class="sec wrap" id="roteiro">
+<main id="main">
+<section class="sec roteiro-compact" id="roteiro">
+  <header class="roteiro-compact-head">
+    <h1>Roteiro dos 18 dias</h1>
+    <span>15/03 a 01/04/2027 · 18 dias em 5 etapas</span>
+  </header>
+  <div id="roteiroEtapas"></div>
+</section>
+
+<section class="sec roteiro-compact" id="planob">
   <div class="sec-head">
-    <p class="eyebrow">Roteiro</p>
-    <h2>Os 18 dias, parada por parada</h2>
+    <p class="eyebrow">Plano B</p>
+    <h2>Alternativas para chuva e imprevistos</h2>
     <div class="rule"></div>
-    <p class="sub">Cada parada traz distância, tempo, custo e horário. Toque para abrir o terreno e os alertas. Os filtros valem para a lista inteira.</p>
+    <p class="sub">Alternativas cobertas para cada base e trocas mapeadas.</p>
   </div>
-  <div class="dia-nav-wrap">
-    <div class="dia-nav" id="diaNav" role="navigation" aria-label="Navegar diretamente pelos 18 dias"></div>
+  <p class="swipe-hint">Arraste para o lado</p>
+  <div class="carro-wrap">
+    <button type="button" class="carro-ctrl prev" data-target="planobCarro" aria-label="Anterior">‹</button>
+    <div class="carro" id="planobCarro"></div>
+    <button type="button" class="carro-ctrl next" data-target="planobCarro" aria-label="Próximo">›</button>
   </div>
-  <a class="prep-banner" href="preparacao.html">
-    <span class="prep-banner-icon">📋</span>
-    <span class="prep-banner-txt">
-      <b>Antes de embarcar:</b> ingressos, transportes e reservas obrigatórias com datas-limite
-    </span>
-    <span class="prep-banner-cta">Ver checklist →</span>
-  </a>
-  <div class="filtros" id="filtros" role="group" aria-label="Filtrar paradas"></div>
-  <div class="trilho" id="trilho"></div>
-  <p class="vazio" id="vazio" hidden>Nenhuma parada com esse filtro.</p>
+  <div class="callout c-fuji" style="margin-top:16px;margin-bottom:30px"><s>🗻</s><div><h4>E se o Fuji não aparecer?</h4>
+  <p>Se o Fuji estiver encoberto em 22/03, mantenha o passeio pela margem do lago no Oishi Park e aproveite o onsen e o jantar no ryokan. Priorize o teleférico Kachi-Kachi com céu limpo. Se cortar essa visita, poderá sair mais cedo para Tokyo no dia 23.</p></div></div>
+
+  <div class="sec-head" id="notasSec" style="margin-top:10px">
+    <p class="eyebrow">Decisões e alertas</p>
+    <h2>As 14 notas do roteiro</h2>
+    <div class="rule"></div>
+    <p class="sub">Abra uma nota para consultar as decisões e pendências do roteiro.</p>
+  </div>
+  <div id="notas"></div>
 </section>
 </main>
 <!-- /SECAO:roteiro -->
 
-<!-- SECAO:comer -->
-<main>
-<section class="sec wrap" id="comer" data-foto="osaka">
+<!-- SECAO:guias -->
+<main id="main">
+<section class="sec wrap" id="comer">
   <div class="sec-head">
-    <p class="eyebrow">Onde comer</p>
+    <p class="eyebrow">Guias · Onde comer</p>
     <h2>Comida, por bairro</h2>
     <div class="rule"></div>
     <p class="sub">Lugares para comer previstos no roteiro, com horários e informações de acesso com carrinho.</p>
   </div>
   <p class="swipe-hint">Arraste para o lado</p>
   <div class="carro-wrap">
-    <button class="carro-ctrl prev" data-target="comerCarro" aria-label="Anterior">‹</button>
+    <button type="button" class="carro-ctrl prev" data-target="comerCarro" aria-label="Anterior">‹</button>
     <div class="carro" id="comerCarro"></div>
-    <button class="carro-ctrl next" data-target="comerCarro" aria-label="Próximo">›</button>
+    <button type="button" class="carro-ctrl next" data-target="comerCarro" aria-label="Próximo">›</button>
   </div>
   <div class="callout c-osaka" style="margin-top:16px"><s>🍢</s><div><h4>Como usar o molho do kushikatsu</h4>
   <p>O molho da mesa é compartilhado. Mergulhe o espetinho <b>uma vez só</b>. Para pegar mais molho, use a couve crua como concha.</p></div></div>
 </section>
-</main>
-<!-- /SECAO:comer -->
 
-<!-- SECAO:compras -->
-<main>
-<section class="sec wrap" id="compras" data-foto="tokyo">
+<section class="sec wrap" id="compras" style="padding-top:8px">
   <div class="sec-head">
-    <p class="eyebrow">Compras</p>
+    <p class="eyebrow">Guias · Compras</p>
     <h2>Onde gastar, e quando</h2>
     <div class="rule"></div>
     <p class="sub">Lojas de eletrônicos, anime e atacado, além de galerias cobertas. Confira os dias de funcionamento; alguns lugares fecham aos domingos.</p>
   </div>
   <p class="swipe-hint">Arraste para o lado</p>
   <div class="carro-wrap">
-    <button class="carro-ctrl prev" data-target="comprasCarro" aria-label="Anterior">‹</button>
+    <button type="button" class="carro-ctrl prev" data-target="comprasCarro" aria-label="Anterior">‹</button>
     <div class="carro" id="comprasCarro"></div>
-    <button class="carro-ctrl next" data-target="comprasCarro" aria-label="Próximo">›</button>
+    <button type="button" class="carro-ctrl next" data-target="comprasCarro" aria-label="Próximo">›</button>
   </div>
   <div class="callout c-kyoto" style="margin-top:16px"><s>🧾</s><div><h4>Tax-free: documentos e saída do país</h4>
   <p>Leve o <b>passaporte físico</b> (foto não vale) e some as compras <b>na mesma loja</b> para passar de ¥5.000. As compras principais podem terminar em 31/03; o embarque será em 01/04. Reservem tempo para organizar bagagens e confirmar os bens na alfândega antes do despacho. Para o excesso de bagagem, o takkyubin leva as malas de hotel a hotel.</p></div></div>
 </section>
 </main>
-<!-- /SECAO:compras -->
-
-<!-- SECAO:planob -->
-<main>
-<section class="sec wrap" id="planob" data-foto="fuji">
-  <div class="sec-head">
-    <p class="eyebrow">Plano B</p>
-    <h2>Alternativas para chuva e imprevistos</h2>
-    <div class="rule"></div>
-    <p class="sub">Alternativas cobertas para cada base, e as trocas que já estão mapeadas.</p>
-  </div>
-  <p class="swipe-hint">Arraste para o lado</p>
-  <div class="carro-wrap">
-    <button class="carro-ctrl prev" data-target="planobCarro" aria-label="Anterior">‹</button>
-    <div class="carro" id="planobCarro"></div>
-    <button class="carro-ctrl next" data-target="planobCarro" aria-label="Próximo">›</button>
-  </div>
-  <div class="callout c-fuji" style="margin-top:16px;margin-bottom:30px"><s>🗻</s><div><h4>E se o Fuji não aparecer?</h4>
-  <p>Se o Fuji estiver encoberto em 22/03, mantenha o passeio pela margem do lago no Oishi Park e aproveite o onsen e o jantar no ryokan. Priorize o teleférico Kachi-Kachi com céu limpo. Se cortar essa visita, poderá sair mais cedo para Tokyo no dia 23.</p></div></div>
-
-  <div class="sec-head" style="margin-top:10px">
-    <p class="eyebrow">Decisões e alertas</p>
-    <h2>As 14 notas do roteiro</h2>
-    <div class="rule"></div>
-    <p class="sub">Toque em uma nota para consultar as decisões e pendências do roteiro.</p>
-  </div>
-  <div id="notas"></div>
-</section>
-</main>
-<!-- /SECAO:planob -->
+<!-- /SECAO:guias -->
 
 <!-- SECAO:logistica -->
-<main>
-<section class="sec wrap" id="logistica" data-foto="tokyo">
+<main id="main">
+<section class="sec wrap" id="logistica">
   <div class="sec-head">
     <p class="eyebrow">Logística</p>
     <h2>Voos e hospedagem</h2>
@@ -1064,8 +719,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- /SECAO:logistica -->
 
 <!-- SECAO:preparacao -->
-<main>
-<section class="sec wrap" id="preparacao" data-foto="hero">
+<main id="main">
+<section class="sec wrap" id="preparacao">
   <div class="sec-head">
     <p class="eyebrow">O que fazer antes da viagem</p>
     <h2>Preparação &amp; Checklist</h2>
@@ -1085,7 +740,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <span><s class="ok"></s>Informação / preparação sem prazo fixo</span>
   </div>
 
-  <div class="prep-aviso"><strong>Hospedagens da viagem:</strong> organizar o check-in das estadias. Próximas ações: conferir a política da tarifa do Laon e solicitar o guarda-volumes de Osaka final, serviços dos bebês e proteção das conexões em Doha (1h20) e GRU (2h55). Períodos livres: Kyoto em 18/03 e Osaka em 01/04 até o aeroporto. <a href="remarcacao.html">Ver datas e pendências</a>.</div>
+  <div class="prep-aviso"><strong>Hospedagens da viagem:</strong> organizar o check-in das estadias. Próximas ações: conferir a política da tarifa do Laon e solicitar o guarda-volumes de Osaka final, serviços dos bebês e proteção das conexões em Doha (1h20) e GRU (2h55). Períodos livres: Kyoto em 18/03 e Osaka em 01/04 até o aeroporto. <a href="index.html#pendencias">Ver datas e pendências</a>.</div>
 
   <div class="prep-item obrig" data-icon="🏠"><div class="prep-item-nome">Preparar o check-in e checkout do GRAND PIA 2</div><div class="prep-item-desc">Bentencho, Osaka: reserva confirmada de 30/03 a 01/04, com R$2.043,22 pagos integralmente. 10 hóspedes e 3 bebês. Cancelamento gratuito antes das 15h de 29/03/2027, conforme comprovante Airbnb. Código de acesso previsto em 28/03; conferir recebimento no aplicativo. Em 30/03, bagagens após 12h e check-in às 15h. Em 01/04, checkout até 10h. Solicitar guarda-volumes após a saída: o guia informa $5 por volume; confirmar moeda, carrinhos e retirada. Combinar previamente o recebimento de malas enviadas por Yamato, pois o imóvel usa self check-in. Checkout tardio informado pelo anfitrião: US$35/h, sujeito a acordo. <a href="https://osaka.pleasure.jp/Pia%20Genc.pdf" target="_blank" rel="noopener">Abrir guia do anfitrião</a>.</div><div class="prep-item-meta"><span class="prep-tag neu">30/03–01/04 · 2 noites</span><span class="prep-tag neu">Checkout 10h</span></div></div>
   <!-- FASE 1: IMEDIATO / AGORA -->
@@ -1385,7 +1040,7 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
 
         <div class="prep-item obrig" data-icon="✈️">
-          <div class="prep-item-nome">Documentos: Doha em trânsito, Japão e menores</div><div class="prep-item-desc"><a href="https://dohahamadairport.com/airport-guide/at-the-airport/transfers">Hamad dispensa visto de trânsito</a> para quem permanece na área internacional. Brasileiros com passaporte comum com chip têm isenção de turismo no Japão até 90 dias. Conferir autorização dos menores conforme genitores acompanhantes e passaporte. Levar e-tickets atualizados e contatos LATAM/Qatar. Hotel externo ou imigração no Qatar exige conferência separada de passaporte e condições sanitárias. <a href="remarcacao.html">Ver documentos, CIVP e fontes oficiais</a>.</div><div class="prep-item-meta"><span class="prep-tag neu">GRU–DOH–KIX</span></div></div>
+          <div class="prep-item-nome">Documentos: Doha em trânsito, Japão e menores</div><div class="prep-item-desc"><a href="https://dohahamadairport.com/airport-guide/at-the-airport/transfers">Hamad dispensa visto de trânsito</a> para quem permanece na área internacional. Brasileiros com passaporte comum com chip têm isenção de turismo no Japão até 90 dias. Conferir autorização dos menores conforme genitores acompanhantes e passaporte. Levar e-tickets atualizados e contatos LATAM/Qatar. Hotel externo ou imigração no Qatar exige conferência separada de passaporte e condições sanitárias. <a href="index.html#documentos">Ver documentos, CIVP e fontes oficiais</a>.</div><div class="prep-item-meta"><span class="prep-tag neu">GRU–DOH–KIX</span></div></div>
 
         <div class="prep-item obrig" data-icon="💴">
           <div class="prep-item-nome">Dinheiro e cartões — comparar custos efetivos</div><div class="prep-item-desc">Comparar câmbio, tarifa de saque, spread, tributos e limites nos provedores efetivamente usados. Levar uma alternativa de pagamento e reservar numerário para despesas que não aceitem cartão. Não pressupor uma alíquota fixa ou que um meio será sempre mais barato.</div><div class="prep-item-meta"><span class="prep-tag neu">Valores e taxas a consultar</span></div></div>
@@ -1799,59 +1454,19 @@ document.addEventListener('DOMContentLoaded', function () {
   </div><!-- /#prepSecMala -->
 </main>
 <!-- /SECAO:preparacao -->
-<!-- SECAO:remarcacao -->
-<main><section class="sec wrap" id="remarcacao" data-foto="kyoto">
-<div class="sec-head"><p class="eyebrow">Viagem atual · março e abril de 2027</p><h2>Datas e pendências da viagem</h2><div class="rule"></div><p class="sub">13 viajantes, com voos via Guarulhos e Doha. Japão de 15/03 a 01/04, entre Osaka, Kyoto, Kawaguchiko e Tóquio.</p></div>
-<div class="nums rem-metricas"><div class="num"><b>18 dias</b><p>15/03 a 01/04 no Japão</p></div><div class="num"><b>17 noites</b><p>Entre cinco estadias</p></div><div class="num"><b>13 pessoas</b><p>Incluindo três bebês</p></div></div>
-<h3 style="margin-top:30px">Chegada e retorno</h3>
-<p>Chegada ao KIX em <b>15/03 às 16h25</b>. Saída do KIX em <b>01/04 às 18h55</b>. Chegada a Fortaleza em <b>02/04 às 16h55</b>. Horários locais. <a href="logistica.html">Ver os seis voos e as conexões</a>.</p>
-<h3 style="margin-top:30px">Onde vamos ficar</h3>
-<div class="tbl-scroll"><table><thead><tr><th>Base</th><th>Datas</th><th>Noites</th><th>Hospedagem e valor do grupo</th></tr></thead><tbody>
-<tr><td>Osaka</td><td>15–18/03</td><td>3</td><td>Perto de Namba, Tengachaya. R$4.054,89.</td></tr>
-<tr><td>Kyoto</td><td>18–22/03</td><td>4</td><td>Laon Inn Gion Nawate, quatro quartos. Pago ¥282.616 (aproximadamente R$10.295).</td></tr>
-<tr><td>Kawaguchiko</td><td>22–23/03</td><td>1</td><td>La Vista Fujikawaguchiko, quatro quartos. R$8.727.</td></tr>
-<tr><td>Tóquio</td><td>23–30/03</td><td>7</td><td>Airbnb em Ojima. Referência de R$13.698,04; reconferir valor e ocupação no comprovante.</td></tr>
-<tr><td>Osaka</td><td>30/03–01/04</td><td>2</td><td>GRAND PIA 2, Bentencho. R$2.043,22 pagos integralmente. Check-in 15h; checkout 10h.</td></tr>
-</tbody></table></div>
-<p style="margin-top:12px"><a href="logistica.html#hospLista">Ver endereços, instruções e condições das estadias</a>.</p>
-<h3 style="margin-top:30px">Períodos livres</h3>
-<ul><li><b>18/03, Kyoto:</b> tempo livre após o deslocamento de Osaka e os procedimentos da hospedagem.</li><li><b>01/04, Osaka:</b> checkout até 10h e tempo livre até a ida ao aeroporto. Solicitar guarda-volumes. Referência: sair do GRAND PIA 2 até 13h30, embarcar no JR em Bentencho por volta de 14h e chegar ao KIX até 15h30. Conferir o horário do trem.</li></ul>
-<p><a href="roteiro.html">Abrir o roteiro completo dos 18 dias</a>.</p>
-<h3 style="margin-top:30px">O que ainda precisa de ação</h3>
-<ol class="rem-pendencias">
-<li><b>Bilhetes e conexões:</b> conferir os e-tickets dos 13, o vínculo e a proteção dos trechos domésticos, franquias, assentos, berços e entrega dos carrinhos. Na volta, Doha tem 1h20 e GRU tem 2h55 para os procedimentos da conexão.</li>
-<li><b>Hospedagens:</b> conferir a política da tarifa do Laon e o comprovante de Tóquio. Preparar códigos de acesso, recebimento de malas enviadas e guarda-volumes após o checkout do GRAND PIA 2.</li>
-<li><b>Serviços:</b> conferir seguro até o retorno em 02/04, internet no Japão de 15/03 a 01/04, Visit Japan Web e transfers.</li>
-<li><b>Descanso em GRU:</b> avaliar day use para a espera de 11h25 na ida. O embarque internacional de 14/03 às 02h10 exige preparação na noite de 13/03.</li>
-<li><b>Transportes e atrações:</b> conferir calendários e tarifas de 2027. Venda de sumô prevista em 06/02; venda padrão do trem de 22/03 em 22/02 às 10h do Japão; do trem de 30/03 em 01/03 às 10h. Coordenar o ônibus de Mishima com o trem e conferir as regras dos assentos infantis e das malas.</li>
-</ol>
-<p><a href="preparacao.html">Abrir o checklist com os prazos e as providências</a>.</p>
-<h3 style="margin-top:30px">Documentos da rota atual</h3>
-<p><b>Doha:</b> não há visto de trânsito a solicitar para permanecer na área internacional nas conexões de 3h30 e 1h20. Seguir Transfers; na volta, ir diretamente ao portão, que Hamad informa fechar 20 minutos antes.</p>
-<p><b>Japão:</b> brasileiros com passaporte comum com chip têm isenção de turismo até 90 dias. O passaporte deve cobrir toda a estada; a orientação consular não exige seis meses adicionais. O Japão não exige certificado de vacinação para entrada. Conferir documentos dos menores e autorização de saída do Brasil conforme os acompanhantes.</p>
-<details class="historico"><summary>Se for preciso entrar no Qatar</summary><div class="historico-conteudo"><p><b>Se houver imigração no Qatar:</b> hotel fora da área internacional ou reacomodação com entrada no país exige nova conferência. O acordo Brasil–Qatar prevê seis meses de validade para entrada com passaporte comum. Conferir condições sanitárias e CIVP para chegada procedente do Brasil; não foi comprovada obrigação de CIVP para a conexão airside planejada. Avaliar idade e registros dos bebês individualmente com o pediatra. Não há fundamento nas fontes consultadas para comprar seguro local obrigatório para essas conexões; conferir a cobertura do seguro de viagem para Qatar, Japão e 13/03 a 02/04.</p></div></details>
-<details class="historico"><summary>Fontes sobre documentos e conexões</summary><div class="historico-conteudo"><p>Fontes: <a href="https://dohahamadairport.com/airport-guide/at-the-airport/transfers">Hamad</a>, <a href="https://www.br.emb-japan.go.jp/itpr_pt/11_000001_00627.html">Embaixada do Japão</a>, <a href="https://www.milano.it.emb-japan.go.jp/itpr_it/japanvisa_faq.html">FAQ consular japonesa</a>, <a href="https://aplicacao.itamaraty.gov.br/ApiConcordia/Documento/download/30207">acordo Brasil–Qatar</a>, <a href="https://www.gov.uk/foreign-travel-advice/qatar/entry-requirements">entrada no Qatar</a>, <a href="https://visitqatar.com/intl-en/plan-your-trip/healthcare/health-insurance">seguro no Qatar</a> e <a href="https://www.gov.br/pf/pt-br/assuntos/passaporte/ajuda/duvidas_/documentacao/documentacao-autorizacao-para-menor-informacoes-e">Polícia Federal: menores</a>. Consulta em 26/09/2026; reconferir perto do embarque.</p></div></details>
-<h3 style="margin-top:30px">Referências do orçamento</h3>
-<p><b>Alimentação por adulto:</b> ¥6.000 por dia × 18 dias = ¥108.000, aproximadamente R$3.564 ao câmbio de planejamento de R$0,033/iene. A alimentação dos bebês depende das necessidades de cada família.</p>
-<p><b>Valores registrados das hospedagens:</b> R$38.818,15 para o grupo. O total inclui a conversão aproximada do Laon e a referência de Tóquio. Alguns acessos de transporte, guarda-volumes, seguro, internet e compras ainda precisam de cotação. <a href="numeros.html">Ver transporte e ingressos</a>.</p>
-</section></main>
-<!-- /SECAO:remarcacao -->
 <!-- SECOES_FIM -->
-
-<nav class="nav" aria-label="Seções do site">
-  <div class="nav-in">
-    __NAV_BOT__
-  </div>
-</nav>
 
 <footer>
   Gerado a partir de <span class="mono">Roteiro Japão.xlsx</span> · Câmbio ¥1 = R$ 0,033<br>
   Ingressos com valor de adulto, referência 2026. Confirme antes de comprar.
   <p id="creditos" class="creditos"></p>
 </footer>
+</div>
+<!-- __NAV_MOBILE__ -->
 
 <script>
 "use strict";
+// __SHARED_JS__
 const DADOS = __DADOS__;
 const MAPAS = __MAPAS__;   // dias com mapa proprio (dia-NN.html)
 const FOTOS = __FOTOS__;
@@ -1870,79 +1485,16 @@ const nf  = (n,d=0)=>Number(n).toLocaleString("pt-BR",{minimumFractionDigits:d,m
 const dm  = (iso)=>iso.slice(8,10)+"/"+iso.slice(5,7);
 
 /* ================================================================
-   1. FOTOS — parede de fundo com transicao entre cidades
-   ================================================================ */
-const CACHE = {};
-function carregarFoto(k){
-  if(CACHE[k]) return CACHE[k];
-  return CACHE[k] = new Promise(function(res){
-    const im = new Image();
-    im.onload = im.onerror = res;
-    im.src = "fotos/" + k + "-lg.webp";
-  });
-}
-
-let trocarParede = function(){};
-function montarParede(){
-  const w = el("wall");
-  const cam = [document.createElement("i"), document.createElement("i")];
-  cam.forEach(function(n){ w.appendChild(n); });
-  let ativo = 0, atual = null;
-
-  trocarParede = function(k){
-    if(!FOTOS[k] || k === atual) return;
-    atual = k;
-    const prox = cam[1-ativo];
-    prox.style.backgroundImage = "url(" + FOTOS[k].lqip + ")";
-    carregarFoto(k).then(function(){
-      if(atual === k) prox.style.backgroundImage = "url(fotos/" + k + "-lg.webp)";
-    });
-    prox.classList.add("on");
-    cam[ativo].classList.remove("on");
-    ativo = 1 - ativo;
-  };
-  const primeiroAlvo = document.querySelector("[data-foto]");
-  const fotoInicial = (primeiroAlvo && primeiroAlvo.dataset.foto) || "hero";
-  trocarParede(fotoInicial);
-
-  // Manda na foto o ultimo alvo cujo topo ja cruzou a linha de referencia.
-  // Com "o primeiro visivel" a secao que esta saindo ganhava da que esta entrando
-  // e o fundo ficava um passo atrasado.
-  const alvos = [].slice.call(document.querySelectorAll("[data-foto]"));
-  function escolher(){
-    const linha = innerHeight * .45;
-    let escolhido = alvos[0];
-    for(let i = 0; i < alvos.length; i++){
-      if(alvos[i].getBoundingClientRect().top <= linha) escolhido = alvos[i]; else break;
-    }
-    if(escolhido) trocarParede(escolhido.dataset.foto);
-  }
-  // Sem latch: escolher() e so leitura de 24 retangulos, barato o bastante para rodar
-  // direto no scroll. Um throttle com flag booleana ja congelou a parede quando o
-  // requestAnimationFrame nao chegou e a flag ficou presa em true.
-  addEventListener("scroll", escolher, {passive:true});
-  addEventListener("resize", escolher, {passive:true});
-  addEventListener("load", escolher);
-  // segundo gatilho, independente de evento de scroll
-  const io = new IntersectionObserver(escolher, {rootMargin:"-45% 0px -45% 0px"});
-  alvos.forEach(function(a){ io.observe(a); });
-  escolher();
-
-  // o resto so depois que a pagina assentar, para nao competir com o primeiro paint
-  addEventListener("load", function(){
-    setTimeout(function(){ Object.keys(FOTOS).forEach(carregarFoto); }, 1200);
-  });
-}
-
-/* ================================================================
-   2. HERO — foto + petalas de sakura
+   1. HERO — foto + pétalas de sakura
    ================================================================ */
 function iniciarHero(){
-  el("heroFoto").style.backgroundImage =
-    "url(" + FOTOS.hero.lqip + ")";
-  carregarFoto("hero").then(function(){
-    el("heroFoto").style.backgroundImage = "url(fotos/hero-lg.webp)";
-  });
+  const hf = el("heroFoto");
+  if(hf && FOTOS.hero){
+    hf.style.backgroundImage = "url(" + FOTOS.hero.lqip + ")";
+    const im = new Image();
+    im.onload = function(){ hf.style.backgroundImage = "url(fotos/hero-lg.webp)"; };
+    im.src = "fotos/hero-lg.webp";
+  }
 
   const cv = el("heroCv"), x = cv.getContext("2d");
   let W = 0, H = 0, petalas = [];
@@ -1977,13 +1529,11 @@ function iniciarHero(){
 }
 
 function montarCreditos(){
-  el("creditos").innerHTML = "Fotos do Wikimedia Commons, reduzidas e recomprimidas. " +
-    Object.keys(FOTOS).map(function(k){
-      const f = FOTOS[k];
-      return '<a href="' + esc(f.pagina) + '" target="_blank" rel="noopener">' + esc(f.legenda) +
-             '</a>, ' + esc(f.autor) + ' (<a href="' + esc(f.licurl) +
-             '" target="_blank" rel="noopener">' + esc(f.lic) + '</a>)';
-    }).join(" · ");
+  const c = el("creditos"), f = FOTOS.hero;
+  if(!c || !f) return;
+  c.innerHTML = 'Foto de abertura do Wikimedia Commons: <a href="' + esc(f.pagina) +
+    '" target="_blank" rel="noopener">' + esc(f.legenda) + '</a>, ' + esc(f.autor) +
+    ' (<a href="' + esc(f.licurl) + '" target="_blank" rel="noopener">' + esc(f.lic) + '</a>).';
 }
 
 /* ================================================================
@@ -2048,7 +1598,7 @@ function montarMapa(){
 
   // pernas: os trechos entre bases
   const legs=[];
-  DADOS.dias.forEach(d=>d.atividades.forEach(a=>{
+  (DADOS.pernasDias||DADOS.dias||[]).forEach(d=>d.atividades.forEach(a=>{
     const ehPerna=/^(TRANSFER|SHINKANSEN)/i.test(a.nome) && d.transicao;
     if(ehPerna || /^KIX →/.test(a.nome)) legs.push({d,a});
   }));
@@ -2056,7 +1606,7 @@ function montarMapa(){
     const dist=[a.km?nf(a.km,a.km%1?1:0)+" km":"", a.min?nf(a.min)+" min":""].filter(Boolean).join(" · ");
     return `<div class="perna c-${d.cidade}"><s></s>
       <span class="nm">${esc(a.nome.replace(/^TRANSFER:?\s*/i,""))}<u>${esc(a.como)}</u></span>
-      <span class="dd">${esc(dist)}<b>${a.transp==null?"A cotar":a.transp?"¥"+nf(a.transp):"grátis"}</b></span></div>`;
+      <span class="dd">${esc(dist)}${a.transp==null?"<b>A cotar</b>":a.transp>0?`<b>¥${nf(a.transp)}</b>`:a.ingressoGratis===true?"<b>grátis</b>":""}</span></div>`;
   }).join("")+'</div>';
 
   const linhas=[...el("mapaSlot").querySelectorAll(".rota-anim")];
@@ -2116,7 +1666,7 @@ function montarNums(){
    ================================================================ */
 function montarTimelapse(){
   el("tlMap").innerHTML=svgMapa(true);
-  const dias=DADOS.dias, art=el("tlArt"), range=el("tlRange"), play=el("tlPlay"), tl=el("tl");
+  const dias=DADOS.dias, range=el("tlRange"), play=el("tlPlay"), tl=el("tl");
   const ultimo=dias.length-1; range.max=ultimo;
   let i=0, rodando=null;
   const pinPos={};
@@ -2124,8 +1674,6 @@ function montarTimelapse(){
   function ir(k){
     i=k; const d=dias[k], m=CID[d.cidade], t=d.total||{};
     tl.className="tl c-"+d.cidade;
-    art.style.backgroundImage=`url(fotos/${d.cidade}-lg.webp)`;
-    tl.dataset.foto=d.cidade; trocarParede(d.cidade);
     el("tlCity").firstChild.nodeValue=m.kanji;
     el("tlBase").textContent=d.base;
     el("tlNum").textContent=String(k+1).padStart(2,"0");
@@ -2152,122 +1700,316 @@ function montarTimelapse(){
     play.textContent="❚❚"; play.setAttribute("aria-label","Pausar o timelapse");
     rodando=setInterval(()=>{ if(i>=ultimo) return parar(); ir(i+1); },1500);
   });
+  tl.addEventListener("jp27:pause",parar);
   ir(0);
 }
 
 /* ================================================================
-   6. ROTEIRO — trilho + filtros
+   5b. ATLAS DE PARADAS E ABAS DO MAPA
    ================================================================ */
-const FILTROS=[
- {id:"tudo",   lbl:"Tudo",           f:()=>true},
- {id:"gratis", lbl:"Grátis",         f:a=>!a.ingresso},
- {id:"ok",     lbl:"Carrinho OK",    f:a=>a.bebe.indexOf("CARRINHO OK")>=0},
- {id:"canguru",lbl:"Exige canguru",  f:a=>a.bebe.indexOf("CANGURU")>=0},
- {id:"comida", lbl:"Comida",         f:a=>/jantar|almo|caf[eé]|mercado|ichiba|dotonbori|yokocho|kushikatsu|konbini|toyosu|hoppy|pontocho|onsen/i.test(a.nome+a.obs)},
- {id:"compras",lbl:"Compras",        f:a=>/compras|den den|senba|shinsaibashi|akihabara|ameyoko|takeshita|kiddy|nakamise|solamachi|tax-free/i.test(a.nome+a.obs)},
- {id:"vista",  lbl:"Vista do alto",  f:a=>/torre|sky|observat|mirante|roda-gigante|telef[eé]rico|deck|panor/i.test(a.nome+a.obs)},
- {id:"templo", lbl:"Templos",        f:a=>/templo|santu[aá]rio|jinja|taisha|torii|pagode|-ji\b|-dera/i.test(a.nome+a.obs)}
-];
-const classeBebe=(b)=> b.indexOf("CARRINHO OK")>=0?"ok" : b.indexOf("CANGURU")>=0?"can" : b.indexOf("ESFOR")>=0?"esf" : "";
+function montarAtlas(){
+  const slot=el("atlMapa");
+  if(!slot || !DADOS.pontos) return;
+  const PTS=DADOS.pontos;
+  const CIDADES=[
+    {id:"osaka", rot:"Osaka",       cor:"--c-osaka"},
+    {id:"kyoto", rot:"Kyoto",       cor:"--c-kyoto"},
+    {id:"fuji",  rot:"Kawaguchiko", cor:"--c-fuji"},
+    {id:"tokyo", rot:"Tokyo",       cor:"--c-tokyo"}
+  ];
+  const BALDES=[
+    {id:"ver",     rot:"Templo e marco", tipos:["templo","monumento","vista","mirante","passeio"]},
+    {id:"comer",   rot:"Comer",          tipos:["comida"]},
+    {id:"comprar", rot:"Comprar",        tipos:["compras"]},
+    {id:"natureza",rot:"Parque",         tipos:["parque"]},
+    {id:"museu",   rot:"Museu e parque temático", tipos:["museu"]},
+    {id:"show",    rot:"Espetáculo",     tipos:["espetaculo"]},
+    {id:"ir",      rot:"Trajeto",        tipos:["evento","hospedagem","apoio","estacao","outro"]}
+  ];
+  const BEBE=[
+    {id:"ok",      rot:"Carrinho passa",    teste:function(b){return b.indexOf("OK")>=0;}},
+    {id:"esforco", rot:"Passa com esforço", teste:function(b){return b.indexOf("ESFOR")>=0;}},
+    {id:"nao",     rot:"Canguru ou não entra", teste:function(b){return b.indexOf("CANGURU")>=0||b.indexOf("NÃO")>=0;}}
+  ];
 
-function montarTrilho(){
-  const html=DADOS.dias.map((d,k)=>{
-    const m=CID[d.cidade], t=d.total||{};
-    const pers=[]; d.atividades.forEach(a=>{ if(pers.indexOf(a.periodo)<0) pers.push(a.periodo); });
-    const blocos=pers.map(p=>{
-      const itens=d.atividades.map((a,ai)=>({a,ai})).filter(o=>o.a.periodo===p).map(({a,ai})=>{
-        const cb=classeBebe(a.bebe), uid=`a${k}-${ai}`;
-        const meta=[];
-        if(a.km)      meta.push(`<span>${nf(a.km,a.km%1?1:0)} km</span>`);
-        if(a.min)     meta.push(`<span>${nf(a.min)} min</span>`);
-        if(a.pe)      meta.push(`<span>${nf(a.pe/14,1)} km a pé</span>`);
-        meta.push(a.ingresso?`<s>¥${nf(a.ingresso)}</s>`:`<s>grátis</s>`);
-        if(a.duracao && a.duracao!=="—") meta.push(`<span>${esc(a.duracao)}</span>`);
-        const det=[];
-        if(a.como)    det.push(["Como ir",esc(a.como)]);
-        if(a.de)      det.push(["Saindo de",esc(a.de)]);
-        if(a.horario && a.horario!=="—") det.push(["Horário",esc(a.horario)]);
-        if(a.transp==null)det.push(["Transporte","A cotar"]); else if(a.transp) det.push(["Transporte",`¥${nf(a.transp)}`]);
-        if(a.terreno && a.terreno!=="—") det.push(["Terreno",esc(a.terreno)]);
-        if(a.obs && a.obs!=="—")         det.push(["Nota",esc(a.obs)]);
-        return `<div class="ativ" data-ai="${ai}">
-          <button class="ativ-top" aria-expanded="false" aria-controls="${uid}">
-            <span class="ativ-txt">
-              <h4>${esc(a.nome)}</h4>
-              <span class="ativ-meta">${meta.join("")||""}</span>
-              ${cb?`<span class="bebe ${cb}">${esc(a.bebe)}</span>`:""}
-            </span>
-            <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="ativ-det" id="${uid}">${det.map(r=>`<div class="det-row"><b>${r[0]}</b><span>${r[1]}</span></div>`).join("")}</div>
-        </div>`;
-      }).join("");
-      return `<div class="per"><p class="per-lbl">${esc(p)}</p>${itens}</div>`;
-    }).join("");
-    const stats=[];
-    if(t.km)      stats.push(`<span><b>${nf(t.km,t.km%1?1:0)}</b> km total</span>`);
-    if(t.min)     stats.push(`<span><b>${nf(t.min)}</b> min transp.</span>`);
-    if(t.km_pe)   stats.push(`<span><b>${nf(t.km_pe,1)}</b> km a pé</span>`);
-    else if(t.pe) stats.push(`<span><b>${nf(t.pe/14,1)}</b> km a pé</span>`);
-    stats.push(t.transportePendente?`<span><b>${((t.transp||0)+(t.ingresso||0))?"¥"+nf((t.transp||0)+(t.ingresso||0)):"A cotar"}</b> subtotal parcial</span>`:`<span><b>¥${nf((t.transp||0)+(t.ingresso||0))}</b> no dia</span>`);
-    return `<article class="dia c-${d.cidade}" id="dia${k+1}" data-foto="${d.cidade}">
-      <div class="dia-mark">${String(k+1).padStart(2,"0")}</div>
-      <div class="dia-card">
-        <div class="dia-art" data-cid="${d.cidade}"><b>${m.kanji}</b><i>${dm(d.data)} · ${esc(d.semana)}</i></div>
-        <div class="dia-head">
-          <div><h3>${esc(d.base)}</h3><p class="base">Dia ${k+1} de ${DADOS.dias.length} · ${k===DADOS.dias.length-1?'retorno via Doha':'pernoite planejado em '+esc(m.nome)}</p></div>
-          ${d.transicao?`<span class="badge-tr">troca de base</span>`:""}
-        </div>
-        <div class="dia-stats">${stats.join("")}</div>
-        ${MAPAS.indexOf(k+1)>=0?`<a class="dia-mapa" href="dia-${String(k+1).padStart(2,"0")}.html">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.2 6-9.4A6 6 0 0 0 4 8.6C4 12.8 10 18 10 18Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="8.6" r="2.1" fill="currentColor"/></svg>
-          <span>Ver o mapa deste dia<u>rota, horários, custos e alternativas</u></span>
-          <i>›</i></a>`:""}
-        ${blocos}
-        ${t.nota?`<div class="dia-nota">${esc(t.nota.replace(/R\$ 0+(\d)/,"R$ $1"))}</div>`:""}
-      </div>
-    </article>`;
-  }).join("");
-  el("trilho").innerHTML=html;
-  el("trilho").querySelectorAll(".dia-art").forEach(n=>{
-    n.style.backgroundImage=`url(fotos/${n.dataset.cid}-sm.webp)`;
-  });
-  el("trilho").addEventListener("click",(ev)=>{
-    const b=ev.target.closest(".ativ-top"); if(!b) return;
-    const aberto=b.getAttribute("aria-expanded")==="true";
-    b.setAttribute("aria-expanded",String(!aberto));
-    b.parentElement.querySelector(".ativ-det").classList.toggle("on",!aberto);
-  });
+  function cor(c){ return (getComputedStyle(document.documentElement).getPropertyValue(c)||"#888").trim(); }
+  function corDe(p){
+    const c=CIDADES.filter(function(x){return x.id===p.cidade;})[0];
+    return cor(c?c.cor:"--ink-3");
+  }
+  function baldeDe(p){
+    for(let i=0;i<BALDES.length;i++) if(BALDES[i].tipos.indexOf(p.tipo)>=0) return BALDES[i].id;
+    return "ir";
+  }
+  function bebeDe(p){
+    const b=(p.bebe||"").toUpperCase();
+    for(let i=0;i<BEBE.length;i++) if(BEBE[i].teste(b)) return BEBE[i].id;
+    return "";
+  }
+  PTS.forEach(function(p){ p._b=baldeDe(p); p._c=bebeDe(p); });
 
-  el("filtros").innerHTML=FILTROS.map((f,i)=>
-    `<button class="chip" data-f="${f.id}" aria-pressed="${i===0}">${f.lbl}</button>`).join("");
-  el("filtros").addEventListener("click",(ev)=>{
-    const b=ev.target.closest(".chip"); if(!b) return;
-    el("filtros").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));
-    aplicar(FILTROS.find(f=>f.id===b.dataset.f));
-  });
-  function aplicar(filtro){
-    let visiveis=0;
-    DADOS.dias.forEach((d,k)=>{
-      const art=el("dia"+(k+1)); let n=0;
-      d.atividades.forEach((a,ai)=>{
-        const ok=filtro.f(a); if(ok) n++;
-        const no=art.querySelector(`.ativ[data-ai="${ai}"]`);
-        if(no) no.classList.toggle("oculta",!ok);
+  let sel={cidade:{}, balde:{}, bebe:{}};
+  function ativo(g){ return Object.keys(sel[g]).filter(function(k){return sel[g][k];}); }
+  function passa(p){
+    const a=ativo("cidade"), b=ativo("balde"), c=ativo("bebe");
+    if(a.length && a.indexOf(p.cidade)<0) return false;
+    if(b.length && b.indexOf(p._b)<0) return false;
+    if(c.length && c.indexOf(p._c)<0) return false;
+    return true;
+  }
+  function chip(rot, qtd, corPonto){
+    const b=document.createElement("button");
+    b.type="button"; b.className="atl-chip"; b.setAttribute("aria-pressed","false");
+    if(corPonto){
+      const s=document.createElement("span"); s.className="pt";
+      s.style.background=corPonto; b.appendChild(s);
+    }
+    b.appendChild(document.createTextNode(rot));
+    const q=document.createElement("span"); q.className="qt"; q.textContent=qtd;
+    b.appendChild(q);
+    return b;
+  }
+  function monta(destino, itens, grupo, chave, corFn){
+    const alvo=el(destino);
+    if(!alvo) return;
+    itens.forEach(function(it){
+      const n=PTS.filter(function(p){return p[chave]===it.id;}).length;
+      if(!n) return;
+      const b=chip(it.rot, n, corFn?corFn(it):null);
+      b.addEventListener("click", function(){
+        sel[grupo][it.id]=!sel[grupo][it.id];
+        b.setAttribute("aria-pressed", sel[grupo][it.id]?"true":"false");
+        desenhar();
       });
-      art.querySelectorAll(".per").forEach(p=>{
-        p.style.display=[...p.querySelectorAll(".ativ")].some(x=>!x.classList.contains("oculta"))?"":"none";
-      });
-      art.classList.toggle("oculto",n===0); if(n) visiveis++;
+      alvo.appendChild(b);
     });
-    el("vazio").hidden=visiveis>0;
   }
-  const dNav=el("diaNav");
-  if(dNav){
-    dNav.innerHTML=DADOS.dias.map((d,k)=>
-      `<a class="dia-chip c-${d.cidade}" href="#dia${k+1}"><s></s><b>D${String(k+1).padStart(2,"0")}</b><span>${dm(d.data)}</span></a>`
-    ).join("");
+  monta("atlCidades", CIDADES, "cidade", "cidade", function(c){return cor(c.cor);});
+  monta("atlTipos",   BALDES,  "balde",  "_b");
+  monta("atlBebe",    BEBE,    "bebe",   "_c");
+
+  let atlMap=null, camada=null, marcas={}, baseLayer=null, refLayer=null, temaAtual=null, ultimoPts=[];
+
+  function temaAtualMapa(){
+    if(window.JP27Shared && typeof window.JP27Shared.getResolvedTheme==="function"){
+      return window.JP27Shared.getResolvedTheme();
+    }
+    const attr=document.documentElement.getAttribute("data-theme");
+    if(attr==="dark"||attr==="light") return attr;
+    return matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
   }
+
+  function aplicarTemaMapa(tema){
+    if(!atlMap) return;
+    const tom=tema==="dark"?"Dark":"Light";
+    if(tom===temaAtual && baseLayer) return;
+    temaAtual=tom;
+    if(baseLayer) atlMap.removeLayer(baseLayer);
+    if(refLayer) atlMap.removeLayer(refLayer);
+    const ESRI="https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_{t}_Gray_{c}/MapServer/tile/{z}/{y}/{x}";
+    baseLayer=L.tileLayer(ESRI.replace("{t}",tom).replace("{c}","Base"),
+      {maxNativeZoom:16, maxZoom:17, attribution:"Tiles &copy; Esri"}).addTo(atlMap);
+    refLayer=L.tileLayer(ESRI.replace("{t}",tom).replace("{c}","Reference"),
+      {maxNativeZoom:16, maxZoom:17, zIndex:5}).addTo(atlMap);
+  }
+
+  function popup(p){
+    let h="<b>"+esc(p.nome)+"</b>";
+    h+="Dia "+esc(p.dia)+" · "+esc(p.data.slice(8))+"/"+esc(p.data.slice(5,7));
+    if(p.hora) h+=" · "+esc(p.hora);
+    if(p.area && p.area!=="—") h+="<br>"+esc(p.area);
+    if(p.bebe && p.bebe!=="—") h+="<br>"+esc(p.bebe);
+    if(p.foto){
+      h+='<img src="'+esc(p.foto)+'" alt="'+esc(p.nome)+'" loading="lazy">';
+      if(p.autor || p.lic){
+        h+='<div class="atl-pop-credit">Foto: ';
+        h+=p.pagina?'<a href="'+esc(p.pagina)+'" target="_blank" rel="noopener">'+esc(p.autor||"Wikimedia Commons")+"</a>":esc(p.autor||"");
+        if(p.lic){
+          h+=" ("+(p.licurl?'<a href="'+esc(p.licurl)+'" target="_blank" rel="noopener">'+esc(p.lic)+"</a>":esc(p.lic))+")";
+        }
+        h+="</div>";
+      }
+    }
+    h+='<a class="atl-pop-link" href="'+esc(p.url)+'">Abrir o dia '+esc(p.dia)+" →</a>";
+    return h;
+  }
+
+  function iniciarLeaflet(){
+    if(atlMap) return;
+    if(!window.L){
+      slot.innerHTML='<p class="atl-vazio">O mapa interativo precisa de conexão com a internet. Os filtros e a lista de paradas abaixo continuam funcionando.</p>';
+      return;
+    }
+    slot.innerHTML="";
+    atlMap=L.map(slot, {scrollWheelZoom:true, wheelPxPerZoomLevel:90, zoomControl:true}).setView([35.2, 137.2], 6);
+    aplicarTemaMapa(temaAtualMapa());
+    camada=L.layerGroup().addTo(atlMap);
+    if(window.JP27Shared && typeof window.JP27Shared.onThemeChange==="function"){
+      window.JP27Shared.onThemeChange(aplicarTemaMapa);
+    }
+  }
+
+  function desenhar(){
+    const vis=PTS.filter(passa);
+    ultimoPts=vis.map(function(p){return [p.lat, p.lng];});
+    if(atlMap && camada){
+      camada.clearLayers(); marcas={};
+      vis.forEach(function(p){
+        const m=L.marker([p.lat, p.lng], {icon:L.divIcon({
+          className:"", iconSize:[13,13], iconAnchor:[6,6],
+          html:'<div class="atl-pino" style="width:13px;height:13px;background:'+corDe(p)+'"></div>'})});
+        m.bindPopup(popup(p));
+        m.bindTooltip("D"+(p.dia<10?"0":"")+p.dia+" · "+p.nome, {direction:"top"});
+        m.addTo(camada);
+        marcas[p.data+p.nome]=m;
+      });
+      if(ultimoPts.length) atlMap.fitBounds(ultimoPts, {padding:[34,34], maxZoom:14});
+    }
+
+    el("atlConta").innerHTML="<b>"+vis.length+"</b> de "+PTS.length+" paradas"+(vis.length===PTS.length?" · 18 dias":"");
+    const lista=el("atlLista");
+    lista.innerHTML="";
+    if(!vis.length){
+      lista.innerHTML='<p class="atl-vazio">Nenhuma parada com esses filtros juntos.</p>';
+      return;
+    }
+    vis.slice().sort(function(a,b){return a.dia-b.dia;}).forEach(function(p){
+      const c=document.createElement("button");
+      c.type="button"; c.className="atl-card";
+      c.innerHTML='<span class="bar" style="background:'+corDe(p)+'"></span><span>'
+        +'<span class="d">DIA '+esc(p.dia)+" · "+esc(p.data.slice(8))+"/"+esc(p.data.slice(5,7))+"</span>"
+        +'<span class="n">'+esc(p.nome)+"</span>"
+        +'<span class="m">'+(p.area && p.area!=="—"?esc(p.area)+" · ":"")+(p.bebe && p.bebe!=="—"?esc(p.bebe):"")+"</span></span>";
+      c.addEventListener("click", function(){
+        if(!atlMap) return;
+        const m=marcas[p.data+p.nome];
+        if(!m) return;
+        atlMap.setView([p.lat, p.lng], 15, {animate:true});
+        m.openPopup();
+        slot.scrollIntoView({behavior:REDUZIR?"auto":"smooth", block:"center"});
+      });
+      lista.appendChild(c);
+    });
+  }
+
+  function mostrarMapaAtlas(){
+    iniciarLeaflet();
+    if(!atlMap){ desenhar(); return; }
+    desenhar();
+    requestAnimationFrame(function(){
+      if(!atlMap) return;
+      atlMap.invalidateSize({animate:false});
+      if(ultimoPts.length) atlMap.fitBounds(ultimoPts, {padding:[34,34], maxZoom:14});
+    });
+  }
+
+  el("atlTudo").addEventListener("click", function(){
+    sel={cidade:{}, balde:{}, bebe:{}};
+    document.querySelectorAll("#atlCidades .atl-chip, #atlTipos .atl-chip, #atlBebe .atl-chip")
+      .forEach(function(b){b.setAttribute("aria-pressed","false");});
+    desenhar();
+  });
+
+  slot.addEventListener("jp27:show", mostrarMapaAtlas);
+  desenhar();
+  if(!slot.closest("[hidden]")) mostrarMapaAtlas();
+}
+
+function montarMapaTabs(){
+  const tablist=document.querySelector('#mapa [role="tablist"]');
+  if(!tablist) return;
+  const tabs=[].slice.call(tablist.querySelectorAll('[role="tab"]'));
+  const panels=tabs.map(function(t){return el(t.getAttribute("aria-controls"));});
+
+  function ativar(tab, moverFoco){
+    const alvoId=tab.getAttribute("aria-controls");
+    tabs.forEach(function(t,idx){
+      const ativo=(t===tab);
+      t.setAttribute("aria-selected", ativo?"true":"false");
+      t.setAttribute("tabindex", ativo?"0":"-1");
+      if(panels[idx]) panels[idx].hidden=!ativo;
+    });
+    if(moverFoco) tab.focus({preventScroll:true});
+    tab.scrollIntoView({block:"nearest", inline:"nearest"});
+    if(alvoId==="panel-atlas"){
+      const slot=el("atlMapa");
+      if(slot) slot.dispatchEvent(new CustomEvent("jp27:show"));
+    } else {
+      const tl=el("tl");
+      if(tl) tl.dispatchEvent(new CustomEvent("jp27:pause"));
+      if(alvoId==="panel-rota") requestAnimationFrame(function(){ window.dispatchEvent(new Event("resize")); });
+    }
+  }
+
+  tabs.forEach(function(tab, idx){
+    tab.addEventListener("click", function(){ ativar(tab, false); });
+    tab.addEventListener("keydown", function(ev){
+      let next=-1;
+      if(ev.key==="ArrowRight") next=(idx+1)%tabs.length;
+      else if(ev.key==="ArrowLeft") next=(idx-1+tabs.length)%tabs.length;
+      else if(ev.key==="Home") next=0;
+      else if(ev.key==="End") next=tabs.length-1;
+      if(next>=0){ ev.preventDefault(); ativar(tabs[next], true); }
+    });
+  });
+
+  function aplicarHash(){
+    const h=(location.hash||"").toLowerCase();
+    if(h==="#atlas" || h==="#panel-atlas") ativar(el("tab-atlas"), false);
+    else if(h==="#timelapse" || h==="#panel-timelapse") ativar(el("tab-timelapse"), false);
+    else if(h==="#rota" || h==="#panel-rota") ativar(el("tab-rota"), false);
+  }
+  window.addEventListener("hashchange", aplicarHash);
+  aplicarHash();
+}
+
+/* ================================================================
+   6. ROTEIRO — lista compacta em 5 etapas
+   ================================================================ */
+function montarRoteiro(){
+  const cont=el("roteiroEtapas");
+  if(!cont) return;
+  const diasComIdx=(DADOS.dias||[]).map((d,k)=>({d,k}));
+  const etapas=DADOS.etapas||[];
+  cont.innerHTML=etapas.map(et=>{
+    const itens=diasComIdx.filter(({d})=>d.etapaId===et.id);
+    if(!itens.length) return "";
+    const hosp=et.hospedagem&&et.hospedagem.nome
+      ?`<p class="stage-head-lodging">${esc(et.hospedagem.nome)}</p>`
+      :"";
+    const lista=itens.map(({d,k})=>{
+      const num=String(k+1).padStart(2,"0");
+      const href=MAPAS.indexOf(k+1)>=0?`dia-${num}.html`:`#dia${k+1}`;
+      const dd=d.data?d.data.slice(8,10):num;
+      const sem=d.semana?d.semana.slice(0,3):"";
+      const titulo=d.tituloDia||d.base||`Dia ${num}`;
+      const nAtiv=(d.atividades||[]).length;
+      const t=d.total||{};
+      const partes=[`Dia ${num}`];
+      if(nAtiv) partes.push(`${nAtiv} ${nAtiv===1?"parada":"paradas"}`);
+      if(d.transicao) partes.push("Troca de base");
+      if(t.km) partes.push(`${nf(t.km,t.km%1?1:0)} km`);
+      if(t.min) partes.push(`${nf(t.min)} min transp.`);
+      return `<li class="day-card c-${esc(d.cidade)}" id="dia${k+1}">
+        <a class="day-card-main" href="${esc(href)}">
+          <time class="day-date" datetime="${esc(d.data||"")}"><b>${esc(dd)}</b><span>${esc(sem)}</span></time>
+          <div class="day-card-copy">
+            <h3>${esc(titulo)}</h3>
+            <p>${esc(partes.join(" · "))}</p>
+          </div>
+          <span class="day-chevron" aria-hidden="true">›</span>
+        </a>
+      </li>`;
+    }).join("");
+    return `<div class="stage-group c-${esc(et.cidade)}">
+      <div class="stage-head">
+        <h2 id="etapa-${esc(et.id)}">${esc(et.nome)}</h2>
+        <p class="stage-head-meta">${esc(et.periodo)}</p>
+        ${hosp}
+      </div>
+      <ul class="day-list">${lista}</ul>
+    </div>`;
+  }).join("");
 }
 
 /* ================================================================
@@ -2307,14 +2049,17 @@ const PLANOB=[
  {c:"osaka",d:"02/04",b:"voos via Doha",n:"Conexões na volta",t:"Doha: 1h20, seguir direto ao portão. GRU: 2h55 para entrada no Brasil e redespacho. Confirmar assistência e proteção dos bilhetes.",g:"Doha e Guarulhos"}
 ];
 function montarCarro(alvo,itens){
-  el(alvo).innerHTML=itens.map(o=>`
-    <article class="card c-${o.c}">
-      <div class="card-art" data-cid="${o.c}"><s>${esc(o.b)}</s><u>${esc(o.d)}</u></div>
+  el(alvo).innerHTML=itens.map(o=>{
+    const cidNome=(CID[o.c]&&CID[o.c].nome)||o.c;
+    const badge=(o.b&&o.b.toLowerCase()!==cidNome.toLowerCase())?`${cidNome} · ${o.b}`:cidNome;
+    return `<article class="card c-${esc(o.c)}">
+      <div class="card-head">
+        <span class="city-badge">${esc(badge)}</span>
+        <span class="card-date">${esc(o.d)}</span>
+      </div>
       <div class="card-in"><h4>${esc(o.n)}</h4><p>${esc(o.t)}</p><p class="tag">${esc(o.g)}</p></div>
-    </article>`).join("");
-  el(alvo).querySelectorAll(".card-art").forEach(n=>{
-    n.style.backgroundImage=`url(fotos/${n.dataset.cid}-sm.webp)`;
-  });
+    </article>`;
+  }).join("");
 }
 function ativarControlesCarrossel(){
   document.querySelectorAll(".carro-ctrl").forEach(btn=>{
@@ -2341,20 +2086,14 @@ function montarNotas(){
   el("notas").innerHTML=DADOS.notas.map((n,i)=>{
     const [k,lbl]=tipoNota(n.titulo);
     const cor=["osaka","kyoto","fuji","tokyo"][i%4];
-    return `<div class="acc c-${cor}">
-      <button class="acc-btn" aria-expanded="false" aria-controls="n${i}">
-        <s>${String(n.n).padStart(2,"0")}</s><h4>${esc(n.titulo)}</h4>
-        <svg class="caret" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="acc-body" id="n${i}"><span class="kind ${k}">${lbl}</span><p>${esc(n.texto)}</p></div>
-    </div>`;
+    return `<details class="acc c-${cor}">
+      <summary>
+        <span class="acc-num">${String(n.n).padStart(2,"0")}</span>
+        <span class="acc-title">${esc(n.titulo)}</span>
+      </summary>
+      <div class="acc-body"><span class="kind ${k}">${lbl}</span><p>${esc(n.texto)}</p></div>
+    </details>`;
   }).join("");
-  el("notas").addEventListener("click",(ev)=>{
-    const b=ev.target.closest(".acc-btn"); if(!b) return;
-    const aberto=b.getAttribute("aria-expanded")==="true";
-    b.setAttribute("aria-expanded",String(!aberto));
-    b.parentElement.querySelector(".acc-body").classList.toggle("on",!aberto);
-  });
 }
 function curto(s){ return s.replace(/\s*\([^)]*\)/g,"").trim(); }
 // O nome do aeroporto vem inteiro da planilha ("Aeropuerto Internacional Comodoro Arturo
@@ -2412,29 +2151,12 @@ function montarHosp(){
 }
 
 /* ================================================================
-   9. NAV, TEMA, CONTAGEM
+   9. TEMA E CONTAGEM
    ================================================================ */
-function montarNav(){
-  const ativoMobile=document.querySelector(".nav a[aria-current='page'], .nav a[aria-current='true']");
-  if(ativoMobile) ativoMobile.scrollIntoView({block:"nearest",inline:"center",behavior:"auto"});
-}
 function montarTema(){
-  const btns=[el("themeBtn"),el("themeBtnMobile")].filter(Boolean);
-  let salvo=null;
-  try{ salvo=localStorage.getItem("jp27_theme") || localStorage.getItem("jp27tema") || localStorage.getItem("tema-japao"); }catch(e){}
-  if(salvo) document.documentElement.setAttribute("data-theme",salvo);
-  function alternar(){
-    const escuro=matchMedia("(prefers-color-scheme:dark)").matches;
-    const atual=document.documentElement.getAttribute("data-theme") || (escuro?"dark":"light");
-    const novo=atual==="dark"?"light":"dark";
-    document.documentElement.setAttribute("data-theme",novo);
-    try{
-      localStorage.setItem("jp27_theme",novo);
-      localStorage.setItem("jp27tema",novo);
-      localStorage.setItem("tema-japao",novo);
-    }catch(e){}
+  if(window.JP27Shared && typeof window.JP27Shared.bindThemeToggle==="function"){
+    window.JP27Shared.bindThemeToggle();
   }
-  btns.forEach(b=>b.addEventListener("click",alternar));
 }
 function montarContagem(){
   const cd=el("cd");
@@ -2445,12 +2167,15 @@ function montarContagem(){
 }
 
 /* ---------- boot ---------- */
-if(el("inicio")) { iniciarHero(); montarContagem(); }
+if(el("inicio")) { iniciarHero(); montarContagem(); montarCreditos(); }
 if(el("nums")) montarNums();
 if(el("mapaSlot")) montarMapa();
+if(el("atlMapa")) montarAtlas();
 if(el("tl")) montarTimelapse();
-if(el("trilho")) {
-  montarTrilho();
+if(el("mapa")) montarMapaTabs();
+if(el("roteiroEtapas")) {
+  document.body.classList.add("pag-roteiro");
+  montarRoteiro();
   if(location.hash){
     const m=location.hash.match(/^#dia0?(\d+)$/);
     if(m){
@@ -2481,8 +2206,5 @@ if(el("notas")) montarNotas();
 if(el("voosBody")) montarVoos();
 if(el("hospLista")) montarHosp();
 if(el("prepToggle")) montarPrep();
-montarParede();
-montarNav();
 montarTema();
-if(el("creditos")) montarCreditos();
 </script>

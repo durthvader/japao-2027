@@ -33,10 +33,276 @@ function constante(html, nome) {
   }
 }
 
-const PAGINAS_SITE = ['index.html', 'remarcacao.html', 'roteiro.html', 'mapa.html', 'atlas.html', 'timelapse.html', 'numeros.html', 'comer.html', 'compras.html', 'planob.html', 'logistica.html', 'preparacao.html'];
+const PAGINAS_SITE = [
+  'index.html',
+  'roteiro.html',
+  'logistica.html',
+  'mapa.html',
+  'guias.html',
+  'preparacao.html',
+];
+const OBSOLETAS = [
+  'remarcacao.html',
+  'numeros.html',
+  'atlas.html',
+  'timelapse.html',
+  'comer.html',
+  'compras.html',
+  'planob.html',
+];
+const AREAS_SIDEBAR = [...PAGINAS_SITE, 'financeiro/index.html'];
+const AREAS_BOTTOM_NAV = ['index.html', 'roteiro.html', 'mapa.html', 'preparacao.html'];
+const AREAS_MORE_DRAWER = ['logistica.html', 'guias.html', 'financeiro/index.html'];
+const ESQUEMAS_EXTERNOS = /^(https?:|mailto:|tel:|data:|javascript:)/i;
+
+for (const p of PAGINAS_SITE) {
+  if (!fs.existsSync(path.join(BASE, p))) {
+    aviso(p, 'pagina consolidada obrigatoria ausente em site/');
+  }
+}
+for (let d = 1; d <= 18; d++) {
+  const nomeDia = 'dia-' + String(d).padStart(2, '0') + '.html';
+  if (!fs.existsSync(path.join(BASE, nomeDia))) {
+    aviso(nomeDia, 'pagina diaria obrigatoria ausente em site/');
+  }
+}
+for (const obs of OBSOLETAS) {
+  if (fs.existsSync(path.join(BASE, obs))) {
+    aviso(obs, 'arquivo HTML obsoleto ainda existe em site/ (deve ser removido)');
+  }
+}
 const paginas = fs.readdirSync(BASE)
   .filter(f => /^dia-\d\d\.html$/.test(f) || PAGINAS_SITE.includes(f))
   .sort();
+
+function limparHtmlParaInspecao(html) {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
+}
+
+function removerComentariosJs(js) {
+  return js.replace(
+    /\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\\r\n])*"|'(?:\\.|[^'\\\r\n])*'|`(?:\\.|[^`\\])*`|(^|[\t ;{}(),=])\/\/[^\r\n]*/gm,
+    (m, p1) => {
+      if (m.startsWith('/*')) return ' ';
+      if (p1 !== undefined) return p1 + ' ';
+      return m;
+    }
+  );
+}
+
+function removerFuncoesNomeadas(js) {
+  const re = /\bfunction\s+[A-Za-z_$][\w$]*\s*\([^)]*\)\s*\{/g;
+  let saida = '';
+  let ultimo = 0;
+  let m;
+  while ((m = re.exec(js)) !== null) {
+    saida += js.slice(ultimo, m.index) + ' ';
+    let i = m.index + m[0].length - 1;
+    let n = 0;
+    do {
+      if (js[i] === '{') n++;
+      else if (js[i] === '}') n--;
+      i++;
+    } while (n > 0 && i < js.length);
+    ultimo = i;
+    re.lastIndex = i;
+  }
+  return saida + js.slice(ultimo);
+}
+
+function extrairBlocoTag(htmlLimpo, reAbertura) {
+  const m = htmlLimpo.match(reAbertura);
+  if (!m) return null;
+  const tag = m[1].toLowerCase();
+  const reTag = new RegExp('<(\\/?)' + tag + '(?=\\s|>|\\/)[^>]*>', 'gi');
+  reTag.lastIndex = m.index;
+  let profundidade = 0;
+  let match;
+  while ((match = reTag.exec(htmlLimpo)) !== null) {
+    const ehFechamento = match[1] === '/';
+    const ehAutoFechamento = !ehFechamento && /\/\s*>$/.test(match[0]);
+    if (ehFechamento) {
+      profundidade--;
+      if (profundidade === 0) return htmlLimpo.slice(m.index, reTag.lastIndex);
+    } else if (!ehAutoFechamento) {
+      profundidade++;
+    }
+  }
+  return null;
+}
+
+function extrairLinks(htmlBloco) {
+  const links = [];
+  for (const m of htmlBloco.matchAll(/<a(?=\s|>)([^>]*)>/gi)) {
+    const attrs = m[1];
+    const mh = attrs.match(/(?:^|\s)href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    if (!mh) continue;
+    const href = (mh[1] ?? mh[2] ?? mh[3] ?? '').trim();
+    const ma = attrs.match(/(?:^|\s)aria-current\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    const ariaCurrent = ma ? (ma[1] ?? ma[2] ?? ma[3] ?? '').trim() : '';
+    links.push({ href, ariaCurrent });
+  }
+  return links;
+}
+
+function limparHref(href) {
+  return href.split('#')[0].split('?')[0];
+}
+
+function verificarLinks(arqRel, htmlLimpo, baseDir) {
+  const extraidos = extrairLinks(htmlLimpo);
+  const resolvidos = [];
+  for (const l of extraidos) {
+    if (!l.href) {
+      aviso(arqRel, 'link <a> com href vazio');
+      continue;
+    }
+    if (l.href.startsWith('#') || ESQUEMAS_EXTERNOS.test(l.href)) continue;
+    const limpo = limparHref(l.href);
+    if (!limpo) continue;
+    if (arqRel === 'financeiro/index.html' && limpo.startsWith('/api/')) continue;
+
+    const norm = limpo.replace(/\\/g, '/');
+    const nomeBase = path.posix.basename(norm);
+    if (OBSOLETAS.includes(nomeBase)) {
+      aviso(arqRel, 'link interno aponta para pagina obsoleta: ' + l.href);
+      continue;
+    }
+    if (norm.startsWith('/')) {
+      aviso(arqRel, 'link interno absoluto pela raiz quebra em file://: ' + l.href);
+      continue;
+    }
+    const destino = path.resolve(baseDir, limpo);
+    if (destino !== BASE && !destino.startsWith(BASE + path.sep)) {
+      aviso(arqRel, 'link interno escapa da pasta site/: ' + l.href);
+      continue;
+    }
+    if (!fs.existsSync(destino)) {
+      aviso(arqRel, 'link interno quebrado (arquivo nao encontrado): ' + l.href);
+      continue;
+    }
+    resolvidos.push({ href: l.href, limpo: norm, destino, ariaCurrent: l.ariaCurrent });
+  }
+  return resolvidos;
+}
+
+function verificarNavegacaoUnificada(arq, htmlLimpo) {
+  const esperadoAtual = /^dia-\d\d\.html$/.test(arq) ? 'roteiro.html' : arq;
+
+  // 1) Sidebar fixa no desktop
+  const sidebar = extrairBlocoTag(
+    htmlLimpo,
+    /<([a-z0-9]+)\b(?=[^>]*\bclass\s*=\s*(?:"(?:[^"]*\s)?sidebar(?:\s[^"]*)?"|'(?:[^']*\s)?sidebar(?:\s[^']*)?'|sidebar(?=\s|>)))[^>]*>/i
+  );
+  if (!sidebar) {
+    aviso(arq, 'navegacao unificada ausente: .sidebar nao encontrada');
+  } else {
+    const linksSidebar = extrairLinks(sidebar).map(l => ({
+      limpo: limparHref(l.href).replace(/\\/g, '/'),
+      ariaCurrent: l.ariaCurrent,
+    }));
+    for (const area of AREAS_SIDEBAR) {
+      if (!linksSidebar.some(l => l.limpo === area)) {
+        aviso(arq, '.sidebar nao contem link para ' + area);
+      }
+    }
+    if (!/<[a-z0-9]+\b[^>]*\bdata-theme-toggle(?:\s|>|=|\/)/i.test(sidebar)) {
+      aviso(arq, '.sidebar nao contem controle [data-theme-toggle]');
+    }
+    const ativosSidebar = linksSidebar.filter(l => l.ariaCurrent === 'page');
+    if (ativosSidebar.length !== 1 || ativosSidebar[0].limpo !== esperadoAtual) {
+      aviso(
+        arq,
+        '.sidebar deve marcar aria-current="page" apenas em ' + esperadoAtual
+          + ' (encontrado: ' + (ativosSidebar.map(a => a.limpo).join(', ') || 'nenhum') + ')'
+      );
+    }
+  }
+
+  // 2) Barra inferior no celular + botao Mais + gaveta #mobile-more-drawer
+  const bottomNav = extrairBlocoTag(
+    htmlLimpo,
+    /<([a-z0-9]+)\b(?=[^>]*\bclass\s*=\s*(?:"(?:[^"]*\s)?bottom-nav(?:\s[^"]*)?"|'(?:[^']*\s)?bottom-nav(?:\s[^']*)?'|bottom-nav(?=\s|>)))[^>]*>/i
+  );
+  let linksMobile = [];
+  if (!bottomNav) {
+    aviso(arq, 'navegacao unificada ausente: .bottom-nav nao encontrada');
+  } else {
+    const linksBottom = extrairLinks(bottomNav).map(l => ({
+      limpo: limparHref(l.href).replace(/\\/g, '/'),
+      ariaCurrent: l.ariaCurrent,
+    }));
+    linksMobile = linksMobile.concat(linksBottom);
+    for (const area of AREAS_BOTTOM_NAV) {
+      if (!linksBottom.some(l => l.limpo === area)) {
+        aviso(arq, '.bottom-nav nao contem link direto para ' + area);
+      }
+    }
+    const moreBtnMatch = bottomNav.match(/<button\b(?=[^>]*\bid\s*=\s*(?:"moreNavBtn"|'moreNavBtn'|moreNavBtn(?=\s|>)))[^>]*>/i);
+    if (!moreBtnMatch) {
+      aviso(arq, '.bottom-nav nao contem botao #moreNavBtn');
+    } else {
+      if (!/(?:^|\s)aria-controls\s*=\s*(?:"mobile-more-drawer"|'mobile-more-drawer'|mobile-more-drawer(?=\s|>))/i.test(moreBtnMatch[0])) {
+        aviso(arq, '#moreNavBtn deve declarar aria-controls="mobile-more-drawer"');
+      }
+      if (/(?:^|\s)aria-current\s*=\s*(?:"page"|'page')/i.test(moreBtnMatch[0])) {
+        aviso(arq, '#moreNavBtn nao deve receber aria-current="page"');
+      }
+    }
+  }
+
+  const drawer = extrairBlocoTag(
+    htmlLimpo,
+    /<([a-z0-9]+)\b(?=[^>]*\bid\s*=\s*(?:"mobile-more-drawer"|'mobile-more-drawer'|mobile-more-drawer(?=\s|>)))[^>]*>/i
+  );
+  if (!drawer) {
+    aviso(arq, 'navegacao unificada ausente: #mobile-more-drawer nao encontrado');
+  } else {
+    const linksDrawer = extrairLinks(drawer).map(l => ({
+      limpo: limparHref(l.href).replace(/\\/g, '/'),
+      ariaCurrent: l.ariaCurrent,
+    }));
+    linksMobile = linksMobile.concat(linksDrawer);
+    for (const area of AREAS_MORE_DRAWER) {
+      if (!linksDrawer.some(l => l.limpo === area)) {
+        aviso(arq, '#mobile-more-drawer nao contem link para ' + area);
+      }
+    }
+    if (!/<[a-z0-9]+\b[^>]*\bdata-theme-toggle(?:\s|>|=|\/)/i.test(drawer)) {
+      aviso(arq, '#mobile-more-drawer nao contem controle [data-theme-toggle]');
+    }
+  }
+
+  if (bottomNav && drawer) {
+    const ativosMobile = linksMobile.filter(l => l.ariaCurrent === 'page');
+    if (ativosMobile.length !== 1 || ativosMobile[0].limpo !== esperadoAtual) {
+      aviso(
+        arq,
+        'navegacao mobile (.bottom-nav/#mobile-more-drawer) deve marcar aria-current="page" apenas em '
+          + esperadoAtual + ' (encontrado: ' + (ativosMobile.map(a => a.limpo).join(', ') || 'nenhum') + ')'
+      );
+    }
+  }
+}
+
+function verificarReducaoVisual(arq, htmlLimpo) {
+  if (/<[a-z0-9]+\b[^>]*\bclass\s*=\s*(?:"(?:[^"]*\s)?(?:wall|scrim)(?:\s[^"]*)?"|'(?:[^']*\s)?(?:wall|scrim)(?:\s[^']*)?')/i.test(htmlLimpo)
+      || /<[a-z0-9]+\b[^>]*\bid\s*=\s*(?:"wall"|'wall')/i.test(htmlLimpo)) {
+    aviso(arq, 'elemento de papel de parede obsoleto (.wall/.scrim) ainda presente no HTML');
+  }
+  for (const m of htmlLimpo.matchAll(/<aside\b([^>]*)>([\s\S]*?)<\/aside>/gi)) {
+    const attrs = m[1];
+    const corpoAside = m[2];
+    if (/(?:^|\s)aria-label\s*=\s*(?:"Datas da viagem"|'Datas da viagem')/i.test(attrs)
+        || corpoAside.includes('remarcacao.html')
+        || corpoAside.includes('Voos via Doha para os 13 viajantes')) {
+      aviso(arq, '<aside> global obsoleto de remarcacao ainda presente no HTML');
+    }
+  }
+}
 
 /* Todas as paginas do site levam o MESMO javascript, mas cada uma recebe so o pedaco de
  * DADOS de que precisa. Quem decide o que roda e o despachante no fim do arquivo:
@@ -67,7 +333,7 @@ function campoDeDadosQueNaoVeio(html) {
   // O corpo do if pode ser uma chamada solta ate o fim da linha ou um bloco entre chaves,
   // e ai so contar chave resolve — regex de bloco engolia os ifs seguintes.
   const fila = [];
-  for (const m of html.matchAll(/if\s*\(el\("([\w-]+)"\)\)/g)) {
+  for (const m of html.matchAll(/if\s*\(\s*(?:el|document\.getElementById)\(\s*["']([\w-]+)["']\s*\)\s*\)/g)) {
     if (!html.includes('id="' + m[1] + '"')) continue;
     let i = m.index + m[0].length;
     while (html[i] === ' ' || html[i] === '\t') i++;
@@ -102,19 +368,42 @@ function campoDeDadosQueNaoVeio(html) {
     }
     for (const c of corpo[nome].matchAll(/([A-Za-z_$][\w$]*)\s*\(/g)) if (corpo[c[1]]) fila.push(c[1]);
   }
+
+  // Alem do rastro por if(el(...)), verifica codigo de nivel superior (fora de funcoes nomeadas)
+  for (const ms of html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi)) {
+    const semFuncs = removerFuncoesNomeadas(removerComentariosJs(ms[1]))
+      .replace(/const\s+DADOS\s*=\s*\{[^\n]*?\};[ \t]*(?:\n|$)/, '');
+    for (const g of semFuncs.matchAll(/DADOS\.([A-Za-z_$][\w$]*)\s*\./g)) {
+      if (!payload.has(g[1]) && !achados.some(a => a.campo === g[1] && a.onde === '(escopo global)')) {
+        achados.push({ campo: g[1], onde: '(escopo global)' });
+      }
+    }
+  }
+
   return achados;
 }
 
 for (const arq of paginas) {
   const html = fs.readFileSync(path.join(BASE, arq), 'utf8');
+  const htmlLimpo = limparHtmlParaInspecao(html);
 
-  // 1) o JavaScript embutido compila?
+  // 1) o JavaScript embutido compila e nao usa fetch()?
   const scripts = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)];
   scripts.forEach((m, i) => {
     try {
       new vm.Script(m[1]);
     } catch (e) {
       aviso(arq, 'script ' + i + ' nao compila — ' + e.message);
+    }
+    const jsLimpo = removerComentariosJs(m[1]);
+    if (/\bfetch\s*\(/.test(jsLimpo)) {
+      aviso(arq, 'script ' + i + ' contem chamada fetch(), proibida para funcionamento offline/file://');
+    }
+    for (const obs of OBSOLETAS) {
+      const reObs = new RegExp('["\'](?:[^"\'\\\\]*\\/)?' + obs.replace('.', '\\.') + '(?:[#?][^"\'\\\\]*)?["\']', 'i');
+      if (reObs.test(jsLimpo)) {
+        aviso(arq, 'script ' + i + ' referencia pagina obsoleta: ' + obs);
+      }
     }
   });
 
@@ -124,10 +413,16 @@ for (const arq of paginas) {
     if (html.includes(termo)) aviso(arq, 'texto que nao devia estar publicado: ' + termo);
   }
 
+  // 2b) reducao visual, integridade de links internos e navegacao unificada
+  verificarReducaoVisual(arq, htmlLimpo);
+  verificarLinks(arq, htmlLimpo, BASE);
+  verificarNavegacaoUnificada(arq, htmlLimpo);
+
   if (PAGINAS_SITE.includes(arq)) {
     for (const f of campoDeDadosQueNaoVeio(html)) {
+      const ondeFmt = f.onde.startsWith('(') ? f.onde : f.onde + '()';
       aviso(arq, 'o codigo que roda aqui le DADOS.' + f.campo + ', que nao esta no payload '
-        + 'desta pagina — ' + f.onde + '() quebra e leva o bloco inteiro junto');
+        + 'desta pagina — ' + ondeFmt + ' quebra e leva o bloco inteiro junto');
     }
     console.log(arq.padEnd(16) + ' ' + scripts.length + ' script(s), '
       + (html.length / 1024).toFixed(0) + ' KB');
@@ -193,6 +488,26 @@ for (const arq of paginas) {
     + ' pernas=' + String(geo.pernas.length).padEnd(3)
     + ' alternativas=' + String((geo.alternativas || []).length).padEnd(2)
     + ' fotos=' + arqs.length);
+}
+
+// 4) integridade de links e retorno de financeiro/index.html -> ../index.html
+const finPath = path.join(BASE, 'financeiro', 'index.html');
+if (!fs.existsSync(finPath)) {
+  aviso('financeiro/index.html', 'arquivo nao encontrado');
+} else {
+  const finHtml = fs.readFileSync(finPath, 'utf8');
+  const linksFin = verificarLinks(
+    'financeiro/index.html',
+    limparHtmlParaInspecao(finHtml),
+    path.dirname(finPath)
+  );
+  const temVolta = linksFin.some(
+    l => l.limpo === '../index.html' && l.destino === path.join(BASE, 'index.html')
+  );
+  if (!temVolta) {
+    aviso('financeiro/index.html', 'nenhum link valido de retorno para ../index.html encontrado');
+  }
+  console.log('financeiro/index.html ' + linksFin.length + ' link(s) interno(s) verificado(s)');
 }
 
 console.log(problemas ? '\n' + problemas + ' problema(s)' : '\nnada a apontar');
