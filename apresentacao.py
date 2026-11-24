@@ -271,6 +271,39 @@ TROCAS.extend([
   [
     "EXTRA — noite em Shibuya (só para quem quiser)",
     "Noite em Shibuya (opcional)"
+  ],
+  # Correção editorial de resquícios da versão antiga de Odaiba no Dia 13 (2027-03-27) em mapa/pontos.json.
+  [
+    "Peixe ao amanhecer, água até o joelho e a baía acendendo",
+    "teamLab Planets, Tsukiji e tarde em Ginza"
+  ],
+  [
+    "Toyosu pela manhã, teamLab Planets com horário marcado e tarde em Odaiba, com vista da Ponte Arco-Íris iluminada a partir da praia. A Yurikamome é elevada, sem condutor, com elevadores nas estações e vista frontal na primeira fila.",
+    "teamLab Planets às 09:00 com horário marcado, visita opcional ao mercado de Toyosu, almoço no Tsukiji e tarde entre Kabukiza (opcional) e o calçadão de Ginza. A Yurikamome liga Toyosu a Shin-Toyosu e Shijo-mae em linha elevada com elevadores nas estações."
+  ],
+  [
+    "🛒 Gunpla e brinquedos japoneses",
+    "Lembranças de kabuki e gravuras no Kobikicho Hiroba, no subsolo"
+  ],
+  [
+    "Uniqlo, GU e papelaria no mesmo prédio, com preço de loja japonesa.",
+    "Doces japoneses, chás e café no subsolo do teatro, com entrada livre"
+  ],
+  [
+    "O Unicorn Gundam de 20 metros foi retirado em 31/08/2026 após quase nove anos. Conferir o que haverá na Praça do Festival, no 2º andar, antes da visita. A Gundam Base permanece no 7º andar e pode controlar a entrada por sorteio no local; consultar a senha ao chegar. O prédio abre 10:00–21:00.",
+    "A plateia de um ato fica no 4º andar, com entrada à esquerda da fachada e acesso sem carrinho. Os cerca de 70 lugares marcados abrem online ao meio-dia da véspera, com limite de 4 ingressos por pessoa, e cerca de 20 lugares livres saem no dia. Quem optar por aguardar encontra lojas, doces e café com entrada livre no Kobikicho Hiroba, no subsolo."
+  ],
+  [
+    "O pôr do sol de 27/03 ocorre às 17:58. Chegar por volta das 17:15 e ver a ponte iluminada da praia, gratuita e plana. Até 31 de março, o calçadão da ponte abre 10:00–18:00, última entrada 17:30; a travessia leva cerca de 30 min. Manter a observação da praia neste horário. Levar agasalhos e mantas para o vento após escurecer.",
+    "A Chuo-dori fecha aos carros no sábado das 12:00 às 17:00, de outubro a março, e o calçadão é cancelado se chover. Itoya, Uniqlo e Muji funcionam até 20:00, e o Ginza Six até 20:30, com elevadores e fraldários. Na volta, embarcar em Higashi-ginza pela Toei Asakusa até Higashi-nihombashi, seguir pela passagem interna a Bakuro-yokoyama e tomar a Toei Shinjuku até Ojima (¥220)."
+  ],
+  [
+    "Retirando Odaiba, a Yurikamome custa ¥190 em cada trecho, Toyosu → Shijo-mae e Shin-Toyosu → Toyosu: ¥380, abaixo do passe de ¥820. Usar cartão IC. O segundo trecho pode ser substituído por 1 km a pé pela margem plana do canal, conforme o ritmo do grupo após o teamLab.",
+    "Os dois trechos previstos na Yurikamome (Toyosu → Shin-Toyosu e Shijo-mae → Toyosu) custam ¥190 cada, somando ¥380 no cartão IC, abaixo do passe de ¥820. Quem pular o mercado de Toyosu retorna de Shin-Toyosu pelo mesmo valor."
+  ],
+  [
+    "Usar cartão IC nesta rota. Yurikamome: ¥189 Toyosu → Shijo-mae, ¥251 Shin-Toyosu → Telecom Center e cerca de ¥330 Daiba → Shimbashi, total aproximado de ¥770, abaixo do passe de ¥820. Reavaliar se incluir uma quarta parada, como Small Worlds em Ariake. Criança de 1 a 6 anos viaja gratuitamente, até duas por adulto pagante; os três bebês se enquadram.",
+    "Usar cartão IC nesta rota. Os dois trechos previstos na Yurikamome (Toyosu → Shin-Toyosu e Shijo-mae → Toyosu) custam ¥190 cada, somando ¥380, abaixo do passe de ¥820. Criança de 1 a 6 anos viaja gratuitamente, até duas por adulto pagante; os três bebês se enquadram."
   ]
 ])
 

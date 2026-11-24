@@ -282,12 +282,56 @@ MOBILE_DRAWER = [
     ('financeiro', 'financeiro/index.html', 'Financeiro'),
 ]
 
+NAV_ICONS = {
+    'inicio': '<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+    'roteiro': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/>',
+    'logistica': '<path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/>',
+    'mapa': '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/>',
+    'guias': '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+    'preparacao': '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/>',
+    'financeiro': '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+}
+
+ICON_MOON = '<svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>'
+ICON_SUN = '<svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>'
+ICON_PRINT = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg>'
+
+
+def _nav_icon(pid):
+    path_d = NAV_ICONS.get(pid, NAV_ICONS['inicio'])
+    return (
+        '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        f'{path_d}</svg>'
+    )
+
+
+def render_topbar(active_id, sub_label=''):
+    base_label = next((p['label'] for p in NAVEGACAO if p['id'] == active_id), 'Roteiro')
+    crumb = f'A viagem <span aria-hidden="true">/</span> {html_esc(base_label)}'
+    if sub_label:
+        crumb += f' <span aria-hidden="true">/</span> {html_esc(sub_label)}'
+    return (
+        '<header class="topbar">\n'
+        '  <a class="mobile-brand" href="index.html">Japão 2027<span>ROTEIRO DE VIAGEM</span></a>\n'
+        f'  <div class="breadcrumb" id="breadcrumb">{crumb}</div>\n'
+        '  <div class="top-actions">\n'
+        '    <span class="online-state" data-online-state><i></i><span data-online-label>Roteiro disponível</span></span>\n'
+        f'    <button type="button" class="icon-button" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro" title="Trocar tema">{ICON_MOON}{ICON_SUN}</button>\n'
+        f'    <button type="button" class="icon-button" data-print-btn aria-label="Imprimir esta página" title="Imprimir">{ICON_PRINT}</button>\n'
+        '  </div>\n'
+        '</header>'
+    )
+
 
 def render_nav(active_id):
+    total_dias = len(djs.get('dias', []))
     side_links = ''.join(
         f'<a href="{p["arquivo"]}"'
         f'{" class=\"active\" aria-current=\"page\"" if p["id"] == active_id else ""}>'
-        f'{html_esc(p["label"])}</a>'
+        f'{_nav_icon(p["id"])}<span>{html_esc(p["label"])}</span>'
+        f'{f"<span class=\"nav-count\">{total_dias}</span>" if p["id"] == "roteiro" else ""}'
+        f'</a>'
         for p in NAVEGACAO
     )
     nav_sidebar = (
@@ -460,8 +504,11 @@ def gerar_dias():
 
         et_dia = resolver_etapa(dia['data'])
         dia_payload = podar(dia)
+        dia_payload['etapaId'] = et_dia['id']
+        dia_payload['etapaNome'] = et_dia['nome']
         dia_payload['hospedagemBase'] = montar_hospedagem_base(et_dia)
         nav_sidebar, nav_mobile = render_nav('roteiro')
+        topbar_html = render_topbar('roteiro', f'Dia {n:02d}')
 
         pag = (dtpl.replace('__TOKENS__', tokens)
                    .replace('__TITULO__', g['titulo'])
@@ -469,6 +516,7 @@ def gerar_dias():
                    .replace('__NDIA__', str(n))
                    .replace('__TOTAL_DIAS__', str(len(dias_list)))
                    .replace('<!-- __NAV_SIDEBAR__ -->', nav_sidebar)
+                   .replace('<!-- __TOPBAR__ -->', topbar_html)
                    .replace('<!-- __NAV_MOBILE__ -->', nav_mobile)
                    .replace('__TOPO_NAV__', topo_nav)
                    .replace('__FIM_DIA_NAV__', fim_dia_nav)
@@ -531,7 +579,8 @@ def obter_dados_pagina(pid):
     elif pid == 'logistica':
         return {'voos': podar(djs.get('voos', [])),
                 'voosNotas': podar(djs.get('voosNotas', [])),
-                'hospedagem': podar(djs.get('hospedagem', {}))}
+                'hospedagem': podar(djs.get('hospedagem', {})),
+                'etapas': montar_etapas()}
     elif pid == 'mapa':
         dias_p = podar(djs.get('dias', []))
         return {'dias': podar_dias_timelapse(dias_p),
@@ -557,6 +606,7 @@ shell = re.sub(r'<!-- SECOES_INICIO -->[\s\S]*?<!-- SECOES_FIM -->', '__CONTEUDO
 
 for pag in PAGINAS:
     nav_sidebar, nav_mobile = render_nav(pag['id'])
+    topbar_html = '' if pag['id'] == 'inicio' else render_topbar(pag['id'])
     conteudo = secoes[pag['id']]
     dados_pag_str = json.dumps(obter_dados_pagina(pag['id']), ensure_ascii=False)
     mapas_pag_str = json.dumps(mapeados) if pag['id'] == 'roteiro' else '[]'
@@ -564,6 +614,7 @@ for pag in PAGINAS:
     pag_tpl = (shell.replace('__CONTEUDO__', conteudo)
                     .replace('__TITULO__', pag['titulo'])
                     .replace('<!-- __NAV_SIDEBAR__ -->', nav_sidebar)
+                    .replace('<!-- __TOPBAR__ -->', topbar_html)
                     .replace('<!-- __NAV_MOBILE__ -->', nav_mobile)
                     .replace('__DADOS__', dados_pag_str)
                     .replace('__MAPAS__', mapas_pag_str))

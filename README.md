@@ -72,13 +72,20 @@ deslocamentos e alternativas continuam funcionando offline.
 | Área | Arquivo | O que mostra |
 |---|---|---|
 | Visão geral | `index.html` | Datas, bases, pendências atuais, números estimados de distância e custos e estimativa da sakura |
-| Dia a dia | `roteiro.html` | Lista dos 18 dias em 5 etapas, alternativas de Plano B e notas do roteiro |
-| Páginas diárias | `dia-01.html`–`dia-18.html` | Roteiro de cada dia com horários, deslocamentos, mapa, alternativas, custos e fotos ao abrir uma parada |
-| Voos e hospedagens | `logistica.html` | Voos via Doha, reservas confirmadas, orientações de chegada e saída e histórico recolhido |
+| Dia a dia | `roteiro.html` | Lista dos 18 dias com abas por etapa, Plano B recolhível e notas do roteiro |
+| Páginas diárias | `dia-01.html`–`dia-18.html` | Roteiro de cada dia com horários, deslocamentos, mapa, guias contextuais, alternativas, custos e fotos ampliáveis |
+| Voos e hospedagens | `logistica.html` | Voos via Doha, estadias com abas por etapa, orientações de chegada e saída em Kansai e histórico recolhido |
 | Mapa da viagem | `mapa.html` | Percurso entre bases, atlas de paradas em Leaflet com filtros e timelapse dos 18 dias |
 | Guias | `guias.html` | Lugares para comer por bairro, etiqueta à mesa, lojas e orientações de tax-free |
-| Preparar a viagem | `preparacao.html` | Prazos de ingressos e transportes, documentos exigidos e lista de bagagem |
+| Preparar a viagem | `preparacao.html` | Checklist interativo com progresso e exportação JSON, prazos, documentos e lista de bagagem |
 | Financeiro | `financeiro/index.html` | Aplicação separada com acesso autenticado para o acerto entre famílias |
+
+### Interface e recursos
+
+- **Navegação e abas:** a barra lateral exibe ícones e o contador de itens (`nav-count`). As 5 páginas internas e as 18 páginas diárias exibem a barra superior `.topbar`; `index.html` abre diretamente com a foto de capa. `Dia a dia` (`roteiro.html`) e `Voos e hospedagens` (`logistica.html`) filtram as etapas no topo por abas.
+- **Mapas e fotos:** os mapas Leaflet exibem marcadores de estações, régua de escala transparente e botão de mira GPS para mostrar a posição do viajante no mapa. Tocar na foto de uma parada abre o visualizador ampliado.
+- **Checklist interativo:** em `Preparar a viagem` (`preparacao.html`), os viajantes marcam tarefas concluídas, acompanham o progresso na barra e exportam ou importam o estado em JSON.
+- **Guias práticos contextuais:** as páginas trazem orientações práticas para DisneySea, Akihabara, Asakusa, SKYTREE, teamLab Planets, Shibuya PARCO e para a chegada e a saída em Kansai.
 
 ## Financeiro restrito
 
@@ -300,7 +307,7 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
 - `mapa/pontos.json` — coordenadas, horários, trechos e curadoria de cada dia mapeado.
 - `extrair.py` — lê a planilha e grava `dados.json`.
 - `gerar_site.py` — junta os templates, `core/shared.css`, `core/shared.js`, `dados.json` e `mapa/pontos.json` para gerar as 6 páginas do roteiro e os `dia-NN.html`.
-- `checar.js` — valida JavaScript, links internos, navegação unificada, payloads e regras de privacidade após a geração.
+- `checar.js` — valida JavaScript, links internos, navegação unificada, estruturas das páginas, payloads e regras de conteúdo após a geração.
 - `dados.json` — o roteiro extraído da planilha. **Fora do repositório.**
 - `ajustes.py` / `ajustes.json` — a camada de decisões por cima do extrato; o
   `.json` fica **fora do repositório** porque guarda o motivo de cada uma.

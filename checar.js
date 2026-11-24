@@ -54,6 +54,11 @@ const AREAS_SIDEBAR = [...PAGINAS_SITE, 'financeiro/index.html'];
 const AREAS_BOTTOM_NAV = ['index.html', 'roteiro.html', 'mapa.html', 'preparacao.html'];
 const AREAS_MORE_DRAWER = ['logistica.html', 'guias.html', 'financeiro/index.html'];
 const ESQUEMAS_EXTERNOS = /^(https?:|mailto:|tel:|data:|javascript:)/i;
+const SAZONAL_PROIBIDO = [
+  { rotulo: 'Starbright Christmas', re: /starbright\s+christmas/i },
+  { rotulo: 'dezembro de 2026', re: /dezembro\s+de\s+2026/i },
+  { rotulo: 'VADE', re: /\bVADE\b/i },
+];
 
 for (const p of PAGINAS_SITE) {
   if (!fs.existsSync(path.join(BASE, p))) {
@@ -212,6 +217,9 @@ function verificarNavegacaoUnificada(arq, htmlLimpo) {
     if (!/<[a-z0-9]+\b[^>]*\bdata-theme-toggle(?:\s|>|=|\/)/i.test(sidebar)) {
       aviso(arq, '.sidebar nao contem controle [data-theme-toggle]');
     }
+    if (!/<span\b[^>]*\bclass\s*=\s*(?:"(?:[^"]*\s)?nav-count(?:\s[^"]*)?"|'(?:[^']*\s)?nav-count(?:\s[^"]*)?'|nav-count(?=\s|>))[^>]*>/i.test(sidebar)) {
+      aviso(arq, '.sidebar nao contem contador <span class="nav-count">');
+    }
     const ativosSidebar = linksSidebar.filter(l => l.ariaCurrent === 'page');
     if (ativosSidebar.length !== 1 || ativosSidebar[0].limpo !== esperadoAtual) {
       aviso(
@@ -300,6 +308,44 @@ function verificarReducaoVisual(arq, htmlLimpo) {
         || corpoAside.includes('remarcacao.html')
         || corpoAside.includes('Voos via Doha para os 13 viajantes')) {
       aviso(arq, '<aside> global obsoleto de remarcacao ainda presente no HTML');
+    }
+  }
+}
+
+function verificarEstruturaAtualizada(arq, htmlLimpo) {
+  const temTopbar = /<header\b(?=[^>]*\bclass\s*=\s*(?:"(?:[^"]*\s)?topbar(?:\s[^"]*)?"|'(?:[^']*\s)?topbar(?:\s[^"]*)?'|topbar(?=\s|>)))[^>]*>/i.test(htmlLimpo);
+  if (arq === 'index.html') {
+    if (temTopbar) {
+      aviso(arq, '<header class="topbar"> nao deve estar presente em index.html (preserva o hero de abertura)');
+    }
+  } else if (!temTopbar) {
+    aviso(arq, '<header class="topbar"> obrigatoria ausente no HTML');
+  }
+
+  if (arq === 'roteiro.html') {
+    if (!/<[a-z0-9]+\b[^>]*\bid\s*=\s*(?:"roteiroTabs"|'roteiroTabs'|roteiroTabs(?=\s|>))/i.test(htmlLimpo)) {
+      aviso(arq, 'elemento obrigatorio #roteiroTabs ausente em roteiro.html');
+    }
+    if (!/<[a-z0-9]+\b[^>]*\bclass\s*=\s*(?:"(?:[^"]*\s)?destination-tabs(?:\s[^"]*)?"|'(?:[^']*\s)?destination-tabs(?:\s[^"]*)?'|destination-tabs(?=\s|>))/i.test(htmlLimpo)) {
+      aviso(arq, 'elemento obrigatorio .destination-tabs ausente em roteiro.html');
+    }
+    if (!/<[a-z0-9]+\b[^>]*\bid\s*=\s*(?:"planobDisclosure"|'planobDisclosure'|planobDisclosure(?=\s|>))/i.test(htmlLimpo)) {
+      aviso(arq, 'elemento obrigatorio #planobDisclosure ausente em roteiro.html');
+    }
+  }
+
+  if (arq === 'logistica.html') {
+    if (!/<[a-z0-9]+\b[^>]*\bid\s*=\s*(?:"hospTabs"|'hospTabs'|hospTabs(?=\s|>))/i.test(htmlLimpo)) {
+      aviso(arq, 'elemento obrigatorio #hospTabs ausente em logistica.html');
+    }
+  }
+
+  if (arq === 'preparacao.html') {
+    if (!/<[a-z0-9]+\b[^>]*\bid\s*=\s*(?:"prepProgressBar"|'prepProgressBar'|prepProgressBar(?=\s|>))/i.test(htmlLimpo)) {
+      aviso(arq, 'elemento obrigatorio #prepProgressBar ausente em preparacao.html');
+    }
+    if (!/<[a-z0-9]+\b[^>]*\brole\s*=\s*(?:"progressbar"|'progressbar'|progressbar(?=\s|>))/i.test(htmlLimpo)) {
+      aviso(arq, 'barra de progresso com role="progressbar" ausente em preparacao.html');
     }
   }
 }
@@ -407,16 +453,26 @@ for (const arq of paginas) {
     }
   });
 
-  // 2) nada de bastidor nem de nome pessoal
+  // 2) nada de bastidor, nome pessoal ou referencia sazonal de dezembro/Natal
   for (const termo of ['"motivo"', '"ajustes"', '"ajuste"', 'Rogerio', 'Rogério',
                        'Gilson', 'Thiago', 'rogeriof86', 'você anotou', 'sua lista']) {
     if (html.includes(termo)) aviso(arq, 'texto que nao devia estar publicado: ' + termo);
   }
+  const htmlSemBase64 = html.replace(/data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+/gi, '');
+  for (const item of SAZONAL_PROIBIDO) {
+    if (item.re.test(htmlSemBase64)) {
+      aviso(arq, 'referencia sazonal/indevida encontrada no HTML: ' + item.rotulo);
+    }
+  }
+  if (/\bon[a-z]+\s*=\s*(?:"[^"]*\bfetch\s*\(|'[^']*\bfetch\s*\()/i.test(htmlLimpo)) {
+    aviso(arq, 'atributo de evento inline contem chamada fetch(), proibida para funcionamento offline/file://');
+  }
 
-  // 2b) reducao visual, integridade de links internos e navegacao unificada
+  // 2b) reducao visual, integridade de links internos, navegacao unificada e estruturas da atualizacao
   verificarReducaoVisual(arq, htmlLimpo);
   verificarLinks(arq, htmlLimpo, BASE);
   verificarNavegacaoUnificada(arq, htmlLimpo);
+  verificarEstruturaAtualizada(arq, htmlLimpo);
 
   if (PAGINAS_SITE.includes(arq)) {
     for (const f of campoDeDadosQueNaoVeio(html)) {

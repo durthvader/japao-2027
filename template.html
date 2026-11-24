@@ -60,7 +60,7 @@ img,canvas,svg{max-width:100%;display:block}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
 .sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:24px}
-.sec-head h2{font-size:clamp(1.65rem,6vw,2.4rem);color:var(--ink)}
+.sec-head h1,.sec-head h2{font-size:clamp(1.65rem,6vw,2.4rem);color:var(--ink)}
 .sec-head .sub{color:var(--ink-2);font-size:.95rem;max-width:62ch;line-height:1.55}
 .rule{height:2.5px;width:38px;background:var(--c);border-radius:2px;margin-top:4px;opacity:.9}
 
@@ -197,7 +197,7 @@ img,canvas,svg{max-width:100%;display:block}
   flex:none;width:46px;text-transform:uppercase;letter-spacing:.04em}
 @keyframes slide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 .tl-ctrl{display:flex;align-items:center;gap:12px;padding:13px 18px;border-top:1px solid var(--line);background:var(--surface-2)}
-.tl-play{flex:none;width:42px;height:42px;border-radius:99px;border:none;background:var(--c);color:#fff;
+.tl-play{flex:none;width:44px;height:44px;border-radius:99px;border:none;background:var(--c);color:#fff;
   font-size:.95rem;cursor:pointer;display:grid;place-items:center;transition:transform .16s,background .2s}
 .tl-play:active{transform:scale(.92)}
 .tl-range{flex:1;-webkit-appearance:none;appearance:none;background:transparent;height:30px;cursor:pointer}
@@ -281,7 +281,7 @@ td.h{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-n
   color:var(--ink-3);font-weight:800;margin-top:3px}
 .toggle2{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
 .toggle2 button{border:none;background:none;font-family:inherit;font-size:.75rem;font-weight:700;color:var(--ink-3);
-  padding:7px 16px;border-radius:99px;cursor:pointer;transition:background .15s,color .15s}
+  padding:8px 16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;cursor:pointer;transition:background .15s,color .15s}
 .toggle2 button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 
 /* ============ CALLOUT ============ */
@@ -298,7 +298,7 @@ td.h{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-n
 .atl-rot{font:650 .64rem/1 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;
   color:var(--ink-3);min-width:74px;padding-top:5px}
 .atl-chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
-  border-radius:999px;padding:6px 12px;min-height:36px;font:600 .76rem/1.25 var(--f-ui);cursor:pointer;
+  border-radius:999px;padding:8px 13px;min-height:44px;font:600 .76rem/1.25 var(--f-ui);cursor:pointer;
   display:inline-flex;align-items:center;gap:6px;transition:.14s}
 .atl-chip:hover{border-color:var(--line-2);color:var(--ink)}
 .atl-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -385,11 +385,28 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
   .prep-lista{display:grid;grid-template-columns:repeat(2,1fr)}
   .prep-item{padding:16px 18px 16px 56px}
 }
+.progress-panel h2{font-size:1.05rem;font-weight:700;color:var(--ink);margin:0 0 4px}
+.progress-panel p{font-size:.82rem;color:var(--muted);margin:0 0 10px}
+.microcopy{font-size:.78rem;color:var(--ink-3)}
+.prep-check-label{margin-top:6px;padding:4px 0;align-items:center;font-size:.78rem;font-weight:700;color:var(--green)}
+.prep-item.is-done .prep-item-nome{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+.prep-item[hidden],.prep-fase[hidden],.hosp-item[hidden]{display:none}
+#hospTabs.destination-tabs{grid-template-columns:repeat(6,minmax(0,1fr));position:static;padding-top:0}
+@media(max-width:679px){#hospTabs.destination-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hosp-map-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:.78rem;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:3px;margin-top:2px}
+.atl-pop-photo{margin:7px 0 4px;border-radius:8px}
+.atl-pop-photo img{margin:0;border-radius:8px}
+.airport-schedule h3{font-size:1rem;font-weight:750;color:var(--ink);margin:0 0 6px}
+.airport-schedule .airport-intro{font-size:.84rem;color:var(--muted);margin:0 0 12px}
+@media print{
+  .hosp-item[hidden]{display:flex!important}
+}
 </style>
 
 <a class="skip-link" href="#main">Ir para o conteúdo</a>
 <!-- __NAV_SIDEBAR__ -->
 <div class="shell">
+<!-- __TOPBAR__ -->
 <!-- SECOES_INICIO -->
 <!-- SECAO:inicio -->
 <header class="hero" id="inicio" data-foto="hero">
@@ -547,7 +564,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
 <section class="sec wrap-wide" id="mapa">
   <div class="sec-head">
     <p class="eyebrow">Mapa da viagem</p>
-    <h2>Rota, Atlas e Timelapse</h2>
+    <h1>Rota, Atlas e Timelapse</h1>
     <div class="rule"></div>
     <p class="sub">Consulte o percurso entre as bases, filtre todas as paradas no Atlas e percorra os 18 dias no Timelapse.</p>
   </div>
@@ -619,35 +636,41 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
 <main id="main">
 <section class="sec roteiro-compact" id="roteiro">
   <header class="roteiro-compact-head">
-    <h1>Roteiro dos 18 dias</h1>
-    <span>15/03 a 01/04/2027 · 18 dias em 5 etapas</span>
+    <h1>Roteiro</h1>
+    <span id="roteiroPeriodo">15/03 a 01/04/2027 · 18 dias em 5 etapas</span>
   </header>
+  <nav class="destination-tabs" id="roteiroTabs" aria-label="Etapas do roteiro"></nav>
   <div id="roteiroEtapas"></div>
 </section>
 
 <section class="sec roteiro-compact" id="planob">
-  <div class="sec-head">
-    <p class="eyebrow">Plano B</p>
-    <h2>Alternativas para chuva e imprevistos</h2>
-    <div class="rule"></div>
-    <p class="sub">Alternativas cobertas para cada base e trocas mapeadas.</p>
-  </div>
-  <p class="swipe-hint">Arraste para o lado</p>
-  <div class="carro-wrap">
-    <button type="button" class="carro-ctrl prev" data-target="planobCarro" aria-label="Anterior">‹</button>
-    <div class="carro" id="planobCarro"></div>
-    <button type="button" class="carro-ctrl next" data-target="planobCarro" aria-label="Próximo">›</button>
-  </div>
-  <div class="callout c-fuji" style="margin-top:16px;margin-bottom:30px"><s>🗻</s><div><h4>E se o Fuji não aparecer?</h4>
-  <p>Se o Fuji estiver encoberto em 22/03, mantenha o passeio pela margem do lago no Oishi Park e aproveite o onsen e o jantar no ryokan. Priorize o teleférico Kachi-Kachi com céu limpo. Se cortar essa visita, poderá sair mais cedo para Tokyo no dia 23.</p></div></div>
+  <details class="destination-guide" id="planobDisclosure">
+    <summary>Plano B, alternativas para chuva e as 14 notas do roteiro</summary>
+    <div class="destination-guide-body">
+      <div class="sec-head">
+        <p class="eyebrow">Plano B</p>
+        <h2>Alternativas para chuva e imprevistos</h2>
+        <div class="rule"></div>
+        <p class="sub">Alternativas cobertas para cada base e trocas mapeadas.</p>
+      </div>
+      <p class="swipe-hint">Arraste para o lado</p>
+      <div class="carro-wrap">
+        <button type="button" class="carro-ctrl prev" data-target="planobCarro" aria-label="Anterior">‹</button>
+        <div class="carro" id="planobCarro"></div>
+        <button type="button" class="carro-ctrl next" data-target="planobCarro" aria-label="Próximo">›</button>
+      </div>
+      <div class="callout c-fuji" style="margin-top:16px;margin-bottom:30px"><s>🗻</s><div><h4>E se o Fuji não aparecer?</h4>
+      <p>Se o Fuji estiver encoberto em 22/03, mantenha o passeio pela margem do lago no Oishi Park e aproveite o onsen e o jantar no ryokan. Priorize o teleférico Kachi-Kachi com céu limpo. Se cortar essa visita, poderá sair mais cedo para Tokyo no dia 23.</p></div></div>
 
-  <div class="sec-head" id="notasSec" style="margin-top:10px">
-    <p class="eyebrow">Decisões e alertas</p>
-    <h2>As 14 notas do roteiro</h2>
-    <div class="rule"></div>
-    <p class="sub">Abra uma nota para consultar as decisões e pendências do roteiro.</p>
-  </div>
-  <div id="notas"></div>
+      <div class="sec-head" id="notasSec" style="margin-top:10px">
+        <p class="eyebrow">Decisões e alertas</p>
+        <h2>As 14 notas do roteiro</h2>
+        <div class="rule"></div>
+        <p class="sub">Abra uma nota para consultar as decisões e pendências do roteiro.</p>
+      </div>
+      <div id="notas"></div>
+    </div>
+  </details>
 </section>
 </main>
 <!-- /SECAO:roteiro -->
@@ -657,7 +680,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
 <section class="sec wrap" id="comer">
   <div class="sec-head">
     <p class="eyebrow">Guias · Onde comer</p>
-    <h2>Comida, por bairro</h2>
+    <h1>Comida, por bairro</h1>
     <div class="rule"></div>
     <p class="sub">Lugares para comer previstos no roteiro, com horários e informações de acesso com carrinho.</p>
   </div>
@@ -684,8 +707,118 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
     <div class="carro" id="comprasCarro"></div>
     <button type="button" class="carro-ctrl next" data-target="comprasCarro" aria-label="Próximo">›</button>
   </div>
-  <div class="callout c-kyoto" style="margin-top:16px"><s>🧾</s><div><h4>Tax-free: documentos e saída do país</h4>
-  <p>Leve o <b>passaporte físico</b> (foto não vale) e some as compras <b>na mesma loja</b> para passar de ¥5.000. As compras principais podem terminar em 31/03; o embarque será em 01/04. Reservem tempo para organizar bagagens e confirmar os bens na alfândega antes do despacho. Para o excesso de bagagem, o takkyubin leva as malas de hotel a hotel.</p></div></div>
+  <div class="callout c-kyoto" style="margin-top:16px"><s>🧾</s><div><h4>Tax-Free: regra vigente desde 01/11/2026</h4>
+  <p>Apresente o <b>passaporte físico</b> nas lojas participantes (foto no celular não é aceita) e some compras na mesma loja a partir de ¥5.000. Pela regra vigente desde 01/11/2026, a loja cobra o valor com imposto e o reembolso ocorre após conferência alfandegária no aeroporto, <b>antes do check-in e do despacho das malas</b>. Em 01/04 no KIX, chegue com antecedência e mantenha passaportes, comprovantes e produtos comprados acessíveis. Para mover malas entre cidades, use o takkyubin (Yamato Transport).</p></div></div>
+
+  <details class="destination-guide" id="guiaAkihabara">
+    <summary>Guia de lojas em Akihabara (10 lugares em ordem de prioridade)</summary>
+    <div class="destination-guide-body">
+      <div class="place-guide-box">
+        <h3>Acesso por transporte público</h3>
+        <p>Desça na estação <strong>Akihabara</strong> pelas linhas JR (Yamanote, Keihin-Tōhoku ou Chūō-Sōbu) ou pelo metrô Hibiya (<span class="station-code">H16</span>). A saída Electric Town leva direto à Chūō-dōri; a saída Central/Shōwa-dōri dá acesso ao Yodobashi Akiba.</p>
+      </div>
+      <ol class="akihabara-priorities">
+        <li>
+          <strong>Yodobashi Camera Multimedia Akiba</strong>
+          <dl>
+            <dt>Horário</dt><dd>9h30–22h</dd>
+            <dt>Destaques</dt><dd>Nove andares de eletrônicos, câmeras, games, brinquedos e praça de alimentação no 8F, com elevadores amplos e balcão Tax-Free.</dd>
+            <dt>Site</dt><dd><a href="https://www.yodobashi.com/ec/store/0018/" target="_blank" rel="noopener">Yodobashi Akiba ↗</a></dd>
+          </dl>
+        </li>
+        <li>
+          <strong>Akihabara Radio Kaikan</strong>
+          <dl>
+            <dt>Horário</dt><dd>10h–20h</dd>
+            <dt>Destaques</dt><dd>Prédio de 10 andares ao lado da saída Electric Town, reunindo lojas de anime, figures, cartas colecionáveis e lembranças de Tóquio.</dd>
+            <dt>Site</dt><dd><a href="https://akihabara-radiokaikan.co.jp/" target="_blank" rel="noopener">Radio Kaikan ↗</a></dd>
+          </dl>
+        </li>
+        <li>
+          <strong>Chūō-dōri (Electric Town)</strong>
+          <dl>
+            <dt>Horário</dt><dd>Calçadão para pedestres aos domingos (13h–17h de out a mar; 13h–18h de abr a set, sujeito a clima e eventos)</dd>
+            <dt>Destaques</dt><dd>Avenida central de Akihabara. O fechamento para carros aos domingos facilita circular com carrinhos entre as principais lojas.</dd>
+            <dt>Referência</dt><dd><a href="https://www.keishicho.metro.tokyo.lg.jp/kotsu/doro/hoko.html" target="_blank" rel="noopener">Calendário oficial da Polícia Metropolitana de Tóquio ↗</a></dd>
+          </dl>
+        </li>
+        <li>
+          <strong>GiGO Akihabara 3</strong>
+          <dl>
+            <dt>Horário</dt><dd>10h–23h30</dd>
+            <dt>Destaques</dt><dd>Arcades, máquinas de garra e jogos retrô em vários andares na Chūō-dōri. Pela norma local de Tóquio, menores de 16 anos entram até 18h (ou até 22h acompanhados por responsável).</dd>
+            <dt>Site</dt><dd><a href="https://tempo.gendagigo.jp/am/akiba-3/" target="_blank" rel="noopener">GiGO Akihabara 3 ↗</a></dd>
+          </dl>
+        </li>
+        <li>
+          <strong>Bic Camera AKIBA</strong>
+          <dl>
+            <dt>Horário</dt><dd>10h–22h</dd>
+            <dt>Destaques</dt><dd>Eletrônicos, jogos, cosméticos, relógios e atendimento Tax-Free a 2 minutos a pé da saída Electric Town.</dd>
+            <dt>Site</dt><dd><a href="https://www.biccamera.com/bc/i/shop/shoplist/shop121.jsp" target="_blank" rel="noopener">Bic Camera AKIBA ↗</a></dd>
+          </dl>
+        </li>
+        <li>
+          <strong>Don Quijote Akihabara</strong>
+          <dl>
+            <dt>Horário</dt><dd>24h (andares superiores têm horários próprios)</dd>
+            <dt>Destaques</dt><dd>Doces, cosméticos, lembranças, eletrônicos e malas. Como os corredores são estreitos, reveze a entrada de quem acompanha os carrinhos.</dd>
+            <dt>Site</dt><dd><a href="https://www.donki.com/en/store/shop_detail.php?shop_id=98" target="_blank" rel="noopener">Don Quijote Akihabara ↗</a></dd>
+          </dl>
+        </li>
+        <li>
+          <strong>at-home cafe</strong>
+          <dl>
+            <dt>Horário</dt><dd>11h–22h (confira o último pedido da unidade)</dd>
+            <dt>Destaques</dt><dd>Maid café clássico de Akihabara. Confira fila e taxa de entrada antes de subir.</dd>
+            <dt>Site</dt><dd><a href="https://www.cafe-athome.com/en" target="_blank" rel="noopener">at-home cafe ↗</a></dd>
+          </dl>
+        </li>
+        <li>
+          <strong>Super Potato (Akihabara)</strong>
+          <dl>
+            <dt>Horário</dt><dd>11h–20h</dd>
+            <dt>Destaques</dt><dd>Consoles e cartuchos clássicos (3F e 4F) e salão de arcade retrô no 5F. O acesso interno tem espaço reduzido para carrinho.</dd>
+            <dt>Site</dt><dd><a href="https://www.superpotato.com/" target="_blank" rel="noopener">Super Potato ↗</a></dd>
+          </dl>
+        </li>
+        <li>
+          <strong>Mandarake Complex</strong>
+          <dl>
+            <dt>Horário</dt><dd>12h–20h</dd>
+            <dt>Destaques</dt><dd>Oito andares de itens usados e colecionáveis de mangá, anime, figures e jogos, organizados por tema em cada piso.</dd>
+            <dt>Site</dt><dd><a href="https://www.mandarake.co.jp/shop/cmp/" target="_blank" rel="noopener">Mandarake Complex ↗</a></dd>
+          </dl>
+        </li>
+        <li>
+          <strong>Seijo Ishii atré Akihabara 1</strong>
+          <dl>
+            <dt>Horário</dt><dd>8h–22h30</dd>
+            <dt>Destaques</dt><dd>Supermercado conectado à estação Akihabara (prédio atré 1), prático para comprar frutas, lanches e bebidas na volta ao hotel.</dd>
+            <dt>Site</dt><dd><a href="https://www.seijoishii.co.jp/shop/details/107" target="_blank" rel="noopener">Seijo Ishii atré 1 ↗</a></dd>
+          </dl>
+        </li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="destination-guide" id="guiaAsakusaParco">
+    <summary>Asakusa (Hōzōmon, ruas cobertas e Don Quijote 326) e Shibuya PARCO 6F</summary>
+    <div class="destination-guide-body">
+      <div class="visit-walk">
+        <h3>Asakusa a pé: Kaminarimon → Nakamise → Hōzōmon → Sensō-ji</h3>
+        <p>Comece no portão <strong>Kaminarimon</strong>, percorra a <strong>Nakamise-dōri</strong>, atravesse o portão <strong>Hōzōmon</strong> e chegue ao templo <strong>Sensō-ji</strong>. Ao lado do eixo principal, a <strong>Denpōin-dōri</strong> reúne fachadas tradicionais de artesanato e a <strong>Shin-Nakamise</strong> oferece galeria coberta para compras e pausas em caso de chuva.</p>
+      </div>
+      <div class="visit-shopping">
+        <h3>Don Quijote Asakusa (loja 326)</h3>
+        <p>Unidade ampla na região de Asakusa Rokku, a poucos minutos a pé do Sensō-ji, com quatro andares de compras (doces, cosméticos, lembranças, roupas e malas) e atendimento Tax-Free. <a href="https://www.donki.com/en/store/shop_detail.php?shop_id=326" target="_blank" rel="noopener">Ver horário e endereço da loja 326 ↗</a></p>
+      </div>
+      <div class="visit-shopping">
+        <h3>Shibuya PARCO 6F (Nintendo TOKYO e Pokémon Center Shibuya)</h3>
+        <p>O 6º andar reúne <strong>Nintendo TOKYO</strong> e <strong>Pokémon Center Shibuya</strong> no mesmo corredor. As lojas desse piso abrem às <strong>10h</strong> — uma hora antes do restante do shopping (11h) — o que reduz filas no início da manhã. Em dias movimentados, a equipe distribui senhas numeradas na entrada. <a href="https://shibuya.parco.jp/en/" target="_blank" rel="noopener">Shibuya PARCO ↗</a> · <a href="https://www.nintendo.com/jp/officialstore/index.html" target="_blank" rel="noopener">Nintendo TOKYO ↗</a></p>
+      </div>
+    </div>
+  </details>
 </section>
 </main>
 <!-- /SECAO:guias -->
@@ -695,7 +828,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
 <section class="sec wrap" id="logistica">
   <div class="sec-head">
     <p class="eyebrow">Logística</p>
-    <h2>Voos e hospedagem</h2>
+    <h1>Voos e hospedagem</h1>
     <div class="rule"></div>
     <p class="sub">Seis trechos, via Guarulhos e Doha. Todos confirmados para as 13 pessoas. Datas e horários locais; endereços e condições das estadias abaixo.</p>
   </div>
@@ -704,14 +837,43 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
     <tbody id="voosBody"></tbody>
   </table></div>
   <p class="sub" id="voosLegenda" style="margin:-6px 0 16px;font-size:.72rem"></p>
-  <div id="voosNotas" style="margin-bottom:34px"></div>
+  <div id="voosNotas" style="margin-bottom:26px"></div>
 
-  <div class="sec-head" style="margin-top:6px">
+  <div class="airport-schedule" id="kixSchedule">
+    <h3>Chegada e saída em Kansai (KIX)</h3>
+    <p class="airport-intro">Tempos de referência para o Terminal 1 com transporte sobre trilhos entre o aeroporto e Osaka.</p>
+    <ul class="airport-highlights">
+      <li><strong>Chegada (15/03)</strong><br>Pouso 16:25 (T1) · 60–120 min até sair · Trem Nankai até Tengachaya</li>
+      <li><strong>Saída (01/04)</strong><br>Check-out 10:00 · Tax-Free na alfândega antes do check-in · Voo 18:55</li>
+    </ul>
+    <details class="destination-guide">
+      <summary>Ver etapas práticas de chegada e saída em KIX</summary>
+      <div class="destination-guide-body">
+        <h4>Chegada — 15/03 (Terminal 1)</h4>
+        <ul class="airport-rows">
+          <li><time>16:25</time><div>Pouso previsto do voo QR 802 no Terminal 1 <span class="airport-badge-bilhete">Bilhete</span></div></li>
+          <li><time>15–30 min</time><div>Desembarque, retirada dos carrinhos na porta da aeronave (se aplicável) e caminhada/shuttle até a imigração <span class="airport-badge-estimativa">Estimativa</span></div></li>
+          <li><time>45–90 min</time><div>Imigração (com QR do Visit Japan Web ou formulário), retirada das bagagens e passagem pela alfândega. Tempo total previsto do pouso à saída do saguão: 60–120 min <span class="airport-badge-estimativa">Estimativa</span></div></li>
+          <li><time>Após 17:30</time><div>Acesso à estação Kansai Airport (piso 2) e embarque no trem Nankai (Airport Express ou Rapi:t) até a estação Tengachaya <span class="airport-badge-meta">Trilhos</span></div></li>
+        </ul>
+        <h4 style="margin-top:16px">Saída — 01/04 (Bentencho → KIX)</h4>
+        <ul class="airport-rows">
+          <li><time>Até 10:00</time><div>Check-out do GRAND PIA 2 em Bentencho e uso de guarda-volumes previamente combinado para o período livre <span class="airport-badge-meta">Hospedagem</span></div></li>
+          <li><time>~13:30–15:30</time><div>Saída de Bentencho para o KIX por trem JR com antecedência de cerca de 3 horas antes do voo (embarque de referência por volta das 14:00 para chegar até 15:30) <span class="airport-badge-meta">Trilhos</span></div></li>
+          <li><time>Antes do check-in</time><div><strong>Quiosque da alfândega para Tax-Free:</strong> pela regra vigente desde 01/11/2026, apresente os passaportes e mantenha os produtos comprados acessíveis para conferência antes de despachar as malas <span class="airport-badge-meta">Tax-Free</span></div></li>
+          <li><time>18:55</time><div>Despacho das bagagens, controle de segurança, imigração de saída e embarque no voo LA 5306 para Doha <span class="airport-badge-bilhete">Bilhete</span></div></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <div class="sec-head" style="margin-top:28px">
     <p class="eyebrow">Hospedagem</p>
     <h2>Hospedagens da viagem</h2>
     <div class="rule"></div>
-    <p class="sub">Cinco estadias entre Osaka, Kyoto, Kawaguchiko e Tóquio. Confira os valores, endereços e horários de cada hospedagem.</p>
+    <p class="sub">Cinco estadias entre Osaka, Kyoto, Kawaguchiko e Tóquio. Filtre por etapa ou confira todas as reservas, endereços e horários.</p>
   </div>
+  <nav class="destination-tabs" id="hospTabs" aria-label="Filtrar hospedagens por etapa"></nav>
   <div class="hosp" id="hospLista"></div>
   <details class="historico" id="historicoReservas"><summary>Histórico de reservas</summary><div class="historico-conteudo"><p>Registros para conferir eventuais cobranças e reembolsos. Os valores abaixo ficam fora do orçamento da viagem.</p><div class="hosp" id="hospHistorico"></div></div></details>
 </section>
@@ -723,9 +885,26 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
 <section class="sec wrap" id="preparacao">
   <div class="sec-head">
     <p class="eyebrow">O que fazer antes da viagem</p>
-    <h2>Preparação &amp; Checklist</h2>
+    <h1>Preparação &amp; Checklist</h1>
     <div class="rule"></div>
     <p class="sub">Consulte os prazos de compras e reservas e a lista do que levar na mala.</p>
+  </div>
+
+  <div class="progress-panel" id="prepProgressPanel">
+    <div class="progress-panel-head">
+      <h2 id="prepProgressTitle">0 de 0 itens concluídos</h2>
+      <span id="prepProgressPct" aria-hidden="true">0%</span>
+    </div>
+    <p>As marcações ficam salvas neste navegador. Exporte o arquivo JSON se quiser compartilhar ou fazer cópia de segurança.</p>
+    <div class="progress-track" role="progressbar" id="prepProgressBar" aria-label="Progresso da preparação" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i id="prepProgressFill" style="width:0%"></i></div>
+  </div>
+
+  <div class="prep-actions-bar">
+    <button type="button" id="prepPendingBtn" aria-pressed="false">Mostrar só pendentes</button>
+    <button type="button" id="prepExportBtn">Exportar marcações</button>
+    <label class="import-label">Importar marcações<input type="file" id="prepImportInput" accept="application/json,.json"></label>
+    <button type="button" data-print-btn>Imprimir / PDF</button>
+    <span id="prepStatusMsg" class="microcopy" role="status" aria-live="polite"></span>
   </div>
 
   <div class="toggle2" id="prepToggle" style="margin-bottom:20px">
@@ -772,7 +951,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
         <div class="prep-item-meta">
           <span class="prep-tag warn">Recomendado</span>
           <span class="prep-tag neu">Apple Wallet → Adicionar Cartão → Suica</span>
-          <span class="prep-tag neu">Grátis · sem depósito</span>
+          <span class="prep-badge-gratis">Grátis · sem depósito</span>
         </div>
       </div>
 
@@ -781,6 +960,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
         <div class="prep-item-desc">A fila da bilheteria do castelo pode passar de 1h em alta temporada. Compre antecipadamente pelo site oficial ou Klook e confira as instruções de entrada do bilhete. ¥1.200/adulto (menores de 15 anos grátis; parque externo gratuito).</div>
         <div class="prep-item-meta">
           <span class="prep-tag warn">Recomendado</span>
+          <span class="prep-badge-antecipado">Compra antecipada</span>
           <span class="prep-tag neu">osakacastlemuseum.org / Klook</span>
           <span class="prep-tag neu">Dia 17/03</span>
         </div>
@@ -803,7 +983,8 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
         <div class="prep-item-meta">
           <span class="prep-tag crit">Obrigatório</span>
           <span class="prep-tag neu">tokyodisneyresort.jp</span>
-          <span class="prep-tag neu">10 pagantes + 3 bebês grátis</span>
+          <span class="prep-badge-antecipado">Reserva antecipada</span>
+          <span class="prep-badge-gratis">10 pagantes + 3 bebês grátis</span>
         </div>
       </div>
 
@@ -828,7 +1009,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
     <div class="prep-lista">
 
       <div class="prep-item obrig" data-icon="🏟️">
-        <div class="prep-item-nome">Ingressos Sumô — 17/03</div><div class="prep-item-desc">O torneio oficial está previsto de 14 a 28/03/2027. A associação e a página japonesa do vendedor publicam abertura em <strong>06/02/2027</strong>. Confirmar hora de venda, preços e regras infantis da edição de 2027 quando publicados. A página inglesa consultada tem divergência de data; usar a fonte da associação e reconferir. Nenhum ingresso está marcado como comprado.</div><div class="prep-item-meta"><span class="prep-tag neu">Venda 06/02/2027</span><span class="prep-tag neu">Visita em 17/03</span></div></div>
+        <div class="prep-item-nome">Ingressos Sumô — 17/03</div><div class="prep-item-desc">O torneio oficial está previsto de 14 a 28/03/2027. A associação e a página japonesa do vendedor publicam abertura em <strong>06/02/2027</strong>. Confirmar hora de venda, preços e regras infantis da edição de 2027 quando publicados. A página inglesa consultada tem divergência de data; usar a fonte da associação e reconferir. Nenhum ingresso está marcado como comprado.</div><div class="prep-item-meta"><span class="prep-badge-antecipado">Compra antecipada</span><span class="prep-tag neu">Venda 06/02/2027</span><span class="prep-tag neu">Visita em 17/03</span></div></div>
 
     </div>
   </div>
@@ -842,7 +1023,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
     <div class="prep-lista">
 
       <div class="prep-item obrig" data-icon="🚄">
-        <div class="prep-item-nome">Shinkansen Kyoto → Mishima — 22/03</div><div class="prep-item-desc">Venda padrão JR: <strong>22/02 às 10:00 do Japão = 21/02 às 22:00 de Fortaleza</strong>. A regra é um mês de calendário, não 30 dias. Alguns produtos SmartEX permitem compra antes, sob condições próprias. Coordenar primeiro a conexão do ônibus de Mishima e deixar margem. Conferir trem que pare em Mishima, assentos, medidas das malas e assentos dos bebês; SmartEX limita a quantidade de pessoas por compra.</div><div class="prep-item-meta"><span class="prep-tag neu">22/03 · feriado</span><span class="prep-tag neu">Ônibus e trem coordenados</span><span class="prep-tag neu">Tarifa a confirmar</span></div></div>
+        <div class="prep-item-nome">Shinkansen Kyoto → Mishima — 22/03</div><div class="prep-item-desc">Venda padrão JR: <strong>22/02 às 10:00 do Japão = 21/02 às 22:00 de Fortaleza</strong>. A regra é um mês de calendário, não 30 dias. Alguns produtos SmartEX permitem compra antes, sob condições próprias. Coordenar primeiro a conexão do ônibus de Mishima e deixar margem. Conferir trem que pare em Mishima, assentos, medidas das malas e assentos dos bebês; SmartEX limita a quantidade de pessoas por compra.</div><div class="prep-item-meta"><span class="prep-badge-antecipado">Reserva antecipada</span><span class="prep-tag neu">22/03 · feriado</span><span class="prep-tag neu">Ônibus e trem coordenados</span><span class="prep-tag neu">Tarifa a confirmar</span></div></div>
 
     </div>
   </div>
@@ -856,10 +1037,10 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
     <div class="prep-lista">
 
       <div class="prep-item obrig" data-icon="🚌">
-        <div class="prep-item-nome">Ônibus Mishima → Kawaguchiko — 22/03</div><div class="prep-item-desc">Confirmar na operadora abertura de vendas, horários de 2027, condições de bagagem, carrinhos e assentos infantis. Esse trecho orienta a escolha do trem até Mishima. Planejar margem de conexão e alternativa se houver atraso. Não usar automaticamente a janela de vendas JR para ônibus. Avaliar envio de malas grandes de Kyoto para Tóquio com antecedência de entrega confirmada.</div><div class="prep-item-meta"><span class="prep-tag neu">Horário do ônibus orienta o trem</span><span class="prep-tag neu">Operadora e bagagens a confirmar</span></div></div>
+        <div class="prep-item-nome">Ônibus Mishima → Kawaguchiko — 22/03</div><div class="prep-item-desc">Confirmar na operadora abertura de vendas, horários de 2027, condições de bagagem, carrinhos e assentos infantis. Esse trecho orienta a escolha do trem até Mishima. Planejar margem de conexão e alternativa se houver atraso. Não usar automaticamente a janela de vendas JR para ônibus. Avaliar envio de malas grandes de Kyoto para Tóquio com antecedência de entrega confirmada.</div><div class="prep-item-meta"><span class="prep-badge-antecipado">Reserva antecipada</span><span class="prep-tag neu">Horário do ônibus orienta o trem</span><span class="prep-tag neu">Operadora e bagagens a confirmar</span></div></div>
 
       <div class="prep-item obrig" data-icon="🚌">
-        <div class="prep-item-nome">Ônibus Kawaguchiko → Tóquio — 23/03</div><div class="prep-item-desc">Conferir a janela real de vendas da operadora, horário, assentos dos bebês, três carrinhos e malas. A data de 23/02 é lembrete de consulta, não garantia de abertura. Confirmar o destino do ônibus e o acesso ao hotel ou Airbnb em Tóquio.</div><div class="prep-item-meta"><span class="prep-tag neu">Data da viagem</span><span class="prep-tag neu">Rever a operadora antes da compra</span></div></div>
+        <div class="prep-item-nome">Ônibus Kawaguchiko → Tóquio — 23/03</div><div class="prep-item-desc">Conferir a janela real de vendas da operadora, horário, assentos dos bebês, três carrinhos e malas. A data de 23/02 é lembrete de consulta, não garantia de abertura. Confirmar o destino do ônibus e o acesso ao hotel ou Airbnb em Tóquio.</div><div class="prep-item-meta"><span class="prep-tag neu">Data da viagem</span><span class="prep-badge-antecipado">Reserva antecipada</span><span class="prep-tag neu">Rever a operadora antes da compra</span></div></div>
 
     </div>
   </div>
@@ -873,7 +1054,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
     <div class="prep-lista">
 
       <div class="prep-item obrig" data-icon="🚄">
-        <div class="prep-item-nome">Shinkansen Tóquio → Osaka — 30/03</div><div class="prep-item-desc">A saída é em 30/03, com duas noites finais em Osaka. Venda padrão JR: <strong>01/03 às 10:00 do Japão = 28/02 às 22:00 de Fortaleza</strong>, pois fevereiro não tem dia 30. Conferir produto SmartEX, assentos dos bebês e bagagens. Horário do trem ainda não reservado.</div><div class="prep-item-meta"><span class="prep-tag neu">30/03 mantido</span><span class="prep-tag neu">Noite em Osaka antes do voo</span></div></div>
+        <div class="prep-item-nome">Shinkansen Tóquio → Osaka — 30/03</div><div class="prep-item-desc">A saída é em 30/03, com duas noites finais em Osaka. Venda padrão JR: <strong>01/03 às 10:00 do Japão = 28/02 às 22:00 de Fortaleza</strong>, pois fevereiro não tem dia 30. Conferir produto SmartEX, assentos dos bebês e bagagens. Horário do trem ainda não reservado.</div><div class="prep-item-meta"><span class="prep-badge-antecipado">Reserva antecipada</span><span class="prep-tag neu">30/03 mantido</span><span class="prep-tag neu">Noite em Osaka antes do voo</span></div></div>
 
     </div>
   </div>
@@ -892,6 +1073,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
         <div class="prep-item-meta">
           <span class="prep-tag crit">Obrigatório com horário</span>
           <span class="prep-tag neu">teamlab.art</span>
+          <span class="prep-badge-antecipado">Reserva antecipada</span>
           <span class="prep-tag neu">Dia 20/03 · slot 18:00</span>
           <span class="prep-tag crit">Acompanhar a venda desde dez/2026</span>
         </div>
@@ -903,6 +1085,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
         <div class="prep-item-meta">
           <span class="prep-tag crit">Obrigatório com horário</span>
           <span class="prep-tag neu">teamlab.art</span>
+          <span class="prep-badge-antecipado">Reserva antecipada</span>
           <span class="prep-tag neu">Dia 27/03 · slot 09:30</span>
         </div>
       </div>
@@ -913,6 +1096,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
         <div class="prep-item-meta">
           <span class="prep-tag crit">Obrigatório com horário</span>
           <span class="prep-tag neu">shibuya-scramble-square.com</span>
+          <span class="prep-badge-antecipado">Reserva antecipada</span>
           <span class="prep-tag neu">Dia 29/03 · sunset ~17:55</span>
         </div>
       </div>
@@ -922,6 +1106,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
         <div class="prep-item-desc">Domingo do feriado do Equinócio: reservar se a intenção for jantar com as 13 pessoas juntas em Pontocho. A floração e a disponibilidade não estão garantidas. Reservar izakaya com espaço privativo ou planejar divisão em 2 grupos. Alternativamente, optar pelas praças de alimentação dos deptos da Shijo.</div>
         <div class="prep-item-meta">
           <span class="prep-tag warn">Muito recomendado</span>
+          <span class="prep-badge-antecipado">Reserva antecipada</span>
           <span class="prep-tag neu">Dia 21/03 · Domingo de feriado</span>
         </div>
       </div>
@@ -932,6 +1117,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
         <div class="prep-item-meta">
           <span class="prep-tag warn">Recomendado</span>
           <span class="prep-tag neu">tokyo-skytree.jp</span>
+          <span class="prep-badge-antecipado">Compra antecipada</span>
           <span class="prep-tag neu">Dia 26/03 · ~17:00</span>
         </div>
       </div>
@@ -942,6 +1128,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
         <div class="prep-item-meta">
           <span class="prep-tag warn">Recomendado</span>
           <span class="prep-tag neu">kaiyukan.com</span>
+          <span class="prep-badge-antecipado">Compra antecipada</span>
           <span class="prep-tag neu">Dia 16/03 · horário a escolher</span>
         </div>
       </div>
@@ -970,6 +1157,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
         <div class="prep-item-meta">
           <span class="prep-tag warn">Recomendado</span>
           <span class="prep-tag neu">tenryuji.com/en/shigetsu</span>
+          <span class="prep-badge-antecipado">Reserva antecipada</span>
           <span class="prep-tag neu">Dia 20/03 · preço e reserva a confirmar</span>
         </div>
       </div>
@@ -1254,6 +1442,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
           <div class="prep-item-desc">O Airbnb de Tóquio não tem serviço de quarto. Leve um kit inicial de higiene e planeje a reposição de shampoo, sabonete e papel higiênico. Konbini como 7-Eleven e Lawson e farmácias Matsumoto Kiyoshi vendem refis por ¥200 a ¥400.</div>
           <div class="prep-item-meta">
             <span class="prep-tag warn">Recomendado</span>
+            <span class="prep-badge-local">Compra no local</span>
             <span class="prep-tag neu">Airbnb não repõe diariamente</span>
           </div>
         </div>
@@ -1308,7 +1497,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
           <div class="prep-item-nome">Guarda-chuva ou capa (dica: compre lá se chover)</div>
           <div class="prep-item-desc">Se chover, procure guarda-chuvas transparentes em konbini como 7-Eleven, FamilyMart e Lawson. Custam cerca de ¥500 a ¥700; comprar no destino economiza espaço na mala.</div>
           <div class="prep-item-meta">
-            <span class="prep-tag ok">Comprar lá se precisar</span>
+            <span class="prep-badge-local">Compra no local</span>
             <span class="prep-tag neu">¥500 no konbini</span>
           </div>
         </div>
@@ -1355,7 +1544,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
           <div class="prep-item-nome">Fraldas e lencinhos para a viagem inicial (resto compra lá)</div>
           <div class="prep-item-desc">Traga na mala fraldas e lenços descartáveis suficientes para os dias de voo e as primeiras 48h em Osaka. Procure marcas como Merries, Moony e Pampers Premium em farmácias Matsumoto Kiyoshi e lojas de conveniência.</div>
           <div class="prep-item-meta">
-            <span class="prep-tag ok">Comprar lá o restante</span>
+            <span class="prep-badge-local">Compra no local</span>
             <span class="prep-tag neu">Merries, Moony e Pampers Premium</span>
           </div>
         </div>
@@ -1452,6 +1641,29 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
     </div>
 
   </div><!-- /#prepSecMala -->
+
+  <details class="destination-guide" id="prepJapanInfo">
+    <summary>Informações práticas do Japão (entrada, Tax-Free, tomadas e emergências)</summary>
+    <div class="destination-guide-body">
+      <div class="place-guide-box">
+        <h3>Visit Japan Web (imigração e alfândega)</h3>
+        <p>O serviço digital do governo japonês permite antecipar os formulários de imigração e alfândega e gera um QR Code para apresentar na chegada ao KIX. O preenchimento é opcional e não garante fila prioritária. <a href="https://services.digital.go.jp/en/visit-japan-web/" target="_blank" rel="noopener">Acessar Visit Japan Web ↗</a></p>
+      </div>
+      <div class="place-guide-box">
+        <h3>Tax-Free: regra vigente desde 01/11/2026</h3>
+        <p>Nas lojas participantes, o comprador paga o valor com imposto e recebe o reembolso após conferência alfandegária no aeroporto, antes do check-in e do despacho das malas. Apresente o passaporte físico nas compras com Tax-Free, guarde os comprovantes e mantenha os produtos acessíveis para conferência em KIX em 01/04. <a href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm" target="_blank" rel="noopener">Consultar regras da Alfândega do Japão ↗</a></p>
+      </div>
+      <div class="place-guide-box">
+        <h3>Eletricidade e tomadas</h3>
+        <p>O Japão usa tensão de 100 V com tomadas Tipo A (dois pinos chatos paralelos, sem pino terra). Carregadores bivolt (100–240 V) funcionam com adaptador do padrão brasileiro para Tipo A. <a href="https://www.japan.travel/en/plan/plug-and-electricity/" target="_blank" rel="noopener">Ver guia de tomadas no Japan Travel ↗</a></p>
+      </div>
+      <div class="place-guide-box">
+        <h3>Emergências no Japão</h3>
+        <p>Polícia: <strong>110</strong> · Ambulância e bombeiros: <strong>119</strong> · Japan Visitor Hotline (atendimento 24h em inglês para visitantes): <strong>+81-50-3816-2787</strong>. <a href="https://www.japan.travel/en/plan/emergencies/" target="_blank" rel="noopener">Ver orientações de emergência no Japan Travel ↗</a></p>
+      </div>
+    </div>
+  </details>
+</section>
 </main>
 <!-- /SECAO:preparacao -->
 <!-- SECOES_FIM -->
@@ -1820,9 +2032,19 @@ function montarAtlas(){
     if(p.area && p.area!=="—") h+="<br>"+esc(p.area);
     if(p.bebe && p.bebe!=="—") h+="<br>"+esc(p.bebe);
     if(p.foto){
-      h+='<img src="'+esc(p.foto)+'" alt="'+esc(p.nome)+'" loading="lazy">';
+      h+='<button type="button" class="photo-trigger atl-pop-photo"'
+        +' data-photo-src="'+esc(p.foto)+'"'
+        +' data-photo-title="'+esc(p.nome)+'"'
+        +' data-photo-autor="'+esc(p.autor||"")+'"'
+        +' data-photo-lic="'+esc(p.lic||"")+'"'
+        +' data-photo-licurl="'+esc(p.licurl||"")+'"'
+        +' data-photo-pagina="'+esc(p.pagina||"")+'"'
+        +' aria-label="Ampliar foto: '+esc(p.nome)+'">'
+        +'<img class="atl-pop-img" src="'+esc(p.foto)+'" alt="'+esc(p.nome)+'" loading="lazy">'
+        +'<span class="photo-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>'
+        +'</button>';
       if(p.autor || p.lic){
-        h+='<div class="atl-pop-credit">Foto: ';
+        h+='<div class="atl-pop-cred atl-pop-credit">Foto: ';
         h+=p.pagina?'<a href="'+esc(p.pagina)+'" target="_blank" rel="noopener">'+esc(p.autor||"Wikimedia Commons")+"</a>":esc(p.autor||"");
         if(p.lic){
           h+=" ("+(p.licurl?'<a href="'+esc(p.licurl)+'" target="_blank" rel="noopener">'+esc(p.lic)+"</a>":esc(p.lic))+")";
@@ -1834,16 +2056,23 @@ function montarAtlas(){
     return h;
   }
 
+  function mostrarFallbackOffline(){
+    slot.innerHTML='<p class="atl-vazio">Sem conexão com a internet. O mapa interativo precisa de rede para carregar os blocos, mas os filtros e a lista de paradas abaixo continuam funcionando.</p>';
+  }
+
   function iniciarLeaflet(){
     if(atlMap) return;
-    if(!window.L){
-      slot.innerHTML='<p class="atl-vazio">O mapa interativo precisa de conexão com a internet. Os filtros e a lista de paradas abaixo continuam funcionando.</p>';
+    if(!window.L || (navigator && navigator.onLine===false)){
+      mostrarFallbackOffline();
       return;
     }
     slot.innerHTML="";
     atlMap=L.map(slot, {scrollWheelZoom:true, wheelPxPerZoomLevel:90, zoomControl:true}).setView([35.2, 137.2], 6);
     aplicarTemaMapa(temaAtualMapa());
     camada=L.layerGroup().addTo(atlMap);
+    if(window.JP27Shared && typeof window.JP27Shared.attachMapEnhancements==="function"){
+      window.JP27Shared.attachMapEnhancements(atlMap, slot);
+    }
     if(window.JP27Shared && typeof window.JP27Shared.onThemeChange==="function"){
       window.JP27Shared.onThemeChange(aplicarTemaMapa);
     }
@@ -1910,6 +2139,12 @@ function montarAtlas(){
     desenhar();
   });
 
+  window.addEventListener("offline", function(){
+    if(!atlMap) mostrarFallbackOffline();
+  });
+  window.addEventListener("online", function(){
+    if(!atlMap && window.L && !slot.closest("[hidden]")) mostrarMapaAtlas();
+  });
   slot.addEventListener("jp27:show", mostrarMapaAtlas);
   desenhar();
   if(!slot.closest("[hidden]")) mostrarMapaAtlas();
@@ -1969,8 +2204,14 @@ function montarMapaTabs(){
 function montarRoteiro(){
   const cont=el("roteiroEtapas");
   if(!cont) return;
-  const diasComIdx=(DADOS.dias||[]).map((d,k)=>({d,k}));
+  const sec=el("roteiro");
+  const tabsEl=el("roteiroTabs");
+  const periodoEl=el("roteiroPeriodo");
+  const dias=DADOS.dias||[];
+  const diasComIdx=dias.map((d,k)=>({d,k}));
   const etapas=DADOS.etapas||[];
+  if(sec && tabsEl && etapas.length) sec.classList.add("has-stage-tabs");
+
   cont.innerHTML=etapas.map(et=>{
     const itens=diasComIdx.filter(({d})=>d.etapaId===et.id);
     if(!itens.length) return "";
@@ -2001,7 +2242,7 @@ function montarRoteiro(){
         </a>
       </li>`;
     }).join("");
-    return `<div class="stage-group c-${esc(et.cidade)}">
+    return `<div class="stage-group c-${esc(et.cidade)}" data-stage-id="${esc(et.id)}">
       <div class="stage-head">
         <h2 id="etapa-${esc(et.id)}">${esc(et.nome)}</h2>
         <p class="stage-head-meta">${esc(et.periodo)}</p>
@@ -2010,6 +2251,78 @@ function montarRoteiro(){
       <ul class="day-list">${lista}</ul>
     </div>`;
   }).join("");
+
+  if(!tabsEl || !etapas.length) return;
+  tabsEl.innerHTML=etapas.map(et=>
+    `<button type="button" class="destination-tab" data-stage-id="${esc(et.id)}" aria-pressed="false">${esc(et.nome)}</button>`
+  ).join("");
+
+  const etapaIds=etapas.map(e=>e.id);
+  function lerEtapaSalva(){
+    try{
+      const v=localStorage.getItem("jp27_etapa");
+      if(v && etapaIds.indexOf(v)>=0) return v;
+    }catch(e){}
+    return etapas[0].id;
+  }
+
+  function selecionarEtapa(stageId, persistir){
+    const et=etapas.find(x=>x.id===stageId) || etapas[0];
+    if(!et) return;
+    tabsEl.querySelectorAll(".destination-tab").forEach(btn=>{
+      const ativo=btn.getAttribute("data-stage-id")===et.id;
+      btn.classList.toggle("selected", ativo);
+      btn.setAttribute("aria-pressed", ativo?"true":"false");
+    });
+    cont.querySelectorAll(".stage-group").forEach(g=>{
+      g.hidden=(g.getAttribute("data-stage-id")!==et.id);
+    });
+    if(periodoEl){
+      const hospNome=et.hospedagem&&et.hospedagem.nome?" · "+et.hospedagem.nome:"";
+      periodoEl.textContent=et.periodo+hospNome;
+    }
+    if(persistir){
+      try{ localStorage.setItem("jp27_etapa", et.id); }catch(e){}
+    }
+  }
+
+  tabsEl.addEventListener("click", ev=>{
+    const btn=ev.target.closest("button[data-stage-id]");
+    if(!btn) return;
+    selecionarEtapa(btn.getAttribute("data-stage-id"), true);
+  });
+
+  function aplicarHash(inicial){
+    const raw=(location.hash||"").trim();
+    const h=raw.toLowerCase();
+    if(h==="#planob" || h==="#planobdisclosure" || h==="#notassec" || h==="#notas"){
+      if(inicial) selecionarEtapa(lerEtapaSalva(), false);
+      const disc=el("planobDisclosure");
+      if(disc) disc.open=true;
+      const alvo=el(raw.slice(1)) || disc;
+      if(alvo) setTimeout(()=>alvo.scrollIntoView({behavior:REDUZIR?"auto":"smooth"}), 60);
+      return;
+    }
+    const md=h.match(/^#dia0?(\d+)$/);
+    if(md){
+      const n=parseInt(md[1], 10);
+      const d=dias[n-1];
+      if(d && d.etapaId) selecionarEtapa(d.etapaId, true);
+      else if(inicial) selecionarEtapa(lerEtapaSalva(), false);
+      const target=el("dia"+n);
+      if(target) setTimeout(()=>target.scrollIntoView({behavior:REDUZIR?"auto":"smooth"}), 60);
+      return;
+    }
+    const me=h.match(/^#(?:etapa-)?([a-z0-9_]+)$/);
+    if(me && etapaIds.indexOf(me[1])>=0){
+      selecionarEtapa(me[1], true);
+      return;
+    }
+    if(inicial) selecionarEtapa(lerEtapaSalva(), false);
+  }
+
+  window.addEventListener("hashchange", ()=>aplicarHash(false));
+  aplicarHash(true);
 }
 
 /* ================================================================
@@ -2135,7 +2448,25 @@ function montarVoos(){
 function montarHosp(){
   const cidCor=(c)=>/quioto|kyoto/i.test(c)?"kyoto":/hakone|fuji|kawagu/i.test(c)?"fuji":/tokyo|tóquio/i.test(c)?"tokyo":"osaka";
   const valorBRL=(v)=>v.toLocaleString('pt-BR',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2});
-  const cartao=(h)=>`<div class="hosp-item c-${cidCor(h.cidade)}"><s></s><div class="tx">
+  const gmapsUrl=(v)=>{
+    if(!v) return "";
+    const s=String(v).trim();
+    return /^https?:\/\//i.test(s)?s:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s);
+  };
+  const etapas=DADOS.etapas||[];
+  const etapaPorId={};
+  etapas.forEach(et=>{ etapaPorId[et.id]=et; });
+  const stageIdDe=(h)=>{
+    if(h.checkin && h.checkin>="2027-03-30") return "osaka_final";
+    return cidCor(h.cidade||"");
+  };
+  const cartao=(h, ativa)=>{
+    const sid=ativa?stageIdDe(h):"";
+    const et=sid?etapaPorId[sid]:null;
+    const gm=ativa?((et&&et.hospedagem&&et.hospedagem.gmaps)||h.mapa||""):"";
+    const gmLink=gm?`<p class="mt"><a class="hosp-map-link" href="${esc(gmapsUrl(gm))}" target="_blank" rel="noopener">Abrir no Google Maps ↗</a></p>`:"";
+    const stageAttr=sid?` data-stage-id="${esc(sid)}"`:"";
+    return `<div class="hosp-item c-${cidCor(h.cidade)}"${stageAttr}><s></s><div class="tx">
     <h4>${h.link?`<a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.hotel)}</a>`:esc(h.hotel)}</h4>
     <p class="mt">${esc(h.cidade)} · ${dm(h.checkin)} → ${dm(h.checkout)} · ${nf(h.noites)} ${h.noites==1?"noite":"noites"}</p>
     <p class="mt">${esc(h.status||"")}</p>
@@ -2143,11 +2474,45 @@ function montarHosp(){
     ${h.totalOriginal?`<p class="mt">Pagamento: ¥${nf(h.totalOriginal)} · ${esc(h.pagamento||"")}. ${esc(h.horariosPadrao||"")}</p>`:""}
     ${h.bagagens?`<p class="mt">${esc(h.bagagens)}</p>`:""}
     ${h.guia?`<p class="mt"><a href="${esc(h.guia)}" target="_blank" rel="noopener">Guia do anfitrião</a> · código previsto em 28/03 · malas após 12h na chegada · atendimento 9h–0h</p><p class="mt">Guarda-volumes após checkout: $5 por volume, mediante solicitação; conferir moeda e carrinhos. Checkout tardio: US$35/h, sujeito a acordo.</p>`:""}
+    ${gmLink}
     </div><div class="vl">${Number.isFinite(h.total)?"R$ "+valorBRL(h.total):"Preço a conferir"}<u>${esc(h.valorPeriodo||"grupo")}</u></div></div>`;
+  };
   const lista=DADOS.hospedagem.a.filter(h=>!h.cancelada);
-  el("hospLista").innerHTML=lista.map(cartao).join("")+`<div class="hosp-item c-osaka" style="background:var(--sunken)"><s style="background:var(--ink-3)"></s><div class="tx"><h4>Subtotal dos valores registrados</h4><p class="mt">Tóquio usa uma referência a reconferir no comprovante. O total em reais do Laon é aproximado. Guarda-volumes e demais serviços cobrados à parte dependem de cotação.</p></div><div class="vl">R$ ${valorBRL(lista.reduce((a,h)=>a+(h.total||0),0))}<u>subtotal parcial</u></div></div>`;
+  const cont=el("hospLista");
+  cont.innerHTML=lista.map(h=>cartao(h, true)).join("")+`<div class="hosp-item c-osaka" data-stage-id="subtotal" style="background:var(--sunken)"><s style="background:var(--ink-3)"></s><div class="tx"><h4>Subtotal dos valores registrados</h4><p class="mt">Tóquio usa uma referência a reconferir no comprovante. O total em reais do Laon é aproximado. Guarda-volumes e demais serviços cobrados à parte dependem de cotação.</p></div><div class="vl">R$ ${valorBRL(lista.reduce((a,h)=>a+(h.total||0),0))}<u>subtotal parcial</u></div></div>`;
   const historico=el("hospHistorico");
-  if(historico)historico.innerHTML=(DADOS.hospedagem.b||[]).filter(h=>h.cancelada).map(cartao).join("");
+  if(historico)historico.innerHTML=(DADOS.hospedagem.b||[]).filter(h=>h.cancelada).map(h=>cartao(h, false)).join("");
+
+  const tabsEl=el("hospTabs");
+  if(tabsEl && etapas.length){
+    const botoes=[{id:"todas", nome:"Todas"}].concat(etapas.map(e=>({id:e.id, nome:e.nome})));
+    tabsEl.innerHTML=botoes.map(b=>
+      `<button type="button" class="destination-tab" data-stage-id="${esc(b.id)}" aria-pressed="false">${esc(b.nome)}</button>`
+    ).join("");
+    const idsValidos=etapas.map(e=>e.id);
+    function filtrar(stageId, persistir){
+      const alvo=(stageId==="todas" || idsValidos.indexOf(stageId)>=0)?stageId:"todas";
+      tabsEl.querySelectorAll(".destination-tab").forEach(btn=>{
+        const ativo=btn.getAttribute("data-stage-id")===alvo;
+        btn.classList.toggle("selected", ativo);
+        btn.setAttribute("aria-pressed", ativo?"true":"false");
+      });
+      cont.querySelectorAll(".hosp-item[data-stage-id]").forEach(item=>{
+        const id=item.getAttribute("data-stage-id");
+        item.hidden=(alvo!=="todas" && id!==alvo);
+      });
+      if(persistir && alvo!=="todas"){
+        try{ localStorage.setItem("jp27_etapa", alvo); }catch(e){}
+      }
+    }
+    tabsEl.addEventListener("click", ev=>{
+      const btn=ev.target.closest("button[data-stage-id]");
+      if(!btn) return;
+      filtrar(btn.getAttribute("data-stage-id"), true);
+    });
+    const m=(location.hash||"").toLowerCase().match(/^#etapa-([a-z0-9_]+)$/);
+    filtrar(m && idsValidos.indexOf(m[1])>=0 ? m[1] : "todas", false);
+  }
 }
 
 /* ================================================================
@@ -2176,17 +2541,190 @@ if(el("mapa")) montarMapaTabs();
 if(el("roteiroEtapas")) {
   document.body.classList.add("pag-roteiro");
   montarRoteiro();
-  if(location.hash){
-    const m=location.hash.match(/^#dia0?(\d+)$/);
-    if(m){
-      const target=el("dia"+parseInt(m[1],10));
-      if(target) setTimeout(()=>target.scrollIntoView({behavior:"smooth"}),80);
-    }
-  }
 }
 function montarPrep(){
   const t=el("prepToggle");
   if(!t) return;
+  const KEY="jp27_checklist";
+  const sections=[
+    {id:"prepSecCompras", slug:"compras"},
+    {id:"prepSecMala", slug:"mala"}
+  ];
+  const entries=[];
+  const validKeys=new Set();
+
+  sections.forEach(secInfo=>{
+    const sec=el(secInfo.id);
+    if(!sec) return;
+    sec.querySelectorAll(".prep-item:not(.veto)").forEach((item, idx)=>{
+      const key="prep-"+secInfo.slug+"-"+idx;
+      validKeys.add(key);
+      const lbl=document.createElement("label");
+      lbl.className="prep-check-label";
+      const cb=document.createElement("input");
+      cb.type="checkbox";
+      cb.setAttribute("data-prep-check", key);
+      const txt=document.createElement("span");
+      txt.className="prep-check-text";
+      txt.textContent="Concluído";
+      lbl.appendChild(cb);
+      lbl.appendChild(txt);
+      item.appendChild(lbl);
+      entries.push({key, item, cb});
+    });
+  });
+
+  function lerEstado(){
+    try{
+      const raw=localStorage.getItem(KEY);
+      if(!raw) return {};
+      const parsed=JSON.parse(raw);
+      if(parsed && typeof parsed==="object" && !Array.isArray(parsed)){
+        const src=(parsed.checked && typeof parsed.checked==="object" && !Array.isArray(parsed.checked))
+          ? parsed.checked : parsed;
+        const out={};
+        Object.keys(src).forEach(k=>{ if(validKeys.has(k) && src[k]===true) out[k]=true; });
+        return out;
+      }
+    }catch(e){}
+    return {};
+  }
+
+  function salvarEstado(map){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({project:"japao-2027", version:1, checked:map}));
+    }catch(e){}
+  }
+
+  let checked=lerEstado();
+  let onlyPending=false;
+
+  const titleEl=el("prepProgressTitle");
+  const pctEl=el("prepProgressPct");
+  const barEl=el("prepProgressBar");
+  const fillEl=el("prepProgressFill");
+  const pendingBtn=el("prepPendingBtn");
+  const exportBtn=el("prepExportBtn");
+  const importInput=el("prepImportInput");
+  const statusEl=el("prepStatusMsg");
+
+  function avisar(msg){
+    if(statusEl) statusEl.textContent=msg||"";
+  }
+
+  function atualizarUI(){
+    const total=entries.length;
+    let done=0;
+    entries.forEach(entry=>{
+      const ok=Boolean(checked[entry.key]);
+      entry.cb.checked=ok;
+      entry.item.classList.toggle("is-done", ok);
+      entry.item.hidden=onlyPending && ok;
+      if(ok) done++;
+    });
+    sections.forEach(secInfo=>{
+      const sec=el(secInfo.id);
+      if(!sec) return;
+      sec.querySelectorAll(".prep-fase").forEach(fase=>{
+        const temMarcavel=fase.querySelector(".prep-item:not(.veto)")!==null;
+        if(!temMarcavel){ fase.hidden=false; return; }
+        const itens=[].slice.call(fase.querySelectorAll(".prep-item"));
+        fase.hidden=onlyPending && itens.length>0 && itens.every(x=>x.hidden);
+      });
+    });
+    const pct=total?Math.round((done/total)*100):0;
+    if(titleEl) titleEl.textContent=done+" de "+total+" itens concluídos";
+    if(pctEl) pctEl.textContent=pct+"%";
+    if(barEl){
+      barEl.setAttribute("aria-valuenow", String(done));
+      barEl.setAttribute("aria-valuemax", String(total||100));
+      barEl.setAttribute("aria-valuetext", done+" de "+total+" itens concluídos");
+    }
+    if(fillEl) fillEl.style.width=pct+"%";
+    if(pendingBtn) pendingBtn.setAttribute("aria-pressed", onlyPending?"true":"false");
+  }
+
+  entries.forEach(entry=>{
+    entry.cb.addEventListener("change", ()=>{
+      if(entry.cb.checked) checked[entry.key]=true;
+      else delete checked[entry.key];
+      salvarEstado(checked);
+      atualizarUI();
+    });
+  });
+
+  if(pendingBtn){
+    pendingBtn.addEventListener("click", ()=>{
+      onlyPending=!onlyPending;
+      atualizarUI();
+      avisar(onlyPending?"Exibindo apenas itens pendentes.":"Exibindo todos os itens.");
+    });
+  }
+
+  if(exportBtn){
+    exportBtn.addEventListener("click", ()=>{
+      try{
+        const payload=JSON.stringify({project:"japao-2027", version:1, checked}, null, 2);
+        const blob=new Blob([payload], {type:"application/json"});
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement("a");
+        a.href=url;
+        a.download="japao2027-checklist.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(()=>URL.revokeObjectURL(url), 1000);
+        avisar("Arquivo japao2027-checklist.json exportado.");
+      }catch(e){
+        avisar("Não foi possível exportar as marcações.");
+      }
+    });
+  }
+
+  if(importInput){
+    importInput.addEventListener("change", ()=>{
+      const file=importInput.files && importInput.files[0];
+      if(!file) return;
+      if(file.size > 100000){
+        avisar("O arquivo ultrapassa o limite de 100 KB.");
+        importInput.value="";
+        return;
+      }
+      const reader=new FileReader();
+      reader.onload=()=>{
+        try{
+          const data=JSON.parse(String(reader.result||""));
+          if(!data || typeof data!=="object" || Array.isArray(data)){
+            throw new Error("formato");
+          }
+          if(data.project!==undefined && data.project!=="japao-2027"){
+            throw new Error("projeto");
+          }
+          if(!data.checked || typeof data.checked!=="object" || Array.isArray(data.checked)){
+            throw new Error("checked");
+          }
+          const next={};
+          Object.keys(data.checked).forEach(k=>{
+            if(validKeys.has(k) && data.checked[k]===true) next[k]=true;
+          });
+          checked=next;
+          salvarEstado(checked);
+          atualizarUI();
+          avisar("Marcações importadas: "+Object.keys(checked).length+" itens concluídos.");
+        }catch(e){
+          avisar("Arquivo JSON inválido para o checklist do Japão 2027.");
+        }finally{
+          importInput.value="";
+        }
+      };
+      reader.onerror=()=>{
+        avisar("Não foi possível ler o arquivo selecionado.");
+        importInput.value="";
+      };
+      reader.readAsText(file);
+    });
+  }
+
   t.addEventListener("click",(ev)=>{
     const b=ev.target.closest("button");
     if(!b) return;
@@ -2197,6 +2735,8 @@ function montarPrep(){
     if(cCompras) cCompras.hidden = (tab !== "compras");
     if(cMala) cMala.hidden = (tab !== "mala");
   });
+
+  atualizarUI();
 }
 if(el("comerCarro")) montarCarro("comerCarro",COMER);
 if(el("comprasCarro")) montarCarro("comprasCarro",COMPRAS);

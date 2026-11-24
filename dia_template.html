@@ -111,6 +111,7 @@ body {
   background: rgba(18, 28, 24, 0.78);
   padding: 4px 9px;
   border-bottom-right-radius: 8px;
+  pointer-events: none;
 }
 
 .fig figcaption.photo-credit {
@@ -303,8 +304,58 @@ body {
   border-color: var(--green);
 }
 
-.transfer-leg .go.alt {
+.transfer-leg .go.alt,
+.transfer-stage-links .go.alt {
   color: var(--muted);
+}
+
+.transfer-stage-main {
+  color: var(--ink);
+}
+
+.transfer-stage-main .station-code {
+  margin-left: 4px;
+  vertical-align: baseline;
+}
+
+.transfer-stage-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.transfer-stage-desc {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.transfer-stage-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.transfer-stage-links .go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 6px 12px;
+  background: var(--surface-2);
+  white-space: normal;
+}
+
+.transfer-stage-links .go:hover {
+  border-color: var(--green);
 }
 
 .day-return-card-note {
@@ -422,12 +473,21 @@ body {
   color: var(--green);
 }
 
+.pop-photo-trigger {
+  border-radius: 8px;
+  margin-bottom: 7px;
+}
+
 .pop-img {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 8px;
   margin-bottom: 7px;
+}
+
+.pop-photo-trigger .pop-img {
+  margin-bottom: 0;
 }
 
 .map-legend {
@@ -443,6 +503,10 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+.map-legend span[hidden] {
+  display: none;
 }
 
 .legend-dot {
@@ -630,10 +694,74 @@ body {
   border-top: 1px solid var(--line);
 }
 
+/* ============ GUIAS CONTEXTUAIS DO DIA ============ */
+#daySpecialGuides[hidden] {
+  display: none;
+}
+
+#daySpecialGuides {
+  margin: 0 0 18px;
+}
+
+details.place-guide-box > summary {
+  font: 600 15px/1.4 var(--sans);
+  color: var(--green);
+  padding: 2px 0;
+}
+
+details.place-guide-box[open] > summary {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.place-guide-body {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.place-guide-body p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.place-guide-body h4 {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.airport-schedule h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.akihabara-priorities .aki-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.visit-walk a,
+.visit-shopping a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 @media print {
   .plinks,
   .stop-actions,
   .transfer-actions,
+  .transfer-stage-links,
   .alt-pe,
   .fig,
   .alt-fig {
@@ -645,6 +773,7 @@ body {
 <a class="skip-link" href="#dia-roteiro">Ir para os passeios</a>
 <!-- __NAV_SIDEBAR__ -->
 <div class="shell">
+<!-- __TOPBAR__ -->
 <main class="compact-day c-__CIDADE__">
   <div class="day-breadcrumb">
     <a class="back-link" href="roteiro.html#dia__NDIA__">‹ Roteiro</a>
@@ -667,6 +796,7 @@ body {
         <p class="map-legend">
           <span><i class="legend-dot" aria-hidden="true"></i>Parada</span>
           <span><i class="legend-dot lodging" aria-hidden="true"></i>Hospedagem</span>
+          <span id="legendStationItem" hidden><b class="station-legend-symbol" aria-hidden="true"></b>Estação</span>
           <span id="legendAltItem" hidden><i class="legend-dot alternative" aria-hidden="true"></i>Alternativa</span>
         </p>
         <p class="altleg" id="altleg" hidden></p>
@@ -686,6 +816,8 @@ body {
       <div class="day-context-body" id="dayAbout"></div>
     </details>
   </div>
+
+  <div id="daySpecialGuides" hidden></div>
 
   <section class="day-route" id="dia-roteiro" aria-labelledby="route-heading">
     <div class="day-route-head">
@@ -716,6 +848,7 @@ body {
 const DIA = __DIA__;
 const GEO = __GEO__;
 const FOTOS = __FOTOS__;   // por id de parada: arquivo, credito e placeholder
+try { if (DIA && DIA.etapaId) localStorage.setItem("jp27_etapa", DIA.etapaId); } catch (e) {}
 const el = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const nf = (n, d = 0) => Number(n).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -793,6 +926,202 @@ if (reais.length >= 2) {
   el("gdia").hidden = true;
 }
 
+/* ---- horarios, permanencia e codigos de estacoes de Toquio ---- */
+function parseHoraMin(str) {
+  if (!str) return null;
+  const m = String(str).trim().match(/^(\d{1,2}):(\d{2})$/);
+  if (!m) return null;
+  const h = Number(m[1]);
+  const min = Number(m[2]);
+  if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+  return h * 60 + min;
+}
+
+function formatPermanencia(mins) {
+  if (mins == null || mins <= 0) return "";
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  if (h === 0) return m + " min";
+  if (m === 0) return h + "h";
+  return h + "h" + String(m).padStart(2, "0");
+}
+
+function duracaoParada(p, a) {
+  const ini = parseHoraMin(p && p.hora);
+  const fim = parseHoraMin(p && p.fim);
+  if (ini != null && fim != null) {
+    const diff = fim >= ini ? fim - ini : (24 * 60 - ini + fim);
+    if (diff > 0) return formatPermanencia(diff);
+  }
+  const raw = a && a.duracao ? String(a.duracao).trim() : "";
+  if (raw && raw !== "—" && raw !== "-") return raw;
+  return "";
+}
+
+function normKey(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function nomeEstacaoLimpo(p) {
+  const raw = nomeDe(p);
+  return raw.replace(/^esta[cç][aã]o(?:\s+de)?\s+/i, "").trim() || raw;
+}
+
+const TOKYO_STATION_CODES = {
+  G: {
+    "shibuya": "G01", "omote sando": "G02", "omotesando": "G02", "gaiemmae": "G03",
+    "aoyama itchome": "G04", "akasaka mitsuke": "G05", "tameike sanno": "G06",
+    "toranomon": "G07", "shimbashi": "G08", "ginza": "G09", "kyobashi": "G10",
+    "nihombashi": "G11", "mitsukoshimae": "G12", "kanda": "G13", "suehirocho": "G14",
+    "ueno hirokoji": "G15", "ueno": "G16", "inaricho": "G17", "tawaramachi": "G18",
+    "asakusa": "G19"
+  },
+  M: {
+    "shinjuku": "M08", "shinjuku sanchome": "M09", "shinjuku gyoemmae": "M10",
+    "yotsuya sanchome": "M11", "yotsuya": "M12", "akasaka mitsuke": "M13",
+    "kokkai gijidomae": "M14", "kasumigaseki": "M15", "ginza": "M16",
+    "tokyo": "M17", "toquio": "M17", "otemachi": "M18", "awajicho": "M19"
+  },
+  H: {
+    "hibiya": "H08", "ginza": "H09", "higashi ginza": "H10", "tsukiji": "H11",
+    "hatchobori": "H12", "kayabacho": "H13", "ningyocho": "H14", "kodemmacho": "H15",
+    "akihabara": "H16", "naka okachimachi": "H17", "ueno": "H18"
+  },
+  C: {
+    "meiji jingumae": "C03", "harajuku": "C03", "omote sando": "C04", "omotesando": "C04",
+    "nogizaka": "C05", "akasaka": "C06", "kokkai gijidomae": "C07", "kasumigaseki": "C08",
+    "hibiya": "C09", "nijubashimae": "C10", "otemachi": "C11", "shin ochanomizu": "C12",
+    "yushima": "C13"
+  },
+  Y: {
+    "yurakucho": "Y18", "ginza itchome": "Y19", "shintomicho": "Y20", "tsukishima": "Y21",
+    "toyosu": "Y22", "tatsumi": "Y23", "shin kiba": "Y24"
+  },
+  Z: {
+    "shibuya": "Z01", "omote sando": "Z02", "omotesando": "Z02",
+    "sumiyoshi": "Z12", "kinshicho": "Z13", "oshiage": "Z14"
+  },
+  F: {
+    "shinjuku sanchome": "F13", "kita sando": "F14", "meiji jingumae": "F15", "shibuya": "F16"
+  },
+  E: {
+    "morishita": "E13", "kiyosumi shirakawa": "E14", "monzen nakacho": "E15",
+    "tsukishima": "E16", "kachidoki": "E17", "tsukijishijo": "E18"
+  },
+  S: {
+    "shinjuku": "S01", "shinjuku sanchome": "S02", "akebonobashi": "S03", "ichigaya": "S04",
+    "kudanshita": "S05", "jimbocho": "S06", "ogawamachi": "S07", "iwamotocho": "S08",
+    "bakuro yokoyama": "S09", "hamacho": "S10", "morishita": "S11", "kikukawa": "S12",
+    "sumiyoshi": "S13", "nishi ojima": "S14", "ojima": "S15", "higashi ojima": "S16",
+    "funabori": "S17", "ichinoe": "S18", "mizue": "S19", "shinozaki": "S20", "motoyawata": "S21"
+  },
+  A: {
+    "higashi ginza": "A11", "higashi nihombashi": "A15", "asakusa": "A18", "oshiage": "A20"
+  },
+  U: {
+    "shimbashi": "U01", "shiodome": "U02", "takeshiba": "U03", "hinode": "U04",
+    "shibaura futo": "U05", "odaiba kaihinkoen": "U06", "daiba": "U07",
+    "tokyo international cruise terminal": "U08", "telecom center": "U09", "aomi": "U10",
+    "tokyo big sight": "U11", "ariake": "U12", "ariake tennis no mori": "U13",
+    "shijo mae": "U14", "shin toyosu": "U15", "toyosu": "U16"
+  }
+};
+
+const TOKYO_LINE_RULES = [
+  { prefix: "S", re: /\btoei\s+shinjuku\b|\blinha\s+shinjuku\b/ },
+  { prefix: "A", re: /\btoei\s+asakusa\b|\blinha\s+asakusa\b/ },
+  { prefix: "E", re: /\b(?:toei\s+)?oedo\b/ },
+  { prefix: "U", re: /\byurikamome\b/ },
+  { prefix: "Y", re: /\byurakucho\b/ },
+  { prefix: "Z", re: /\bhanzomon\b/ },
+  { prefix: "F", re: /\bfukutoshin\b/ },
+  { prefix: "C", re: /\bchiyoda\b/ },
+  { prefix: "M", re: /\bmarunouchi\b/ },
+  { prefix: "H", re: /\bhibiya\b/ },
+  { prefix: "G", re: /\b(?:metro\s+|linha\s+)ginza\b|\bginza\s+line\b/ }
+];
+
+function extractLinePrefixes(text) {
+  const k = normKey(text);
+  if (!k) return [];
+  const res = [];
+  TOKYO_LINE_RULES.forEach(rule => {
+    if (rule.re.test(k) && !res.includes(rule.prefix)) res.push(rule.prefix);
+  });
+  return res;
+}
+
+function matchStationInLine(stationName, prefix) {
+  const table = TOKYO_STATION_CODES[prefix];
+  if (!table) return "";
+  const baseName = String(stationName || "").replace(/\([^)]*\)/g, " ");
+  const haystack = " " + normKey(baseName) + " ";
+  const keys = Object.keys(table).sort((a, b) => b.length - a.length);
+  for (let i = 0; i < keys.length; i++) {
+    if (haystack.includes(" " + keys[i] + " ")) return table[keys[i]];
+  }
+  return "";
+}
+
+function findStationCode(stationName, lineHint) {
+  if (!stationName) return "";
+  const prefixes = extractLinePrefixes(lineHint);
+  for (let i = 0; i < prefixes.length; i++) {
+    const c = matchStationInLine(stationName, prefixes[i]);
+    if (c) return c;
+  }
+  return "";
+}
+
+function findAllStationCodesFromName(stationName) {
+  const prefixes = extractLinePrefixes(stationName);
+  const out = [];
+  prefixes.forEach(pref => {
+    const c = matchStationInLine(stationName, pref);
+    if (c && !out.includes(c)) out.push(c);
+  });
+  return out;
+}
+
+function inferLegLineLabel(perna) {
+  if (!perna) return "";
+  if (perna.linha) return perna.linha;
+  if (perna.modo === "pe") return "A pé";
+  const txt = perna.desc || perna.nota || "";
+  const k = normKey(txt);
+  const matched = [];
+  const add = (label) => { if (!matched.includes(label)) matched.push(label); };
+  if (/\btokaido\s+shinkansen\b/.test(k)) add("Tokaido Shinkansen");
+  if (/\byurikamome\b/.test(k)) add("Yurikamome");
+  if (/\btoei\s+shinjuku\b/.test(k)) add("Toei Shinjuku");
+  if (/\btoei\s+asakusa\b/.test(k)) add("Toei Asakusa");
+  if (/\btoei\s+oedo\b/.test(k)) add("Toei Oedo");
+  if (/\byurakucho\b/.test(k)) add("Metro Yurakucho");
+  if (/\bhanzomon\b/.test(k)) add("Metro Hanzomon");
+  if (/\bmarunouchi\b/.test(k)) add("Metro Marunouchi");
+  if (/\bhibiya\b/.test(k)) add("Metro Hibiya");
+  if (/\bchiyoda\b/.test(k)) add("Metro Chiyoda");
+  if (/\bfukutoshin\b/.test(k)) add("Metro Fukutoshin");
+  if (/\bjr\s+yamanote\b/.test(k)) add("JR Yamanote");
+  if (/\bjr\s+keiyo\b/.test(k)) add("JR Keiyo");
+  if (/\bjr\s+special\s+rapid\b/.test(k)) add("JR Special Rapid");
+  if (/\bsakaisuji\b/.test(k)) add("Sakaisuji");
+  if (/\bmidosuji\b/.test(k)) add("Midosuji");
+  if (matched.length) return matched.join(" + ");
+  if (perna.modo === "trem") return "Trem";
+  if (perna.modo === "onibus") return "Ônibus";
+  return "Metrô";
+}
+
+function stationCodeBadge(code) {
+  return code ? ` <span class="station-code">${esc(code)}</span>` : "";
+}
+
 /* ---- cadeia de deslocamentos entre paradas ---- */
 const stops = GEO.paradas.filter(p => p.tipo !== "estacao" || p.ai != null);
 const usedLegs = new Set();
@@ -831,9 +1160,16 @@ for (let i = 0; i < stops.length - 1; i++) {
 function renderModeBadge(legs) {
   const transitLeg = legs.find(g => g.modo !== "pe");
   if (!transitLeg) return `<span class="mode-badge">🚶 A pé</span>`;
-  if (transitLeg.modo === "trem") return `<span class="mode-badge">🚆 ${esc(transitLeg.linha || "Trem")}</span>`;
-  if (transitLeg.modo === "onibus") return `<span class="mode-badge">🚌 ${esc(transitLeg.linha || "Ônibus")}</span>`;
-  return `<span class="mode-badge">Ⓜ ${esc(transitLeg.linha || "Metrô")}</span>`;
+  const lbl = inferLegLineLabel(transitLeg);
+  if (transitLeg.modo === "trem") return `<span class="mode-badge">🚆 ${esc(lbl || "Trem")}</span>`;
+  if (transitLeg.modo === "onibus") return `<span class="mode-badge">🚌 ${esc(lbl || "Ônibus")}</span>`;
+  return `<span class="mode-badge">Ⓜ ${esc(lbl || "Metrô")}</span>`;
+}
+
+function isStationNode(node) {
+  if (!node) return false;
+  if (node.tipo === "estacao") return true;
+  return /\besta[cç][aã]o\b|\bstation\b|\bterminal\b/i.test(nomeDe(node));
 }
 
 function renderTransferCard(seg, segIdx, originText, extraNote) {
@@ -842,46 +1178,278 @@ function renderTransferCard(seg, segIdx, originText, extraNote) {
   const totalMin = seg.legs.reduce((acc, g) => acc + (g.min || 0), 0);
   const timeLabel = totalMin > 0 ? (hasUnknownMin ? "~" + totalMin + " min+" : totalMin + " min") : "tempo a conferir";
 
-  const legsHtml = seg.legs.map(perna => {
+  const depTime = seg.fromStop ? (seg.fromStop.fim || seg.fromStop.hora || "") : "";
+  const originWithTime = depTime && !originText.includes(depTime)
+    ? depTime + " · " + originText
+    : originText;
+
+  let boardedRail = false;
+  const seenDescs = new Set();
+
+  const stagesHtml = seg.legs.map(perna => {
     const de = P[perna.de], para = P[perna.para];
     const metro = perna.modo !== "pe";
     const dd = (de && co(de)) || (de && de.gmaps) || nomeDe(de);
     const aa = (para && co(para)) || (para && para.gmaps) || nomeDe(para);
     const alt = perna.unico ? false
       : metro ? (perna.km && perna.km <= 2.5) : (perna.km && perna.km >= 0.8);
-    const modoLbl = perna.modo === "trem" ? (perna.linha || "Trem")
-      : perna.modo === "onibus" ? (perna.linha || "Ônibus")
-      : metro ? (perna.linha || "Metrô") : "A pé";
-    const custoStr = perna.custo === null ? " · tarifa a cotar" : (perna.custo ? " · ¥" + nf(perna.custo) : "");
-    const kmStr = perna.km ? " · " + nf(perna.km, 1) + " km" : "";
+    const linhaLbl = inferLegLineLabel(perna);
+    const lineHint = [perna.linha, linhaLbl, perna.desc, perna.nota].filter(Boolean).join(" ");
+
+    const custoStr = perna.custo === null ? "tarifa a cotar" : (perna.custo ? "¥" + nf(perna.custo) : "");
+    const kmStr = perna.km ? nf(perna.km, 1) + " km" : "";
     const minStr = perna.min == null ? "tempo a conferir" : perna.min + " min";
-    const descTxt = perna.desc || perna.nota || "";
-    const ic = perna.modo === "trem" ? "🚆" : perna.modo === "onibus" ? "🚌" : (metro ? "Ⓜ" : "🚶");
-    return `<li class="transfer-leg">
-      <span class="ic ${metro ? "metro" : ""}" ${metro && perna.cor ? `style="background:${esc(perna.cor)}"` : ""} aria-hidden="true">${ic}</span>
-      <span class="tx"><b>${esc(modoLbl)}</b> (${esc(nomeDe(de))} → ${esc(nomeDe(para))}) · ${esc(minStr)}${esc(custoStr)}${esc(kmStr)}${descTxt ? `<em>${esc(descTxt)}</em>` : ""}</span>
-      <span class="gos">
+    const metaParts = [minStr, custoStr, kmStr].filter(Boolean);
+
+    const rawDesc = String(perna.desc || perna.nota || "").trim();
+    const descKey = normKey(rawDesc);
+    const descTxt = rawDesc && !seenDescs.has(descKey) ? (seenDescs.add(descKey), rawDesc) : "";
+
+    let mainHtml = "";
+    if (!metro) {
+      if (para && para.tipo === "estacao") {
+        const cPara = findStationCode(nomeDe(para), nomeDe(para));
+        mainHtml = `<span class="transfer-field">A pé</span> Caminhe até a estação <strong>${esc(nomeEstacaoLimpo(para))}</strong>${stationCodeBadge(cPara)}`;
+      } else if (de && de.tipo === "estacao") {
+        const cDe = findStationCode(nomeDe(de), nomeDe(de));
+        mainHtml = `<span class="transfer-field">A pé</span> Saia da estação <strong>${esc(nomeEstacaoLimpo(de))}</strong>${stationCodeBadge(cDe)} <span class="transfer-direction">até <strong>${esc(nomeDe(para))}</strong></span>`;
+      } else {
+        mainHtml = `<span class="transfer-field">A pé</span> Caminhe de <strong>${esc(nomeDe(de))}</strong> <span class="transfer-direction">até <strong>${esc(nomeDe(para))}</strong></span>`;
+      }
+    } else if (perna.modo === "onibus") {
+      mainHtml = `<span class="transfer-field">Embarque</span> <strong>${esc(nomeDe(de))}</strong>` +
+        ` · <span class="transfer-field">Linha</span> <strong>${esc(linhaLbl)}</strong>` +
+        ` · <span class="transfer-field">Desça em</span> <strong>${esc(nomeDe(para))}</strong>`;
+    } else {
+      const acaoEmbarque = boardedRail ? "Troque na estação" : "Embarque na estação";
+      boardedRail = true;
+      const dePrefixHint = perna.linha || linhaLbl.split("+")[0] || lineHint;
+      const paraPrefixHint = perna.linha || linhaLbl.split("+").slice(-1)[0] || lineHint;
+      const codeDe = findStationCode(nomeDe(de), dePrefixHint) || findStationCode(nomeDe(de), nomeDe(de));
+      const codePara = findStationCode(nomeDe(para), paraPrefixHint) || findStationCode(nomeDe(para), nomeDe(para));
+      const deLabel = isStationNode(de) ? nomeEstacaoLimpo(de) : nomeDe(de);
+      const paraLabel = isStationNode(para) ? nomeEstacaoLimpo(para) : nomeDe(para);
+      const desembarqueField = para && para.tipo === "base" ? "Destino" : "Desça na estação";
+      mainHtml = `<span class="transfer-field">${acaoEmbarque}</span> <strong>${esc(deLabel)}</strong>${stationCodeBadge(codeDe)}` +
+        ` · <span class="transfer-field">Linha</span> <strong>${esc(linhaLbl)}</strong>` +
+        ` <span class="transfer-direction">· <span class="transfer-field">${desembarqueField}</span> <strong>${esc(paraLabel)}</strong>${stationCodeBadge(codePara)}</span>`;
+    }
+
+    return `<li class="transfer-stage">
+      <div class="transfer-stage-body">
+        <div class="transfer-stage-main">${mainHtml}</div>
+        <div class="transfer-stage-meta">${esc(metaParts.join(" · "))}</div>
+        ${descTxt ? `<p class="transfer-stage-desc">${esc(descTxt)}</p>` : ""}
+      </div>
+      <div class="transfer-stage-links">
         <a class="go" target="_blank" rel="noopener" href="${gdir(dd, aa, metro ? "transporte" : "pe")}">${metro ? "transporte ↗" : "a pé ↗"}</a>
         ${alt ? `<a class="go alt" target="_blank" rel="noopener" href="${gdir(dd, aa, metro ? "pe" : "transporte")}">${metro ? "ou a pé ↗" : "ou transporte ↗"}</a>` : ""}
-      </span>
+      </div>
     </li>`;
   }).join("");
 
   return `<details class="transfer-card" data-seg="${segIdx}">
     <summary>
-      <span class="journey-origin">${esc(originText)}</span>
+      <span class="journey-origin">${esc(originWithTime)}</span>
       <span class="journey-modes">${renderModeBadge(seg.legs)}</span>
       <strong>${esc(timeLabel)}</strong>
     </summary>
     <div class="transfer-detail">
       ${extraNote ? `<p class="day-return-card-note">${esc(extraNote)}</p>` : ""}
-      <ul class="transfer-legs">${legsHtml}</ul>
+      <ol class="transfer-stages" aria-label="Etapas do deslocamento">${stagesHtml}</ol>
       <div class="transfer-actions">
-        <button type="button" class="plink js-focus-seg" data-seg="${segIdx}">Ver no mapa</button>
+        <button type="button" class="plink js-focus-seg" data-seg="${segIdx}">Ver trecho no mapa</button>
       </div>
     </div>
   </details>`;
 }
+
+/* ---- guias e orientacoes contextuais por data (camada de apresentacao) ---- */
+function renderDaySpecialGuides() {
+  const box = el("daySpecialGuides");
+  if (!box) return;
+  let html = "";
+
+  if (DIA.data === "2027-03-15") {
+    html = `<section class="airport-schedule" aria-label="Etapas da chegada no Aeroporto de Kansai">
+      <h3>Chegada no Aeroporto de Kansai (KIX)</h3>
+      <ul class="airport-highlights">
+        <li><strong>Pouso previsto: 16:25</strong> <span class="airport-badge-bilhete">bilhete</span><br>Voo QR 802 no Terminal 1</li>
+        <li><strong>Aeroporto: 60–120 min</strong> <span class="airport-badge-estimativa">estimativa</span><br>Desembarque, imigração, malas e alfândega</li>
+        <li><strong>Trem até a base</strong> <span class="airport-badge-meta">meta</span><br>Nankai de Kansai Airport até Tengachaya</li>
+      </ul>
+      <ol class="airport-rows">
+        <li><time>16:25</time><div><strong>Pouso em Kansai (KIX)</strong> <span class="airport-badge-bilhete">bilhete</span> · Chegada prevista do voo QR 802.</div></li>
+        <li><time>15–30 min</time><div><strong>Desembarque até a imigração</strong> <span class="airport-badge-estimativa">estimativa</span> · Saída da aeronave e deslocamento pelo terminal.</div></li>
+        <li><time>45–90 min</time><div><strong>Imigração, bagagens e alfândega</strong> <span class="airport-badge-estimativa">estimativa</span> · Tempo somado no aeroporto entre 60 e 120 min; deixe o QR do Visit Japan Web acessível.</div></li>
+        <li><time>~18:15</time><div><strong>Trem Nankai até Tengachaya</strong> <span class="airport-badge-meta">meta</span> · Embarque na estação Kansai Airport pela linha Nankai até Tengachaya e siga a pé até a hospedagem.</div></li>
+      </ol>
+    </section>`;
+  } else if (DIA.data === "2027-03-24") {
+    html = `<details class="day-panel place-guide-box" id="day-disney-guide">
+      <summary>Guia prático da DisneySea (passes, filas, alturas e noite)</summary>
+      <div class="place-guide-body">
+        <h4>Ingressos e Disney Premier Access (DPA)</h4>
+        <ol class="disney-guide-phases">
+          <li><strong>Ingressos apenas digitais:</strong> as bilheterias físicas do parque permanecem fechadas; compre os ingressos pelo site ou aplicativo oficial do Tokyo Disney Resort antes da visita.</li>
+          <li><strong>Priority Pass encerrado:</strong> o Priority Pass gratuito foi encerrado em 31/08/2026. Para encurtar filas nas atrações disputadas, use o <strong>Disney Premier Access (DPA)</strong>.</li>
+          <li><strong>Regras de compra do DPA:</strong> a compra libera no aplicativo após entrar pelas catracas do parque. Uma nova compra de atração abre 60 minutos depois ou quando começar o horário do passe já adquirido. Crianças de até 3 anos acompanham um adulto com DPA respeitando a altura mínima da atração.</li>
+          <li><strong>Tarifas de referência do DPA:</strong> ¥2.500 para <em>Anna and Elsa's Frozen Journey</em>, <em>Soaring: Fantastic Flight</em> e área reservada de <em>Believe! Sea of Dreams</em>; ¥2.000 para <em>Journey to the Center of the Earth</em>, <em>Toy Story Mania!</em>, <em>Peter Pan's Never Land Adventure</em> e <em>Rapunzel's Lantern Festival</em>; ¥1.500 para <em>Indiana Jones Adventure</em>.</li>
+        </ol>
+        <h4>Filas médias e restrições oficiais de altura</h4>
+        <div class="table-scroll">
+          <table class="disney-wait-table">
+            <thead>
+              <tr>
+                <th scope="col">Atração</th>
+                <th scope="col">Fila média</th>
+                <th scope="col">Altura / restrição</th>
+                <th scope="col">DPA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Soaring: Fantastic Flight</td><td>148 min</td><td>Mín. 102 cm</td><td>¥2.500</td></tr>
+              <tr><td>Anna and Elsa's Frozen Journey</td><td>140 min</td><td>Sentar firme sozinho</td><td>¥2.500</td></tr>
+              <tr><td>Journey to the Center of the Earth</td><td>129 min</td><td>Mín. 117 cm</td><td>¥2.000</td></tr>
+              <tr><td>Toy Story Mania!</td><td>115 min</td><td>Sentar firme sozinho</td><td>¥2.000</td></tr>
+              <tr><td>Tower of Terror</td><td>94 min</td><td>Mín. 102 cm</td><td>—</td></tr>
+              <tr><td>Raging Spirits</td><td>75 min</td><td>117 a 195 cm</td><td>—</td></tr>
+              <tr><td>Rapunzel's Lantern Festival</td><td>70 min</td><td>Permite criança no colo</td><td>¥2.000</td></tr>
+              <tr><td>Peter Pan's Never Land Adventure</td><td>60 min</td><td>Mín. 102 cm</td><td>¥2.000</td></tr>
+              <tr><td>Nemo &amp; Friends SeaRider</td><td>—</td><td>Mín. 90 cm</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>Encerramento noturno em março de 2027</h4>
+        <p><strong>Believe! Sea of Dreams</strong> dura cerca de 30 minutos no Mediterranean Harbor. Alguns trechos da borda do porto têm visão obstruída por estruturas; peça orientação a um Cast Member antes de definir o ponto de observação.</p>
+        <p>Os fogos noturnos seguem o calendário de março de 2027 e podem ser cancelados por vento forte mesmo com céu limpo.</p>
+      </div>
+    </details>`;
+  } else if (DIA.data === "2027-03-28") {
+    html = `<details class="day-panel place-guide-box" id="day-akihabara-guide">
+      <summary>Guia de lojas em Akihabara (10 prioridades)</summary>
+      <div class="place-guide-body">
+        <p>Acesso pela <strong>estação Akihabara</strong> (JR e metrô Hibiya <span class="station-code">H16</span>). Visite <strong>Radio Kaikan</strong>, <strong>Super Potato</strong> e <strong>Mandarake Complex</strong> antes das 20h, pois encerram o atendimento mais cedo.</p>
+        <ol class="akihabara-priorities">
+          <li>
+            <span class="aki-name">Yodobashi Camera Multimedia Akiba</span>
+            <dl><dt>Horário</dt><dd>9h30–22h</dd><dt>Destaque</dt><dd>Eletrônicos, câmeras, brinquedos, relógios e praça de alimentação no 8º andar.</dd></dl>
+          </li>
+          <li>
+            <span class="aki-name">Akihabara Radio Kaikan</span>
+            <dl><dt>Horário</dt><dd>10h–20h</dd><dt>Destaque</dt><dd>Dez andares de colecionáveis, figuras, cartas e miniaturas; entrar antes das 20h.</dd></dl>
+          </li>
+          <li>
+            <span class="aki-name">Chūō-dōri (avenida principal)</span>
+            <dl><dt>Domingo</dt><dd>Fechamento para pedestres à tarde</dd><dt>Destaque</dt><dd>Trecho aberto para caminhar com mais espaço entre as lojas do eixo central.</dd></dl>
+          </li>
+          <li>
+            <span class="aki-name">GiGO Akihabara Building 3</span>
+            <dl><dt>Horário</dt><dd>10h–23h30</dd><dt>Acesso</dt><dd>Fliperamas, máquinas de garra e andar retrô; regra municipal limita a entrada de menores de 16 anos após as 18h.</dd></dl>
+          </li>
+          <li>
+            <span class="aki-name">Bic Camera AKIBA</span>
+            <dl><dt>Horário</dt><dd>10h–22h</dd><dt>Destaque</dt><dd>Eletrônicos, áudio, beleza e atendimento tax-free prático.</dd></dl>
+          </li>
+          <li>
+            <span class="aki-name">Don Quijote Akihabara</span>
+            <dl><dt>Horário</dt><dd>24h</dd><dt>Destaque</dt><dd>Doces, lembranças, itens de viagem e artigos de cultura pop para o fim do dia.</dd></dl>
+          </li>
+          <li>
+            <span class="aki-name">at-home cafe</span>
+            <dl><dt>Horário</dt><dd>11h–22h</dd><dt>Destaque</dt><dd>Maid café tradicional do bairro; confira a fila na recepção antes de subir.</dd></dl>
+          </li>
+          <li>
+            <span class="aki-name">Super Potato Akihabara</span>
+            <dl><dt>Horário</dt><dd>11h–20h</dd><dt>Destaque</dt><dd>Consoles clássicos, cartuchos e pequeno fliperama retrô no último andar; priorizar antes das 20h.</dd></dl>
+          </li>
+          <li>
+            <span class="aki-name">Mandarake Complex</span>
+            <dl><dt>Horário</dt><dd>12h–20h</dd><dt>Destaque</dt><dd>Prédio dedicado a mangás, jogos antigos e itens colecionáveis usados; priorizar antes das 20h.</dd></dl>
+          </li>
+          <li>
+            <span class="aki-name">Seijo Ishii (atré Akihabara 1)</span>
+            <dl><dt>Horário</dt><dd>8h–22h30</dd><dt>Destaque</dt><dd>Supermercado ao lado da estação para frutas, lanches e bebidas do retorno ao hotel.</dd></dl>
+          </li>
+        </ol>
+      </div>
+    </details>`;
+  } else if (DIA.data === "2027-04-01") {
+    html = `<section class="airport-schedule" aria-label="Etapas da saída no Aeroporto de Kansai">
+      <h3>Saída pelo Aeroporto de Kansai (KIX)</h3>
+      <ul class="airport-highlights">
+        <li><strong>Check-out: até 10:00</strong> <span class="airport-badge-meta">meta</span><br>Hospedagem em Bentencho</li>
+        <li><strong>Antecedência: ~3h</strong> <span class="airport-badge-estimativa">estimativa</span><br>Chegada ao KIX por volta das 15:30</li>
+        <li><strong>Voo de volta: 18:55</strong> <span class="airport-badge-bilhete">bilhete</span><br>LA 5306 · KIX → Doha</li>
+      </ul>
+      <ol class="airport-rows">
+        <li><time>Até 10:00</time><div><strong>Check-out em Bentencho</strong> <span class="airport-badge-meta">meta</span> · Deixe as malas fechadas e separe os itens comprados com isenção fiscal em acesso fácil.</div></li>
+        <li><time>~14:00</time><div><strong>Saída para o aeroporto (margem de ~3h)</strong> <span class="airport-badge-estimativa">estimativa</span> · Trem JR Kansai Airport Rapid saindo de JR Bentencho (cerca de 1h de percurso).</div></li>
+        <li><time>~15:30</time><div><strong>Quiosque da alfândega para Tax-Free antes do check-in</strong> <span class="airport-badge-meta">meta</span> · Pela regra vigente desde 01/11/2026, valide as compras no quiosque da alfândega com os bens acessíveis para conferência antes de despachar a bagagem.</div></li>
+        <li><time>16:00–17:30</time><div><strong>Check-in, despacho, segurança e imigração</strong> <span class="airport-badge-estimativa">estimativa</span> · Siga para o portão indicado nos painéis do Terminal 1.</div></li>
+        <li><time>18:55</time><div><strong>Embarque e decolagem do voo LA 5306</strong> <span class="airport-badge-bilhete">bilhete</span> · Retorno via Doha.</div></li>
+      </ol>
+    </section>`;
+  }
+
+  if (html) {
+    box.innerHTML = html;
+    box.hidden = false;
+  }
+}
+
+function renderStopSpecialNotes(p) {
+  if (!p) return "";
+  if (DIA.data === "2027-03-26") {
+    if (p.id === "p1") {
+      return `<div class="visit-walk">
+        <h4>Percurso a pé no Sensō-ji</h4>
+        <p>Siga a sequência <strong>Kaminarimon → Nakamise → Hōzōmon → Salão principal do Sensō-ji</strong>. Para desviar da multidão central ou circular melhor com carrinho, use as ruas secundárias <strong>Denpōin-dōri</strong> e <strong>Shin-Nakamise</strong>.</p>
+      </div>
+      <div class="visit-shopping">
+        <h4>Compras perto do templo</h4>
+        <p>A <strong>Don Quijote Asakusa</strong> (loja 326) fica a poucos passos da área do templo e concentra lembranças, doces e farmácia. <a href="https://www.google.com/maps/search/?api=1&query=Don+Quijote+Asakusa+Tokyo" target="_blank" rel="noopener">Abrir Don Quijote Asakusa no Google Maps ↗</a></p>
+      </div>`;
+    }
+    if (p.id === "p5") {
+      return `<div class="visit-walk">
+        <h4>Margem prática de acesso</h4>
+        <p>Chegue <strong>15 minutos antes da sessão</strong> ao acesso pelo <strong>4º andar do Tokyo Solamachi</strong>. O ingresso tem hora marcada e a entrada abre apenas na janela reservada.</p>
+      </div>`;
+    }
+  }
+  if (DIA.data === "2027-03-27") {
+    if (p.id === "p1") {
+      return `<div class="visit-walk">
+        <h4>Margem de entrada e vestuário</h4>
+        <p>Chegue <strong>15 minutos antes da janela reservada</strong>. O circuito tem salas com água até o joelho e pisos espelhados: vista roupa dobrável até o joelho e evite saias.</p>
+      </div>`;
+    }
+    if (p.id === "p3") {
+      return `<div class="visit-walk">
+        <h4>Horário de movimento</h4>
+        <p>As barracas e lojas voltadas ao público funcionam principalmente das <strong>9h às 14h</strong>.</p>
+      </div>`;
+    }
+  }
+  if (DIA.data === "2027-03-29") {
+    if (p.id === "p4") {
+      return `<div class="visit-shopping">
+        <h4>6º andar (6F): Nintendo TOKYO e Pokémon Center Shibuya</h4>
+        <p>As duas lojas ficam juntas no <strong>6º andar (6F)</strong> do Shibuya PARCO e funcionam das <strong>10h às 21h</strong>, abrindo uma hora antes do restante do comércio do prédio (11h).</p>
+      </div>`;
+    }
+    if (p.id === "p6") {
+      return `<div class="visit-walk">
+        <h4>Margem e condições do terraço</h4>
+        <p>Chegue <strong>15 minutos antes da sessão marcada</strong>. A cobertura externa pode fechar em caso de vento forte ou chuva, mantendo aberto o mirante interno.</p>
+      </div>`;
+    }
+  }
+  return "";
+}
+
+renderDaySpecialGuides();
 
 /* ---- avisos criticos sempre visiveis e renderizacao das paradas ---- */
 function extrairAlertasCriticos(p, a) {
@@ -933,6 +1501,21 @@ function extrairAlertasCriticos(p, a) {
   return chips;
 }
 
+const ZOOM_ICON_SVG = '<span class="photo-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></span>';
+
+function photoTriggerAttrs(f, title, nota) {
+  return [
+    `data-photo-src="fotos/${esc(f.arq)}"`,
+    `data-photo-title="${esc(title || "")}"`,
+    `data-photo-autor="${esc(f.autor || "")}"`,
+    `data-photo-lic="${esc(f.lic || "")}"`,
+    `data-photo-licurl="${esc(f.licurl || "")}"`,
+    `data-photo-pagina="${esc(f.pagina || "")}"`,
+    `data-photo-nota="${esc(nota || "")}"`,
+    `aria-label="Ampliar foto: ${esc(title || "imagem do roteiro")}"`
+  ].join(" ");
+}
+
 function fotoCredito(f) {
   if (!f) return "";
   const autor = f.autor || "Wikimedia Commons";
@@ -948,11 +1531,16 @@ function fotoCredito(f) {
 function foto(p) {
   const f = FOTOS[p.id];
   if (!f) return "";
+  const titulo = nomeDe(p);
+  const nota = p.fotonota || "";
   return `<figure class="fig">
     <div class="fig-frame" style="background-image:url(${f.lqip})">
-      <img src="fotos/${f.arq}" alt="${esc(nomeDe(p))}" loading="lazy" decoding="async"
-        width="620" height="349"${p.foco ? ` style="object-position:${esc(p.foco)}"` : ""}>
-      ${p.fotonota ? `<b class="fig-nota">${esc(p.fotonota)}</b>` : ""}
+      <button type="button" class="photo-trigger" ${photoTriggerAttrs(f, titulo, nota)}>
+        <img src="fotos/${esc(f.arq)}" alt="${esc(titulo)}" loading="lazy" decoding="async"
+          width="620" height="349"${p.foco ? ` style="object-position:${esc(p.foco)}"` : ""}>
+        ${ZOOM_ICON_SVG}
+      </button>
+      ${nota ? `<b class="fig-nota">${esc(nota)}</b>` : ""}
     </div>
     <figcaption class="photo-credit">Foto: ${fotoCredito(f)}</figcaption>
   </figure>`;
@@ -1017,14 +1605,14 @@ for (let i = 0; i < stops.length; i++) {
 
   const titulo = a ? a.nome : nomeDe(p);
   const admText = renderAdmissionText(a);
+  const durUnica = duracaoParada(p, a);
   const stayParts = [];
-  if (a && a.duracao && a.duracao !== "—") stayParts.push(a.duracao);
+  if (durUnica) stayParts.push(durUnica);
   if (admText) stayParts.push(admText);
   if (a && a.area) stayParts.push(a.area);
 
   const critAlerts = extrairAlertasCriticos(p, a);
   const metaChips = [];
-  if (a && a.duracao && a.duracao !== "—") metaChips.push(`<span class="chip">${esc(a.duracao)}</span>`);
   const admChip = renderAdmissionChip(a);
   if (admChip) metaChips.push(admChip);
   if (a && a.horario && a.horario !== "—") metaChips.push(`<span class="chip">Horário: ${esc(a.horario)}</span>`);
@@ -1047,6 +1635,7 @@ for (let i = 0; i < stops.length; i++) {
       <div class="stop-main">
         ${metaChips.length ? `<div class="stop-meta-chips">${metaChips.join("")}</div>` : ""}
         ${foto(p)}
+        ${renderStopSpecialNotes(p)}
         ${a && a.obs && a.obs !== "—" ? `<div class="bloco"><p class="lbl">Contexto</p><p class="nota">${esc(a.obs)}</p></div>` : ""}
         ${bloco("O que ver", p.must)}
         ${bloco("Comer", p.comidas)}
@@ -1104,8 +1693,11 @@ if (!altsList.length) {
     const f = altFoto(x, i);
     return `<article class="alt" data-alt="${i}">
       ${f ? `<figure class="alt-fig">
-        <img src="fotos/${f.arq}" alt="" loading="lazy" decoding="async">
-        <figcaption>Foto: ${fotoCredito(f)}</figcaption>
+        <button type="button" class="photo-trigger" ${photoTriggerAttrs(f, x.titulo || "", "")}>
+          <img src="fotos/${esc(f.arq)}" alt="${esc(x.titulo || "")}" loading="lazy" decoding="async">
+          ${ZOOM_ICON_SVG}
+        </button>
+        <figcaption class="photo-credit">Foto: ${fotoCredito(f)}</figcaption>
       </figure>` : ""}
       <span class="tag">${esc(LBL[x.tipo] || x.tipo || "Alternativa")}</span>
       <b>${esc(x.titulo)}</b>
@@ -1127,11 +1719,44 @@ if (!altsList.length) {
   }
 }
 
+const hasSupportStations = GEO.paradas.some(p => p.id !== "fim" && p.ai == null && p.tipo === "estacao");
+if (hasSupportStations && el("legendStationItem")) {
+  el("legendStationItem").hidden = false;
+}
+
+function stationLinesInfo(p) {
+  const lines = [];
+  const seenLines = new Set();
+  const codes = [];
+  const seenCodes = new Set();
+  const addLine = (lbl) => {
+    const s = String(lbl || "").trim();
+    if (!s) return;
+    const k = s.toLowerCase();
+    if (!seenLines.has(k)) { seenLines.add(k); lines.push(s); }
+  };
+  const addCode = (c) => {
+    if (c && !seenCodes.has(c)) { seenCodes.add(c); codes.push(c); }
+  };
+
+  (GEO.pernas || []).forEach(g => {
+    if (g.de !== p.id && g.para !== p.id) return;
+    if (g.modo === "pe") return;
+    const lbl = inferLegLineLabel(g);
+    if (lbl) addLine(lbl);
+    const code = findStationCode(nomeDe(p), [g.linha, lbl, g.desc, g.nota].filter(Boolean).join(" "));
+    if (code) addCode(code);
+  });
+  findAllStationCodesFromName(nomeDe(p)).forEach(addCode);
+  return { lines, codes };
+}
+
 /* ---- mapa sob demanda, auto-abertura, invalidateSize e fallback offline ---- */
 const mapDisclosure = el("day-map-disclosure");
 const mapContainer = el("day-map");
 const ESRI = "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_{t}_Gray_{c}/MapServer/tile/{z}/{y}/{x}";
 let map = null;
+let mapEnhancer = null;
 let tiles = null;
 let rotulos = null;
 let mapInicializado = false;
@@ -1139,6 +1764,10 @@ let pendingMapTask = null;
 const marcas = {};
 
 function renderMapFallback(motivo) {
+  if (mapEnhancer && typeof mapEnhancer.destroy === "function") {
+    try { mapEnhancer.destroy(); } catch (e) {}
+    mapEnhancer = null;
+  }
   if (map) {
     try { map.remove(); } catch (e) {}
     map = null;
@@ -1188,11 +1817,45 @@ function initLeafletMap() {
 
   trocarTiles();
 
+  if (window.JP27Shared && typeof window.JP27Shared.attachMapEnhancements === "function") {
+    mapEnhancer = window.JP27Shared.attachMapEnhancements(map, mapContainer, mapDisclosure);
+  }
+
+  const stationPane = map.createPane("route-stations");
+  stationPane.style.zIndex = "550";
+
   const cor = getComputedStyle(document.querySelector(".compact-day")).getPropertyValue("--c").trim() || "#204e46";
+  let stationCount = 0;
 
   GEO.paradas.forEach(p => {
     if (p.id === "fim") return;
     const apoio = p.ai == null && p.tipo !== "base";
+
+    if (apoio && p.tipo === "estacao") {
+      const stInfo = stationLinesInfo(p);
+      const ico = L.divIcon({
+        className: "",
+        html: `<button type="button" class="station-pin" data-id="${esc(p.id)}" aria-label="Estação: ${esc(nomeDe(p))}"><i aria-hidden="true"></i></button>`,
+        iconSize: [44, 44],
+        iconAnchor: [22, 22]
+      });
+      const m = L.marker([p.lat, p.lng], { icon: ico, pane: "route-stations" }).addTo(map);
+      const codesHtml = stInfo.codes.length
+        ? " " + stInfo.codes.map(c => `<span class="station-code">${esc(c)}</span>`).join(" ")
+        : "";
+      const linesHtml = stInfo.lines.length
+        ? `<u>${esc(stInfo.lines.join(" · "))}</u>`
+        : (p.hora ? `<u>${esc(p.hora)}</u>` : "");
+      m.bindPopup(
+        `<b>${esc(nomeDe(p))}${codesHtml}</b>` +
+        linesHtml +
+        `<a href="${gm(p.gmaps || nomeDe(p), p)}" target="_blank" rel="noopener">Abrir estação no Google Maps ↗</a>`
+      );
+      marcas[p.id] = m;
+      stationCount++;
+      return;
+    }
+
     const ico = L.divIcon({
       className: "",
       html: `<div class="pin ${apoio ? "apoio" : ""}${p.tipo === "base" ? " base" : ""}" data-id="${esc(p.id)}">${apoio ? "" : p.n}</div>`,
@@ -1202,7 +1865,10 @@ function initLeafletMap() {
     const m = L.marker([p.lat, p.lng], { icon: ico, zIndexOffset: apoio ? 0 : 400 }).addTo(map);
     const a = at(p);
     const fp = FOTOS[p.id];
-    m.bindPopup(`${fp ? `<img class="pop-img" src="fotos/${fp.arq}" alt="" loading="lazy">` : ""}` +
+    const popImg = fp
+      ? `<button type="button" class="photo-trigger pop-photo-trigger" ${photoTriggerAttrs(fp, nomeDe(p), p.fotonota || "")}><img class="pop-img" src="fotos/${esc(fp.arq)}" alt="${esc(nomeDe(p))}" loading="lazy">${ZOOM_ICON_SVG}</button>`
+      : "";
+    m.bindPopup(popImg +
       `<b>${esc(nomeDe(p))}</b>` +
       `<u>${esc(p.hora || "")}${p.fim ? " – " + esc(p.fim) : ""}${a && a.area ? " · " + esc(a.area) : ""}</u>` +
       `${p.aprox ? '<i style="color:var(--muted);font-size:11px;display:block">ponto aproximado</i>' : ""}` +
@@ -1210,6 +1876,10 @@ function initLeafletMap() {
     if (!apoio) m.on("click", () => abrirParada(p.id, true));
     marcas[p.id] = m;
   });
+
+  if (stationCount > 0 && el("legendStationItem")) {
+    el("legendStationItem").hidden = false;
+  }
 
   GEO.pernas.forEach(g => {
     const a = P[g.de], b = P[g.para];
@@ -1387,7 +2057,12 @@ document.addEventListener("click", ev => {
   }
 });
 
-if (window.JP27Shared && typeof window.JP27Shared.bindThemeToggle === "function") {
-  window.JP27Shared.bindThemeToggle(null, trocarTiles);
+if (window.JP27Shared) {
+  if (typeof window.JP27Shared.bindThemeToggle === "function") {
+    window.JP27Shared.bindThemeToggle(null, trocarTiles);
+  }
+  if (typeof window.JP27Shared.initPhotoViewer === "function") {
+    window.JP27Shared.initPhotoViewer();
+  }
 }
 </script>

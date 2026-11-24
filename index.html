@@ -357,13 +357,13 @@ details[open] > summary::after {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin: 4px 0 18px;
+  margin: 4px 0 10px;
 }
 
 .roteiro-compact-head h1 {
   font-size: 28px;
   line-height: 1.2;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   color: var(--ink);
   margin: 0;
 }
@@ -373,6 +373,136 @@ details[open] > summary::after {
   font-size: 14px;
   color: var(--muted);
   margin: 0;
+}
+
+.destination-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 6px 0 12px;
+  background: var(--bg);
+}
+
+.destination-tab {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 14px/1.3 var(--sans);
+  cursor: pointer;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.destination-tab:hover:not(.selected):not([aria-pressed="true"]) {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.destination-tab.selected,
+.destination-tab[aria-pressed="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--surface);
+}
+
+@media (max-width: 679px) {
+  .destination-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 390px) {
+  .destination-tab {
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+}
+
+.roteiro-compact.has-stage-tabs .stage-head {
+  display: none;
+}
+
+.stage-group[hidden] {
+  display: none;
+}
+
+.destination-guide {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-top: 16px;
+}
+
+.destination-guide > summary {
+  min-height: 48px;
+  padding: 12px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.destination-guide[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.destination-guide-body {
+  padding: 12px 4px 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.destination-guide-body h3,
+.destination-guide-body h4 {
+  color: var(--ink);
+  margin: 12px 0 6px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.destination-guide-body h3:first-child,
+.destination-guide-body h4:first-child {
+  margin-top: 0;
+}
+
+.destination-guide-body p {
+  margin: 0 0 8px;
+}
+
+.destination-guide-body p:last-child {
+  margin-bottom: 0;
+}
+
+.destination-guide-body a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media print {
+  .roteiro-compact.has-stage-tabs .stage-head {
+    display: flex !important;
+  }
+
+  .stage-group[hidden] {
+    display: block !important;
+  }
+
+  .destination-tabs {
+    display: none !important;
+  }
 }
 
 .stage-group {
@@ -808,6 +938,7 @@ details[open] > summary::after {
 
 .compact-day .day-panels .map-container,
 .compact-day .day-panels #day-map {
+  position: relative;
   height: 300px;
   width: 100%;
   border-radius: 7px;
@@ -819,7 +950,7 @@ details[open] > summary::after {
 @media screen and (min-width: 981px) {
   .compact-day .day-panels .map-container,
   .compact-day .day-panels #day-map {
-    height: clamp(460px, 68vh, 720px);
+    height: clamp(480px, 70vh, 760px);
   }
 }
 
@@ -1435,16 +1566,35 @@ details[open] > summary::after {
 .sidebar-nav > a {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  font-size: 13px;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 13px;
+  border-radius: 7px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.3;
   color: var(--muted);
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-nav > a .icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.nav-count {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--green);
+  min-width: 21px;
+  padding: 2px 5px;
+  text-align: center;
+  border-radius: 5px;
+  border: 1px solid var(--line);
 }
 
 .sidebar-nav > a:hover {
@@ -1457,6 +1607,168 @@ details[open] > summary::after {
   background: var(--green-soft);
   color: var(--green);
   font-weight: 650;
+}
+
+.topbar {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: var(--wrap-wide);
+  min-width: 0;
+  margin: 0 auto;
+  padding-inline: var(--page-gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+body:has(.roteiro-compact, .compact-day) .topbar,
+.shell:has(.roteiro-compact, .compact-day) > .topbar,
+.topbar.topbar-compact {
+  max-width: 900px;
+}
+
+.mobile-brand {
+  display: none;
+  min-width: 0;
+  flex: 1 1 auto;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-brand > span {
+  display: block;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.breadcrumb {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.breadcrumb span {
+  color: var(--line-2);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.online-state {
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.online-state i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #658360;
+  display: inline-block;
+}
+
+.online-state.offline i {
+  background: #b88841;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-button:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.icon-button .icon {
+  width: 18px;
+  height: 18px;
+}
+
+:root[data-theme="dark"] .icon-button .icon-moon {
+  display: none;
+}
+
+:root:not([data-theme="dark"]) .icon-button .icon-sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-button .icon-moon {
+    display: none;
+  }
+  :root:not([data-theme="light"]) .icon-button .icon-sun {
+    display: block;
+  }
+}
+
+@media (max-width: 899px) {
+  .topbar {
+    height: 64px;
+  }
+  .online-state {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .breadcrumb {
+    display: none;
+  }
+  .mobile-brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+@media print {
+  .topbar {
+    display: none !important;
+  }
 }
 
 .sidebar-bottom {
@@ -1991,6 +2303,1002 @@ details.historico > .historico-conteudo {
 }
 
 /* ==========================================================================
+   Fullscreen Photo Viewer (.photo-trigger, .photo-zoom, dialog.photo-viewer)
+   ========================================================================== */
+
+html.photo-viewer-open {
+  overflow: hidden;
+}
+
+html.photo-viewer-scrollbar {
+  scrollbar-gutter: stable;
+}
+
+.photo-trigger {
+  display: block;
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: transparent;
+  color: #fff;
+  line-height: 0;
+  cursor: zoom-in;
+}
+
+.photo-trigger img {
+  display: block;
+  width: 100%;
+}
+
+.photo-zoom {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 25px;
+  height: 25px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: #10251ed9;
+  border: 1px solid #ffffff59;
+  color: #fff;
+  pointer-events: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.photo-zoom svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.photo-trigger:hover .photo-zoom,
+.photo-trigger:focus-visible .photo-zoom {
+  background: #10251ef2;
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-trigger:hover .photo-zoom,
+  .photo-trigger:focus-visible .photo-zoom {
+    transform: none;
+  }
+}
+
+dialog.photo-viewer {
+  width: fit-content;
+  max-width: min(1120px, calc(100vw - 64px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  background: transparent;
+  color: #f7f8f2;
+  color-scheme: dark;
+  overscroll-behavior: contain;
+}
+
+dialog.photo-viewer:not([open]) {
+  display: none;
+}
+
+dialog.photo-viewer::backdrop {
+  background: #081410e8;
+  backdrop-filter: blur(7px);
+  cursor: zoom-out;
+}
+
+.photo-viewer-figure {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.photo-viewer-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b1914;
+  border: 1px solid #ffffff26;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.photo-viewer-stage > img {
+  display: block;
+  max-width: min(1114px, calc(100vw - 70px));
+  max-height: calc(100dvh - 185px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.photo-viewer figcaption {
+  width: 0;
+  min-width: 100%;
+  padding: 16px 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.photo-viewer-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: #f7f8f2;
+}
+
+.photo-viewer-note {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d0ddd4;
+}
+
+.photo-viewer-credit {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #c4d6ca;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+}
+
+.photo-viewer-credit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #d8e9de;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.photo-viewer-credit a:hover {
+  color: #ffffff;
+}
+
+.photo-viewer-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #10251ee6;
+  border: 1px solid #ffffff70;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.photo-viewer-close:hover {
+  background: #19382df5;
+  border-color: #ffffffb8;
+}
+
+@media (max-width: 700px) {
+  dialog.photo-viewer {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+
+  .photo-viewer-stage > img {
+    max-width: calc(100vw - 28px);
+    max-height: calc(100dvh - 175px);
+  }
+
+  .photo-viewer figcaption {
+    padding: 12px 2px 0;
+  }
+
+  .photo-viewer-close {
+    top: 8px;
+    right: 8px;
+  }
+}
+
+/* ==========================================================================
+   Leaflet Map Enhancements (Scale, GPS Location & Stations)
+   ========================================================================== */
+
+.leaflet-container .map-distance-scale,
+.map-distance-scale {
+  --scale-ink: #253b36;
+  --scale-halo: #fff;
+  position: relative;
+  pointer-events: none;
+}
+
+.leaflet-container .map-distance-scale::after,
+.map-distance-scale::after {
+  content: "Escala";
+  position: absolute;
+  top: -22px;
+  left: 0;
+  font: 600 12px/18px var(--sans);
+  color: var(--scale-ink);
+  white-space: nowrap;
+  text-shadow:
+    0 1px 2px var(--scale-halo),
+    0 0 4px var(--scale-halo),
+    0 0 1px var(--scale-halo);
+}
+
+.leaflet-container .map-distance-scale .leaflet-control-scale-line,
+.map-distance-scale .leaflet-control-scale-line {
+  border: 2px solid var(--scale-ink);
+  border-top: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--scale-ink);
+  font: 600 12px/1.25 var(--sans);
+  padding: 0 5px 2px;
+  text-shadow:
+    0 1px 2px var(--scale-halo),
+    0 0 4px var(--scale-halo),
+    0 0 1px var(--scale-halo);
+}
+
+:root[data-theme="dark"] .leaflet-container .map-distance-scale,
+[data-theme="dark"] .leaflet-container .map-distance-scale {
+  --scale-ink: #f6f5f0;
+  --scale-halo: #17282c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .leaflet-container .map-distance-scale {
+    --scale-ink: #f6f5f0;
+    --scale-halo: #17282c;
+  }
+}
+
+.leaflet-left .map-distance-scale.leaflet-control {
+  margin: 30px 0 30px 16px;
+}
+
+.map-location-control {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+}
+
+.map-location-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(16, 32, 27, 0.18);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.map-location-button:hover {
+  background: var(--surface-2);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.map-location-button[aria-pressed="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--surface);
+}
+
+.map-location-button svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+@keyframes jp27-map-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.map-location-button.is-loading svg {
+  animation: jp27-map-spin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-location-button.is-loading svg {
+    animation: none;
+  }
+}
+
+.map-location-status {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 84px;
+  z-index: 1000;
+  pointer-events: none;
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  margin-inline: auto;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(12, 24, 20, 0.24);
+  font: 600 12px/1.4 var(--sans);
+  text-align: center;
+}
+
+.map-location-status[hidden] {
+  display: none;
+}
+
+.map-location-status.is-warning {
+  border-color: var(--warn);
+}
+
+.map-location-status.is-error {
+  border-color: var(--crit);
+}
+
+.map-current-location-dot {
+  display: block;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #176bea;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px rgba(23, 107, 234, 0.3), 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+:is(.map-container, .atl-mapa, #day-map):has(.leaflet-popup) :is(.map-location-control, .map-location-status, .leaflet-control-zoom) {
+  visibility: hidden;
+}
+
+.station-pin {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.station-pin > i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2.5px solid #254f73;
+  display: block;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.station-legend-symbol {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2.5px solid #254f73;
+  vertical-align: middle;
+  flex: none;
+}
+
+.station-code {
+  display: inline-block;
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: 600 11px/1.5 var(--f-mono);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Numbered Transfer Stages (.transfer-stages)
+   ========================================================================== */
+
+.transfer-stages {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  counter-reset: transfer-stage;
+  display: grid;
+  gap: 8px;
+}
+
+.transfer-stages > li {
+  counter-increment: transfer-stage;
+  position: relative;
+  padding: 9px 11px 9px 36px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.transfer-stages > li::before {
+  content: counter(transfer-stage);
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+  font: 700 11px/19px var(--f-mono);
+  text-align: center;
+}
+
+.transfer-field {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 5px;
+}
+
+.transfer-direction {
+  display: inline;
+  color: var(--muted);
+}
+
+@media (max-width: 540px) {
+  .transfer-direction {
+    display: block;
+    margin-top: 3px;
+  }
+}
+
+/* ==========================================================================
+   Interactive Preparation Checklist (preparacao.html)
+   ========================================================================== */
+
+.progress-panel {
+  background: var(--green-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 0 0 14px;
+}
+
+.progress-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 8px;
+}
+
+.progress-panel-head strong {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.progress-panel-head span {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.progress-track > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--green);
+  transition: width 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-track > i {
+    transition: none;
+  }
+}
+
+.prep-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.prep-actions-bar button,
+.prep-actions-bar .prep-action-btn,
+.prep-actions-bar .import-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 13px/1.3 var(--sans);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.prep-actions-bar button:hover,
+.prep-actions-bar .prep-action-btn:hover,
+.prep-actions-bar .import-label:hover {
+  background: var(--surface-2);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.prep-actions-bar button[aria-pressed="true"],
+.prep-actions-bar .prep-action-btn.is-active {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--surface);
+}
+
+.import-label input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.import-label:has(input[type="file"]:focus-visible) {
+  outline: 3px solid #ab6f21;
+  outline-offset: 2px;
+}
+
+.prep-check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-height: 44px;
+  padding: 8px 0;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.prep-check-label input[type="checkbox"] {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin: 2px 0 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.is-done {
+  background: var(--surface-2);
+}
+
+.is-done .prep-item-title,
+.is-done .prep-check-title,
+.prep-check-label.is-done .prep-item-title,
+.prep-check-label.is-done > span > strong,
+.is-done > .prep-check-label strong {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  color: var(--muted);
+}
+
+.prep-badge-antecipado,
+.prep-badge-local,
+.prep-badge-gratis {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+}
+
+.prep-badge-antecipado {
+  background: var(--warm);
+  border-color: var(--sand);
+  border-left: 3px solid var(--warn);
+  color: var(--ink);
+}
+
+.prep-badge-local {
+  background: var(--surface-2);
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+
+.prep-badge-gratis {
+  background: var(--green-soft);
+  border-color: color-mix(in srgb, var(--green) 35%, var(--line));
+  color: var(--green);
+}
+
+/* ==========================================================================
+   Contextual Place Guides (DisneySea, Akihabara, Asakusa/PARCO & Airports)
+   ========================================================================== */
+
+.place-guide-box {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.place-guide-box h3,
+.place-guide-box h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.place-guide-box > p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.place-guide-box > p:last-child {
+  margin-bottom: 0;
+}
+
+.disney-guide-phases {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  counter-reset: disney-phase;
+  display: grid;
+  gap: 8px;
+}
+
+.disney-guide-phases > li {
+  counter-increment: disney-phase;
+  position: relative;
+  padding: 10px 12px 10px 40px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.disney-guide-phases > li::before {
+  content: counter(disney-phase);
+  position: absolute;
+  left: 11px;
+  top: 11px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+  font: 700 12px/21px var(--f-mono);
+  text-align: center;
+}
+
+.table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  margin: 10px 0;
+}
+
+.disney-wait-table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.disney-wait-table th,
+.disney-wait-table td {
+  padding: 9px 11px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.disney-wait-table thead th {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.disney-wait-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.disney-wait-table td:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.akihabara-priorities {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  counter-reset: akihabara-prio;
+  display: grid;
+  gap: 10px;
+}
+
+.akihabara-priorities > li {
+  counter-increment: akihabara-prio;
+  position: relative;
+  padding: 12px 14px 12px 42px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.akihabara-priorities > li::before {
+  content: counter(akihabara-prio);
+  position: absolute;
+  left: 12px;
+  top: 13px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green);
+  font: 700 12px/21px var(--f-mono);
+  text-align: center;
+}
+
+.akihabara-priorities dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 10px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.akihabara-priorities dt {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.akihabara-priorities dd {
+  margin: 0;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.akihabara-priorities a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.airport-schedule {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.airport-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.airport-highlights > li,
+.airport-highlight {
+  flex: 1 1 160px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.airport-rows {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.airport-rows > li,
+.airport-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 6px 12px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.airport-rows > li:first-child,
+.airport-row:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.airport-rows time,
+.airport-row-time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+
+.airport-badge,
+.airport-badge-bilhete,
+.airport-badge-meta,
+.airport-badge-estimativa {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+  border: 1px solid var(--line);
+  vertical-align: baseline;
+}
+
+.airport-badge-bilhete,
+.airport-badge[data-kind="bilhete"] {
+  background: var(--green-soft);
+  border-color: color-mix(in srgb, var(--green) 35%, var(--line));
+  color: var(--green);
+}
+
+.airport-badge-meta,
+.airport-badge[data-kind="meta"] {
+  background: var(--warm);
+  border-color: var(--sand);
+  color: var(--ink);
+}
+
+.airport-badge-estimativa,
+.airport-badge[data-kind="estimativa"] {
+  background: var(--surface-2);
+  border-color: var(--line-2);
+  color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .airport-rows > li,
+  .airport-row {
+    grid-template-columns: 87px minmax(0, 1fr);
+    gap: 4px 10px;
+  }
+}
+
+.visit-walk,
+.visit-shopping {
+  margin: 10px 0;
+  padding: 11px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+  background: var(--surface-2);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.visit-shopping {
+  border-left-color: var(--sand);
+  background: color-mix(in srgb, var(--warm) 55%, var(--surface));
+}
+
+.visit-walk h3,
+.visit-walk h4,
+.visit-shopping h3,
+.visit-shopping h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.visit-walk p,
+.visit-shopping p {
+  margin: 0 0 6px;
+}
+
+.visit-walk p:last-child,
+.visit-shopping p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
    Print Styles
    ========================================================================== */
 
@@ -2039,7 +3347,12 @@ details.historico > .historico-conteudo {
   .day-map-disclosure,
   .stop-actions,
   .point-photo,
-  .skip-link {
+  .skip-link,
+  .photo-viewer,
+  .photo-zoom,
+  .map-location-control,
+  .map-location-status,
+  .prep-actions-bar {
     display: none !important;
   }
 
@@ -2079,7 +3392,7 @@ img,canvas,svg{max-width:100%;display:block}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
 .sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:24px}
-.sec-head h2{font-size:clamp(1.65rem,6vw,2.4rem);color:var(--ink)}
+.sec-head h1,.sec-head h2{font-size:clamp(1.65rem,6vw,2.4rem);color:var(--ink)}
 .sec-head .sub{color:var(--ink-2);font-size:.95rem;max-width:62ch;line-height:1.55}
 .rule{height:2.5px;width:38px;background:var(--c);border-radius:2px;margin-top:4px;opacity:.9}
 
@@ -2216,7 +3529,7 @@ img,canvas,svg{max-width:100%;display:block}
   flex:none;width:46px;text-transform:uppercase;letter-spacing:.04em}
 @keyframes slide{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
 .tl-ctrl{display:flex;align-items:center;gap:12px;padding:13px 18px;border-top:1px solid var(--line);background:var(--surface-2)}
-.tl-play{flex:none;width:42px;height:42px;border-radius:99px;border:none;background:var(--c);color:#fff;
+.tl-play{flex:none;width:44px;height:44px;border-radius:99px;border:none;background:var(--c);color:#fff;
   font-size:.95rem;cursor:pointer;display:grid;place-items:center;transition:transform .16s,background .2s}
 .tl-play:active{transform:scale(.92)}
 .tl-range{flex:1;-webkit-appearance:none;appearance:none;background:transparent;height:30px;cursor:pointer}
@@ -2300,7 +3613,7 @@ td.h{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-n
   color:var(--ink-3);font-weight:800;margin-top:3px}
 .toggle2{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px;margin-bottom:16px;box-shadow:var(--shadow-sm)}
 .toggle2 button{border:none;background:none;font-family:inherit;font-size:.75rem;font-weight:700;color:var(--ink-3);
-  padding:7px 16px;border-radius:99px;cursor:pointer;transition:background .15s,color .15s}
+  padding:8px 16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;cursor:pointer;transition:background .15s,color .15s}
 .toggle2 button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 
 /* ============ CALLOUT ============ */
@@ -2317,7 +3630,7 @@ td.h{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-n
 .atl-rot{font:650 .64rem/1 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;
   color:var(--ink-3);min-width:74px;padding-top:5px}
 .atl-chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
-  border-radius:999px;padding:6px 12px;min-height:36px;font:600 .76rem/1.25 var(--f-ui);cursor:pointer;
+  border-radius:999px;padding:8px 13px;min-height:44px;font:600 .76rem/1.25 var(--f-ui);cursor:pointer;
   display:inline-flex;align-items:center;gap:6px;transition:.14s}
 .atl-chip:hover{border-color:var(--line-2);color:var(--ink)}
 .atl-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -2404,6 +3717,22 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
   .prep-lista{display:grid;grid-template-columns:repeat(2,1fr)}
   .prep-item{padding:16px 18px 16px 56px}
 }
+.progress-panel h2{font-size:1.05rem;font-weight:700;color:var(--ink);margin:0 0 4px}
+.progress-panel p{font-size:.82rem;color:var(--muted);margin:0 0 10px}
+.microcopy{font-size:.78rem;color:var(--ink-3)}
+.prep-check-label{margin-top:6px;padding:4px 0;align-items:center;font-size:.78rem;font-weight:700;color:var(--green)}
+.prep-item.is-done .prep-item-nome{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}
+.prep-item[hidden],.prep-fase[hidden],.hosp-item[hidden]{display:none}
+#hospTabs.destination-tabs{grid-template-columns:repeat(6,minmax(0,1fr));position:static;padding-top:0}
+@media(max-width:679px){#hospTabs.destination-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hosp-map-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:.78rem;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:3px;margin-top:2px}
+.atl-pop-photo{margin:7px 0 4px;border-radius:8px}
+.atl-pop-photo img{margin:0;border-radius:8px}
+.airport-schedule h3{font-size:1rem;font-weight:750;color:var(--ink);margin:0 0 6px}
+.airport-schedule .airport-intro{font-size:.84rem;color:var(--muted);margin:0 0 12px}
+@media print{
+  .hosp-item[hidden]{display:flex!important}
+}
 </style>
 </head>
 <body class="has-hero">
@@ -2415,7 +3744,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
   </a>
   <p class="nav-label">SEU ROTEIRO</p>
   <nav class="sidebar-nav" aria-label="Seções do site">
-    <a href="index.html" class="active" aria-current="page">Visão geral</a><a href="roteiro.html">Dia a dia</a><a href="logistica.html">Voos e hospedagens</a><a href="mapa.html">Mapa da viagem</a><a href="guias.html">Guias</a><a href="preparacao.html">Preparar a viagem</a><a href="financeiro/index.html">Financeiro</a>
+    <a href="index.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg><span>Visão geral</span></a><a href="roteiro.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></svg><span>Dia a dia</span><span class="nav-count">18</span></a><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg><span>Voos e hospedagens</span></a><a href="mapa.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></svg><span>Mapa da viagem</span></a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Guias</span></a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg><span>Preparar a viagem</span></a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Financeiro</span></a>
   </nav>
   <div class="sidebar-bottom">
     <button type="button" class="sidebar-theme-btn" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro">
@@ -2426,6 +3755,7 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
   </div>
 </aside>
 <div class="shell">
+
 <header class="hero" id="inicio" data-foto="hero">
   <div class="hero-foto" id="heroFoto"></div>
   <canvas id="heroCv"></canvas>
@@ -2938,9 +4268,688 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
     return { open: openDrawer, close: closeDrawer };
   }
 
+  function initTopbarActions() {
+    var printBtns = document.querySelectorAll('[data-print-btn]');
+    for (var i = 0; i < printBtns.length; i++) {
+      var pb = printBtns[i];
+      if (pb.getAttribute('data-jp27-print-bound') === '1') continue;
+      pb.setAttribute('data-jp27-print-bound', '1');
+      pb.addEventListener('click', function () {
+        if (typeof root.print === 'function') root.print();
+      });
+    }
+
+    function updateOnlineState() {
+      var online = root.navigator ? root.navigator.onLine !== false : true;
+      var nodes = document.querySelectorAll('[data-online-state]');
+      for (var j = 0; j < nodes.length; j++) {
+        nodes[j].classList.toggle('offline', !online);
+        var lbl = nodes[j].querySelector('[data-online-label]');
+        if (lbl) lbl.textContent = online ? 'Roteiro disponível' : 'Sem conexão';
+      }
+    }
+
+    root.addEventListener('online', updateOnlineState);
+    root.addEventListener('offline', updateOnlineState);
+    updateOnlineState();
+  }
+
+  /* ========================================================================
+     Fullscreen Photo Viewer (<dialog class="photo-viewer">)
+     ======================================================================== */
+
+  var photoRegistry = Object.create(null);
+  var photoViewerBound = false;
+  var photoDialog = null;
+  var photoLastTrigger = null;
+
+  function registerPhoto(id, info) {
+    if (typeof id === 'object' && id !== null && info === undefined) {
+      var keys = Object.keys(id);
+      for (var i = 0; i < keys.length; i++) {
+        if (id[keys[i]]) photoRegistry[String(keys[i])] = id[keys[i]];
+      }
+      return;
+    }
+    if (id !== undefined && id !== null && info) {
+      photoRegistry[String(id)] = info;
+    }
+  }
+
+  function extractPhotoInfo(trigger) {
+    var id = trigger.getAttribute('data-photo-id');
+    var stored = id && photoRegistry[id] ? photoRegistry[id] : {};
+    var img = trigger.querySelector('img');
+
+    var src = trigger.getAttribute('data-photo-src') ||
+      stored.src ||
+      (img ? (img.getAttribute('data-full-src') || img.currentSrc || img.getAttribute('src')) : '');
+
+    var title = trigger.getAttribute('data-photo-title') ||
+      stored.title ||
+      (img ? img.getAttribute('alt') : '') ||
+      trigger.getAttribute('aria-label') ||
+      '';
+
+    return {
+      src: src || '',
+      title: title || '',
+      autor: trigger.getAttribute('data-photo-autor') || stored.autor || '',
+      lic: trigger.getAttribute('data-photo-lic') || stored.lic || '',
+      licurl: trigger.getAttribute('data-photo-licurl') || stored.licurl || '',
+      pagina: trigger.getAttribute('data-photo-pagina') || stored.pagina || '',
+      nota: trigger.getAttribute('data-photo-nota') || stored.nota || ''
+    };
+  }
+
+  function isSafeHref(url) {
+    if (!url || typeof url !== 'string') return false;
+    var trimmed = url.trim();
+    return /^https?:\/\//i.test(trimmed);
+  }
+
+  function ensurePhotoDialog() {
+    if (photoDialog && photoDialog.isConnected) return photoDialog;
+
+    var dlg = document.createElement('dialog');
+    dlg.className = 'photo-viewer';
+    dlg.setAttribute('aria-label', 'Visualizador de foto');
+
+    var fig = document.createElement('figure');
+    fig.className = 'photo-viewer-figure';
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'photo-viewer-close';
+    closeBtn.setAttribute('aria-label', 'Fechar foto');
+    closeBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+
+    var stage = document.createElement('div');
+    stage.className = 'photo-viewer-stage';
+
+    var stageImg = document.createElement('img');
+    stageImg.alt = '';
+    stageImg.decoding = 'async';
+    stage.appendChild(stageImg);
+
+    var caption = document.createElement('figcaption');
+    var titleEl = document.createElement('p');
+    titleEl.className = 'photo-viewer-title';
+    var noteEl = document.createElement('p');
+    noteEl.className = 'photo-viewer-note';
+    noteEl.hidden = true;
+    var creditEl = document.createElement('p');
+    creditEl.className = 'photo-viewer-credit';
+    creditEl.hidden = true;
+
+    caption.appendChild(titleEl);
+    caption.appendChild(noteEl);
+    caption.appendChild(creditEl);
+
+    fig.appendChild(closeBtn);
+    fig.appendChild(stage);
+    fig.appendChild(caption);
+    dlg.appendChild(fig);
+    document.body.appendChild(dlg);
+
+    var backdropDown = false;
+
+    function getDialogFocusable() {
+      var nodes = dlg.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      var list = [];
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (!el.hidden && (!el.closest || !el.closest('[hidden]'))) {
+          list.push(el);
+        }
+      }
+      return list;
+    }
+
+    function cleanupViewerState() {
+      document.documentElement.classList.remove('photo-viewer-open');
+      document.documentElement.classList.remove('photo-viewer-scrollbar');
+      var toFocus = photoLastTrigger;
+      photoLastTrigger = null;
+      if (toFocus && toFocus.isConnected && typeof toFocus.focus === 'function') {
+        try {
+          toFocus.focus({ preventScroll: true });
+        } catch (e) {
+          toFocus.focus();
+        }
+      }
+    }
+
+    function closeViewer() {
+      if (!dlg.open) {
+        cleanupViewerState();
+        return;
+      }
+      if (typeof dlg.close === 'function') {
+        dlg.close();
+      } else {
+        dlg.removeAttribute('open');
+        cleanupViewerState();
+      }
+    }
+
+    closeBtn.addEventListener('click', function () {
+      closeViewer();
+    });
+
+    dlg.addEventListener('pointerdown', function (ev) {
+      backdropDown = ev.target === dlg;
+    });
+
+    dlg.addEventListener('click', function (ev) {
+      if (backdropDown && ev.target === dlg) {
+        closeViewer();
+      }
+      backdropDown = false;
+    });
+
+    dlg.addEventListener('cancel', function (ev) {
+      ev.preventDefault();
+      closeViewer();
+    });
+
+    dlg.addEventListener('close', function () {
+      cleanupViewerState();
+    });
+
+    dlg.addEventListener('keydown', function (ev) {
+      if (!dlg.open) return;
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        closeViewer();
+        return;
+      }
+      if (ev.key === 'Tab' && !ev.altKey && !ev.ctrlKey && !ev.metaKey) {
+        var focusables = getDialogFocusable();
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (ev.shiftKey && document.activeElement === first) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && document.activeElement === last) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    dlg._jp27Parts = {
+      closeBtn: closeBtn,
+      img: stageImg,
+      titleEl: titleEl,
+      noteEl: noteEl,
+      creditEl: creditEl,
+      closeViewer: closeViewer
+    };
+
+    photoDialog = dlg;
+    return dlg;
+  }
+
+  function renderPhotoCredit(creditEl, info) {
+    while (creditEl.firstChild) creditEl.removeChild(creditEl.firstChild);
+
+    var hasParts = false;
+    function appendSep() {
+      if (!hasParts) return;
+      var sep = document.createElement('span');
+      sep.setAttribute('aria-hidden', 'true');
+      sep.textContent = '·';
+      creditEl.appendChild(sep);
+    }
+
+    if (info.autor) {
+      var authorSpan = document.createElement('span');
+      authorSpan.textContent = 'Foto: ' + info.autor;
+      creditEl.appendChild(authorSpan);
+      hasParts = true;
+    }
+
+    if (info.lic) {
+      appendSep();
+      if (isSafeHref(info.licurl)) {
+        var licLink = document.createElement('a');
+        licLink.href = info.licurl;
+        licLink.target = '_blank';
+        licLink.rel = 'noopener noreferrer';
+        licLink.textContent = info.lic;
+        creditEl.appendChild(licLink);
+      } else {
+        var licSpan = document.createElement('span');
+        licSpan.textContent = info.lic;
+        creditEl.appendChild(licSpan);
+      }
+      hasParts = true;
+    }
+
+    if (isSafeHref(info.pagina)) {
+      appendSep();
+      var pageLink = document.createElement('a');
+      pageLink.href = info.pagina;
+      pageLink.target = '_blank';
+      pageLink.rel = 'noopener noreferrer';
+      pageLink.textContent = 'Fonte no Wikimedia Commons';
+      creditEl.appendChild(pageLink);
+      hasParts = true;
+    }
+
+    creditEl.hidden = !hasParts;
+  }
+
+  function openPhotoViewer(info, trigger) {
+    if (!info || !info.src) return;
+    var dlg = ensurePhotoDialog();
+    var parts = dlg._jp27Parts;
+
+    photoLastTrigger = trigger || document.activeElement;
+    parts.img.src = info.src;
+    parts.img.alt = info.title || '';
+    parts.titleEl.textContent = info.title || '';
+    parts.titleEl.hidden = !info.title;
+
+    if (info.nota) {
+      parts.noteEl.textContent = info.nota;
+      parts.noteEl.hidden = false;
+    } else {
+      parts.noteEl.textContent = '';
+      parts.noteEl.hidden = true;
+    }
+
+    renderPhotoCredit(parts.creditEl, info);
+
+    var docEl = document.documentElement;
+    if (root.innerWidth > docEl.clientWidth) {
+      docEl.classList.add('photo-viewer-scrollbar');
+    }
+    docEl.classList.add('photo-viewer-open');
+
+    if (!dlg.open) {
+      if (typeof dlg.showModal === 'function') {
+        dlg.showModal();
+      } else {
+        dlg.setAttribute('open', '');
+      }
+    }
+
+    try {
+      parts.closeBtn.focus({ preventScroll: true });
+    } catch (e) {
+      parts.closeBtn.focus();
+    }
+  }
+
+  function initPhotoViewer() {
+    if (photoViewerBound) return;
+    photoViewerBound = true;
+
+    document.addEventListener('click', function (ev) {
+      if (!ev || ev.defaultPrevented) return;
+      if (ev.button !== undefined && ev.button !== 0) return;
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var target = ev.target;
+      var trigger = target && target.closest ? target.closest('.photo-trigger') : null;
+      if (!trigger) return;
+
+      var info = extractPhotoInfo(trigger);
+      if (!info.src) return;
+
+      ev.preventDefault();
+      ev.stopPropagation();
+      openPhotoViewer(info, trigger);
+    }, true);
+
+    root.addEventListener('beforeprint', function () {
+      if (photoDialog && photoDialog._jp27Parts) {
+        photoDialog._jp27Parts.closeViewer();
+      }
+    });
+  }
+
+  /* ========================================================================
+     Leaflet Map Enhancements (Scale + GPS Location Control)
+     ======================================================================== */
+
+  function stopLeafletEventPropagation(el) {
+    if (!el) return;
+    if (root.L && root.L.DomEvent) {
+      if (typeof root.L.DomEvent.disableClickPropagation === 'function') {
+        root.L.DomEvent.disableClickPropagation(el);
+      }
+      if (typeof root.L.DomEvent.disableScrollPropagation === 'function') {
+        root.L.DomEvent.disableScrollPropagation(el);
+      }
+    }
+    var evs = ['pointerdown', 'mousedown', 'touchstart', 'wheel', 'click', 'dblclick'];
+    for (var i = 0; i < evs.length; i++) {
+      el.addEventListener(evs[i], function (ev) {
+        ev.stopPropagation();
+      });
+    }
+  }
+
+  function attachMapEnhancements(map, containerEl, detailsEl) {
+    var noop = {
+      destroy: function () {},
+      stopLocation: function () {}
+    };
+    if (typeof root.L === 'undefined' || !map || !containerEl) return noop;
+
+    if (containerEl._jp27MapEnhancements) {
+      if (containerEl._jp27MapEnhancements.map === map) {
+        return containerEl._jp27MapEnhancements.api;
+      }
+      containerEl._jp27MapEnhancements.api.destroy();
+    }
+
+    var L = root.L;
+    var destroyed = false;
+    var isWatching = false;
+    var watchId = null;
+    var locationMarker = null;
+    var accuracyCircle = null;
+    var statusTimer = null;
+
+    // 1. Transparent metric distance scale
+    var scaleControl = null;
+    if (L.control && typeof L.control.scale === 'function') {
+      scaleControl = L.control.scale({
+        position: 'bottomleft',
+        metric: true,
+        imperial: false,
+        maxWidth: 110
+      }).addTo(map);
+      var scaleEl = typeof scaleControl.getContainer === 'function'
+        ? scaleControl.getContainer()
+        : null;
+      if (scaleEl) {
+        scaleEl.classList.add('map-distance-scale');
+        scaleEl.setAttribute('role', 'group');
+        scaleEl.setAttribute('aria-label', 'Escala de distância');
+        scaleEl.setAttribute('title', 'A escala acompanha o zoom do mapa');
+      }
+    }
+
+    // 2. GPS crosshair control & status pill
+    var controlWrap = document.createElement('div');
+    controlWrap.className = 'map-location-control';
+
+    var locBtn = document.createElement('button');
+    locBtn.type = 'button';
+    locBtn.className = 'map-location-button';
+    locBtn.setAttribute('aria-pressed', 'false');
+    locBtn.setAttribute('aria-label', 'Mostrar minha localização');
+    locBtn.setAttribute('title', 'Mostrar minha localização');
+    locBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+    controlWrap.appendChild(locBtn);
+
+    var statusEl = document.createElement('div');
+    statusEl.className = 'map-location-status';
+    statusEl.setAttribute('role', 'status');
+    statusEl.setAttribute('aria-live', 'polite');
+    statusEl.setAttribute('aria-atomic', 'true');
+    statusEl.hidden = true;
+
+    stopLeafletEventPropagation(controlWrap);
+    stopLeafletEventPropagation(statusEl);
+
+    containerEl.appendChild(controlWrap);
+    containerEl.appendChild(statusEl);
+
+    function clearStatusTimer() {
+      if (statusTimer !== null) {
+        root.clearTimeout(statusTimer);
+        statusTimer = null;
+      }
+    }
+
+    function hideStatus() {
+      clearStatusTimer();
+      statusEl.hidden = true;
+      statusEl.textContent = '';
+      statusEl.classList.remove('is-error', 'is-warning');
+    }
+
+    function showStatus(text, opts) {
+      if (destroyed) return;
+      var o = opts || {};
+      clearStatusTimer();
+      statusEl.classList.remove('is-error', 'is-warning');
+      if (o.tone === 'error') statusEl.classList.add('is-error');
+      else if (o.tone === 'warning') statusEl.classList.add('is-warning');
+      statusEl.textContent = text;
+      statusEl.hidden = false;
+      if (o.autoHideMs && o.autoHideMs > 0) {
+        statusTimer = root.setTimeout(function () {
+          statusTimer = null;
+          if (!destroyed) hideStatus();
+        }, o.autoHideMs);
+      }
+    }
+
+    function removeLocationLayers() {
+      if (locationMarker) {
+        try {
+          map.removeLayer(locationMarker);
+        } catch (e) {
+          // Ignore if map was already torn down
+        }
+        locationMarker = null;
+      }
+      if (accuracyCircle) {
+        try {
+          map.removeLayer(accuracyCircle);
+        } catch (e) {
+          // Ignore if map was already torn down
+        }
+        accuracyCircle = null;
+      }
+    }
+
+    function stopLocation(keepStatus) {
+      if (watchId !== null && root.navigator && root.navigator.geolocation) {
+        try {
+          root.navigator.geolocation.clearWatch(watchId);
+        } catch (e) {
+          // Ignore clearWatch errors
+        }
+        watchId = null;
+      }
+      isWatching = false;
+      locBtn.setAttribute('aria-pressed', 'false');
+      locBtn.setAttribute('aria-label', 'Mostrar minha localização');
+      locBtn.setAttribute('title', 'Mostrar minha localização');
+      locBtn.classList.remove('is-loading');
+      removeLocationLayers();
+      if (!keepStatus) hideStatus();
+    }
+
+    function onPosition(pos) {
+      if (destroyed || !isWatching || !pos || !pos.coords) return;
+      locBtn.classList.remove('is-loading');
+
+      var lat = pos.coords.latitude;
+      var lng = pos.coords.longitude;
+      var accuracy = typeof pos.coords.accuracy === 'number' && isFinite(pos.coords.accuracy)
+        ? Math.max(0, Math.round(pos.coords.accuracy))
+        : 0;
+
+      if (!locationMarker) {
+        locationMarker = L.marker([lat, lng], {
+          icon: L.divIcon({
+            className: 'map-current-location-dot',
+            iconSize: [19, 19],
+            iconAnchor: [9.5, 9.5]
+          }),
+          interactive: false,
+          keyboard: false,
+          zIndexOffset: 1500
+        }).addTo(map);
+      } else {
+        locationMarker.setLatLng([lat, lng]);
+      }
+
+      if (accuracy > 0) {
+        if (!accuracyCircle) {
+          accuracyCircle = L.circle([lat, lng], {
+            radius: accuracy,
+            interactive: false,
+            color: '#176bea',
+            weight: 1,
+            opacity: 0.45,
+            fillColor: '#176bea',
+            fillOpacity: 0.12
+          }).addTo(map);
+        } else {
+          accuracyCircle.setLatLng([lat, lng]);
+          accuracyCircle.setRadius(accuracy);
+        }
+      } else if (accuracyCircle) {
+        try {
+          map.removeLayer(accuracyCircle);
+        } catch (e) {
+          // Ignore
+        }
+        accuracyCircle = null;
+      }
+
+      var bounds = typeof map.getBounds === 'function' ? map.getBounds() : null;
+      var inBounds = bounds && typeof bounds.contains === 'function'
+        ? bounds.contains([lat, lng])
+        : true;
+
+      if (inBounds) {
+        var inMsg = accuracy > 0
+          ? 'Sua localização aparece no mapa (precisão de cerca de ' + accuracy + ' m).'
+          : 'Sua localização aparece no mapa.';
+        showStatus(inMsg, { autoHideMs: 6000 });
+      } else {
+        showStatus('Sua localização está fora da área exibida. O mapa continua mostrando o roteiro.', {
+          tone: 'warning'
+        });
+      }
+    }
+
+    function onPositionError(err) {
+      if (destroyed) return;
+      var code = err && typeof err.code === 'number' ? err.code : 0;
+      var msg = 'Não foi possível obter sua localização agora.';
+      if (code === 1) {
+        msg = 'Permissão de localização recusada. Libere o acesso no navegador para ver sua posição.';
+      } else if (code === 3) {
+        msg = 'A busca pela localização excedeu o tempo limite. Tente novamente.';
+      }
+      stopLocation(true);
+      showStatus(msg, { tone: 'error', autoHideMs: 7000 });
+    }
+
+    function startLocation() {
+      if (root.isSecureContext === false) {
+        showStatus('A localização exige conexão segura (HTTPS). O mapa continua mostrando o roteiro.', {
+          tone: 'error',
+          autoHideMs: 7000
+        });
+        return;
+      }
+      if (!root.navigator || !root.navigator.geolocation || typeof root.navigator.geolocation.watchPosition !== 'function') {
+        showStatus('Este navegador não oferece localização. O mapa continua mostrando o roteiro.', {
+          tone: 'error',
+          autoHideMs: 7000
+        });
+        return;
+      }
+
+      isWatching = true;
+      locBtn.setAttribute('aria-pressed', 'true');
+      locBtn.setAttribute('aria-label', 'Ocultar minha localização');
+      locBtn.setAttribute('title', 'Ocultar minha localização');
+      locBtn.classList.add('is-loading');
+      showStatus('Buscando sua localização...');
+
+      try {
+        watchId = root.navigator.geolocation.watchPosition(
+          onPosition,
+          onPositionError,
+          { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
+        );
+      } catch (e) {
+        stopLocation(true);
+        showStatus('Não foi possível obter sua localização agora.', { tone: 'error', autoHideMs: 7000 });
+      }
+    }
+
+    locBtn.addEventListener('click', function () {
+      if (isWatching) stopLocation(false);
+      else startLocation();
+    });
+
+    function onDetailsToggle() {
+      if (detailsEl && !detailsEl.open) {
+        stopLocation(false);
+      }
+    }
+
+    function onVisibilityChange() {
+      if (document.hidden) {
+        stopLocation(false);
+      }
+    }
+
+    function onPageHide() {
+      stopLocation(false);
+    }
+
+    if (detailsEl && typeof detailsEl.addEventListener === 'function') {
+      detailsEl.addEventListener('toggle', onDetailsToggle);
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    root.addEventListener('pagehide', onPageHide);
+
+    function destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      stopLocation(false);
+      if (detailsEl && typeof detailsEl.removeEventListener === 'function') {
+        detailsEl.removeEventListener('toggle', onDetailsToggle);
+      }
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      root.removeEventListener('pagehide', onPageHide);
+      if (scaleControl) {
+        try {
+          scaleControl.remove();
+        } catch (e) {
+          // Ignore if map was already torn down
+        }
+        scaleControl = null;
+      }
+      if (controlWrap.parentNode) controlWrap.parentNode.removeChild(controlWrap);
+      if (statusEl.parentNode) statusEl.parentNode.removeChild(statusEl);
+      if (containerEl._jp27MapEnhancements && containerEl._jp27MapEnhancements.map === map) {
+        delete containerEl._jp27MapEnhancements;
+      }
+    }
+
+    var api = {
+      destroy: destroy,
+      stopLocation: function () {
+        stopLocation(false);
+      }
+    };
+
+    containerEl._jp27MapEnhancements = { map: map, api: api };
+    return api;
+  }
+
   function autoInitChrome() {
     bindThemeToggle();
     initMoreDrawer();
+    initTopbarActions();
+    initPhotoViewer();
   }
 
   // Sync across browser tabs and OS color-scheme changes
@@ -2977,7 +4986,11 @@ footer{padding:40px var(--pad) 28px;text-align:center;color:var(--ink-3);font-si
     bindThemeToggle: bindThemeToggle,
     onThemeChange: onThemeChange,
     initPrintDisclosures: initPrintDisclosures,
-    initMoreDrawer: initMoreDrawer
+    initMoreDrawer: initMoreDrawer,
+    initTopbarActions: initTopbarActions,
+    registerPhoto: registerPhoto,
+    initPhotoViewer: initPhotoViewer,
+    attachMapEnhancements: attachMapEnhancements
   };
 })(window);
 
@@ -3375,9 +5388,19 @@ function montarAtlas(){
     if(p.area && p.area!=="—") h+="<br>"+esc(p.area);
     if(p.bebe && p.bebe!=="—") h+="<br>"+esc(p.bebe);
     if(p.foto){
-      h+='<img src="'+esc(p.foto)+'" alt="'+esc(p.nome)+'" loading="lazy">';
+      h+='<button type="button" class="photo-trigger atl-pop-photo"'
+        +' data-photo-src="'+esc(p.foto)+'"'
+        +' data-photo-title="'+esc(p.nome)+'"'
+        +' data-photo-autor="'+esc(p.autor||"")+'"'
+        +' data-photo-lic="'+esc(p.lic||"")+'"'
+        +' data-photo-licurl="'+esc(p.licurl||"")+'"'
+        +' data-photo-pagina="'+esc(p.pagina||"")+'"'
+        +' aria-label="Ampliar foto: '+esc(p.nome)+'">'
+        +'<img class="atl-pop-img" src="'+esc(p.foto)+'" alt="'+esc(p.nome)+'" loading="lazy">'
+        +'<span class="photo-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>'
+        +'</button>';
       if(p.autor || p.lic){
-        h+='<div class="atl-pop-credit">Foto: ';
+        h+='<div class="atl-pop-cred atl-pop-credit">Foto: ';
         h+=p.pagina?'<a href="'+esc(p.pagina)+'" target="_blank" rel="noopener">'+esc(p.autor||"Wikimedia Commons")+"</a>":esc(p.autor||"");
         if(p.lic){
           h+=" ("+(p.licurl?'<a href="'+esc(p.licurl)+'" target="_blank" rel="noopener">'+esc(p.lic)+"</a>":esc(p.lic))+")";
@@ -3389,16 +5412,23 @@ function montarAtlas(){
     return h;
   }
 
+  function mostrarFallbackOffline(){
+    slot.innerHTML='<p class="atl-vazio">Sem conexão com a internet. O mapa interativo precisa de rede para carregar os blocos, mas os filtros e a lista de paradas abaixo continuam funcionando.</p>';
+  }
+
   function iniciarLeaflet(){
     if(atlMap) return;
-    if(!window.L){
-      slot.innerHTML='<p class="atl-vazio">O mapa interativo precisa de conexão com a internet. Os filtros e a lista de paradas abaixo continuam funcionando.</p>';
+    if(!window.L || (navigator && navigator.onLine===false)){
+      mostrarFallbackOffline();
       return;
     }
     slot.innerHTML="";
     atlMap=L.map(slot, {scrollWheelZoom:true, wheelPxPerZoomLevel:90, zoomControl:true}).setView([35.2, 137.2], 6);
     aplicarTemaMapa(temaAtualMapa());
     camada=L.layerGroup().addTo(atlMap);
+    if(window.JP27Shared && typeof window.JP27Shared.attachMapEnhancements==="function"){
+      window.JP27Shared.attachMapEnhancements(atlMap, slot);
+    }
     if(window.JP27Shared && typeof window.JP27Shared.onThemeChange==="function"){
       window.JP27Shared.onThemeChange(aplicarTemaMapa);
     }
@@ -3465,6 +5495,12 @@ function montarAtlas(){
     desenhar();
   });
 
+  window.addEventListener("offline", function(){
+    if(!atlMap) mostrarFallbackOffline();
+  });
+  window.addEventListener("online", function(){
+    if(!atlMap && window.L && !slot.closest("[hidden]")) mostrarMapaAtlas();
+  });
   slot.addEventListener("jp27:show", mostrarMapaAtlas);
   desenhar();
   if(!slot.closest("[hidden]")) mostrarMapaAtlas();
@@ -3524,8 +5560,14 @@ function montarMapaTabs(){
 function montarRoteiro(){
   const cont=el("roteiroEtapas");
   if(!cont) return;
-  const diasComIdx=(DADOS.dias||[]).map((d,k)=>({d,k}));
+  const sec=el("roteiro");
+  const tabsEl=el("roteiroTabs");
+  const periodoEl=el("roteiroPeriodo");
+  const dias=DADOS.dias||[];
+  const diasComIdx=dias.map((d,k)=>({d,k}));
   const etapas=DADOS.etapas||[];
+  if(sec && tabsEl && etapas.length) sec.classList.add("has-stage-tabs");
+
   cont.innerHTML=etapas.map(et=>{
     const itens=diasComIdx.filter(({d})=>d.etapaId===et.id);
     if(!itens.length) return "";
@@ -3556,7 +5598,7 @@ function montarRoteiro(){
         </a>
       </li>`;
     }).join("");
-    return `<div class="stage-group c-${esc(et.cidade)}">
+    return `<div class="stage-group c-${esc(et.cidade)}" data-stage-id="${esc(et.id)}">
       <div class="stage-head">
         <h2 id="etapa-${esc(et.id)}">${esc(et.nome)}</h2>
         <p class="stage-head-meta">${esc(et.periodo)}</p>
@@ -3565,6 +5607,78 @@ function montarRoteiro(){
       <ul class="day-list">${lista}</ul>
     </div>`;
   }).join("");
+
+  if(!tabsEl || !etapas.length) return;
+  tabsEl.innerHTML=etapas.map(et=>
+    `<button type="button" class="destination-tab" data-stage-id="${esc(et.id)}" aria-pressed="false">${esc(et.nome)}</button>`
+  ).join("");
+
+  const etapaIds=etapas.map(e=>e.id);
+  function lerEtapaSalva(){
+    try{
+      const v=localStorage.getItem("jp27_etapa");
+      if(v && etapaIds.indexOf(v)>=0) return v;
+    }catch(e){}
+    return etapas[0].id;
+  }
+
+  function selecionarEtapa(stageId, persistir){
+    const et=etapas.find(x=>x.id===stageId) || etapas[0];
+    if(!et) return;
+    tabsEl.querySelectorAll(".destination-tab").forEach(btn=>{
+      const ativo=btn.getAttribute("data-stage-id")===et.id;
+      btn.classList.toggle("selected", ativo);
+      btn.setAttribute("aria-pressed", ativo?"true":"false");
+    });
+    cont.querySelectorAll(".stage-group").forEach(g=>{
+      g.hidden=(g.getAttribute("data-stage-id")!==et.id);
+    });
+    if(periodoEl){
+      const hospNome=et.hospedagem&&et.hospedagem.nome?" · "+et.hospedagem.nome:"";
+      periodoEl.textContent=et.periodo+hospNome;
+    }
+    if(persistir){
+      try{ localStorage.setItem("jp27_etapa", et.id); }catch(e){}
+    }
+  }
+
+  tabsEl.addEventListener("click", ev=>{
+    const btn=ev.target.closest("button[data-stage-id]");
+    if(!btn) return;
+    selecionarEtapa(btn.getAttribute("data-stage-id"), true);
+  });
+
+  function aplicarHash(inicial){
+    const raw=(location.hash||"").trim();
+    const h=raw.toLowerCase();
+    if(h==="#planob" || h==="#planobdisclosure" || h==="#notassec" || h==="#notas"){
+      if(inicial) selecionarEtapa(lerEtapaSalva(), false);
+      const disc=el("planobDisclosure");
+      if(disc) disc.open=true;
+      const alvo=el(raw.slice(1)) || disc;
+      if(alvo) setTimeout(()=>alvo.scrollIntoView({behavior:REDUZIR?"auto":"smooth"}), 60);
+      return;
+    }
+    const md=h.match(/^#dia0?(\d+)$/);
+    if(md){
+      const n=parseInt(md[1], 10);
+      const d=dias[n-1];
+      if(d && d.etapaId) selecionarEtapa(d.etapaId, true);
+      else if(inicial) selecionarEtapa(lerEtapaSalva(), false);
+      const target=el("dia"+n);
+      if(target) setTimeout(()=>target.scrollIntoView({behavior:REDUZIR?"auto":"smooth"}), 60);
+      return;
+    }
+    const me=h.match(/^#(?:etapa-)?([a-z0-9_]+)$/);
+    if(me && etapaIds.indexOf(me[1])>=0){
+      selecionarEtapa(me[1], true);
+      return;
+    }
+    if(inicial) selecionarEtapa(lerEtapaSalva(), false);
+  }
+
+  window.addEventListener("hashchange", ()=>aplicarHash(false));
+  aplicarHash(true);
 }
 
 /* ================================================================
@@ -3690,7 +5804,25 @@ function montarVoos(){
 function montarHosp(){
   const cidCor=(c)=>/quioto|kyoto/i.test(c)?"kyoto":/hakone|fuji|kawagu/i.test(c)?"fuji":/tokyo|tóquio/i.test(c)?"tokyo":"osaka";
   const valorBRL=(v)=>v.toLocaleString('pt-BR',{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2});
-  const cartao=(h)=>`<div class="hosp-item c-${cidCor(h.cidade)}"><s></s><div class="tx">
+  const gmapsUrl=(v)=>{
+    if(!v) return "";
+    const s=String(v).trim();
+    return /^https?:\/\//i.test(s)?s:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s);
+  };
+  const etapas=DADOS.etapas||[];
+  const etapaPorId={};
+  etapas.forEach(et=>{ etapaPorId[et.id]=et; });
+  const stageIdDe=(h)=>{
+    if(h.checkin && h.checkin>="2027-03-30") return "osaka_final";
+    return cidCor(h.cidade||"");
+  };
+  const cartao=(h, ativa)=>{
+    const sid=ativa?stageIdDe(h):"";
+    const et=sid?etapaPorId[sid]:null;
+    const gm=ativa?((et&&et.hospedagem&&et.hospedagem.gmaps)||h.mapa||""):"";
+    const gmLink=gm?`<p class="mt"><a class="hosp-map-link" href="${esc(gmapsUrl(gm))}" target="_blank" rel="noopener">Abrir no Google Maps ↗</a></p>`:"";
+    const stageAttr=sid?` data-stage-id="${esc(sid)}"`:"";
+    return `<div class="hosp-item c-${cidCor(h.cidade)}"${stageAttr}><s></s><div class="tx">
     <h4>${h.link?`<a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.hotel)}</a>`:esc(h.hotel)}</h4>
     <p class="mt">${esc(h.cidade)} · ${dm(h.checkin)} → ${dm(h.checkout)} · ${nf(h.noites)} ${h.noites==1?"noite":"noites"}</p>
     <p class="mt">${esc(h.status||"")}</p>
@@ -3698,11 +5830,45 @@ function montarHosp(){
     ${h.totalOriginal?`<p class="mt">Pagamento: ¥${nf(h.totalOriginal)} · ${esc(h.pagamento||"")}. ${esc(h.horariosPadrao||"")}</p>`:""}
     ${h.bagagens?`<p class="mt">${esc(h.bagagens)}</p>`:""}
     ${h.guia?`<p class="mt"><a href="${esc(h.guia)}" target="_blank" rel="noopener">Guia do anfitrião</a> · código previsto em 28/03 · malas após 12h na chegada · atendimento 9h–0h</p><p class="mt">Guarda-volumes após checkout: $5 por volume, mediante solicitação; conferir moeda e carrinhos. Checkout tardio: US$35/h, sujeito a acordo.</p>`:""}
+    ${gmLink}
     </div><div class="vl">${Number.isFinite(h.total)?"R$ "+valorBRL(h.total):"Preço a conferir"}<u>${esc(h.valorPeriodo||"grupo")}</u></div></div>`;
+  };
   const lista=DADOS.hospedagem.a.filter(h=>!h.cancelada);
-  el("hospLista").innerHTML=lista.map(cartao).join("")+`<div class="hosp-item c-osaka" style="background:var(--sunken)"><s style="background:var(--ink-3)"></s><div class="tx"><h4>Subtotal dos valores registrados</h4><p class="mt">Tóquio usa uma referência a reconferir no comprovante. O total em reais do Laon é aproximado. Guarda-volumes e demais serviços cobrados à parte dependem de cotação.</p></div><div class="vl">R$ ${valorBRL(lista.reduce((a,h)=>a+(h.total||0),0))}<u>subtotal parcial</u></div></div>`;
+  const cont=el("hospLista");
+  cont.innerHTML=lista.map(h=>cartao(h, true)).join("")+`<div class="hosp-item c-osaka" data-stage-id="subtotal" style="background:var(--sunken)"><s style="background:var(--ink-3)"></s><div class="tx"><h4>Subtotal dos valores registrados</h4><p class="mt">Tóquio usa uma referência a reconferir no comprovante. O total em reais do Laon é aproximado. Guarda-volumes e demais serviços cobrados à parte dependem de cotação.</p></div><div class="vl">R$ ${valorBRL(lista.reduce((a,h)=>a+(h.total||0),0))}<u>subtotal parcial</u></div></div>`;
   const historico=el("hospHistorico");
-  if(historico)historico.innerHTML=(DADOS.hospedagem.b||[]).filter(h=>h.cancelada).map(cartao).join("");
+  if(historico)historico.innerHTML=(DADOS.hospedagem.b||[]).filter(h=>h.cancelada).map(h=>cartao(h, false)).join("");
+
+  const tabsEl=el("hospTabs");
+  if(tabsEl && etapas.length){
+    const botoes=[{id:"todas", nome:"Todas"}].concat(etapas.map(e=>({id:e.id, nome:e.nome})));
+    tabsEl.innerHTML=botoes.map(b=>
+      `<button type="button" class="destination-tab" data-stage-id="${esc(b.id)}" aria-pressed="false">${esc(b.nome)}</button>`
+    ).join("");
+    const idsValidos=etapas.map(e=>e.id);
+    function filtrar(stageId, persistir){
+      const alvo=(stageId==="todas" || idsValidos.indexOf(stageId)>=0)?stageId:"todas";
+      tabsEl.querySelectorAll(".destination-tab").forEach(btn=>{
+        const ativo=btn.getAttribute("data-stage-id")===alvo;
+        btn.classList.toggle("selected", ativo);
+        btn.setAttribute("aria-pressed", ativo?"true":"false");
+      });
+      cont.querySelectorAll(".hosp-item[data-stage-id]").forEach(item=>{
+        const id=item.getAttribute("data-stage-id");
+        item.hidden=(alvo!=="todas" && id!==alvo);
+      });
+      if(persistir && alvo!=="todas"){
+        try{ localStorage.setItem("jp27_etapa", alvo); }catch(e){}
+      }
+    }
+    tabsEl.addEventListener("click", ev=>{
+      const btn=ev.target.closest("button[data-stage-id]");
+      if(!btn) return;
+      filtrar(btn.getAttribute("data-stage-id"), true);
+    });
+    const m=(location.hash||"").toLowerCase().match(/^#etapa-([a-z0-9_]+)$/);
+    filtrar(m && idsValidos.indexOf(m[1])>=0 ? m[1] : "todas", false);
+  }
 }
 
 /* ================================================================
@@ -3731,17 +5897,190 @@ if(el("mapa")) montarMapaTabs();
 if(el("roteiroEtapas")) {
   document.body.classList.add("pag-roteiro");
   montarRoteiro();
-  if(location.hash){
-    const m=location.hash.match(/^#dia0?(\d+)$/);
-    if(m){
-      const target=el("dia"+parseInt(m[1],10));
-      if(target) setTimeout(()=>target.scrollIntoView({behavior:"smooth"}),80);
-    }
-  }
 }
 function montarPrep(){
   const t=el("prepToggle");
   if(!t) return;
+  const KEY="jp27_checklist";
+  const sections=[
+    {id:"prepSecCompras", slug:"compras"},
+    {id:"prepSecMala", slug:"mala"}
+  ];
+  const entries=[];
+  const validKeys=new Set();
+
+  sections.forEach(secInfo=>{
+    const sec=el(secInfo.id);
+    if(!sec) return;
+    sec.querySelectorAll(".prep-item:not(.veto)").forEach((item, idx)=>{
+      const key="prep-"+secInfo.slug+"-"+idx;
+      validKeys.add(key);
+      const lbl=document.createElement("label");
+      lbl.className="prep-check-label";
+      const cb=document.createElement("input");
+      cb.type="checkbox";
+      cb.setAttribute("data-prep-check", key);
+      const txt=document.createElement("span");
+      txt.className="prep-check-text";
+      txt.textContent="Concluído";
+      lbl.appendChild(cb);
+      lbl.appendChild(txt);
+      item.appendChild(lbl);
+      entries.push({key, item, cb});
+    });
+  });
+
+  function lerEstado(){
+    try{
+      const raw=localStorage.getItem(KEY);
+      if(!raw) return {};
+      const parsed=JSON.parse(raw);
+      if(parsed && typeof parsed==="object" && !Array.isArray(parsed)){
+        const src=(parsed.checked && typeof parsed.checked==="object" && !Array.isArray(parsed.checked))
+          ? parsed.checked : parsed;
+        const out={};
+        Object.keys(src).forEach(k=>{ if(validKeys.has(k) && src[k]===true) out[k]=true; });
+        return out;
+      }
+    }catch(e){}
+    return {};
+  }
+
+  function salvarEstado(map){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({project:"japao-2027", version:1, checked:map}));
+    }catch(e){}
+  }
+
+  let checked=lerEstado();
+  let onlyPending=false;
+
+  const titleEl=el("prepProgressTitle");
+  const pctEl=el("prepProgressPct");
+  const barEl=el("prepProgressBar");
+  const fillEl=el("prepProgressFill");
+  const pendingBtn=el("prepPendingBtn");
+  const exportBtn=el("prepExportBtn");
+  const importInput=el("prepImportInput");
+  const statusEl=el("prepStatusMsg");
+
+  function avisar(msg){
+    if(statusEl) statusEl.textContent=msg||"";
+  }
+
+  function atualizarUI(){
+    const total=entries.length;
+    let done=0;
+    entries.forEach(entry=>{
+      const ok=Boolean(checked[entry.key]);
+      entry.cb.checked=ok;
+      entry.item.classList.toggle("is-done", ok);
+      entry.item.hidden=onlyPending && ok;
+      if(ok) done++;
+    });
+    sections.forEach(secInfo=>{
+      const sec=el(secInfo.id);
+      if(!sec) return;
+      sec.querySelectorAll(".prep-fase").forEach(fase=>{
+        const temMarcavel=fase.querySelector(".prep-item:not(.veto)")!==null;
+        if(!temMarcavel){ fase.hidden=false; return; }
+        const itens=[].slice.call(fase.querySelectorAll(".prep-item"));
+        fase.hidden=onlyPending && itens.length>0 && itens.every(x=>x.hidden);
+      });
+    });
+    const pct=total?Math.round((done/total)*100):0;
+    if(titleEl) titleEl.textContent=done+" de "+total+" itens concluídos";
+    if(pctEl) pctEl.textContent=pct+"%";
+    if(barEl){
+      barEl.setAttribute("aria-valuenow", String(done));
+      barEl.setAttribute("aria-valuemax", String(total||100));
+      barEl.setAttribute("aria-valuetext", done+" de "+total+" itens concluídos");
+    }
+    if(fillEl) fillEl.style.width=pct+"%";
+    if(pendingBtn) pendingBtn.setAttribute("aria-pressed", onlyPending?"true":"false");
+  }
+
+  entries.forEach(entry=>{
+    entry.cb.addEventListener("change", ()=>{
+      if(entry.cb.checked) checked[entry.key]=true;
+      else delete checked[entry.key];
+      salvarEstado(checked);
+      atualizarUI();
+    });
+  });
+
+  if(pendingBtn){
+    pendingBtn.addEventListener("click", ()=>{
+      onlyPending=!onlyPending;
+      atualizarUI();
+      avisar(onlyPending?"Exibindo apenas itens pendentes.":"Exibindo todos os itens.");
+    });
+  }
+
+  if(exportBtn){
+    exportBtn.addEventListener("click", ()=>{
+      try{
+        const payload=JSON.stringify({project:"japao-2027", version:1, checked}, null, 2);
+        const blob=new Blob([payload], {type:"application/json"});
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement("a");
+        a.href=url;
+        a.download="japao2027-checklist.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(()=>URL.revokeObjectURL(url), 1000);
+        avisar("Arquivo japao2027-checklist.json exportado.");
+      }catch(e){
+        avisar("Não foi possível exportar as marcações.");
+      }
+    });
+  }
+
+  if(importInput){
+    importInput.addEventListener("change", ()=>{
+      const file=importInput.files && importInput.files[0];
+      if(!file) return;
+      if(file.size > 100000){
+        avisar("O arquivo ultrapassa o limite de 100 KB.");
+        importInput.value="";
+        return;
+      }
+      const reader=new FileReader();
+      reader.onload=()=>{
+        try{
+          const data=JSON.parse(String(reader.result||""));
+          if(!data || typeof data!=="object" || Array.isArray(data)){
+            throw new Error("formato");
+          }
+          if(data.project!==undefined && data.project!=="japao-2027"){
+            throw new Error("projeto");
+          }
+          if(!data.checked || typeof data.checked!=="object" || Array.isArray(data.checked)){
+            throw new Error("checked");
+          }
+          const next={};
+          Object.keys(data.checked).forEach(k=>{
+            if(validKeys.has(k) && data.checked[k]===true) next[k]=true;
+          });
+          checked=next;
+          salvarEstado(checked);
+          atualizarUI();
+          avisar("Marcações importadas: "+Object.keys(checked).length+" itens concluídos.");
+        }catch(e){
+          avisar("Arquivo JSON inválido para o checklist do Japão 2027.");
+        }finally{
+          importInput.value="";
+        }
+      };
+      reader.onerror=()=>{
+        avisar("Não foi possível ler o arquivo selecionado.");
+        importInput.value="";
+      };
+      reader.readAsText(file);
+    });
+  }
+
   t.addEventListener("click",(ev)=>{
     const b=ev.target.closest("button");
     if(!b) return;
@@ -3752,6 +6091,8 @@ function montarPrep(){
     if(cCompras) cCompras.hidden = (tab !== "compras");
     if(cMala) cMala.hidden = (tab !== "mala");
   });
+
+  atualizarUI();
 }
 if(el("comerCarro")) montarCarro("comerCarro",COMER);
 if(el("comprasCarro")) montarCarro("comprasCarro",COMPRAS);

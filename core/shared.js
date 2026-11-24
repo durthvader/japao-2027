@@ -332,9 +332,688 @@
     return { open: openDrawer, close: closeDrawer };
   }
 
+  function initTopbarActions() {
+    var printBtns = document.querySelectorAll('[data-print-btn]');
+    for (var i = 0; i < printBtns.length; i++) {
+      var pb = printBtns[i];
+      if (pb.getAttribute('data-jp27-print-bound') === '1') continue;
+      pb.setAttribute('data-jp27-print-bound', '1');
+      pb.addEventListener('click', function () {
+        if (typeof root.print === 'function') root.print();
+      });
+    }
+
+    function updateOnlineState() {
+      var online = root.navigator ? root.navigator.onLine !== false : true;
+      var nodes = document.querySelectorAll('[data-online-state]');
+      for (var j = 0; j < nodes.length; j++) {
+        nodes[j].classList.toggle('offline', !online);
+        var lbl = nodes[j].querySelector('[data-online-label]');
+        if (lbl) lbl.textContent = online ? 'Roteiro disponível' : 'Sem conexão';
+      }
+    }
+
+    root.addEventListener('online', updateOnlineState);
+    root.addEventListener('offline', updateOnlineState);
+    updateOnlineState();
+  }
+
+  /* ========================================================================
+     Fullscreen Photo Viewer (<dialog class="photo-viewer">)
+     ======================================================================== */
+
+  var photoRegistry = Object.create(null);
+  var photoViewerBound = false;
+  var photoDialog = null;
+  var photoLastTrigger = null;
+
+  function registerPhoto(id, info) {
+    if (typeof id === 'object' && id !== null && info === undefined) {
+      var keys = Object.keys(id);
+      for (var i = 0; i < keys.length; i++) {
+        if (id[keys[i]]) photoRegistry[String(keys[i])] = id[keys[i]];
+      }
+      return;
+    }
+    if (id !== undefined && id !== null && info) {
+      photoRegistry[String(id)] = info;
+    }
+  }
+
+  function extractPhotoInfo(trigger) {
+    var id = trigger.getAttribute('data-photo-id');
+    var stored = id && photoRegistry[id] ? photoRegistry[id] : {};
+    var img = trigger.querySelector('img');
+
+    var src = trigger.getAttribute('data-photo-src') ||
+      stored.src ||
+      (img ? (img.getAttribute('data-full-src') || img.currentSrc || img.getAttribute('src')) : '');
+
+    var title = trigger.getAttribute('data-photo-title') ||
+      stored.title ||
+      (img ? img.getAttribute('alt') : '') ||
+      trigger.getAttribute('aria-label') ||
+      '';
+
+    return {
+      src: src || '',
+      title: title || '',
+      autor: trigger.getAttribute('data-photo-autor') || stored.autor || '',
+      lic: trigger.getAttribute('data-photo-lic') || stored.lic || '',
+      licurl: trigger.getAttribute('data-photo-licurl') || stored.licurl || '',
+      pagina: trigger.getAttribute('data-photo-pagina') || stored.pagina || '',
+      nota: trigger.getAttribute('data-photo-nota') || stored.nota || ''
+    };
+  }
+
+  function isSafeHref(url) {
+    if (!url || typeof url !== 'string') return false;
+    var trimmed = url.trim();
+    return /^https?:\/\//i.test(trimmed);
+  }
+
+  function ensurePhotoDialog() {
+    if (photoDialog && photoDialog.isConnected) return photoDialog;
+
+    var dlg = document.createElement('dialog');
+    dlg.className = 'photo-viewer';
+    dlg.setAttribute('aria-label', 'Visualizador de foto');
+
+    var fig = document.createElement('figure');
+    fig.className = 'photo-viewer-figure';
+
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'photo-viewer-close';
+    closeBtn.setAttribute('aria-label', 'Fechar foto');
+    closeBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+
+    var stage = document.createElement('div');
+    stage.className = 'photo-viewer-stage';
+
+    var stageImg = document.createElement('img');
+    stageImg.alt = '';
+    stageImg.decoding = 'async';
+    stage.appendChild(stageImg);
+
+    var caption = document.createElement('figcaption');
+    var titleEl = document.createElement('p');
+    titleEl.className = 'photo-viewer-title';
+    var noteEl = document.createElement('p');
+    noteEl.className = 'photo-viewer-note';
+    noteEl.hidden = true;
+    var creditEl = document.createElement('p');
+    creditEl.className = 'photo-viewer-credit';
+    creditEl.hidden = true;
+
+    caption.appendChild(titleEl);
+    caption.appendChild(noteEl);
+    caption.appendChild(creditEl);
+
+    fig.appendChild(closeBtn);
+    fig.appendChild(stage);
+    fig.appendChild(caption);
+    dlg.appendChild(fig);
+    document.body.appendChild(dlg);
+
+    var backdropDown = false;
+
+    function getDialogFocusable() {
+      var nodes = dlg.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      var list = [];
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (!el.hidden && (!el.closest || !el.closest('[hidden]'))) {
+          list.push(el);
+        }
+      }
+      return list;
+    }
+
+    function cleanupViewerState() {
+      document.documentElement.classList.remove('photo-viewer-open');
+      document.documentElement.classList.remove('photo-viewer-scrollbar');
+      var toFocus = photoLastTrigger;
+      photoLastTrigger = null;
+      if (toFocus && toFocus.isConnected && typeof toFocus.focus === 'function') {
+        try {
+          toFocus.focus({ preventScroll: true });
+        } catch (e) {
+          toFocus.focus();
+        }
+      }
+    }
+
+    function closeViewer() {
+      if (!dlg.open) {
+        cleanupViewerState();
+        return;
+      }
+      if (typeof dlg.close === 'function') {
+        dlg.close();
+      } else {
+        dlg.removeAttribute('open');
+        cleanupViewerState();
+      }
+    }
+
+    closeBtn.addEventListener('click', function () {
+      closeViewer();
+    });
+
+    dlg.addEventListener('pointerdown', function (ev) {
+      backdropDown = ev.target === dlg;
+    });
+
+    dlg.addEventListener('click', function (ev) {
+      if (backdropDown && ev.target === dlg) {
+        closeViewer();
+      }
+      backdropDown = false;
+    });
+
+    dlg.addEventListener('cancel', function (ev) {
+      ev.preventDefault();
+      closeViewer();
+    });
+
+    dlg.addEventListener('close', function () {
+      cleanupViewerState();
+    });
+
+    dlg.addEventListener('keydown', function (ev) {
+      if (!dlg.open) return;
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        closeViewer();
+        return;
+      }
+      if (ev.key === 'Tab' && !ev.altKey && !ev.ctrlKey && !ev.metaKey) {
+        var focusables = getDialogFocusable();
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (ev.shiftKey && document.activeElement === first) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && document.activeElement === last) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    dlg._jp27Parts = {
+      closeBtn: closeBtn,
+      img: stageImg,
+      titleEl: titleEl,
+      noteEl: noteEl,
+      creditEl: creditEl,
+      closeViewer: closeViewer
+    };
+
+    photoDialog = dlg;
+    return dlg;
+  }
+
+  function renderPhotoCredit(creditEl, info) {
+    while (creditEl.firstChild) creditEl.removeChild(creditEl.firstChild);
+
+    var hasParts = false;
+    function appendSep() {
+      if (!hasParts) return;
+      var sep = document.createElement('span');
+      sep.setAttribute('aria-hidden', 'true');
+      sep.textContent = '·';
+      creditEl.appendChild(sep);
+    }
+
+    if (info.autor) {
+      var authorSpan = document.createElement('span');
+      authorSpan.textContent = 'Foto: ' + info.autor;
+      creditEl.appendChild(authorSpan);
+      hasParts = true;
+    }
+
+    if (info.lic) {
+      appendSep();
+      if (isSafeHref(info.licurl)) {
+        var licLink = document.createElement('a');
+        licLink.href = info.licurl;
+        licLink.target = '_blank';
+        licLink.rel = 'noopener noreferrer';
+        licLink.textContent = info.lic;
+        creditEl.appendChild(licLink);
+      } else {
+        var licSpan = document.createElement('span');
+        licSpan.textContent = info.lic;
+        creditEl.appendChild(licSpan);
+      }
+      hasParts = true;
+    }
+
+    if (isSafeHref(info.pagina)) {
+      appendSep();
+      var pageLink = document.createElement('a');
+      pageLink.href = info.pagina;
+      pageLink.target = '_blank';
+      pageLink.rel = 'noopener noreferrer';
+      pageLink.textContent = 'Fonte no Wikimedia Commons';
+      creditEl.appendChild(pageLink);
+      hasParts = true;
+    }
+
+    creditEl.hidden = !hasParts;
+  }
+
+  function openPhotoViewer(info, trigger) {
+    if (!info || !info.src) return;
+    var dlg = ensurePhotoDialog();
+    var parts = dlg._jp27Parts;
+
+    photoLastTrigger = trigger || document.activeElement;
+    parts.img.src = info.src;
+    parts.img.alt = info.title || '';
+    parts.titleEl.textContent = info.title || '';
+    parts.titleEl.hidden = !info.title;
+
+    if (info.nota) {
+      parts.noteEl.textContent = info.nota;
+      parts.noteEl.hidden = false;
+    } else {
+      parts.noteEl.textContent = '';
+      parts.noteEl.hidden = true;
+    }
+
+    renderPhotoCredit(parts.creditEl, info);
+
+    var docEl = document.documentElement;
+    if (root.innerWidth > docEl.clientWidth) {
+      docEl.classList.add('photo-viewer-scrollbar');
+    }
+    docEl.classList.add('photo-viewer-open');
+
+    if (!dlg.open) {
+      if (typeof dlg.showModal === 'function') {
+        dlg.showModal();
+      } else {
+        dlg.setAttribute('open', '');
+      }
+    }
+
+    try {
+      parts.closeBtn.focus({ preventScroll: true });
+    } catch (e) {
+      parts.closeBtn.focus();
+    }
+  }
+
+  function initPhotoViewer() {
+    if (photoViewerBound) return;
+    photoViewerBound = true;
+
+    document.addEventListener('click', function (ev) {
+      if (!ev || ev.defaultPrevented) return;
+      if (ev.button !== undefined && ev.button !== 0) return;
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      var target = ev.target;
+      var trigger = target && target.closest ? target.closest('.photo-trigger') : null;
+      if (!trigger) return;
+
+      var info = extractPhotoInfo(trigger);
+      if (!info.src) return;
+
+      ev.preventDefault();
+      ev.stopPropagation();
+      openPhotoViewer(info, trigger);
+    }, true);
+
+    root.addEventListener('beforeprint', function () {
+      if (photoDialog && photoDialog._jp27Parts) {
+        photoDialog._jp27Parts.closeViewer();
+      }
+    });
+  }
+
+  /* ========================================================================
+     Leaflet Map Enhancements (Scale + GPS Location Control)
+     ======================================================================== */
+
+  function stopLeafletEventPropagation(el) {
+    if (!el) return;
+    if (root.L && root.L.DomEvent) {
+      if (typeof root.L.DomEvent.disableClickPropagation === 'function') {
+        root.L.DomEvent.disableClickPropagation(el);
+      }
+      if (typeof root.L.DomEvent.disableScrollPropagation === 'function') {
+        root.L.DomEvent.disableScrollPropagation(el);
+      }
+    }
+    var evs = ['pointerdown', 'mousedown', 'touchstart', 'wheel', 'click', 'dblclick'];
+    for (var i = 0; i < evs.length; i++) {
+      el.addEventListener(evs[i], function (ev) {
+        ev.stopPropagation();
+      });
+    }
+  }
+
+  function attachMapEnhancements(map, containerEl, detailsEl) {
+    var noop = {
+      destroy: function () {},
+      stopLocation: function () {}
+    };
+    if (typeof root.L === 'undefined' || !map || !containerEl) return noop;
+
+    if (containerEl._jp27MapEnhancements) {
+      if (containerEl._jp27MapEnhancements.map === map) {
+        return containerEl._jp27MapEnhancements.api;
+      }
+      containerEl._jp27MapEnhancements.api.destroy();
+    }
+
+    var L = root.L;
+    var destroyed = false;
+    var isWatching = false;
+    var watchId = null;
+    var locationMarker = null;
+    var accuracyCircle = null;
+    var statusTimer = null;
+
+    // 1. Transparent metric distance scale
+    var scaleControl = null;
+    if (L.control && typeof L.control.scale === 'function') {
+      scaleControl = L.control.scale({
+        position: 'bottomleft',
+        metric: true,
+        imperial: false,
+        maxWidth: 110
+      }).addTo(map);
+      var scaleEl = typeof scaleControl.getContainer === 'function'
+        ? scaleControl.getContainer()
+        : null;
+      if (scaleEl) {
+        scaleEl.classList.add('map-distance-scale');
+        scaleEl.setAttribute('role', 'group');
+        scaleEl.setAttribute('aria-label', 'Escala de distância');
+        scaleEl.setAttribute('title', 'A escala acompanha o zoom do mapa');
+      }
+    }
+
+    // 2. GPS crosshair control & status pill
+    var controlWrap = document.createElement('div');
+    controlWrap.className = 'map-location-control';
+
+    var locBtn = document.createElement('button');
+    locBtn.type = 'button';
+    locBtn.className = 'map-location-button';
+    locBtn.setAttribute('aria-pressed', 'false');
+    locBtn.setAttribute('aria-label', 'Mostrar minha localização');
+    locBtn.setAttribute('title', 'Mostrar minha localização');
+    locBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+    controlWrap.appendChild(locBtn);
+
+    var statusEl = document.createElement('div');
+    statusEl.className = 'map-location-status';
+    statusEl.setAttribute('role', 'status');
+    statusEl.setAttribute('aria-live', 'polite');
+    statusEl.setAttribute('aria-atomic', 'true');
+    statusEl.hidden = true;
+
+    stopLeafletEventPropagation(controlWrap);
+    stopLeafletEventPropagation(statusEl);
+
+    containerEl.appendChild(controlWrap);
+    containerEl.appendChild(statusEl);
+
+    function clearStatusTimer() {
+      if (statusTimer !== null) {
+        root.clearTimeout(statusTimer);
+        statusTimer = null;
+      }
+    }
+
+    function hideStatus() {
+      clearStatusTimer();
+      statusEl.hidden = true;
+      statusEl.textContent = '';
+      statusEl.classList.remove('is-error', 'is-warning');
+    }
+
+    function showStatus(text, opts) {
+      if (destroyed) return;
+      var o = opts || {};
+      clearStatusTimer();
+      statusEl.classList.remove('is-error', 'is-warning');
+      if (o.tone === 'error') statusEl.classList.add('is-error');
+      else if (o.tone === 'warning') statusEl.classList.add('is-warning');
+      statusEl.textContent = text;
+      statusEl.hidden = false;
+      if (o.autoHideMs && o.autoHideMs > 0) {
+        statusTimer = root.setTimeout(function () {
+          statusTimer = null;
+          if (!destroyed) hideStatus();
+        }, o.autoHideMs);
+      }
+    }
+
+    function removeLocationLayers() {
+      if (locationMarker) {
+        try {
+          map.removeLayer(locationMarker);
+        } catch (e) {
+          // Ignore if map was already torn down
+        }
+        locationMarker = null;
+      }
+      if (accuracyCircle) {
+        try {
+          map.removeLayer(accuracyCircle);
+        } catch (e) {
+          // Ignore if map was already torn down
+        }
+        accuracyCircle = null;
+      }
+    }
+
+    function stopLocation(keepStatus) {
+      if (watchId !== null && root.navigator && root.navigator.geolocation) {
+        try {
+          root.navigator.geolocation.clearWatch(watchId);
+        } catch (e) {
+          // Ignore clearWatch errors
+        }
+        watchId = null;
+      }
+      isWatching = false;
+      locBtn.setAttribute('aria-pressed', 'false');
+      locBtn.setAttribute('aria-label', 'Mostrar minha localização');
+      locBtn.setAttribute('title', 'Mostrar minha localização');
+      locBtn.classList.remove('is-loading');
+      removeLocationLayers();
+      if (!keepStatus) hideStatus();
+    }
+
+    function onPosition(pos) {
+      if (destroyed || !isWatching || !pos || !pos.coords) return;
+      locBtn.classList.remove('is-loading');
+
+      var lat = pos.coords.latitude;
+      var lng = pos.coords.longitude;
+      var accuracy = typeof pos.coords.accuracy === 'number' && isFinite(pos.coords.accuracy)
+        ? Math.max(0, Math.round(pos.coords.accuracy))
+        : 0;
+
+      if (!locationMarker) {
+        locationMarker = L.marker([lat, lng], {
+          icon: L.divIcon({
+            className: 'map-current-location-dot',
+            iconSize: [19, 19],
+            iconAnchor: [9.5, 9.5]
+          }),
+          interactive: false,
+          keyboard: false,
+          zIndexOffset: 1500
+        }).addTo(map);
+      } else {
+        locationMarker.setLatLng([lat, lng]);
+      }
+
+      if (accuracy > 0) {
+        if (!accuracyCircle) {
+          accuracyCircle = L.circle([lat, lng], {
+            radius: accuracy,
+            interactive: false,
+            color: '#176bea',
+            weight: 1,
+            opacity: 0.45,
+            fillColor: '#176bea',
+            fillOpacity: 0.12
+          }).addTo(map);
+        } else {
+          accuracyCircle.setLatLng([lat, lng]);
+          accuracyCircle.setRadius(accuracy);
+        }
+      } else if (accuracyCircle) {
+        try {
+          map.removeLayer(accuracyCircle);
+        } catch (e) {
+          // Ignore
+        }
+        accuracyCircle = null;
+      }
+
+      var bounds = typeof map.getBounds === 'function' ? map.getBounds() : null;
+      var inBounds = bounds && typeof bounds.contains === 'function'
+        ? bounds.contains([lat, lng])
+        : true;
+
+      if (inBounds) {
+        var inMsg = accuracy > 0
+          ? 'Sua localização aparece no mapa (precisão de cerca de ' + accuracy + ' m).'
+          : 'Sua localização aparece no mapa.';
+        showStatus(inMsg, { autoHideMs: 6000 });
+      } else {
+        showStatus('Sua localização está fora da área exibida. O mapa continua mostrando o roteiro.', {
+          tone: 'warning'
+        });
+      }
+    }
+
+    function onPositionError(err) {
+      if (destroyed) return;
+      var code = err && typeof err.code === 'number' ? err.code : 0;
+      var msg = 'Não foi possível obter sua localização agora.';
+      if (code === 1) {
+        msg = 'Permissão de localização recusada. Libere o acesso no navegador para ver sua posição.';
+      } else if (code === 3) {
+        msg = 'A busca pela localização excedeu o tempo limite. Tente novamente.';
+      }
+      stopLocation(true);
+      showStatus(msg, { tone: 'error', autoHideMs: 7000 });
+    }
+
+    function startLocation() {
+      if (root.isSecureContext === false) {
+        showStatus('A localização exige conexão segura (HTTPS). O mapa continua mostrando o roteiro.', {
+          tone: 'error',
+          autoHideMs: 7000
+        });
+        return;
+      }
+      if (!root.navigator || !root.navigator.geolocation || typeof root.navigator.geolocation.watchPosition !== 'function') {
+        showStatus('Este navegador não oferece localização. O mapa continua mostrando o roteiro.', {
+          tone: 'error',
+          autoHideMs: 7000
+        });
+        return;
+      }
+
+      isWatching = true;
+      locBtn.setAttribute('aria-pressed', 'true');
+      locBtn.setAttribute('aria-label', 'Ocultar minha localização');
+      locBtn.setAttribute('title', 'Ocultar minha localização');
+      locBtn.classList.add('is-loading');
+      showStatus('Buscando sua localização...');
+
+      try {
+        watchId = root.navigator.geolocation.watchPosition(
+          onPosition,
+          onPositionError,
+          { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
+        );
+      } catch (e) {
+        stopLocation(true);
+        showStatus('Não foi possível obter sua localização agora.', { tone: 'error', autoHideMs: 7000 });
+      }
+    }
+
+    locBtn.addEventListener('click', function () {
+      if (isWatching) stopLocation(false);
+      else startLocation();
+    });
+
+    function onDetailsToggle() {
+      if (detailsEl && !detailsEl.open) {
+        stopLocation(false);
+      }
+    }
+
+    function onVisibilityChange() {
+      if (document.hidden) {
+        stopLocation(false);
+      }
+    }
+
+    function onPageHide() {
+      stopLocation(false);
+    }
+
+    if (detailsEl && typeof detailsEl.addEventListener === 'function') {
+      detailsEl.addEventListener('toggle', onDetailsToggle);
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    root.addEventListener('pagehide', onPageHide);
+
+    function destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      stopLocation(false);
+      if (detailsEl && typeof detailsEl.removeEventListener === 'function') {
+        detailsEl.removeEventListener('toggle', onDetailsToggle);
+      }
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      root.removeEventListener('pagehide', onPageHide);
+      if (scaleControl) {
+        try {
+          scaleControl.remove();
+        } catch (e) {
+          // Ignore if map was already torn down
+        }
+        scaleControl = null;
+      }
+      if (controlWrap.parentNode) controlWrap.parentNode.removeChild(controlWrap);
+      if (statusEl.parentNode) statusEl.parentNode.removeChild(statusEl);
+      if (containerEl._jp27MapEnhancements && containerEl._jp27MapEnhancements.map === map) {
+        delete containerEl._jp27MapEnhancements;
+      }
+    }
+
+    var api = {
+      destroy: destroy,
+      stopLocation: function () {
+        stopLocation(false);
+      }
+    };
+
+    containerEl._jp27MapEnhancements = { map: map, api: api };
+    return api;
+  }
+
   function autoInitChrome() {
     bindThemeToggle();
     initMoreDrawer();
+    initTopbarActions();
+    initPhotoViewer();
   }
 
   // Sync across browser tabs and OS color-scheme changes
@@ -371,6 +1050,10 @@
     bindThemeToggle: bindThemeToggle,
     onThemeChange: onThemeChange,
     initPrintDisclosures: initPrintDisclosures,
-    initMoreDrawer: initMoreDrawer
+    initMoreDrawer: initMoreDrawer,
+    initTopbarActions: initTopbarActions,
+    registerPhoto: registerPhoto,
+    initPhotoViewer: initPhotoViewer,
+    attachMapEnhancements: attachMapEnhancements
   };
 })(window);
