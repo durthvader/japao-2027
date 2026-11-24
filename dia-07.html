@@ -3813,7 +3813,7 @@ body {
 }
 
 .leaflet-popup-content {
-  margin: 11px 13px;
+  margin: 13px 14px;
   font-size: 13px;
   line-height: 1.45;
 }
@@ -3841,9 +3841,107 @@ body {
   color: var(--green);
 }
 
+.place-popup {
+  max-height: min(360px, 50vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+}
+
+.place-popup .photo-credit {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 4px 0 8px;
+}
+
+.place-popup .photo-credit a {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.place-popup .pop-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 6px 0 4px;
+}
+
+.place-popup h3 {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.place-popup .pop-hours {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 6px 0;
+}
+
+.place-popup .pop-desc {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 6px 0 8px;
+}
+
+.place-popup .pop-approx {
+  display: block;
+  font-style: italic;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 4px 0;
+}
+
+.place-popup .popup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.place-popup .popup-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font: 600 13px/1.3 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.place-popup .popup-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .pop-photo-trigger {
   border-radius: 8px;
-  margin-bottom: 7px;
+  margin-bottom: 4px;
 }
 
 .pop-img {
@@ -6298,6 +6396,20 @@ function initLeafletMap() {
   const cor = getComputedStyle(document.querySelector(".compact-day")).getPropertyValue("--c").trim() || "#204e46";
   let stationCount = 0;
 
+  const MES_CURTO = { "03": "MAR", "04": "ABR" };
+  const dataCurta = DIA.data
+    ? `${DIA.data.slice(8, 10)} DE ${MES_CURTO[DIA.data.slice(5, 7)] || DIA.data.slice(5, 7)}`
+    : "";
+
+  function resumoCurtoPopup(texto) {
+    const limpo = String(texto || "").replace(/\s+/g, " ").trim();
+    if (!limpo) return "";
+    if (limpo.length <= 190) return limpo;
+    const corte = limpo.slice(0, 187);
+    const ultimoEspaco = corte.lastIndexOf(" ");
+    return (ultimoEspaco > 120 ? corte.slice(0, ultimoEspaco) : corte) + "…";
+  }
+
   GEO.paradas.forEach(p => {
     if (p.id === "fim") return;
     const apoio = p.ai == null && p.tipo !== "base";
@@ -6337,14 +6449,44 @@ function initLeafletMap() {
     const a = at(p);
     const fp = FOTOS[p.id];
     const popImg = fp
-      ? `<button type="button" class="photo-trigger pop-photo-trigger" ${photoTriggerAttrs(fp, nomeDe(p), p.fotonota || "")}><img class="pop-img" src="fotos/${esc(fp.arq)}" alt="${esc(nomeDe(p))}" loading="lazy">${ZOOM_ICON_SVG}</button>`
+      ? `<button type="button" class="photo-trigger pop-photo-trigger" ${photoTriggerAttrs(fp, nomeDe(p), p.fotonota || "")}><img class="pop-img" src="fotos/${esc(fp.arq)}" alt="${esc(nomeDe(p))}" loading="lazy">${ZOOM_ICON_SVG}</button>` +
+        `<span class="photo-credit">${fotoCredito(fp)}</span>`
       : "";
-    m.bindPopup(popImg +
-      `<b>${esc(nomeDe(p))}</b>` +
-      `<u>${esc(p.hora || "")}${p.fim ? " – " + esc(p.fim) : ""}${a && a.area ? " · " + esc(a.area) : ""}</u>` +
-      `${p.aprox ? '<i style="color:var(--muted);font-size:11px;display:block">ponto aproximado</i>' : ""}` +
-      `<a href="${gm(p.gmaps || nomeDe(p), p)}" target="_blank" rel="noopener">Abrir no Google Maps ↗</a>`);
-    if (!apoio) m.on("click", () => abrirParada(p.id, true));
+    const eyebrowParts = [];
+    if (dataCurta) eyebrowParts.push(dataCurta);
+    if (p.hora) eyebrowParts.push(p.fim ? `${p.hora}–${p.fim}` : p.hora);
+    if (a && a.area) eyebrowParts.push(a.area);
+    const horarioHtml = (a && a.horario && a.horario !== "—")
+      ? `<strong class="pop-hours">Funcionamento: ${esc(a.horario)}</strong>`
+      : "";
+    const descTxt = resumoCurtoPopup((a && a.obs && a.obs !== "—") ? a.obs : ((p.must && p.must[0]) || ""));
+    const descHtml = descTxt ? `<p class="pop-desc">${esc(descTxt)}</p>` : "";
+    const temCard = !apoio && !!el("c-" + p.id);
+    const irCardBtn = temCard
+      ? `<button type="button" class="popup-link js-go-stop" data-id="${esc(p.id)}">Ver detalhes nos passeios ↓</button>`
+      : "";
+    m.bindPopup(
+      `<div class="place-popup">` +
+        popImg +
+        (eyebrowParts.length ? `<span class="pop-eyebrow">${esc(eyebrowParts.join(" · "))}</span>` : "") +
+        `<h3>${esc(nomeDe(p))}</h3>` +
+        horarioHtml +
+        descHtml +
+        (p.aprox ? '<span class="pop-approx">Ponto aproximado</span>' : "") +
+        `<div class="popup-actions">` +
+          irCardBtn +
+          `<a class="popup-link" href="${gm(p.gmaps || nomeDe(p), p)}" target="_blank" rel="noopener">Abrir no Google Maps ↗</a>` +
+        `</div>` +
+      `</div>`,
+      { maxWidth: 310 }
+    );
+    if (!apoio) {
+      m.on("click", () => {
+        document.querySelectorAll(".pin.sel").forEach(n => n.classList.remove("sel"));
+        const pin = document.querySelector(`.pin[data-id="${p.id}"]`);
+        if (pin) pin.classList.add("sel");
+      });
+    }
     marcas[p.id] = m;
   });
 
@@ -6377,8 +6519,33 @@ function initLeafletMap() {
         iconAnchor: [13, 13]
       })
     }).addTo(map);
-    x._m.bindPopup(`<b>${esc(x.ponto.nome)}</b><u>alternativa · ${esc(LBL[x.tipo] || x.tipo)}</u>`);
-    x._m.on("click", () => mostrarAlt(i, true));
+    const af = altFoto(x, i);
+    const altPopImg = af
+      ? `<button type="button" class="photo-trigger pop-photo-trigger" ${photoTriggerAttrs(af, x.titulo || x.ponto.nome, "")}><img class="pop-img" src="fotos/${esc(af.arq)}" alt="${esc(x.titulo || x.ponto.nome)}" loading="lazy">${ZOOM_ICON_SVG}</button>` +
+        `<span class="photo-credit">${fotoCredito(af)}</span>`
+      : "";
+    const altDesc = resumoCurtoPopup(x.texto || "");
+    x._m.bindPopup(
+      `<div class="place-popup">` +
+        altPopImg +
+        `<span class="pop-eyebrow">Alternativa · ${esc(LBL[x.tipo] || x.tipo || "Opção")}</span>` +
+        `<h3>${esc(x.ponto.nome)}</h3>` +
+        (altDesc ? `<p class="pop-desc">${esc(altDesc)}</p>` : "") +
+        `<div class="popup-actions">` +
+          `<button type="button" class="popup-link js-go-alt" data-alt="${i}">Ver nas alternativas ↓</button>` +
+          `<a class="popup-link" href="${gm(x.ponto.gmaps || x.ponto.nome, x.ponto)}" target="_blank" rel="noopener">Abrir no Google Maps ↗</a>` +
+        `</div>` +
+      `</div>`,
+      { maxWidth: 310 }
+    );
+    x._m.on("click", () => {
+      document.querySelectorAll(".alt.on").forEach(n => n.classList.remove("on"));
+      altsList.forEach(y => { const d = altPin(y); if (d) d.classList.remove("on"); });
+      const d = altPin(x);
+      if (d) d.classList.add("on");
+      const card = el("alts").querySelector(`.alt[data-alt="${i}"]`);
+      if (card) card.classList.add("on");
+    });
   });
 
   mapInicializado = true;
@@ -6519,6 +6686,25 @@ document.addEventListener("click", ev => {
     focusMapWith(() => {
       map.flyToBounds(L.latLngBounds(coords), { padding: [56, 56], maxZoom: 16, duration: 0.5 });
     }, true);
+    return;
+  }
+
+  const goStopBtn = ev.target.closest(".js-go-stop");
+  if (goStopBtn) {
+    abrirParada(goStopBtn.dataset.id, true);
+    return;
+  }
+
+  const goAltBtn = ev.target.closest(".js-go-alt");
+  if (goAltBtn) {
+    const i = Number(goAltBtn.dataset.alt);
+    el("day-alts-disclosure").open = true;
+    const card = el("alts").querySelector(`.alt[data-alt="${i}"]`);
+    if (card) {
+      document.querySelectorAll(".alt.on").forEach(n => n.classList.remove("on"));
+      card.classList.add("on");
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
     return;
   }
 
