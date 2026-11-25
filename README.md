@@ -6,8 +6,7 @@ Site do roteiro da viagem ao Japão de 15/03 a 01/04/2027 — 18 dias e 17 noite
 entre Osaka, Kyoto, Kawaguchiko e Tokyo, para 13 pessoas.
 
 O site tem 6 páginas geradas do roteiro (`index.html`, `roteiro.html`, `logistica.html`,
-`mapa.html`, `guias.html` e `preparacao.html`), o painel `financeiro/index.html` (7 áreas
-no menu) e 18 páginas diárias (`dia-01.html` a `dia-18.html`). O gerador embute os dados,
+`mapa.html`, `guias.html` e `preparacao.html`), o painel `financeiro/index.html` (Contas, Pix e Compras) e 18 páginas diárias (`dia-01.html` a `dia-18.html`). O gerador embute os dados,
 o CSS compartilhado e o JavaScript compartilhado no HTML; as fotos ficam em arquivos locais.
 Mapas Leaflet carregam tiles pela internet.
 
@@ -107,81 +106,46 @@ repositório público. Não colocar senhas ou dados financeiros no JavaScript ne
 usar arquivos públicos como banco. A sessão de autenticação permanece na aba;
 os lançamentos são persistidos na base protegida.
 
-Compras, parcelas e reembolsos entre famílias são movimentos distintos. A
-estimativa da reserva é preservada separadamente do custo efetivo, incluindo IOF
-e taxas. Informações do controle original são reconhecidas com sua fonte; o
-comprovante complementa a informação, sem funcionar como bloqueio geral.
+O financeiro abre em **Contas** e reúne os quadros dos responsáveis pelas compras.
+Cada quadro mostra com quem a pessoa tem saldo, a cota total nas compras que
+assumiu, os Pix recebidos e seu saldo até o último compromisso cadastrado.
+O nome do titular aparece no cabeçalho do saldo. Valores positivos indicam que
+esse titular tem a receber; negativos indicam que tem a pagar.
 
-Ao entrar, **Minha família** separa o acerto do mês atual da previsão
-acumulada até o mês escolhido. O resumo mostra as transferências entre famílias
-que faltam registrar e os adiantamentos usados nas próximas compras. O detalhe
-por compra reúne a parte da família, os vencimentos e as transferências.
-O valor considerado no acerto soma os compromissos assumidos pela família e as transferências
-enviadas. As transferências enviadas e recebidas são distribuídas pela proporção
-do vencido de cada compra; antes do primeiro vencimento, usam a proporção das
-cotas. Essa distribuição serve à consulta e preserva os pagamentos originais.
-O saldo soma o pago e desconta os créditos recebidos e a parte vencida.
-A família é identificada pelo acesso autorizado. O filtro de família em
-**Compras** mostra a cota e sua parte a vencer em cada compra.
+O saldo se divide em três prazos: **mês do acerto**, **mês seguinte** e
+**meses restantes**. O primeiro reúne as parcelas até o mês escolhido e o que
+ficou pendente. Os pagamentos já registrados cobrem primeiro esse período,
+depois o próximo mês e os demais vencimentos. O total dos três prazos confere
+com o saldo da linha. As datas vêm das compras cadastradas;
+valores sem mês definido ficam identificados para conferência.
 
-**Ver outra família** permite consultar o quadro de qualquer família cadastrada.
-Cada acesso abre por padrão na própria família; a escolha de outra família vale
-durante a consulta e preserva a identidade de quem está conectado.
+O mês do acerto começa no mês atual em `America/Fortaleza`. A tela permite
+planejar os meses seguintes e acompanha a mudança do mês. Um Pix novo
+atualiza os saldos e os prazos sem alterar o código da interface.
 
-O seletor **Previsão até** começa no próximo mês e permite escolher os meses
-seguintes. A projeção soma o saldo atual às contribuições integrais da família
-nas faturas e nos fornecedores futuros e desconta sua cota nesses vencimentos.
-Ela considera que os responsáveis pagarão no vencimento e confere com o saldo
-acumulado do acerto mensal. Valores positivos indicam crédito; negativos, débito.
-Os créditos compensam as compras em conjunto. O líquido é distribuído por compra
-para consulta; os pagamentos registrados permanecem iguais. Adiantamentos
-continuam como crédito, conforme o controle mensal. O valor acumula os meses do
-período e considera as despesas cadastradas. Datas ou valores desconhecidos
-aparecem como pendência. As colunas anteriores mostram a posição atual.
+Entre responsáveis, o encontro de contas compensa as cotas completas nas
+compras de ambos, incluindo as parcelas futuras, e os Pix já trocados. O
+resultado fica no primeiro prazo. Essa compensação serve ao planejamento
+e preserva os pagamentos registrados. A explicação da conta fica recolhida
+abaixo dos quadros.
 
-O painel confere o valor documentado e a composição das taxas separadamente.
-As listas mostram **Estimativa** nas reservas que ainda dependem da cobrança;
-os totais documentados ficam sem aviso de confirmação. Os detalhes preservam
-a origem do valor, as taxas informadas e as diferenças registradas.
+**Pix** lista cada transferência com data, origem, destino e valor. O histórico
+agrupa os registros por mês, mostra subtotais e total geral. Registros anulados
+continuam na base e no histórico de alterações. Pagamentos sem data aparecem
+em um grupo separado. O formulário permite registrar, editar e anular Pix;
+novos pagamentos usam a data real em que foram feitos.
 
-O encontro de contas mensal mostra a situação das famílias, incluindo as que
-estão sem transferência pendente, os vencimentos e os pagamentos para acertar.
-Cada mês inclui todas as suas parcelas e compras, mesmo quando o dia da fatura
-ainda está por chegar. As previsões carregam os saldos atuais, consideram que os
-responsáveis pagarão as faturas e os fornecedores e supõem que nenhum novo Pix
-será registrado. Cada transferência registrada atualiza as previsões seguintes;
-os valores acumulados de meses diferentes não devem ser somados.
-O cálculo usa as despesas e seu rateio; planos de reembolso por compra não criam
-outra dívida. Quem pagou a compra recebe o crédito correspondente, descontada
-sua própria parte. Pagamentos entre famílias entram uma única vez.
+**Compras** reúne os responsáveis, as cotas e os calendários. Os formulários
+preservam as fontes, os comprovantes, as versões e as parcelas existentes.
+Compras que reúnem várias faturas mantêm seus valores próprios; um acordo
+expresso entre famílias permite escolher outro calendário de acerto.
 
-Regra do grupo: o mês reúne os compromissos assumidos por cada responsável.
-Os dias de vencimento permanecem nos detalhes para consultar o cartão ou o
-fornecedor. As transferências entram pela data real registrada. O fechamento
-de um mês anterior permanece histórico; seu saldo passa ao mês seguinte.
-Adiantamentos são usados nos próximos compromissos, sem sugerir sua devolução
-como dívida vencida. O cálculo preserva a origem e o uso desses créditos.
-
-O detalhe da compra distingue o calendário do acerto do pagamento ao cartão ou
-fornecedor. O tipo `family_reimbursement` identifica as parcelas combinadas
-entre famílias; seus valores entram no acerto no mês cadastrado. Os lançamentos
-originais do cartão ficam nos documentos da compra. As famílias acertam o conjunto
-das compras e compensam os créditos já registrados. Esse cálculo não registra a
-data da quitação bancária.
-
-Compras que reúnem lançamentos e reembolsos em faturas diferentes preservam os
-valores de cada fatura. O formulário impede dividi-las automaticamente em partes
-iguais quando o calendário representa as faturas. Um acordo explícito entre
-famílias permite dividir o total sem alterar os lançamentos originais do cartão.
-Quando o calendário das faturas diverge dos componentes documentados, o painel
-mostra a divergência e mantém os valores de acerto sob conferência. O aviso não
-reescreve os lançamentos nem substitui os documentos.
-
-As previsões dos meses seguintes incluem o saldo anterior e os vencimentos
-futuros. As transferências entram quando as famílias registram o pagamento.
-Para planejar um pagamento, use o saldo acumulado do mês escolhido. O prazo do
-acerto é o último dia do mês anterior. As famílias podem editar os registros nas telas de compras
-e pagamentos e consultar as alterações no histórico.
+`creditor-summary.js` calcula os quadros e o histórico mensal a partir da API,
+com valores inteiros em centavos e rateio pelo maior resto acumulado de cada
+compra. Calendários de reembolso não criam outra dívida. `forms.js` cuida dos
+registros pela API autenticada. `app.js` mostra as três áreas. O frontend público
+contém apenas a interface e as regras; os dados financeiros permanecem na base
+privada. As despesas em conferência e informações incompletas aparecem com aviso.
 
 `NAVEGACAO`, em `gerar_site.py`, preserva o acesso nas próximas gerações sem
 incluir o financeiro nas seções ou no payload de dados do roteiro.
