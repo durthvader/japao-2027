@@ -93,18 +93,19 @@ gerador do roteiro. Os arquivos públicos dessa pasta contêm apenas a interface
 nomes, lançamentos, saldos, credenciais e comprovantes devem vir de uma API que
 verifique a sessão antes de responder. O link no menu não concede acesso aos dados.
 
-A versão compartilhada usa Supabase Auth e um banco exclusivo do Japão. O arquivo
-`config.js` contém somente o endereço e a chave publicável, que não concede acesso
-ao livro financeiro. O banco verifica a identidade confirmada e uma lista privada
-de acessos em cada operação; escrita, auditoria e controle de concorrência são
-transacionais. Comprovantes ficam em um bucket privado, com links temporários
-gerados apenas após autenticação.
+A versão compartilhada usa Cloudflare Workers, D1 e R2. O arquivo `config.js`
+encaminha o endereço antigo ao portal autenticado. O Cloudflare Access envia um
+código ao e-mail autorizado; a API verifica a identidade e a lista privada de
+acessos em cada operação. Escrita, auditoria e controle de concorrência são
+transacionais. Comprovantes ficam em um bucket privado e são entregues pela API
+somente após autenticação. As instruções de implantação ficam no diretório
+privado `../financeiro-private/cloudflare/`.
 
 Os dados de importação, a análise, as credenciais iniciais, o SQL de infraestrutura
 e o serviço local alternativo ficam em `../financeiro-private/`, fora deste
 repositório público. Não colocar senhas ou dados financeiros no JavaScript nem
-usar arquivos públicos como banco. A sessão de autenticação permanece na aba;
-os lançamentos são persistidos na base protegida.
+usar arquivos públicos como banco. A sessão de autenticação é controlada pelo
+Cloudflare Access; os lançamentos são persistidos na base protegida.
 
 O financeiro abre em **Contas** e reúne os quadros dos responsáveis pelas compras.
 Cada quadro mostra com quem a pessoa tem saldo, a cota total nas compras que

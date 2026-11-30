@@ -43,13 +43,16 @@
   }
   function showGate(kind, message = '') {
     $('#app').hidden = true; $('#gate').hidden = false; $('.skip-link').setAttribute('href', '#main');
-    $('#login-form').hidden = kind !== 'login'; $('#gate-status').hidden = kind === 'login';
+    const usesAccess = window.JP27_CONFIG?.provider === 'cloudflare';
+    $('#login-form').hidden = kind !== 'login' || usesAccess; $('#gate-status').hidden = kind === 'login';
+    $('#access-login').hidden = kind !== 'login' || !usesAccess;
+    $('#access-error').textContent = usesAccess ? message : ''; $('#access-error').hidden = !usesAccess || !message;
     $('#password').value = ''; $('#login-error').textContent = message; $('#login-error').hidden = !message;
     if (kind === 'offline') $('#gate-status').innerHTML = `<span class="eyebrow">ÁREA PRIVADA</span><h2>Não foi possível abrir as contas</h2><p>${esc(message || 'Confira a conexão e tente novamente.')}</p><button type="button" class="button primary" data-action="retry">Tentar novamente</button>`;
   }
   async function api(path, options = {}) {
     try {
-      if (window.jp27Cloud && window.JP27_CONFIG?.supabaseUrl) return await window.jp27Cloud.request(path, options);
+      if (window.jp27Cloud && (window.JP27_CONFIG?.supabaseUrl || window.JP27_CONFIG?.provider === 'cloudflare')) return await window.jp27Cloud.request(path, options);
       const headers = { Accept: 'application/json', ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.method && options.method !== 'GET' && state.session?.csrf ? { 'X-CSRF-Token': state.session.csrf } : {}), ...(options.headers || {}) };
       const response = await fetch(path, { ...options, headers, credentials: 'same-origin', cache: 'no-store' });
       if (!(response.headers.get('content-type') || '').includes('application/json')) throw Object.assign(new Error('O serviço privado das contas não respondeu. Tente novamente.'), { status: response.status });

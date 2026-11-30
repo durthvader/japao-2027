@@ -9,13 +9,15 @@
   <title>Contas da viagem · Japão 2027</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23f7f5f0'/%3E%3Ccircle cx='20' cy='20' r='10' fill='%23c4443d'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=20261125-1">
-  <script src="config.js" defer></script>
+  <script src="config.js?v=20261130-cloudflare" defer></script>
   <script src="cashflow.js?v=20261125-1" defer></script>
   <script src="reconciliation.js?v=20261125-1" defer></script>
+  <script src="model.js?v=20261130-1" defer></script>
+  <script src="shared.js?v=20261130-1" defer></script>
   <script src="cloud.js?v=20261125-1" defer></script>
   <script src="creditor-summary.js?v=20261125-1" defer></script>
   <script src="forms.js?v=20261125-1" defer></script>
-  <script src="app.js?v=20261125-1" defer></script>
+  <script src="app.js?v=20261130-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -29,6 +31,14 @@
     <main class="gate-form" id="main">
       <a class="back-link" href="../index.html">← Voltar ao roteiro</a>
       <div id="gate-status" class="gate-content" role="status"><div class="loading-mark"></div><h2>Preparando as contas…</h2><p>Verificando a conexão privada.</p></div>
+      <section id="access-login" class="gate-content" hidden>
+        <span class="eyebrow">ÁREA DAS FAMÍLIAS</span>
+        <h2>Acessar as contas</h2>
+        <p>Entre com o e-mail autorizado para a viagem.</p>
+        <p id="access-error" class="form-error" role="alert" hidden></p>
+        <a class="button primary full" href="./">Entrar com meu e-mail <span aria-hidden="true">→</span></a>
+        <p class="private-note">Acesso restrito às famílias da viagem.</p>
+      </section>
       <form id="login-form" class="gate-content" hidden>
         <span class="eyebrow">ÁREA DAS FAMÍLIAS</span>
         <h2>Acessar as contas</h2>
