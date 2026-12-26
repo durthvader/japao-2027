@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Gera as páginas gerais do roteiro (template.html), um dia-NN.html para cada dia
-(dia_template.html), o calendário de compras (ingressos.ics) e a lista do que o app guarda
-no celular (app/arquivos.json, pelo aparelho.py).
+(dia_template.html), o calendário de compras (ingressos.ics), a agenda dos avisos do celular
+(app/avisos.json, pelo avisos.py) e a lista do que o app guarda (app/arquivos.json, pelo
+aparelho.py).
 
 Camadas, nesta ordem: dados.json (extrato da planilha) → ajustes.json → otimizacao.json
 (programa dos dias reorganizados) → apresentacao.py (textos). O ingressos.json traz as
@@ -59,6 +60,7 @@ import ingressos
 compras = ingressos.carregar(geo_bruto)
 import paginas
 import aparelho
+import avisos
 
 # O payload vai inteiro para dentro do HTML, entao o que nao e para o grupo ler nao
 # pode nem chegar la: 'motivo' e a justificativa de cada decisao e 'ajuste'/'ajustes'
@@ -602,6 +604,7 @@ shell = re.sub(r'<!-- SECOES_INICIO -->[\s\S]*?<!-- SECOES_FIM -->', '__CONTEUDO
 ics = os.path.join(BASE, 'ingressos.ics')
 io.open(ics, 'w', encoding='utf-8', newline='').write(ingressos.agenda(compras))
 print('OK  %-15s %s bytes' % ('ingressos.ics', f'{os.path.getsize(ics):,}'.replace(',', '.')))
+avisos.escrever(compras, _travar)
 
 feitas = ['dia-%02d.html' % n for n in mapeados]
 for pag in PAGINAS:
@@ -626,6 +629,8 @@ for pag in PAGINAS:
     # mapa.html tem o Atlas; as demais paginas gerais nao abrem mapa de rua
     if pag['id'] == 'mapa':
         head += '\n' + aparelho.mapas_no_head()
+    if pag['id'] == 'inicio':
+        head += '\n' + aparelho.convite_dos_avisos()
     body_cls = 'has-hero' if pag['id'] == 'inicio' else ''
     alvo = os.path.join(BASE, pag['arquivo'])
     _html = _travar(montar(pag_tpl, head, body_cls), pag['arquivo'])

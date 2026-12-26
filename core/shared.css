@@ -904,11 +904,11 @@ details[open] > summary::after {
 
 @media (max-width: 700px) {
   .day-card-main {
-    grid-template-columns: 52px minmax(0, 1fr) 84px;
+    grid-template-columns: 46px minmax(0, 1fr) 84px;
   }
 
   .day-date {
-    padding: 12px 0 0 13px;
+    padding: 12px 0 0 10px;
   }
 
   .day-date b {
@@ -916,7 +916,7 @@ details[open] > summary::after {
   }
 
   .day-card-copy {
-    padding: 12px 12px 13px 8px;
+    padding: 12px 10px 13px 6px;
   }
 
   .day-card-copy h3 {
@@ -1315,6 +1315,22 @@ details[open] > summary::after {
   .compact-day .day-panels #day-map {
     border: 0;
     border-radius: 0;
+  }
+}
+
+/* celular em pé: margem menor, para o texto ocupar mais da tela */
+@media (max-width: 480px) {
+  :root {
+    --page-gutter: 10px;
+  }
+
+  .aviso {
+    padding-inline: 11px;
+  }
+
+  .day-panel-body,
+  .compact-day .day-panels .day-options {
+    padding-inline: 10px;
   }
 }
 
@@ -1828,6 +1844,15 @@ details[open] > summary::after {
     margin-top: 12px;
     padding-top: 12px;
     border-top: 1px solid var(--line);
+  }
+}
+
+/* telas de 320 a 340 px: "Ingressos" cabe inteiro na barra de baixo */
+@media (max-width: 340px) {
+  .bottom-nav > a,
+  .bottom-nav > button {
+    padding-inline: 1px;
+    font-size: 11px;
   }
 }
 
@@ -2352,6 +2377,12 @@ dialog.photo-viewer::backdrop {
   padding: 16px 18px 18px;
   border-radius: 12px;
   background: var(--green-soft);
+}
+
+@media (max-width: 480px) {
+  .progresso {
+    padding: 14px 12px 15px;
+  }
 }
 
 .progresso p {

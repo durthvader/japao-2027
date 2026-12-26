@@ -22,6 +22,8 @@
   const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const instalado = navigator.standalone === true || ["standalone", "minimal-ui", "fullscreen"].some((m) => matchMedia(`(display-mode: ${m})`).matches);
 
+  window.JP27App = { RAIZ, ler, gravar, publicado, suporte, iphone, instalado };   // para o app/avisos.js
+
   let estado = null;       // último retrato mandado pelo sw.js
   let registro = null;
   let convite = null;      // pedido de instalação guardado pelo Chrome e pelo Edge
@@ -271,6 +273,18 @@
     });
   }
 
+  /* ---------- aviso tocado no iPhone ---------- */
+  /* Com o app fechado, alguns iPhones abrem a página inicial em vez da página do aviso. O sw.js deixa
+     anotado para onde ir. https://bugs.webkit.org/show_bug.cgi?id=263687 */
+  async function seguirAviso() {
+    if (!suporte || !iphone || document.hidden) return;
+    const c = await caches.open("jp27-paginas"), r = await c.match(RAIZ + "app/destino.json");
+    if (!r) return;
+    const { url, em } = await r.json();
+    await c.delete(RAIZ + "app/destino.json");
+    if (Date.now() - em < 20000 && url !== location.href) location.replace(url);
+  }
+
   /* ---------- convite na página inicial ---------- */
   function ligarConvite() {
     const cartao = el("appConvite");
@@ -285,6 +299,10 @@
   ligarPagina();
   ligarCalendario();
   ligarConvite();
+  // o iPhone às vezes abre o app antes de o sw.js terminar a anotação: olha duas vezes
+  [0, 1500].forEach((ms) => setTimeout(() => seguirAviso().catch(() => {}), ms));
+  // com o app já aberto, espera o sw.js navegar por conta própria
+  document.addEventListener("visibilitychange", () => setTimeout(() => seguirAviso().catch(() => {}), 600));
   pintar();
   if (suporte) {
     // a página termina de abrir antes de o download começar

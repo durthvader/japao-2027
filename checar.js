@@ -7,6 +7,7 @@
  * paradas do mesmo dia acabaram com a mesma foto, se algum card de alternativa
  * ficou sem destino, se um link leva a uma parada ou compra que mudou de lugar,
  * se a lista do que o app guarda no celular bate com os arquivos do disco,
+ * se cada compra que ainda vai abrir tem aviso e cada aviso leva a um ponto que existe,
  * e se sobrou bastidor ou nome pessoal dentro do HTML.
  *
  * Sai com codigo 1 se achar qualquer coisa — da para pendurar num hook.
@@ -323,6 +324,61 @@ function verificarApp() {
     for (const f of fotos) if (!soma[f]) aviso(arq, 'foto fora da lista do app: ' + f);
   }
   console.log('app              ' + Object.keys(soma).length + ' arquivo(s), ' + (total / 1e6).toFixed(0) + ' MB para guardar no aparelho');
+}
+
+/* A agenda que o servico de avisos le no site publicado. Uma data torta aqui vira silencio no
+ * celular, e ninguem percebe que a notificacao deixou de sair. */
+function verificarAvisos() {
+  const ler = (arq) => fs.readFileSync(path.join(BASE, arq), 'utf8');
+  const faltam = ['app/avisos.js', 'app/avisos.json', 'app/icones/selo-96.png'].filter(a => !fs.existsSync(path.join(BASE, a)));
+  if (faltam.length) {
+    faltam.forEach(a => aviso(a, 'arquivo dos avisos ausente'));
+    return;
+  }
+  const codigo = ler('app/avisos.js');
+  try { new vm.Script(codigo); } catch (e) { aviso('app/avisos.js', 'nao compila — ' + e.message); }
+  const versao = crypto.createHash('sha256').update(codigo.replace(/\r\n/g, '\n')).digest('hex').slice(0, 12);
+  for (const arq of paginas) {
+    if (!ler(arq).includes('src="app/avisos.js?v=' + versao + '"')) aviso(arq, 'app/avisos.js ausente ou com versao antiga');
+  }
+  const cartao = ancorasDe('app.html');
+  for (const m of codigo.matchAll(/\bel\("(av\w+)"\)/g)) {
+    if (m[1] !== 'avConvite' && !cartao.has(m[1])) aviso('app.html', 'falta o elemento #' + m[1] + ' do cartao de avisos');
+  }
+  if (!ancorasDe('index.html').has('avConvite')) aviso('index.html', 'falta o convite #avConvite');
+
+  const agenda = JSON.parse(ler('app/avisos.json'));
+  const chave = Buffer.from(agenda.chave || '', 'base64url');
+  if (!/^https:\/\/[\w.-]+$/.test(agenda.servico || '')) aviso('app/avisos.json', 'endereco do servico invalido: ' + agenda.servico);
+  if (chave.length !== 65 || chave[0] !== 4) aviso('app/avisos.json', 'chave publica dos avisos invalida');
+  if (!ler('index.html').includes('"' + agenda.embarque + '"')) aviso('app/avisos.json', 'embarque diferente da contagem da pagina inicial: ' + agenda.embarque);
+
+  const HORA = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$/;
+  const vistos = new Set(), comAviso = new Set();
+  let anterior = 0;
+  for (const a of agenda.avisos) {
+    const quando = Date.parse(a.quando), ate = Date.parse(a.ate);
+    if (!/^[\w-]{1,32}$/.test(a.id) || !/^[\w-]{1,32}$/.test(a.tag)) aviso('app/avisos.json', 'id ou tag fora do formato: ' + a.id);
+    if (vistos.has(a.id)) aviso('app/avisos.json', 'id repetido: ' + a.id);
+    vistos.add(a.id);
+    if (!HORA.test(a.quando) || !HORA.test(a.ate) || !(quando < ate)) aviso('app/avisos.json', 'horario invalido em ' + a.id);
+    if (quando < anterior) aviso('app/avisos.json', 'fora de ordem: ' + a.id);
+    anterior = quando;
+    if (!['compras', 'contagem'].includes(a.tipo)) aviso('app/avisos.json', 'tipo desconhecido em ' + a.id);
+    if (!a.titulo || !a.texto || !a.rotulo) aviso('app/avisos.json', 'aviso sem texto: ' + a.id);
+    if (Buffer.byteLength(JSON.stringify(a)) > 3000) aviso('app/avisos.json', 'aviso maior do que o servidor de push aceita: ' + a.id);
+    const [pagina, ancora] = a.abrir.split('#');
+    if (!fs.existsSync(path.join(BASE, pagina)) || (ancora && !ancorasDe(pagina).has(ancora))) {
+      aviso('app/avisos.json', a.id + ' abre um ponto que nao existe: ' + a.abrir);
+    }
+    if (a.tipo === 'compras') comAviso.add(ancora);
+  }
+  const itens = [...limparHtmlParaInspecao(ler('ingressos.html')).matchAll(/<li class="ing-item[^>]*>/g)].map(m => m[0]);
+  for (const i of itens) {
+    const id = (i.match(/\sid="([^"]+)"/) || [])[1];
+    if (!/data-aberto/.test(i) && !comAviso.has(id)) aviso('app/avisos.json', 'compra sem aviso: ' + id);
+  }
+  console.log('app/avisos.json  ' + agenda.avisos.length + ' aviso(s), ' + comAviso.size + ' compra(s)');
 }
 
 function verificarNavegacaoUnificada(arq, htmlLimpo) {
@@ -686,6 +742,7 @@ for (const arq of paginas) {
 
 verificarAgenda();
 verificarApp();
+verificarAvisos();
 
 // 4) integridade de links e retorno de financeiro/index.html -> ../index.html
 const finPath = path.join(BASE, 'financeiro', 'index.html');

@@ -9,6 +9,8 @@
    Páginas: rede primeiro, para ninguém ler um horário antigo. O que está guardado
    entra quando a rede falta ou demora e nos 5 minutos seguintes a uma conferência.
    Fotos, bibliotecas e mapas: o guardado primeiro. O financeiro fica fora.
+
+   No fim, os avisos: mostra o que o serviço manda e abre a página ao toque.
    ========================================================================== */
 'use strict';
 
@@ -145,6 +147,12 @@ async function estado() {
   return { jp27: 'estado', baixando: !!emCurso, erro, grupos, feito, total, quando: nota.quando || '', jaCompleto: !!nota.completo };
 }
 
+async function contar(msg) {
+  for (const janela of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) {
+    if (janela.url.startsWith(RAIZ)) janela.postMessage(msg);
+  }
+}
+
 let ultimoAviso = 0, avisoMarcado = null;
 async function avisar(agora) {
   if (!agora && Date.now() - ultimoAviso < 300) {
@@ -152,10 +160,7 @@ async function avisar(agora) {
     return;
   }
   ultimoAviso = Date.now();
-  const e = await estado();
-  for (const janela of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) {
-    if (janela.url.startsWith(RAIZ)) janela.postMessage(e);
-  }
+  await contar(await estado());
 }
 
 async function baixarArquivo(grupo, [arq, versao], sinal) {
@@ -264,4 +269,62 @@ self.addEventListener('message', (ev) => {
   if (m.jp27 === 'baixar') { ev.waitUntil(baixar(m.grupos || GRUPOS)); avisar(true); }
   else if (m.jp27 === 'apagar') ev.waitUntil(apagar());
   else if (m.jp27 === 'estado' && ev.source) ev.waitUntil(estado().then((e) => ev.source.postMessage(e)));
+});
+
+/* ---------- avisos no celular ---------- */
+const AGENDA = 'app/avisos.json';
+const DESTINO = 'app/destino.json';            // endereço interno, como a ANOTACAO
+
+/* O serviço manda {web_push, notification}. O Safari 18.4 em diante também lê este formato e mostra
+   o aviso por conta própria se o sw.js não responder. O navegador exige um aviso visível por envio. */
+self.addEventListener('push', (ev) => {
+  let n = {};
+  try { n = ev.data.json().notification || {}; } catch (e) { /* sem conteúdo legível, sai o aviso genérico */ }
+  ev.waitUntil(Promise.all([
+    self.registration.showNotification(n.title || 'Japão 2027', {
+      body: n.body || 'Abra o app para ver as datas de compra.',
+      lang: 'pt-BR', tag: n.tag || 'jp27', renotify: true,
+      icon: RAIZ + 'app/icones/icone-192.png', badge: RAIZ + 'app/icones/selo-96.png',
+      data: { abrir: n.navigate }
+    }),
+    contar({ jp27: 'aviso', tag: n.tag })
+  ]));
+});
+
+async function abrir(url) {
+  if (/iPhone|iPad|iPod|Macintosh/.test(self.navigator.userAgent)) {
+    // o app/app.js lê a anotação quando o iPhone abre a página inicial em vez desta
+    await (await caches.open(NOMES.paginas)).put(RAIZ + DESTINO,
+      new Response(JSON.stringify({ url, em: Date.now() }), { headers: { 'Content-Type': 'application/json' } }));
+  }
+  const janelas = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  const aberta = janelas.find((j) => j.url.startsWith(RAIZ));
+  if (aberta) {
+    try {
+      await aberta.focus();
+      if (await aberta.navigate(url)) return;
+    } catch (e) { /* janela que este sw.js não controla: abre outra */ }
+  }
+  await self.clients.openWindow(url);
+}
+
+self.addEventListener('notificationclick', (ev) => {
+  ev.notification.close();
+  const url = (ev.notification.data || {}).abrir || '';
+  ev.waitUntil(abrir(url.startsWith(RAIZ) ? url : RAIZ + 'index.html'));
+});
+
+/* O navegador trocou o endereço de entrega: o serviço passa as escolhas do antigo para o novo. */
+self.addEventListener('pushsubscriptionchange', (ev) => {
+  const antiga = ev.oldSubscription;
+  if (!antiga) return;                          // sem o antigo, o app/avisos.js acerta na próxima abertura
+  ev.waitUntil((async () => {
+    const { servico } = await (await guardado('paginas', AGENDA) || await fetch(RAIZ + AGENDA)).json();
+    const nova = ev.newSubscription || await self.registration.pushManager.subscribe(antiga.options);
+    const j = nova.toJSON();
+    await fetch(servico + '/aparelho', {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ endpoint: j.endpoint, chaves: { p256dh: j.keys.p256dh, auth: j.keys.auth }, anterior: antiga.endpoint })
+    });
+  })());
 });

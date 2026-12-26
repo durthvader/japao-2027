@@ -1582,6 +1582,30 @@
   }
 }
 
+/* os avisos só são oferecidos dentro do app instalado; ver aparelho.convite_dos_avisos() */
+#avConvite {
+  display: none;
+}
+
+.convite-avisos #avConvite {
+  display: grid;
+}
+
+.av-sino {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--green);
+  color: var(--surface);
+}
+
+.av-sino .ic {
+  width: 28px;
+  height: 28px;
+}
+
 .app-cartao .app-texto {
   display: block;
   margin: 0;
@@ -1602,6 +1626,82 @@
 
 .app-cartao .acoes:not(:has(button:not([hidden]))) {
   display: none;
+}
+
+.av-escolha {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  max-width: 62ch;
+}
+
+.av-escolha legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.av-escolha label {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 10px 0;
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.av-escolha label + label {
+  border-top: 1px solid color-mix(in srgb, var(--green) 20%, transparent);
+}
+
+.av-escolha input {
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.av-escolha strong {
+  display: block;
+  font-size: 16px;
+}
+
+.av-recado:not(:empty) {
+  margin-top: 12px;
+}
+
+#avisos h3 {
+  margin: 22px 0 4px;
+}
+
+.av-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.av-lista li {
+  display: grid;
+  grid-template-columns: 6.6em minmax(0, 1fr);
+  gap: 0 14px;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.av-lista li > span {
+  font-variant-numeric: tabular-nums;
+}
+
+.av-lista small {
+  margin-left: 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.av-lista a {
+  padding: 11px 0;
 }
 
 .app-passos {
@@ -2252,6 +2352,33 @@
   background: var(--surface);
 }
 
+/* celular em pé: os cartões acompanham a margem menor da página */
+@media (max-width: 480px) {
+  .ing-det > .ing-sum {
+    padding: 13px 48px 13px 11px;
+  }
+
+  .ing-ok {
+    padding: 0 12px;
+  }
+
+  .ing-corpo {
+    padding: 2px 11px 15px;
+  }
+
+  .voo {
+    padding: 13px 12px 14px;
+  }
+
+  .voo-espera {
+    padding-inline: 12px;
+  }
+
+  .mapa-box {
+    padding: 8px;
+  }
+}
+
 @media (min-width: 1024px) {
   .tl {
     display: grid;
@@ -2395,6 +2522,15 @@
     <button type="button" class="app-x" aria-label="Fechar este aviso"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </aside>
 
+  <aside class="app-convite" id="avConvite" aria-label="Avisos no celular">
+    <span class="av-sino"><svg class="ic" aria-hidden="true"><use href="#i-sino"/></svg></span>
+    <div>
+      <p><strong>Receba avisos no celular</strong> O app lembra as datas de compra e conta os dias até o embarque.</p>
+      <a class="plink" href="app.html#avisos">Escolher e ligar</a>
+    </div>
+    <button type="button" class="app-x" aria-label="Fechar este aviso"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </aside>
+
   <section id="proximas" aria-labelledby="h-proximas">
     <div class="sec-topo">
       <h2 id="h-proximas">Próximas compras</h2>
@@ -2507,6 +2643,7 @@
   </div>
   <div class="acoes">
     <a class="plink" href="ingressos.ics" download="japao-2027-ingressos.ics"><svg class="ic" aria-hidden="true"><use href="#i-agenda"/></svg> Pôr os lembretes no calendário</a>
+    <a class="plink" href="app.html#avisos"><svg class="ic" aria-hidden="true"><use href="#i-sino"/></svg> Receber avisos no celular</a>
     <button type="button" class="plink" id="ingFiltro" aria-pressed="false">Ver só o que falta</button>
   </div>
   <p class="app-nota so-iphone">No iPhone, os lembretes entram como uma assinatura de calendário e acompanham as mudanças do site. Para receber os avisos, abra o app Calendário, toque em Calendários e no ⓘ ao lado de “Japão 2027: vendas” e deixe “Alertas de Eventos” ativado.</p>
@@ -2892,6 +3029,31 @@
     </div>
   </section>
 
+  <section class="sec" id="avisos" aria-labelledby="h-avisos">
+    <h2 id="h-avisos">Avisos no celular</h2>
+    <p class="intro">O app lembra as datas de compra e conta os dias até o embarque. Cada pessoa liga no próprio celular e escolhe o que receber.</p>
+    <div class="progresso app-cartao" id="avCartao">
+      <p><b id="avTitulo">Avisos desligados</b></p>
+      <p class="app-texto" id="avTexto"></p>
+      <fieldset class="av-escolha" id="avEscolha" hidden>
+        <legend>O que receber</legend>
+        <label><input type="checkbox" id="avCompras" checked><span><strong>Compras</strong>Às 9h do dia em que a venda abre e 30 minutos antes. Se ela abre de madrugada, o primeiro aviso chega às 20h da véspera.</span></label>
+        <label><input type="checkbox" id="avContagem" checked><span><strong>Contagem</strong>Às 9h, quando faltarem 70, 60, 50, 40, 30, 20 e 10 dias para o embarque.</span></label>
+      </fieldset>
+      <div class="acoes">
+        <button type="button" class="plink forte" id="avLigar" hidden><svg class="ic" aria-hidden="true"><use href="#i-sino"/></svg> Ligar avisos</button>
+        <button type="button" class="plink" id="avTestar" hidden>Mandar um teste</button>
+        <button type="button" class="plink" id="avDesligar" hidden>Desligar avisos</button>
+      </div>
+      <p class="app-texto av-recado" id="avRecado" role="status"></p>
+    </div>
+    <div id="avProximos" hidden>
+      <h3>Próximos avisos</h3>
+      <ul class="av-lista" id="avLista"></ul>
+    </div>
+    <p class="app-nota">O serviço que envia os avisos guarda as opções marcadas e um endereço de entrega criado pelo navegador. “Desligar avisos” apaga os dois.</p>
+  </section>
+
   <section class="sec" aria-labelledby="h-guardado">
     <h2 id="h-guardado">O que fica guardado</h2>
     <p class="intro">O app baixa __MB_TOTAL__ MB na primeira vez e depois só o que mudar no roteiro. Quem usa o site pelo navegador, sem instalar, guarda as páginas.</p>
@@ -2923,6 +3085,7 @@
       <div><dt>Google Maps</dt><dd>Os botões de rota e de parada abrem o Google Maps, que calcula o caminho e mostra os horários de trem.</dd></div>
       <div><dt>Ingressos</dt><dd>A compra e o QR code ficam no site de cada atração. <a href="preparacao.html#prep-offline">Salve os comprovantes no celular</a> antes de sair.</dd></div>
       <div><dt>Financeiro</dt><dd>Os lançamentos ficam em um serviço com senha, fora do app.</dd></div>
+      <div><dt>Avisos</dt><dd>Sem internet na hora, o aviso do dia chega quando o celular se conectar.</dd></div>
       <div><dt>Mudanças no roteiro</dt><dd>O app baixa as páginas novas quando você o abre com internet.</dd></div>
     </dl>
   </section>

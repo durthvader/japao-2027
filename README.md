@@ -115,7 +115,7 @@ custos, deslocamentos e alternativas abrem sem ela.
 | Bate e volta a Seul | `seul.html` | Um ou dois dias: voos, horas úteis, programa, custo, documentos e o que sai do roteiro |
 | Comida e compras | `guias.html` | Onde comer e comprar em cada cidade, no dia em que o grupo passa, e regras do tax-free |
 | Preparar a viagem | `preparacao.html` | Checklist com progresso e exportação JSON, tarefas por prazo e lista de bagagem |
-| App no celular | `app.html` | Como instalar no iPhone, no Android e no computador, andamento do download e o que pede internet |
+| App no celular | `app.html` | Como instalar no iPhone, no Android e no computador, avisos das compras, andamento do download e o que pede internet |
 | Financeiro | `financeiro/index.html` | Aplicação separada com acesso autenticado para o acerto entre famílias |
 
 ### Interface e recursos
@@ -142,6 +142,32 @@ por até 10 minutos; o app recusa a versão errada e tenta outra vez.
 
 No iPhone, o app e o Safari têm memórias separadas. As marcações do checklist e das compras
 passam de um para o outro por “Exportar” e “Importar”, em `preparacao.html`.
+
+### Avisos no celular
+
+O app manda notificações nas datas de compra e na contagem até o embarque. Cada pessoa liga no
+próprio aparelho, em `app.html#avisos`, e escolhe um tipo ou os dois. No iPhone, os avisos pedem o
+app instalado e o iOS 16.4 ou mais novo.
+
+| Tipo | Quando chega, no horário de Fortaleza |
+|---|---|
+| Compras | Às 9h do dia em que a venda abre e 30 minutos antes. Venda de madrugada: às 20h da véspera e 30 minutos antes |
+| Contagem | Às 9h, quando faltam 70, 60, 50, 40, 30, 20 e 10 dias para 13/03/2027 |
+
+O `avisos.py` monta a agenda em `app/avisos.json` com as datas do `ingressos.json` e o embarque do
+`remarcacao.json`. Três campos opcionais de cada ingresso ajustam o aviso:
+
+| Campo | Uso |
+|---|---|
+| `avisar` | Nome curto da compra; nas datas aproximadas, o título inteiro |
+| `avisarTexto` | Substitui o campo `comprar` no texto do aviso |
+| `avisarAntes` | Acrescenta um aviso em outra data. O Shibuya Sky usa: a venda abre com o grupo no avião |
+
+Quem envia é um serviço separado, na Cloudflare, que lê a agenda no site publicado. Uma data
+corrigida aqui vale para os avisos depois do push. O serviço guarda o endereço de entrega criado
+pelo navegador e as escolhas, sem nome, e-mail ou telefone, e apaga tudo em 02/05/2027. O código e
+as instruções ficam em `../avisos-private/`. O `app/avisos.js` cuida do cartão, e o `sw.js` mostra
+a notificação e abre a página dela.
 
 ### Refazer os mapas
 
@@ -248,7 +274,7 @@ node checar.js
 
 Esse comando usa o arquivo local `dados.json`. `node checar.js` verifica o JavaScript
 embutido, os links internos e as âncoras, a navegação unificada, os payloads `DADOS` e
-`GEO`, os lembretes do `ingressos.ics` e os arquivos do app, e bloqueia termos privados. O gerador para quando
+`GEO`, os lembretes do `ingressos.ics`, a agenda dos avisos e os arquivos do app, e bloqueia termos privados. O gerador para quando
 uma compra ou um guia aponta para uma parada que não existe. O financeiro tem sua própria interface na pasta
 `financeiro/` e recebe os dados pela API privada.
 
@@ -265,7 +291,7 @@ node checar.js
 ```
 
 `gerar_site.py` verifica se a planilha mudou, chama `extrair.py` para atualizar
-`dados.json`, gera as 9 páginas gerais, o `ingressos.ics` e o `app/arquivos.json` e regera
+`dados.json`, gera as 9 páginas gerais, o `ingressos.ics`, o `app/avisos.json` e o `app/arquivos.json` e regera
 um `dia-NN.html` para cada dia que tiver camada geográfica em `mapa/pontos.json`.
 Depois de validar com `node checar.js`, o conteúdo pode ir para o repositório
 publicado pelo GitHub Pages.
@@ -354,7 +380,7 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
 
 ## Arquivos
 
-- `index.html`, `roteiro.html`, `ingressos.html`, `logistica.html`, `mapa.html`, `seul.html`, `guias.html`, `preparacao.html`, `app.html`, `ingressos.ics` e `app/arquivos.json` — gerados. **Não edite à mão.**
+- `index.html`, `roteiro.html`, `ingressos.html`, `logistica.html`, `mapa.html`, `seul.html`, `guias.html`, `preparacao.html`, `app.html`, `ingressos.ics`, `app/avisos.json` e `app/arquivos.json` — gerados. **Não edite à mão.**
 - `dia-01.html`–`dia-18.html` — páginas diárias geradas. **Não edite à mão.**
 - `template.html` — HTML, CSS e JS das 9 páginas gerais. Cada `{{bloco}}` é preenchido pelo `paginas.py`.
 - `dia_template.html` — HTML, CSS e JS base das páginas diárias.
@@ -363,9 +389,11 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
 - `sw.js` — guarda o site no aparelho e responde quando falta internet.
 - `manifest.webmanifest` — nome, ícones e atalhos do app instalado.
 - `app/app.js` — instalação, andamento do download e avisos do app. Todas as páginas o carregam.
+- `app/avisos.js` — o cartão que liga, testa e desliga as notificações. Também roda em todas as páginas, para acertar o endereço de entrega quando o navegador o troca.
 - `app/mapa.js` — desenha os mapas, com as cores do site. `app/lib/` traz o Leaflet, o leitor de PMTiles e as licenças.
 - `app/icones/` — os ícones do app. `app/mapas/` — os recortes que o `mapas.py` grava.
 - `aparelho.py` — monta a lista do que o app guarda, com o tamanho e a soma de cada arquivo.
+- `avisos.py` — monta a agenda das notificações a partir das datas de venda e do embarque.
 - `mapas.py` — recorta o OpenStreetMap em volta das paradas.
 - `mapa/pontos.json` — coordenadas, horários, trechos e curadoria de cada dia mapeado.
 - `extrair.py` — lê a planilha e grava `dados.json`.

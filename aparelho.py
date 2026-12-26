@@ -20,8 +20,8 @@ TEXTO = ('.html', '.js', '.css', '.json', '.txt', '.webmanifest')
 # o que uma página com mapa carrega, na ordem em que o core/shared.js pede
 LIBS = ['app/lib/leaflet.css', 'app/lib/leaflet.js', 'app/lib/pmtiles.js',
         'app/lib/protomaps-leaflet.js', 'app/mapa.js']
-FIXOS = ['ingressos.ics', 'manifest.webmanifest', 'app/app.js', 'app/icones/icone-192.png',
-         'app/lib/LICENCAS.txt'] + LIBS
+FIXOS = ['ingressos.ics', 'manifest.webmanifest', 'app/app.js', 'app/avisos.js', 'app/avisos.json',
+         'app/icones/icone-192.png', 'app/icones/selo-96.png', 'app/lib/LICENCAS.txt'] + LIBS
 
 DESCRICAO = {
     'geral': ('Mapa do Japão', 'Estradas, linhas de trem e cidades, para ver os trajetos longos.'),
@@ -53,7 +53,15 @@ def no_head():
     return ('<link rel="manifest" href="manifest.webmanifest">\n'
             '<link rel="apple-touch-icon" href="app/icones/icone-apple-180.png">\n'
             '<meta name="apple-mobile-web-app-title" content="Japão 2027">\n'
-            '<script defer src="app/app.js?v=%s"></script>' % soma('app/app.js'))
+            '<script defer src="app/app.js?v=%s"></script>\n'
+            '<script defer src="app/avisos.js?v=%s"></script>' % (soma('app/app.js'), soma('app/avisos.js')))
+
+
+def convite_dos_avisos():
+    """Só na página inicial: decide, antes de a página aparecer, se o app oferece os avisos."""
+    return ('<script>try{if((navigator.standalone===true||matchMedia("(display-mode: standalone)").matches)&&"PushManager"in window'
+            '&&Notification.permission!=="denied"&&!localStorage.getItem("jp27_avisos")&&!localStorage.getItem("jp27_avisos_convite"))'
+            'document.documentElement.classList.add("convite-avisos")}catch(e){}</script>')
 
 
 def mapas_no_head():
