@@ -1898,6 +1898,7 @@
   display: grid;
   place-items: center;
   height: clamp(380px, 58vh, 640px);
+  height: clamp(380px, 72svh, 860px);
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface-2);
@@ -2016,6 +2017,8 @@
 .atl-pop-photo img {
   display: block;
   width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   border-radius: 8px;
 }
 
@@ -2038,12 +2041,31 @@
 }
 
 @media (max-width: 640px) {
-  .atl-linha {
-    grid-template-columns: minmax(0, 1fr);
+  /* cada filtro em uma linha que desliza de lado, para o mapa aparecer logo */
+  .atl-filtros {
+    gap: 6px;
   }
 
-  .atl-linha > span:first-child {
-    padding-top: 2px;
+  .atl-linha {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 0 8px;
+  }
+
+  .atl-linha > div {
+    flex-wrap: nowrap;
+    margin-right: calc(-1 * var(--page-gutter, 16px));
+    padding: 2px var(--page-gutter, 16px) 2px 2px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .atl-linha > div::-webkit-scrollbar {
+    display: none;
+  }
+
+  .atl-linha .atl-chip {
+    flex: none;
   }
 }
 
@@ -3544,7 +3566,7 @@ function montarAtlas() {
       vis.forEach((p) => {
         const m = L.marker([p.lat, p.lng], {title: p.nome, alt: p.nome, icon: L.divIcon({className: "", iconSize: [14, 14], iconAnchor: [7, 7],
           html: `<div class="atl-pino" style="width:14px;height:14px;background:${cor(p)}"></div>`})});
-        m.bindPopup(() => balao(p), {minWidth: 220});
+        m.bindPopup(() => balao(p), {minWidth: 220, maxWidth: 280});
         m.addTo(camada);
         marcas[p.data + p.nome] = m;
       });
@@ -3561,9 +3583,8 @@ function montarAtlas() {
       c.addEventListener("click", () => {
         const m = mapa && marcas[p.data + p.nome];
         if (!m) { location.href = p.url; return; }
-        mapa.setView([p.lat, p.lng], 15, {animate: !REDUZIR});
-        m.openPopup();
-        slot.scrollIntoView({behavior: deslizar, block: "center"});
+        window.JP27Shared.mostrarNoMapa(mapa, m, 15);
+        slot.scrollIntoView({behavior: deslizar, block: "start"});
       });
       lista.appendChild(c);
     });

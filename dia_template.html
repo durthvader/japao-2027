@@ -1098,6 +1098,7 @@ body {
 
 .place-popup {
   max-height: min(360px, 50vh);
+  max-height: min(460px, 56svh);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-right: 4px;
@@ -2429,16 +2430,24 @@ function ensureMapReady(callback) {
   });
 }
 
+/* Leva a página até o mapa, para que ele caiba inteiro entre a barra do dia e a de baixo. */
+function mostrarMapaInteiro() {
+  const barra = document.querySelector(".bottom-nav");
+  const topo = document.querySelector(".day-pagination-top").offsetHeight;
+  const base = barra && barra.offsetHeight ? barra.getBoundingClientRect().top : window.innerHeight;
+  const m = mapContainer.getBoundingClientRect();
+  if (m.top >= topo && m.bottom <= base) return;
+  window.scrollBy({ top: mapDisclosure.getBoundingClientRect().top - topo - 2 });
+}
+
 function focusMapWith(fn, scrollToMap) {
   pendingMapTask = fn;
-  if (scrollToMap) {
-    mapDisclosure.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
   if (!mapDisclosure.open) {
     mapDisclosure.open = true;
   } else {
     const task = pendingMapTask;
     pendingMapTask = null;
+    if (scrollToMap) mostrarMapaInteiro();
     ensureMapReady(task);
   }
 }
@@ -2447,6 +2456,7 @@ mapDisclosure.addEventListener("toggle", () => {
   if (!mapDisclosure.open) return;
   const task = pendingMapTask;
   pendingMapTask = null;
+  mostrarMapaInteiro();
   ensureMapReady(task);
 });
 
@@ -2505,8 +2515,7 @@ function mostrarAlt(i, fromPin) {
     focusMapWith(() => {
       const d = altPin(x);
       if (d) d.classList.add("on");
-      map.flyTo([x.ponto.lat, x.ponto.lng], 15, { duration: 0.5 });
-      if (x._m) x._m.openPopup();
+      window.JP27Shared.mostrarNoMapa(map, x._m, 15);
     }, !fromPin);
   } else if (x.refs && x.refs.length) {
     const pts = x.refs.map(id => P[id]).filter(Boolean);
@@ -2528,8 +2537,7 @@ document.addEventListener("click", ev => {
       document.querySelectorAll(".pin.sel").forEach(n => n.classList.remove("sel"));
       const pin = document.querySelector(`.pin[data-id="${id}"]`);
       if (pin) pin.classList.add("sel");
-      map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 15), { duration: 0.5 });
-      if (marcas[id]) marcas[id].openPopup();
+      if (marcas[id]) window.JP27Shared.mostrarNoMapa(map, marcas[id], Math.max(map.getZoom(), 15));
     }, true);
     return;
   }

@@ -753,6 +753,20 @@
     }
   }
 
+  /* Leva o mapa até o marcador e centraliza o balão com o pino, para o balão aparecer inteiro. */
+  function mostrarNoMapa(map, marcador, zoom) {
+    var balao = marcador.getPopup(), sobe = 0;
+    if (balao) {
+      balao.options.autoPan = false;   // o destino abaixo já conta a altura do balão
+      marcador.openPopup();
+      sobe = (balao.getElement().offsetHeight + 20) / 2;
+      balao.options.autoPan = true;
+    }
+    var destino = map.project(marcador.getLatLng(), zoom).subtract([0, sobe]);
+    var parado = !!root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    map.flyTo(map.unproject(destino, zoom), zoom, { animate: !parado, duration: 0.5 });
+  }
+
   function attachMapEnhancements(map, containerEl, detailsEl) {
     var noop = {
       destroy: function () {},
@@ -1111,6 +1125,7 @@
     registerPhoto: registerPhoto,
     initPhotoViewer: initPhotoViewer,
     carregarMapa: carregarMapa,
-    attachMapEnhancements: attachMapEnhancements
+    attachMapEnhancements: attachMapEnhancements,
+    mostrarNoMapa: mostrarNoMapa
   };
 })(window);

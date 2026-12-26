@@ -1191,6 +1191,7 @@ details[open] > summary::after {
 .compact-day .day-panels #day-map {
   position: relative;
   height: 300px;
+  height: clamp(300px, 68svh, 700px);   /* cabe entre a barra do dia e a de baixo */
   width: 100%;
   border-radius: 7px;
   overflow: hidden;
@@ -1201,7 +1202,7 @@ details[open] > summary::after {
 @media screen and (min-width: 981px) {
   .compact-day .day-panels .map-container,
   .compact-day .day-panels #day-map {
-    height: clamp(480px, 70vh, 760px);
+    height: clamp(480px, 100vh - 160px, 860px);
   }
 }
 
