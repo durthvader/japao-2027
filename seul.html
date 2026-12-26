@@ -8,13 +8,16 @@
 <meta property="og:title" content="Bate e volta a Seul · Japão 2027">
 <meta property="og:description" content="Seul em um ou dois dias a partir do roteiro: voos, horas de passeio, custos, documentos e prazos.">
 <meta property="og:locale" content="pt_BR">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%97%BB%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#172622" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%97%BB%3C/text%3E%3C/svg%3E">
-<script>try{var _th=localStorage.getItem("jp27_theme")||localStorage.getItem("jp27tema")||localStorage.getItem("tema-japao");if(_th)document.documentElement.setAttribute("data-theme",_th);}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="app/icones/icone-apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Japão 2027">
+<script defer src="app/app.js?v=5a6335bb5bd8"></script>
+<script>try{var _th=localStorage.getItem("jp27_theme")||localStorage.getItem("jp27tema")||localStorage.getItem("tema-japao");if(_th)document.documentElement.setAttribute("data-theme",_th);if(localStorage.getItem("jp27_convite")==="0")document.documentElement.classList.add("sem-convite");}catch(e){}</script>
 <title>Bate e volta a Seul · Japão 2027</title>
 <style>
 /* ==========================================================================
@@ -541,6 +544,20 @@ details[open] > summary::after {
 .plink .ic {
   width: 16px;
   height: 16px;
+}
+
+.plink[hidden] {
+  display: none;
+}
+
+.plink.forte {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--surface);
+}
+
+.plink.forte:hover {
+  background: color-mix(in srgb, var(--green) 86%, var(--ink));
 }
 
 .plinks {
@@ -2421,6 +2438,112 @@ dialog.photo-viewer::backdrop {
 }
 
 /* ==========================================================================
+   App: aviso do download e partes que só fazem sentido no navegador
+   ========================================================================== */
+
+.dentro-do-app .so-navegador {
+  display: none !important;
+}
+
+html:not(.iphone) .so-iphone {
+  display: none;
+}
+
+@media (display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen) {
+  .so-navegador {
+    display: none !important;
+  }
+}
+
+.app-x {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.app-x:hover {
+  color: var(--ink);
+}
+
+.app-aviso {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 110;
+  width: min(360px, calc(100vw - 24px));
+  padding: 14px 16px 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 10px 30px rgba(20, 35, 30, 0.2);
+  font: 400 14px/1.5 var(--sans);
+}
+
+.app-aviso p {
+  margin: 0;
+}
+
+.app-aviso > p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  margin-bottom: 9px;
+  padding-right: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-aviso strong {
+  font-size: 15px;
+}
+
+.app-aviso span,
+.app-aviso-texto {
+  color: var(--muted);
+}
+
+.app-aviso-texto {
+  margin-top: 8px !important;
+}
+
+.app-aviso-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.app-aviso .plink {
+  margin: 8px 0;
+}
+
+.app-aviso .app-x {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+
+@media (max-width: 899px) {
+  .app-aviso {
+    right: 12px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+@media print {
+  .app-aviso {
+    display: none;
+  }
+}
+
+/* ==========================================================================
    Rodapé
    ========================================================================== */
 
@@ -4085,6 +4208,194 @@ dialog.photo-viewer::backdrop {
   color: var(--muted);
 }
 
+/* ============ APP ============ */
+.app-convite {
+  display: none;
+  grid-template-columns: 54px minmax(0, 1fr) 44px;
+  gap: 0 14px;
+  align-items: start;
+  margin-bottom: 34px;
+  padding: 14px 4px 14px 14px;
+  border-radius: 14px;
+  background: var(--green-soft);
+}
+
+.app-convite img {
+  display: block;
+  border-radius: 12px;
+}
+
+.app-convite strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.app-convite .plink {
+  margin-top: 10px;
+}
+
+.app-convite .app-x {
+  margin-top: -8px;
+}
+
+@media screen and (pointer: coarse) {
+  .app-convite {
+    display: grid;
+  }
+
+  .sem-convite .app-convite {
+    display: none;
+  }
+}
+
+.app-cartao .app-texto {
+  display: block;
+  margin: 0;
+  max-width: 62ch;
+}
+
+.app-cartao .progress-track:not([hidden]) + .app-texto {
+  margin-top: 12px;
+}
+
+.app-cartao .progress-track[hidden] {
+  display: none;
+}
+
+.app-cartao .acoes {
+  margin-top: 14px;
+}
+
+.app-cartao .acoes:not(:has(button:not([hidden]))) {
+  display: none;
+}
+
+.app-passos {
+  counter-reset: passo;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 68ch;
+}
+
+.app-passos li {
+  position: relative;
+  counter-increment: passo;
+  padding: 11px 0 11px 34px;
+  border-top: 1px solid var(--line);
+  line-height: 1.55;
+}
+
+.app-passos li:first-child {
+  border-top: 0;
+}
+
+.app-passos li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 4px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+
+.app-nota {
+  max-width: 68ch;
+  padding-top: 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.app-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.app-lista li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 18px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.app-lista strong {
+  display: block;
+  font-weight: 650;
+}
+
+.app-lista small {
+  display: block;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.app-tam {
+  text-align: right;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-tam .app-estado {
+  min-height: 1.5em;
+  color: var(--green);
+  font-weight: 600;
+}
+
+.app-legenda {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+  gap: 8px 20px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+.app-legenda li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-legenda svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.app-legenda .fundo {
+  fill: var(--muted);
+}
+
+.app-legenda .est {
+  fill: var(--green);
+}
+
+.app-legenda .cheio {
+  fill: var(--surface);
+}
+
+.app-legenda .traco {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.app-legenda .loja {
+  fill: var(--warn);
+}
+
+.app-legenda text {
+  fill: var(--surface);
+  font: 700 7.6px var(--sans);
+  text-anchor: middle;
+}
+
 /* ============ MAPA ============ */
 .pagina-larga,
 .pagina-larga ~ .rodape {
@@ -4258,6 +4569,7 @@ dialog.photo-viewer::backdrop {
   border-radius: 14px;
   background: var(--surface-2);
   overflow: hidden;
+  isolation: isolate;   /* as camadas do Leaflet ficam abaixo da barra inferior */
 }
 
 .atl-barra {
@@ -4628,8 +4940,30 @@ dialog.photo-viewer::backdrop {
     display: block;
   }
 
+  .app-convite {
+    display: none !important;
+  }
+
+  #panel-iphone::before {
+    content: 'iPhone';
+  }
+
+  #panel-android::before {
+    content: 'Android';
+  }
+
+  #panel-computador::before {
+    content: 'Computador';
+  }
+
   #panel-mala::before {
     content: 'Mala';
+  }
+
+  #panel-mala::before,
+  #panel-iphone::before,
+  #panel-android::before,
+  #panel-computador::before {
     display: block;
     margin: 26px 0 4px;
     font-size: 22px;
@@ -4684,7 +5018,7 @@ dialog.photo-viewer::backdrop {
 <a class="skip-link" href="#main">Ir para o conteúdo</a>
 <aside class="sidebar" aria-label="Navegação principal">
   <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">日</span>Japão 2027</a>
-  <nav class="sidebar-nav" aria-label="Seções do site"><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-6h4v6"/></svg><span>Visão geral</span></a><a href="roteiro.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></svg><span>Dia a dia</span><span class="nav-count">18<span class="visually-hidden"> dias</span></span></a><a href="ingressos.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a3.5 3.5 0 0 0 0 7v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-2a3.5 3.5 0 0 0 0-7ZM14 5v3m0 3v2m0 3v3"/></svg><span>Ingressos</span><span class="nav-count">11<span class="visually-hidden"> compras</span></span></a><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg><span>Voos e hospedagens</span></a><a href="mapa.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></svg><span>Mapa da viagem</span></a><a href="seul.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg><span>Bate e volta a Seul</span></a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Comida e compras</span></a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg><span>Preparar a viagem</span></a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Financeiro</span></a></nav>
+  <nav class="sidebar-nav" aria-label="Seções do site"><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-6h4v6"/></svg><span>Visão geral</span></a><a href="roteiro.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></svg><span>Dia a dia</span><span class="nav-count">18<span class="visually-hidden"> dias</span></span></a><a href="ingressos.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a3.5 3.5 0 0 0 0 7v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-2a3.5 3.5 0 0 0 0-7ZM14 5v3m0 3v2m0 3v3"/></svg><span>Ingressos</span><span class="nav-count">11<span class="visually-hidden"> compras</span></span></a><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg><span>Voos e hospedagens</span></a><a href="mapa.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></svg><span>Mapa da viagem</span></a><a href="seul.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg><span>Bate e volta a Seul</span></a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Comida e compras</span></a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg><span>Preparar a viagem</span></a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg><span>App no celular</span></a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Financeiro</span></a></nav>
   <div class="sidebar-bottom">
     <button type="button" class="sidebar-theme-btn" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span data-theme-label>Tema escuro</span></button>
     <span class="side-date">15/03 a 01/04/2027</span>
@@ -4793,7 +5127,7 @@ dialog.photo-viewer::backdrop {
     <h2 id="moreDrawerTitle">Mais páginas</h2>
     <button type="button" class="more-drawer-close" id="moreDrawerClose" aria-label="Fechar menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <nav class="more-drawer-links" aria-label="Outras seções"><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg>Voos e hospedagens</a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>Preparar a viagem</a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Comida e compras</a><a href="seul.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg>Bate e volta a Seul</a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Financeiro</a></nav>
+  <nav class="more-drawer-links" aria-label="Outras seções"><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg>Voos e hospedagens</a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>Preparar a viagem</a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Comida e compras</a><a href="seul.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg>Bate e volta a Seul</a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg>App no celular</a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Financeiro</a></nav>
   <div class="more-drawer-footer"><button type="button" class="sidebar-theme-btn" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span data-theme-label>Tema escuro</span></button></div>
 </div>
 
@@ -4858,6 +5192,20 @@ dialog.photo-viewer::backdrop {
     meta.setAttribute('content', mode === 'light' || mode === 'dark' ? mode : 'light dark');
   }
 
+  /* A barra de status do celular acompanha o tema escolhido na página. */
+  function syncThemeColorMeta(mode) {
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    var cores = {};
+    for (var i = 0; i < metas.length; i++) {
+      var m = metas[i];
+      if (!m.getAttribute('data-cor')) m.setAttribute('data-cor', m.getAttribute('content'));
+      cores[/dark/.test(m.getAttribute('media') || '') ? 'dark' : 'light'] = m.getAttribute('data-cor');
+    }
+    for (var j = 0; j < metas.length; j++) {
+      metas[j].setAttribute('content', cores[mode] || metas[j].getAttribute('data-cor'));
+    }
+  }
+
   function resolveElements(target) {
     var base = Array.prototype.slice.call(
       document.querySelectorAll('#themeBtn, #themeBtnMobile, [data-theme-toggle]')
@@ -4913,6 +5261,7 @@ dialog.photo-viewer::backdrop {
     if (theme === 'light' || theme === 'dark') {
       docEl.setAttribute('data-theme', theme);
       syncColorSchemeMeta(theme);
+      syncThemeColorMeta(theme);
       resolved = theme;
       if (persist) {
         writeStorage(THEME_KEY, theme);
@@ -4923,6 +5272,7 @@ dialog.photo-viewer::backdrop {
     } else {
       docEl.removeAttribute('data-theme');
       syncColorSchemeMeta('light dark');
+      syncThemeColorMeta(null);
       resolved = getSystemTheme();
       if (persist) {
         writeStorage(THEME_KEY, null);
@@ -5477,6 +5827,46 @@ dialog.photo-viewer::backdrop {
   }
 
   /* ========================================================================
+     Mapa: bibliotecas em app/lib e desenho em app/mapa.js, só quando um mapa abre
+     ======================================================================== */
+
+  var mapaPronto = null;
+
+  function carregarMapa() {
+    if (mapaPronto) return mapaPronto;
+    var libs = (root.JP27_MAPAS && root.JP27_MAPAS.libs) || {};
+
+    function inserir(tag, endereco, arq) {
+      return new Promise(function (ok, falhou) {
+        var n = document.createElement(tag);
+        if (tag === 'link') n.rel = 'stylesheet';
+        n[endereco] = arq + '?v=' + (libs[arq] || '');
+        n.onload = ok;
+        n.onerror = function () {
+          n.remove();
+          falhou(new Error(arq));
+        };
+        // o CSS da biblioteca entra antes do CSS do site, que ajusta alguns controles
+        if (tag === 'link') document.head.insertBefore(n, document.head.firstChild);
+        else document.head.appendChild(n);
+      });
+    }
+
+    mapaPronto = Promise.all([
+      inserir('link', 'href', 'app/lib/leaflet.css'),
+      inserir('script', 'src', 'app/lib/leaflet.js'),
+      inserir('script', 'src', 'app/lib/pmtiles.js'),
+      inserir('script', 'src', 'app/lib/protomaps-leaflet.js')
+    ]).then(function () {
+      return inserir('script', 'src', 'app/mapa.js');
+    }).then(function () {
+      return root.JP27Mapa;
+    });
+    mapaPronto.catch(function () { mapaPronto = null; });
+    return mapaPronto;
+  }
+
+  /* ========================================================================
      Leaflet Map Enhancements (Scale + GPS Location Control)
      ======================================================================== */
 
@@ -5855,6 +6245,7 @@ dialog.photo-viewer::backdrop {
     initTopbarActions: initTopbarActions,
     registerPhoto: registerPhoto,
     initPhotoViewer: initPhotoViewer,
+    carregarMapa: carregarMapa,
     attachMapEnhancements: attachMapEnhancements
   };
 })(window);
@@ -6190,12 +6581,19 @@ function montarPreparo() {
   Marcas.aoMudar(pintar);
 
   el("prepExportar").addEventListener("click", () => {
-    const url = URL.createObjectURL(new Blob([Marcas.exportar()], {type: "application/json"}));
+    const nome = "japao2027-checklist.json", tipo = {type: "application/json"}, texto = Marcas.exportar();
+    // no app do iPhone, um download abre uma tela sem volta: https://bugs.webkit.org/show_bug.cgi?id=290847
+    const envio = navigator.standalone === true ? {files: [new File([texto], nome, tipo)]} : null;
+    if (envio && navigator.canShare && navigator.canShare(envio)) {
+      navigator.share(envio).then(() => { aviso.textContent = "Arquivo enviado: " + nome; }, () => {});
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([texto], tipo));
     const a = document.createElement("a");
-    a.href = url; a.download = "japao2027-checklist.json";
+    a.href = url; a.download = nome;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    aviso.textContent = "Arquivo salvo: japao2027-checklist.json";
+    aviso.textContent = "Arquivo salvo: " + nome;
   });
   el("prepImportar").addEventListener("change", (ev) => {
     const arquivo = ev.target.files && ev.target.files[0];
@@ -6228,6 +6626,15 @@ function montarPreparo() {
   }
   addEventListener("hashchange", abrirDoEndereco);
   abrirDoEndereco();
+}
+
+/* ================================================================
+   APP: a aba do aparelho em uso; o andamento do download fica no app/app.js
+   ================================================================ */
+function montarApp() {
+  const ativar = montarAbas(el("appAbas"));
+  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  ativar(el(iphone ? "tab-iphone" : /Android/.test(navigator.userAgent) ? "tab-android" : "tab-computador"));
 }
 
 /* ================================================================
@@ -6424,18 +6831,7 @@ function montarAtlas() {
   filtros("atlTipos", TIPOS, "_t");
   filtros("atlBebe", BEBE, "_b");
 
-  let mapa = null, camada = null, marcas = {}, base = null, rotulos = null, tomAtual = null, limites = [];
-
-  function aplicarTema(tema) {
-    const tom = tema === "dark" ? "Dark" : "Light";
-    if (!mapa || (tom === tomAtual && base)) return;
-    tomAtual = tom;
-    if (base) mapa.removeLayer(base);
-    if (rotulos) mapa.removeLayer(rotulos);
-    const ESRI = "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_{t}_Gray_{c}/MapServer/tile/{z}/{y}/{x}";
-    base = L.tileLayer(ESRI.replace("{t}", tom).replace("{c}", "Base"), {maxNativeZoom: 16, maxZoom: 17, attribution: "Mapa &copy; Esri"}).addTo(mapa);
-    rotulos = L.tileLayer(ESRI.replace("{t}", tom).replace("{c}", "Reference"), {maxNativeZoom: 16, maxZoom: 17, zIndex: 5}).addTo(mapa);
-  }
+  let mapa = null, preparo = null, camada = null, marcas = {}, base = null, limites = [];
 
   function balao(p) {
     let h = `<b>${esc(p.nome)}</b>Dia ${p.dia}, ${dm(p.data)}${p.hora ? " às " + hm(p.hora) : ""}`;
@@ -6448,21 +6844,28 @@ function montarAtlas() {
     return h + `<a class="atl-pop-link" href="${esc(p.url)}">Abrir a parada no dia ${p.dia}</a>`;
   }
 
-  function semRede() {
-    slot.innerHTML = '<p class="atl-vazio">O mapa precisa de internet para carregar. Os filtros e a lista abaixo funcionam sem conexão.</p>';
-  }
+  const avisar = (texto) => { slot.innerHTML = `<p class="atl-vazio">${texto}</p>`; };
 
-  function iniciar() {
-    if (mapa) return;
-    if (!window.L || navigator.onLine === false) { semRede(); return; }
+  /* As bibliotecas e o recorte do mapa chegam quando a aba abre: do aparelho, se já foram guardados. */
+  async function iniciar() {
+    avisar("Abrindo o mapa…");
+    let origem = "nada";
+    try {
+      await window.JP27Shared.carregarMapa();
+      origem = await window.JP27Mapa.origem(PTS.map((p) => [p.lat, p.lng]));
+    } catch (e) { /* sem as bibliotecas, fica o aviso */ }
+    if (origem === "nada") {
+      avisar('Os mapas não estão guardados neste aparelho. Conecte-se à internet para abrir. Os filtros e a lista abaixo continuam funcionando. Para levar os mapas, veja <a href="app.html">App no celular</a>.');
+      return;
+    }
     slot.innerHTML = "";
-    mapa = L.map(slot, {scrollWheelZoom: false}).setView([35.2, 137.2], 6);
+    mapa = L.map(slot, {scrollWheelZoom: false, minZoom: 5, maxZoom: 18, maxBounds: window.JP27Mapa.LIMITES}).setView([35.2, 137.2], 6);
     mapa.on("focus", () => mapa.scrollWheelZoom.enable());
     mapa.on("blur", () => mapa.scrollWheelZoom.disable());
-    aplicarTema(window.JP27Shared.getResolvedTheme());
+    base = window.JP27Mapa.base(mapa, window.JP27Shared.getResolvedTheme() === "dark", origem !== "esri");
     camada = L.layerGroup().addTo(mapa);
     window.JP27Shared.attachMapEnhancements(mapa, slot);
-    window.JP27Shared.onThemeChange(aplicarTema);
+    window.JP27Shared.onThemeChange((tema) => base.tema(tema === "dark"));
   }
 
   function desenhar() {
@@ -6498,8 +6901,12 @@ function montarAtlas() {
     });
   }
 
-  function mostrar() {
-    iniciar();
+  async function mostrar() {
+    if (!mapa) {
+      desenhar();
+      preparo = preparo || iniciar().finally(() => { preparo = null; });
+      await preparo;
+    }
     desenhar();
     if (mapa) requestAnimationFrame(() => {
       mapa.invalidateSize({animate: false});
@@ -6512,7 +6919,7 @@ function montarAtlas() {
     todos("#panel-atlas .atl-linha .atl-chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
     desenhar();
   });
-  addEventListener("online", () => { if (!mapa && window.L && !slot.closest("[hidden]")) mostrar(); });
+  addEventListener("online", () => { if (base) base.refazer(); else if (!slot.closest("[hidden]")) mostrar(); });
   slot.addEventListener("jp27:show", () => { if (!mapa) mostrar(); });
 }
 
@@ -6537,6 +6944,7 @@ if (el("listaPendencias")) montarPendencias();
 if (el("roteiroEtapas")) montarRoteiro();
 if (el("ingProgresso")) montarIngressos();
 if (el("prepAbas")) montarPreparo();
+if (el("appAbas")) montarApp();
 if (el("hospTabs")) montarHospedagens();
 if (el("faixas")) montarDicas();
 if (el("mapaSlot")) montarMapa();

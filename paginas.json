@@ -200,6 +200,12 @@
       "texto": "No iPhone, adicione o Suica pela Carteira, teste a recarga com o cartão internacional e saia do Brasil com ¥3.000 a ¥5.000 por pessoa. Quem usa Android compra um cartão ICOCA na estação do KIX. Os dois valem em todas as cidades do roteiro."
      },
      {
+      "id": "prep-app", "legado": [],
+      "nome": "Instalar o app e baixar os mapas",
+      "texto": "Instale o roteiro no celular de quem vai consultar os dias na viagem. Abra uma vez no Wi-Fi e espere aparecer “Tudo guardado”. São cerca de 40 MB.",
+      "link": "app.html", "linkTexto": "Como instalar"
+     },
+     {
       "id": "prep-offline", "legado": [],
       "nome": "Salvar comprovantes no celular",
       "texto": "Bilhetes, reservas, ingressos e endereços precisam abrir sem internet. Combine entre as famílias quem leva cada comprovante impresso."

@@ -57,6 +57,20 @@
     meta.setAttribute('content', mode === 'light' || mode === 'dark' ? mode : 'light dark');
   }
 
+  /* A barra de status do celular acompanha o tema escolhido na página. */
+  function syncThemeColorMeta(mode) {
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    var cores = {};
+    for (var i = 0; i < metas.length; i++) {
+      var m = metas[i];
+      if (!m.getAttribute('data-cor')) m.setAttribute('data-cor', m.getAttribute('content'));
+      cores[/dark/.test(m.getAttribute('media') || '') ? 'dark' : 'light'] = m.getAttribute('data-cor');
+    }
+    for (var j = 0; j < metas.length; j++) {
+      metas[j].setAttribute('content', cores[mode] || metas[j].getAttribute('data-cor'));
+    }
+  }
+
   function resolveElements(target) {
     var base = Array.prototype.slice.call(
       document.querySelectorAll('#themeBtn, #themeBtnMobile, [data-theme-toggle]')
@@ -112,6 +126,7 @@
     if (theme === 'light' || theme === 'dark') {
       docEl.setAttribute('data-theme', theme);
       syncColorSchemeMeta(theme);
+      syncThemeColorMeta(theme);
       resolved = theme;
       if (persist) {
         writeStorage(THEME_KEY, theme);
@@ -122,6 +137,7 @@
     } else {
       docEl.removeAttribute('data-theme');
       syncColorSchemeMeta('light dark');
+      syncThemeColorMeta(null);
       resolved = getSystemTheme();
       if (persist) {
         writeStorage(THEME_KEY, null);
@@ -676,6 +692,46 @@
   }
 
   /* ========================================================================
+     Mapa: bibliotecas em app/lib e desenho em app/mapa.js, só quando um mapa abre
+     ======================================================================== */
+
+  var mapaPronto = null;
+
+  function carregarMapa() {
+    if (mapaPronto) return mapaPronto;
+    var libs = (root.JP27_MAPAS && root.JP27_MAPAS.libs) || {};
+
+    function inserir(tag, endereco, arq) {
+      return new Promise(function (ok, falhou) {
+        var n = document.createElement(tag);
+        if (tag === 'link') n.rel = 'stylesheet';
+        n[endereco] = arq + '?v=' + (libs[arq] || '');
+        n.onload = ok;
+        n.onerror = function () {
+          n.remove();
+          falhou(new Error(arq));
+        };
+        // o CSS da biblioteca entra antes do CSS do site, que ajusta alguns controles
+        if (tag === 'link') document.head.insertBefore(n, document.head.firstChild);
+        else document.head.appendChild(n);
+      });
+    }
+
+    mapaPronto = Promise.all([
+      inserir('link', 'href', 'app/lib/leaflet.css'),
+      inserir('script', 'src', 'app/lib/leaflet.js'),
+      inserir('script', 'src', 'app/lib/pmtiles.js'),
+      inserir('script', 'src', 'app/lib/protomaps-leaflet.js')
+    ]).then(function () {
+      return inserir('script', 'src', 'app/mapa.js');
+    }).then(function () {
+      return root.JP27Mapa;
+    });
+    mapaPronto.catch(function () { mapaPronto = null; });
+    return mapaPronto;
+  }
+
+  /* ========================================================================
      Leaflet Map Enhancements (Scale + GPS Location Control)
      ======================================================================== */
 
@@ -1054,6 +1110,7 @@
     initTopbarActions: initTopbarActions,
     registerPhoto: registerPhoto,
     initPhotoViewer: initPhotoViewer,
+    carregarMapa: carregarMapa,
     attachMapEnhancements: attachMapEnhancements
   };
 })(window);

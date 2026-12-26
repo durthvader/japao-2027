@@ -524,6 +524,20 @@ details[open] > summary::after {
   height: 16px;
 }
 
+.plink[hidden] {
+  display: none;
+}
+
+.plink.forte {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--surface);
+}
+
+.plink.forte:hover {
+  background: color-mix(in srgb, var(--green) 86%, var(--ink));
+}
+
 .plinks {
   display: flex;
   flex-wrap: wrap;
@@ -2398,6 +2412,112 @@ dialog.photo-viewer::backdrop {
 @media (prefers-reduced-motion: reduce) {
   .progress-track > i {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   App: aviso do download e partes que só fazem sentido no navegador
+   ========================================================================== */
+
+.dentro-do-app .so-navegador {
+  display: none !important;
+}
+
+html:not(.iphone) .so-iphone {
+  display: none;
+}
+
+@media (display-mode: standalone), (display-mode: minimal-ui), (display-mode: fullscreen) {
+  .so-navegador {
+    display: none !important;
+  }
+}
+
+.app-x {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.app-x:hover {
+  color: var(--ink);
+}
+
+.app-aviso {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 110;
+  width: min(360px, calc(100vw - 24px));
+  padding: 14px 16px 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 10px 30px rgba(20, 35, 30, 0.2);
+  font: 400 14px/1.5 var(--sans);
+}
+
+.app-aviso p {
+  margin: 0;
+}
+
+.app-aviso > p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  margin-bottom: 9px;
+  padding-right: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-aviso strong {
+  font-size: 15px;
+}
+
+.app-aviso span,
+.app-aviso-texto {
+  color: var(--muted);
+}
+
+.app-aviso-texto {
+  margin-top: 8px !important;
+}
+
+.app-aviso-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.app-aviso .plink {
+  margin: 8px 0;
+}
+
+.app-aviso .app-x {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+
+@media (max-width: 899px) {
+  .app-aviso {
+    right: 12px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+}
+
+@media print {
+  .app-aviso {
+    display: none;
   }
 }
 

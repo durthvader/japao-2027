@@ -1541,6 +1541,194 @@
   color: var(--muted);
 }
 
+/* ============ APP ============ */
+.app-convite {
+  display: none;
+  grid-template-columns: 54px minmax(0, 1fr) 44px;
+  gap: 0 14px;
+  align-items: start;
+  margin-bottom: 34px;
+  padding: 14px 4px 14px 14px;
+  border-radius: 14px;
+  background: var(--green-soft);
+}
+
+.app-convite img {
+  display: block;
+  border-radius: 12px;
+}
+
+.app-convite strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.app-convite .plink {
+  margin-top: 10px;
+}
+
+.app-convite .app-x {
+  margin-top: -8px;
+}
+
+@media screen and (pointer: coarse) {
+  .app-convite {
+    display: grid;
+  }
+
+  .sem-convite .app-convite {
+    display: none;
+  }
+}
+
+.app-cartao .app-texto {
+  display: block;
+  margin: 0;
+  max-width: 62ch;
+}
+
+.app-cartao .progress-track:not([hidden]) + .app-texto {
+  margin-top: 12px;
+}
+
+.app-cartao .progress-track[hidden] {
+  display: none;
+}
+
+.app-cartao .acoes {
+  margin-top: 14px;
+}
+
+.app-cartao .acoes:not(:has(button:not([hidden]))) {
+  display: none;
+}
+
+.app-passos {
+  counter-reset: passo;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 68ch;
+}
+
+.app-passos li {
+  position: relative;
+  counter-increment: passo;
+  padding: 11px 0 11px 34px;
+  border-top: 1px solid var(--line);
+  line-height: 1.55;
+}
+
+.app-passos li:first-child {
+  border-top: 0;
+}
+
+.app-passos li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 4px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+
+.app-nota {
+  max-width: 68ch;
+  padding-top: 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.app-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.app-lista li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 18px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.app-lista strong {
+  display: block;
+  font-weight: 650;
+}
+
+.app-lista small {
+  display: block;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.app-tam {
+  text-align: right;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-tam .app-estado {
+  min-height: 1.5em;
+  color: var(--green);
+  font-weight: 600;
+}
+
+.app-legenda {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+  gap: 8px 20px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+.app-legenda li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-legenda svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.app-legenda .fundo {
+  fill: var(--muted);
+}
+
+.app-legenda .est {
+  fill: var(--green);
+}
+
+.app-legenda .cheio {
+  fill: var(--surface);
+}
+
+.app-legenda .traco {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.app-legenda .loja {
+  fill: var(--warn);
+}
+
+.app-legenda text {
+  fill: var(--surface);
+  font: 700 7.6px var(--sans);
+  text-anchor: middle;
+}
+
 /* ============ MAPA ============ */
 .pagina-larga,
 .pagina-larga ~ .rodape {
@@ -1714,6 +1902,7 @@
   border-radius: 14px;
   background: var(--surface-2);
   overflow: hidden;
+  isolation: isolate;   /* as camadas do Leaflet ficam abaixo da barra inferior */
 }
 
 .atl-barra {
@@ -2084,8 +2273,30 @@
     display: block;
   }
 
+  .app-convite {
+    display: none !important;
+  }
+
+  #panel-iphone::before {
+    content: 'iPhone';
+  }
+
+  #panel-android::before {
+    content: 'Android';
+  }
+
+  #panel-computador::before {
+    content: 'Computador';
+  }
+
   #panel-mala::before {
     content: 'Mala';
+  }
+
+  #panel-mala::before,
+  #panel-iphone::before,
+  #panel-android::before,
+  #panel-computador::before {
     display: block;
     margin: 26px 0 4px;
     font-size: 22px;
@@ -2153,6 +2364,15 @@
 </header>
 
 <main id="main" class="pagina">
+  <aside class="app-convite so-navegador" id="appConvite" aria-label="App do roteiro">
+    <img src="app/icones/icone-192.png" width="54" height="54" alt="">
+    <div>
+      <p><strong>Instale o roteiro no celular</strong> Os 18 dias, as fotos e os mapas abrem sem internet.</p>
+      <a class="plink" href="app.html">Ver como instalar</a>
+    </div>
+    <button type="button" class="app-x" aria-label="Fechar este aviso"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </aside>
+
   <section id="proximas" aria-labelledby="h-proximas">
     <div class="sec-topo">
       <h2 id="h-proximas">Próximas compras</h2>
@@ -2267,6 +2487,7 @@
     <a class="plink" href="ingressos.ics" download="japao-2027-ingressos.ics"><svg class="ic" aria-hidden="true"><use href="#i-agenda"/></svg> Pôr os lembretes no calendário</a>
     <button type="button" class="plink" id="ingFiltro" aria-pressed="false">Ver só o que falta</button>
   </div>
+  <p class="app-nota so-iphone">No iPhone, os lembretes entram como uma assinatura de calendário e acompanham as mudanças do site. Para receber os avisos, abra o app Calendário, toque em Calendários e no ⓘ ao lado de “Japão 2027: vendas” e deixe “Alertas de Eventos” ativado.</p>
 
   <section class="sec" id="antes" aria-labelledby="h-antes" style="margin-top:36px">
     <h2 id="h-antes">Comprar antes da viagem</h2>
@@ -2595,6 +2816,96 @@
   </div>
 </main>
 <!-- /SECAO:preparacao -->
+
+<!-- SECAO:app -->
+<main id="main" class="pagina">
+  <header class="pag-topo">
+    <h1>App no celular</h1>
+    <p>Instalado, o roteiro abre em tela cheia pelo ícone. As páginas, as fotos e os mapas ficam no aparelho e funcionam sem internet.</p>
+  </header>
+
+  <section class="progresso app-cartao" id="appCartao" aria-labelledby="appTitulo">
+    <p><b id="appTitulo">Instale para usar sem internet</b> <span id="appParte">__MB_TOTAL__ MB</span></p>
+    <div class="progress-track" id="appBarra" role="progressbar" aria-label="Guardado no aparelho" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div>
+    <p class="app-texto" id="appTexto" role="status">Depois de instalar, abra o ícone uma vez no Wi-Fi e espere aparecer “Tudo guardado”.</p>
+    <div class="acoes">
+      <button type="button" class="plink forte" id="appInstalar" hidden>Instalar o app</button>
+      <button type="button" class="plink forte" id="appMoveis" hidden>Baixar os mapas agora</button>
+      <button type="button" class="plink forte" id="appTentar" hidden>Tentar de novo</button>
+      <button type="button" class="plink" id="appGuardar" hidden>Guardar neste navegador</button>
+      <button type="button" class="plink" id="appConferir" hidden>Procurar atualização</button>
+      <button type="button" class="plink" id="appApagar" hidden>Apagar do aparelho</button>
+    </div>
+  </section>
+
+  <section class="sec so-navegador" id="instalar" aria-labelledby="h-instalar">
+    <h2 id="h-instalar" style="margin-bottom:10px">Como instalar</h2>
+    <div role="tablist" id="appAbas" aria-label="Aparelho">
+      <button type="button" role="tab" id="tab-iphone" aria-selected="true" aria-controls="panel-iphone" tabindex="0">iPhone</button>
+      <button type="button" role="tab" id="tab-android" aria-selected="false" aria-controls="panel-android" tabindex="-1">Android</button>
+      <button type="button" role="tab" id="tab-computador" aria-selected="false" aria-controls="panel-computador" tabindex="-1">Computador</button>
+    </div>
+    <div role="tabpanel" id="panel-iphone" aria-labelledby="tab-iphone">
+      <ol class="app-passos">
+        <li>Abra esta página no Safari.</li>
+        <li>Toque em Compartilhar, o quadrado com a seta para cima. Em alguns iPhones, ele fica dentro do botão ⋯, ao lado do endereço.</li>
+        <li>Role a lista, toque em “Adicionar à Tela de Início” e deixe “Abrir como App da Web” ativado.</li>
+        <li>Toque em Adicionar. O ícone do Fuji aparece na tela inicial.</li>
+        <li>No Wi-Fi, abra o ícone e espere aparecer “Tudo guardado”.</li>
+      </ol>
+      <p class="app-nota">O app do iPhone guarda marcações separadas das do Safari. Para levar as que você já fez, toque em Exportar em <a href="preparacao.html">Preparar a viagem</a>, no Safari, e em Importar na mesma página do app.</p>
+    </div>
+    <div role="tabpanel" id="panel-android" aria-labelledby="tab-android" hidden>
+      <ol class="app-passos">
+        <li>Abra esta página no Chrome.</li>
+        <li>Toque em ⋮, à direita do endereço, depois em “Instalar e criar atalho” e em Instalar. Em versões antigas do Chrome, o item se chama “Adicionar à tela inicial”.</li>
+        <li>No Wi-Fi, abra o ícone do Fuji e espere aparecer “Tudo guardado”.</li>
+      </ol>
+    </div>
+    <div role="tabpanel" id="panel-computador" aria-labelledby="tab-computador" hidden>
+      <ol class="app-passos">
+        <li>No Chrome ou no Edge, clique no ícone de instalar, à direita do endereço. No Safari do Mac, abra o menu Arquivo e escolha “Adicionar ao Dock”.</li>
+        <li>Abra o app instalado e espere aparecer “Tudo guardado”.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-guardado">
+    <h2 id="h-guardado">O que fica guardado</h2>
+    <p class="intro">O app baixa __MB_TOTAL__ MB na primeira vez e depois só o que mudar no roteiro. Quem usa o site pelo navegador, sem instalar, guarda as páginas.</p>
+    {{appLista}}
+  </section>
+
+  <section class="sec" aria-labelledby="h-mapa-app">
+    <h2 id="h-mapa-app">O mapa sem internet</h2>
+    <div class="texto" style="margin-top:8px">
+      <p>Cada dia tem um mapa com as paradas, e <a href="mapa.html#panel-atlas">Todas as paradas</a> reúne os 18 dias. Até 1,5 km de cada parada aparecem todas as ruas. Mais longe, ficam as avenidas e as linhas de trem.</p>
+      <p>Toque na mira para ver onde você está. O GPS do celular funciona sem internet, mas a posição pode falhar no metrô e dentro de prédios.</p>
+      <p>Com o mapa bem aproximado, aparecem estes sinais:</p>
+    </div>
+    <ul class="app-legenda">
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="fundo est" x="2" y="2" width="16" height="16" rx="4"/><path class="cheio" d="M6 5.6h8v5.8H6z"/><path class="est" d="M7.6 7.2h4.8v2.1H7.6z"/><path class="traco" d="M7.6 12.6 6.2 14.8M12.4 12.6l1.4 2.2"/></svg>Estação</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="fundo" x="2" y="2" width="16" height="16" rx="4"/><text x="10" y="13">WC</text></svg>Banheiro</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="fundo" x="2" y="2" width="16" height="16" rx="4"/><path class="cheio" d="M7 5.8 4.2 10.8h5.5zM13 14.2l2.8-5h-5.5z"/></svg>Elevador</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="fundo" x="2" y="2" width="16" height="16" rx="4"/><path class="cheio" d="M6 9.4h8v5H6z"/><path class="traco" d="M7.6 9.4a2.4 2.4 0 0 1 4.8 0"/></svg>Armário para malas</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="fundo" x="2" y="2" width="16" height="16" rx="4"/><path class="traco" d="M10 6v8M6 10h8"/></svg>Farmácia</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="fundo" x="2" y="2" width="16" height="16" rx="4"/><path class="traco" d="M7 6v8M13 6v8M7 10h6"/></svg>Hospital</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="loja" cx="10" cy="10" r="4"/></svg>Loja de conveniência</li>
+    </ul>
+    <p class="app-nota">O mapa usa dados do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> de {{appMapasDe}}, feitos por voluntários. Um banheiro ou elevador pode faltar. <a href="app/lib/LICENCAS.txt">Licenças do mapa</a></p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-precisa">
+    <h2 id="h-precisa">O que precisa de internet</h2>
+    <dl class="pares" style="margin-top:10px">
+      <div><dt>Google Maps</dt><dd>Os botões de rota e de parada abrem o Google Maps, que calcula o caminho e mostra os horários de trem.</dd></div>
+      <div><dt>Ingressos</dt><dd>A compra e o QR code ficam no site de cada atração. <a href="preparacao.html#prep-offline">Salve os comprovantes no celular</a> antes de sair.</dd></div>
+      <div><dt>Financeiro</dt><dd>Os lançamentos ficam em um serviço com senha, fora do app.</dd></div>
+      <div><dt>Mudanças no roteiro</dt><dd>O app baixa as páginas novas quando você o abre com internet.</dd></div>
+    </dl>
+  </section>
+</main>
+<!-- /SECAO:app -->
 <!-- SECOES_FIM -->
 
 <footer class="rodape">
@@ -2938,12 +3249,19 @@ function montarPreparo() {
   Marcas.aoMudar(pintar);
 
   el("prepExportar").addEventListener("click", () => {
-    const url = URL.createObjectURL(new Blob([Marcas.exportar()], {type: "application/json"}));
+    const nome = "japao2027-checklist.json", tipo = {type: "application/json"}, texto = Marcas.exportar();
+    // no app do iPhone, um download abre uma tela sem volta: https://bugs.webkit.org/show_bug.cgi?id=290847
+    const envio = navigator.standalone === true ? {files: [new File([texto], nome, tipo)]} : null;
+    if (envio && navigator.canShare && navigator.canShare(envio)) {
+      navigator.share(envio).then(() => { aviso.textContent = "Arquivo enviado: " + nome; }, () => {});
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([texto], tipo));
     const a = document.createElement("a");
-    a.href = url; a.download = "japao2027-checklist.json";
+    a.href = url; a.download = nome;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    aviso.textContent = "Arquivo salvo: japao2027-checklist.json";
+    aviso.textContent = "Arquivo salvo: " + nome;
   });
   el("prepImportar").addEventListener("change", (ev) => {
     const arquivo = ev.target.files && ev.target.files[0];
@@ -2976,6 +3294,15 @@ function montarPreparo() {
   }
   addEventListener("hashchange", abrirDoEndereco);
   abrirDoEndereco();
+}
+
+/* ================================================================
+   APP: a aba do aparelho em uso; o andamento do download fica no app/app.js
+   ================================================================ */
+function montarApp() {
+  const ativar = montarAbas(el("appAbas"));
+  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  ativar(el(iphone ? "tab-iphone" : /Android/.test(navigator.userAgent) ? "tab-android" : "tab-computador"));
 }
 
 /* ================================================================
@@ -3172,18 +3499,7 @@ function montarAtlas() {
   filtros("atlTipos", TIPOS, "_t");
   filtros("atlBebe", BEBE, "_b");
 
-  let mapa = null, camada = null, marcas = {}, base = null, rotulos = null, tomAtual = null, limites = [];
-
-  function aplicarTema(tema) {
-    const tom = tema === "dark" ? "Dark" : "Light";
-    if (!mapa || (tom === tomAtual && base)) return;
-    tomAtual = tom;
-    if (base) mapa.removeLayer(base);
-    if (rotulos) mapa.removeLayer(rotulos);
-    const ESRI = "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_{t}_Gray_{c}/MapServer/tile/{z}/{y}/{x}";
-    base = L.tileLayer(ESRI.replace("{t}", tom).replace("{c}", "Base"), {maxNativeZoom: 16, maxZoom: 17, attribution: "Mapa &copy; Esri"}).addTo(mapa);
-    rotulos = L.tileLayer(ESRI.replace("{t}", tom).replace("{c}", "Reference"), {maxNativeZoom: 16, maxZoom: 17, zIndex: 5}).addTo(mapa);
-  }
+  let mapa = null, preparo = null, camada = null, marcas = {}, base = null, limites = [];
 
   function balao(p) {
     let h = `<b>${esc(p.nome)}</b>Dia ${p.dia}, ${dm(p.data)}${p.hora ? " às " + hm(p.hora) : ""}`;
@@ -3196,21 +3512,28 @@ function montarAtlas() {
     return h + `<a class="atl-pop-link" href="${esc(p.url)}">Abrir a parada no dia ${p.dia}</a>`;
   }
 
-  function semRede() {
-    slot.innerHTML = '<p class="atl-vazio">O mapa precisa de internet para carregar. Os filtros e a lista abaixo funcionam sem conexão.</p>';
-  }
+  const avisar = (texto) => { slot.innerHTML = `<p class="atl-vazio">${texto}</p>`; };
 
-  function iniciar() {
-    if (mapa) return;
-    if (!window.L || navigator.onLine === false) { semRede(); return; }
+  /* As bibliotecas e o recorte do mapa chegam quando a aba abre: do aparelho, se já foram guardados. */
+  async function iniciar() {
+    avisar("Abrindo o mapa…");
+    let origem = "nada";
+    try {
+      await window.JP27Shared.carregarMapa();
+      origem = await window.JP27Mapa.origem(PTS.map((p) => [p.lat, p.lng]));
+    } catch (e) { /* sem as bibliotecas, fica o aviso */ }
+    if (origem === "nada") {
+      avisar('Os mapas não estão guardados neste aparelho. Conecte-se à internet para abrir. Os filtros e a lista abaixo continuam funcionando. Para levar os mapas, veja <a href="app.html">App no celular</a>.');
+      return;
+    }
     slot.innerHTML = "";
-    mapa = L.map(slot, {scrollWheelZoom: false}).setView([35.2, 137.2], 6);
+    mapa = L.map(slot, {scrollWheelZoom: false, minZoom: 5, maxZoom: 18, maxBounds: window.JP27Mapa.LIMITES}).setView([35.2, 137.2], 6);
     mapa.on("focus", () => mapa.scrollWheelZoom.enable());
     mapa.on("blur", () => mapa.scrollWheelZoom.disable());
-    aplicarTema(window.JP27Shared.getResolvedTheme());
+    base = window.JP27Mapa.base(mapa, window.JP27Shared.getResolvedTheme() === "dark", origem !== "esri");
     camada = L.layerGroup().addTo(mapa);
     window.JP27Shared.attachMapEnhancements(mapa, slot);
-    window.JP27Shared.onThemeChange(aplicarTema);
+    window.JP27Shared.onThemeChange((tema) => base.tema(tema === "dark"));
   }
 
   function desenhar() {
@@ -3246,8 +3569,12 @@ function montarAtlas() {
     });
   }
 
-  function mostrar() {
-    iniciar();
+  async function mostrar() {
+    if (!mapa) {
+      desenhar();
+      preparo = preparo || iniciar().finally(() => { preparo = null; });
+      await preparo;
+    }
     desenhar();
     if (mapa) requestAnimationFrame(() => {
       mapa.invalidateSize({animate: false});
@@ -3260,7 +3587,7 @@ function montarAtlas() {
     todos("#panel-atlas .atl-linha .atl-chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
     desenhar();
   });
-  addEventListener("online", () => { if (!mapa && window.L && !slot.closest("[hidden]")) mostrar(); });
+  addEventListener("online", () => { if (base) base.refazer(); else if (!slot.closest("[hidden]")) mostrar(); });
   slot.addEventListener("jp27:show", () => { if (!mapa) mostrar(); });
 }
 
@@ -3285,6 +3612,7 @@ if (el("listaPendencias")) montarPendencias();
 if (el("roteiroEtapas")) montarRoteiro();
 if (el("ingProgresso")) montarIngressos();
 if (el("prepAbas")) montarPreparo();
+if (el("appAbas")) montarApp();
 if (el("hospTabs")) montarHospedagens();
 if (el("faixas")) montarDicas();
 if (el("mapaSlot")) montarMapa();

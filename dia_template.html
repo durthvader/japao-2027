@@ -1,5 +1,4 @@
 <title>__TITULO__</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 /* __SHARED_CSS__ */
 
@@ -1401,12 +1400,11 @@ body {
   __FIM_DIA_NAV__
 </main>
 <footer class="rodape">
-  <p>Horários de trem e de funcionamento conferidos em dezembro. Confirme os do dia na véspera. Os traçados do mapa são aproximados. Mapa © Esri.</p>
+  <p>Horários de trem e de funcionamento conferidos em dezembro. Confirme os do dia na véspera. Os traçados do mapa são aproximados. Mapa com dados do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
 </footer>
 </div>
 <!-- __NAV_MOBILE__ -->
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 // __SHARED_JS__
 const DIA = __DIA__;
@@ -2209,72 +2207,46 @@ function stationLinesInfo(p) {
 /* ---- mapa sob demanda, auto-abertura, invalidateSize e fallback offline ---- */
 const mapDisclosure = el("day-map-disclosure");
 const mapContainer = el("day-map");
-const ESRI = "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_{t}_Gray_{c}/MapServer/tile/{z}/{y}/{x}";
 let map = null;
-let mapEnhancer = null;
-let tiles = null;
-let rotulos = null;
-let mapInicializado = false;
+let mapBase = null;
+let mapPreparo = null;
 let pendingMapTask = null;
 const marcas = {};
 
-function renderMapFallback(motivo) {
-  if (mapEnhancer && typeof mapEnhancer.destroy === "function") {
-    try { mapEnhancer.destroy(); } catch (e) {}
-    mapEnhancer = null;
-  }
-  if (map) {
-    try { map.remove(); } catch (e) {}
-    map = null;
-    tiles = null;
-    rotulos = null;
-    mapInicializado = false;
-  }
-  mapContainer.innerHTML = `<div class="map-fallback">
-    <strong>Mapa indisponível sem conexão</strong>
-    <p>${esc(motivo || "Os horários, paradas, alternativas e custos do dia continuam disponíveis nesta página.")}</p>
-  </div>`;
-}
-
-function camada(tom, papel, z) {
-  return L.tileLayer(ESRI.replace("{t}", tom).replace("{c}", papel), {
-    maxNativeZoom: 16,
-    maxZoom: 18,
-    zIndex: z,
-    attribution: papel === "Base" ? "Tiles &copy; Esri" : ""
-  });
+function avisoNoMapa(titulo, texto) {
+  mapContainer.innerHTML = `<div class="map-fallback"><strong>${titulo}</strong>${texto ? `<p>${texto}</p>` : ""}</div>`;
 }
 
 function trocarTiles() {
-  if (!map) return;
-  const tom = ehEscuro() ? "Dark" : "Light";
-  if (tiles) { map.removeLayer(tiles); map.removeLayer(rotulos); }
-  tiles = camada(tom, "Base", 0).addTo(map);
-  rotulos = camada(tom, "Reference", 1).addTo(map);
+  if (mapBase) mapBase.tema(ehEscuro());
 }
 
-function initLeafletMap() {
-  if (typeof L === "undefined" || navigator.onLine === false) {
-    renderMapFallback("Conecte-se à internet para carregar os tiles do mapa. O roteiro completo do dia segue disponível abaixo.");
+/* As bibliotecas e o recorte do mapa chegam quando o painel abre: do aparelho, se já foram guardados. */
+async function initLeafletMap() {
+  avisoNoMapa("Abrindo o mapa…");
+  let origem = "nada";
+  try {
+    await window.JP27Shared.carregarMapa();
+    origem = await window.JP27Mapa.origem(GEO.paradas.map(p => [p.lat, p.lng]));
+  } catch (e) { /* sem as bibliotecas, fica o aviso */ }
+  if (origem === "nada") {
+    avisoNoMapa("O mapa deste dia não está guardado neste aparelho",
+      'Conecte-se à internet para abrir. Os horários e os trajetos abaixo continuam funcionando. Para levar os mapas, veja <a href="app.html">App no celular</a>.');
     return false;
   }
-  if (mapInicializado && map) return true;
 
   mapContainer.innerHTML = "";
-  const toque = matchMedia("(pointer: coarse)").matches;
   map = L.map("day-map", {
     scrollWheelZoom: true,
     wheelPxPerZoomLevel: 90,
     zoomControl: true,
-    dragging: !toque
+    minZoom: 5,
+    maxZoom: 18,
+    maxBounds: window.JP27Mapa.LIMITES
   }).setView(GEO.centro, GEO.zoom);
-  if (toque) map.dragging.enable();
 
-  trocarTiles();
-
-  if (window.JP27Shared && typeof window.JP27Shared.attachMapEnhancements === "function") {
-    mapEnhancer = window.JP27Shared.attachMapEnhancements(map, mapContainer, mapDisclosure);
-  }
+  mapBase = window.JP27Mapa.base(map, ehEscuro(), origem !== "esri");
+  window.JP27Shared.attachMapEnhancements(map, mapContainer, mapDisclosure);
 
   const stationPane = map.createPane("route-stations");
   stationPane.style.zIndex = "550";
@@ -2433,7 +2405,6 @@ function initLeafletMap() {
     });
   });
 
-  mapInicializado = true;
   return true;
 }
 
@@ -2444,10 +2415,13 @@ function fitAllStops() {
 
 function ensureMapReady(callback) {
   requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
+    requestAnimationFrame(async () => {
       if (!mapDisclosure.open) return;
-      const ok = initLeafletMap();
-      if (!ok || !map) return;
+      if (!map) {
+        mapPreparo = mapPreparo || initLeafletMap().finally(() => { mapPreparo = null; });
+        await mapPreparo;
+      }
+      if (!map || !mapDisclosure.open) return;
       map.invalidateSize({ animate: false });
       if (typeof callback === "function") callback();
       else fitAllStops();
@@ -2476,16 +2450,9 @@ mapDisclosure.addEventListener("toggle", () => {
   ensureMapReady(task);
 });
 
-window.addEventListener("offline", () => {
-  if (mapDisclosure.open && !mapInicializado) {
-    renderMapFallback("Conexão perdida. Os horários, paradas, alternativas e custos do dia continuam disponíveis.");
-  }
-});
-
 window.addEventListener("online", () => {
-  if (mapDisclosure.open && !mapInicializado) {
-    ensureMapReady();
-  }
+  if (mapBase) mapBase.refazer();
+  else if (mapDisclosure.open) ensureMapReady();
 });
 
 /* ---- interacoes de paradas e alternativas ---- */

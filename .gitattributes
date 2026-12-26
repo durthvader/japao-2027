@@ -1,2 +1,10 @@
 # O formato iCalendar pede linhas com CRLF; sem isto o Git publicaria o arquivo com LF.
 *.ics -text
+
+# O app confere a soma de cada arquivo baixado: estes vão para o site byte a byte como estão no disco.
+app/** -text
+sw.js -text
+manifest.webmanifest -text
+*.pmtiles binary
+*.png binary
+*.webp binary

@@ -5,12 +5,12 @@ As regras de escrita do roteiro e do painel financeiro estão em [core/regras.md
 Site do roteiro da viagem ao Japão de 15/03 a 01/04/2027 — 18 dias e 17 noites
 entre Osaka, Kyoto, Kawaguchiko e Tokyo, para 13 pessoas.
 
-O site tem 8 páginas gerais (`index.html`, `roteiro.html`, `ingressos.html`,
-`logistica.html`, `mapa.html`, `seul.html`, `guias.html` e `preparacao.html`), 18 páginas
-diárias (`dia-01.html` a `dia-18.html`), o calendário de compras `ingressos.ics` e o painel
-`financeiro/index.html` (Contas, Pix e Compras). O gerador embute os dados, o CSS e o
-JavaScript compartilhados no HTML; as fotos ficam em arquivos locais. Mapas Leaflet carregam
-tiles pela internet.
+O site tem 9 páginas gerais (`index.html`, `roteiro.html`, `ingressos.html`,
+`logistica.html`, `mapa.html`, `seul.html`, `guias.html`, `preparacao.html` e `app.html`),
+18 páginas diárias (`dia-01.html` a `dia-18.html`), o calendário de compras `ingressos.ics`
+e o painel `financeiro/index.html` (Contas, Pix e Compras). O gerador embute os dados, o CSS
+e o JavaScript compartilhados no HTML; as fotos e os mapas ficam em arquivos locais. O site
+se instala no celular e abre sem internet, como explica [App no celular](#app-no-celular).
 
 ## Viagem atual
 
@@ -97,9 +97,10 @@ As cinco hospedagens ativas cobrem as 17 noites e somam R$ 38.818,15 para o grup
 transporte tem tarifa em todos os trechos. A alimentação usa 18 dias a ¥6.000. O histórico
 do radar de agosto foi identificado separadamente e não orienta os voos atuais.
 
-`mapa.html` e as páginas `dia-NN.html` carregam o Leaflet e os tiles do mapa pela
-internet. Sem conexão, os mapas interativos param de carregar; os horários, custos,
-deslocamentos e alternativas continuam funcionando offline.
+Os mapas de `mapa.html` e das páginas `dia-NN.html` usam o Leaflet e os recortes de
+`app/mapas/`, lidos do aparelho quando o app já os guardou, ou da internet. Numa página
+aberta direto do disco (`file://`), o fundo do mapa vem da Esri e pede conexão; os horários,
+custos, deslocamentos e alternativas abrem sem ela.
 
 ## O que tem dentro
 
@@ -114,16 +115,52 @@ deslocamentos e alternativas continuam funcionando offline.
 | Bate e volta a Seul | `seul.html` | Um ou dois dias: voos, horas úteis, programa, custo, documentos e o que sai do roteiro |
 | Comida e compras | `guias.html` | Onde comer e comprar em cada cidade, no dia em que o grupo passa, e regras do tax-free |
 | Preparar a viagem | `preparacao.html` | Checklist com progresso e exportação JSON, tarefas por prazo e lista de bagagem |
+| App no celular | `app.html` | Como instalar no iPhone, no Android e no computador, andamento do download e o que pede internet |
 | Financeiro | `financeiro/index.html` | Aplicação separada com acesso autenticado para o acerto entre famílias |
 
 ### Interface e recursos
 
-- **Navegação e abas:** a barra lateral exibe ícones e o contador de itens (`nav-count`). No celular, uma barra inferior traz Início, Roteiro, Ingressos, Mapa e Mais. As 7 páginas internas e as 18 páginas diárias exibem a barra superior `.topbar`; `index.html` abre diretamente com a foto de capa. `Dia a dia` (`roteiro.html`) e `Voos e hospedagens` (`logistica.html`) filtram as etapas no topo por abas.
-- **Mapas e fotos:** os mapas Leaflet exibem marcadores de estações, régua de escala transparente e botão de mira GPS para mostrar a posição do viajante no mapa. Tocar na foto de uma parada abre o visualizador ampliado.
-- **Compras:** marcar um item em `ingressos.html` tira o aviso da página inicial, da lista de dias e da página do dia. O `ingressos.ics` leva os lembretes para o calendário do celular, com alarme um dia e meia hora antes de cada venda.
+- **Navegação e abas:** a barra lateral exibe ícones e o contador de itens (`nav-count`). No celular, uma barra inferior traz Início, Roteiro, Ingressos, Mapa e Mais. As 8 páginas internas e as 18 páginas diárias exibem a barra superior `.topbar`; `index.html` abre diretamente com a foto de capa. `Dia a dia` (`roteiro.html`) e `Voos e hospedagens` (`logistica.html`) filtram as etapas no topo por abas.
+- **Mapas e fotos:** o fundo do mapa vem do OpenStreetMap, com ruas, estações, banheiros, elevadores e lojas de conveniência, em tema claro e escuro. Por cima ficam as paradas, a régua de escala e a mira que mostra a posição do viajante. Tocar na foto de uma parada abre o visualizador ampliado.
+- **Compras:** marcar um item em `ingressos.html` tira o aviso da página inicial, da lista de dias e da página do dia. O `ingressos.ics` leva os lembretes para o calendário do celular, com alarme um dia e meia hora antes de cada venda. No iPhone, o botão assina o endereço do arquivo, e as datas acompanham o site.
 - **Impressão:** todas as páginas têm folha própria, em tema claro e com os blocos recolhidos abertos quando fazem falta no papel.
 - **Checklist interativo:** em `Preparar a viagem` (`preparacao.html`), os viajantes marcam tarefas concluídas, acompanham o progresso na barra e exportam ou importam o estado em JSON.
 - **Guias práticos contextuais:** as páginas trazem orientações práticas para DisneySea, Akihabara, Asakusa, SKYTREE, teamLab Planets, Shibuya PARCO e para a chegada e a saída em Kansai.
+
+## App no celular
+
+O site se instala como app pelo Safari do iPhone e pelo Chrome do Android. `app.html` ensina
+os passos e mostra o andamento do download. Quem instala recebe as páginas, as fotos e os
+mapas (37 MB) na primeira vez que abre o app com internet; quem só visita o site guarda as
+páginas. O financeiro, as rotas do Google Maps e os sites de ingresso pedem internet.
+
+O `sw.js` baixa o que está em `app/arquivos.json`, confere a soma de cada arquivo e entrega a
+cópia guardada quando a rede falta ou demora mais de 2,5 segundos. O gerador refaz essa lista
+a cada geração. Ao abrir, se a última conferência tem mais de 10 minutos, o app lê a lista de
+novo e baixa só o que mudou. Depois de um push, o GitHub Pages pode entregar o arquivo antigo
+por até 10 minutos; o app recusa a versão errada e tenta outra vez.
+
+No iPhone, o app e o Safari têm memórias separadas. As marcações do checklist e das compras
+passam de um para o outro por “Exportar” e “Importar”, em `preparacao.html`.
+
+### Refazer os mapas
+
+`app/mapas/` tem cinco recortes do OpenStreetMap: o Japão e as ruas de Osaka, Kyoto,
+Kawaguchiko e Tóquio. O detalhe de rua alcança 1,5 km em volta de cada parada, e a partir daí
+o mapa mostra as avenidas e as linhas de trem. Refaça os recortes quando uma parada nova
+ficar fora desse alcance:
+
+```bash
+pip install pmtiles
+python gerar_site.py --usar-extrato-existente
+python mapas.py
+python gerar_site.py --usar-extrato-existente
+node checar.js
+```
+
+O `mapas.py` lê as paradas das páginas dos dias e baixa o recorte diário mais recente do
+Protomaps; para fixar uma data, use `python mapas.py AAAAMMDD`. Os dados têm licença ODbL e
+pedem crédito, que aparece no canto do mapa e no rodapé das páginas dos dias.
 
 ## Financeiro restrito
 
@@ -211,7 +248,7 @@ node checar.js
 
 Esse comando usa o arquivo local `dados.json`. `node checar.js` verifica o JavaScript
 embutido, os links internos e as âncoras, a navegação unificada, os payloads `DADOS` e
-`GEO` e os lembretes do `ingressos.ics`, e bloqueia termos privados. O gerador para quando
+`GEO`, os lembretes do `ingressos.ics` e os arquivos do app, e bloqueia termos privados. O gerador para quando
 uma compra ou um guia aponta para uma parada que não existe. O financeiro tem sua própria interface na pasta
 `financeiro/` e recebe os dados pela API privada.
 
@@ -228,8 +265,8 @@ node checar.js
 ```
 
 `gerar_site.py` verifica se a planilha mudou, chama `extrair.py` para atualizar
-`dados.json`, gera as 8 páginas gerais e o `ingressos.ics` e regera um `dia-NN.html`
-para cada dia que tiver camada geográfica em `mapa/pontos.json`.
+`dados.json`, gera as 9 páginas gerais, o `ingressos.ics` e o `app/arquivos.json` e regera
+um `dia-NN.html` para cada dia que tiver camada geográfica em `mapa/pontos.json`.
 Depois de validar com `node checar.js`, o conteúdo pode ir para o repositório
 publicado pelo GitHub Pages.
 
@@ -317,12 +354,19 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
 
 ## Arquivos
 
-- `index.html`, `roteiro.html`, `ingressos.html`, `logistica.html`, `mapa.html`, `seul.html`, `guias.html`, `preparacao.html` e `ingressos.ics` — gerados. **Não edite à mão.**
+- `index.html`, `roteiro.html`, `ingressos.html`, `logistica.html`, `mapa.html`, `seul.html`, `guias.html`, `preparacao.html`, `app.html`, `ingressos.ics` e `app/arquivos.json` — gerados. **Não edite à mão.**
 - `dia-01.html`–`dia-18.html` — páginas diárias geradas. **Não edite à mão.**
-- `template.html` — HTML, CSS e JS das 8 páginas gerais. Cada `{{bloco}}` é preenchido pelo `paginas.py`.
+- `template.html` — HTML, CSS e JS das 9 páginas gerais. Cada `{{bloco}}` é preenchido pelo `paginas.py`.
 - `dia_template.html` — HTML, CSS e JS base das páginas diárias.
 - `core/shared.css` e `core/shared.js` — estilos, tema claro/escuro e menu móvel embutidos em todas as páginas pelo gerador.
 - `core/icones.svg` — os ícones de traço, embutidos no começo de cada página.
+- `sw.js` — guarda o site no aparelho e responde quando falta internet.
+- `manifest.webmanifest` — nome, ícones e atalhos do app instalado.
+- `app/app.js` — instalação, andamento do download e avisos do app. Todas as páginas o carregam.
+- `app/mapa.js` — desenha os mapas, com as cores do site. `app/lib/` traz o Leaflet, o leitor de PMTiles e as licenças.
+- `app/icones/` — os ícones do app. `app/mapas/` — os recortes que o `mapas.py` grava.
+- `aparelho.py` — monta a lista do que o app guarda, com o tamanho e a soma de cada arquivo.
+- `mapas.py` — recorta o OpenStreetMap em volta das paradas.
 - `mapa/pontos.json` — coordenadas, horários, trechos e curadoria de cada dia mapeado.
 - `extrair.py` — lê a planilha e grava `dados.json`.
 - `gerar_site.py` — junta os templates, `core/` e os dados e escreve as páginas e o `ingressos.ics`.

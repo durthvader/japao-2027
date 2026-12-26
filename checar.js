@@ -6,10 +6,12 @@
  * roda, se alguma perna do mapa aponta para uma parada que nao existe, se duas
  * paradas do mesmo dia acabaram com a mesma foto, se algum card de alternativa
  * ficou sem destino, se um link leva a uma parada ou compra que mudou de lugar,
+ * se a lista do que o app guarda no celular bate com os arquivos do disco,
  * e se sobrou bastidor ou nome pessoal dentro do HTML.
  *
  * Sai com codigo 1 se achar qualquer coisa — da para pendurar num hook.
  */
+const crypto = require('crypto');
 const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
@@ -43,6 +45,7 @@ const PAGINAS_SITE = [
   'seul.html',
   'guias.html',
   'preparacao.html',
+  'app.html',
 ];
 const OBSOLETAS = [
   'remarcacao.html',
@@ -55,7 +58,7 @@ const OBSOLETAS = [
 ];
 const AREAS_SIDEBAR = [...PAGINAS_SITE, 'financeiro/index.html'];
 const AREAS_BOTTOM_NAV = ['index.html', 'roteiro.html', 'ingressos.html', 'mapa.html'];
-const AREAS_MORE_DRAWER = ['logistica.html', 'preparacao.html', 'guias.html', 'seul.html', 'financeiro/index.html'];
+const AREAS_MORE_DRAWER = ['logistica.html', 'preparacao.html', 'guias.html', 'seul.html', 'app.html', 'financeiro/index.html'];
 const ESQUEMAS_EXTERNOS = /^(https?:|mailto:|tel:|data:|javascript:)/i;
 const SAZONAL_PROIBIDO = [
   { rotulo: 'Starbright Christmas', re: /starbright\s+christmas/i },
@@ -249,6 +252,79 @@ function verificarAgenda() {
   console.log('ingressos.ics    ' + eventos + ' lembrete(s)');
 }
 
+/* O que o app baixa. Uma soma errada nesta lista faz o celular recusar o arquivo e o download
+ * parar no meio; uma pagina fora dela nao abre sem internet. */
+function verificarApp() {
+  const ler = (arq) => {
+    const b = fs.readFileSync(path.join(BASE, arq));
+    // o Git publica os textos com LF, qualquer que seja o fim de linha no disco
+    return /\.(html|js|css|json|txt|webmanifest)$/.test(arq) ? Buffer.from(b.toString('utf8').replace(/\r\n/g, '\n')) : b;
+  };
+  const existe = (arq) => fs.existsSync(path.join(BASE, arq));
+  const faltam = ['manifest.webmanifest', 'sw.js', 'app/app.js', 'app/mapa.js', 'app/arquivos.json', 'app/mapas/mapas.json'].filter(a => !existe(a));
+  if (faltam.length) {
+    faltam.forEach(a => aviso(a, 'arquivo do app ausente'));
+    return;
+  }
+  for (const js of ['sw.js', 'app/app.js', 'app/mapa.js']) {
+    try { new vm.Script(ler(js).toString('utf8')); } catch (e) { aviso(js, 'nao compila — ' + e.message); }
+  }
+
+  const manifesto = JSON.parse(ler('manifest.webmanifest'));
+  if (manifesto.start_url !== './' || manifesto.scope !== './' || manifesto.display !== 'standalone') {
+    aviso('manifest.webmanifest', 'start_url, scope ou display mudou: o app deixa de abrir em tela cheia');
+  }
+  const icones = manifesto.icons.concat(...manifesto.shortcuts.map(s => s.icons));
+  for (const i of icones) {
+    if (!existe(i.src)) { aviso('manifest.webmanifest', 'icone ausente: ' + i.src); continue; }
+    const png = fs.readFileSync(path.join(BASE, i.src));
+    const medida = png.readUInt32BE(16) + 'x' + png.readUInt32BE(20);
+    if (medida !== i.sizes) aviso('manifest.webmanifest', i.src + ' tem ' + medida + ', e o manifesto diz ' + i.sizes);
+  }
+  for (const s of manifesto.shortcuts) {
+    if (!existe(limparHref(s.url))) aviso('manifest.webmanifest', 'atalho para pagina que nao existe: ' + s.url);
+  }
+
+  const lista = JSON.parse(ler('app/arquivos.json'));
+  const soma = Object.create(null);
+  let total = 0;
+  for (const grupo of ['paginas', 'fotos', 'mapas']) {
+    for (const [arq, versao, bytes] of lista[grupo]) {
+      if (!existe(arq)) { aviso('app/arquivos.json', 'arquivo que nao existe: ' + arq); continue; }
+      if (arq.startsWith('financeiro/')) aviso('app/arquivos.json', 'o financeiro nao pode ser guardado no aparelho: ' + arq);
+      const b = ler(arq);
+      soma[arq] = crypto.createHash('sha256').update(b).digest('hex').slice(0, 12);
+      if (soma[arq] !== versao || b.length !== bytes) aviso('app/arquivos.json', arq + ' mudou depois da ultima geracao');
+      total += bytes;
+    }
+  }
+  const recortes = JSON.parse(ler('app/mapas/mapas.json')).mapas;
+  for (const m of recortes) {
+    if (soma['app/mapas/' + m.arquivo] !== m.versao) aviso('app/mapas/mapas.json', m.arquivo + ' nao confere com a lista do app');
+  }
+
+  for (const arq of paginas) {
+    const html = fs.readFileSync(path.join(BASE, arq), 'utf8');
+    if (!soma[arq]) aviso(arq, 'pagina fora da lista do app: nao abre sem internet');
+    if (!html.includes('<link rel="manifest" href="manifest.webmanifest">')) aviso(arq, 'sem o link para o manifesto do app');
+    if (!html.includes('src="app/app.js?v=' + soma['app/app.js'] + '"')) aviso(arq, 'app/app.js ausente ou com versao antiga');
+    if (/<(?:script|link)\b[^>]*(?:\ssrc|\srel="stylesheet"[^>]*\shref)="https?:/i.test(html)) {
+      aviso(arq, 'script ou estilo de outro site: a pagina quebra sem internet');
+    }
+    const m = html.match(/window\.JP27_MAPAS=(\{.*?\});<\/script>/);
+    if (/^dia-|^mapa\.html$/.test(arq) !== !!m) aviso(arq, 'JP27_MAPAS presente ou ausente fora do esperado');
+    if (m) {
+      const dados = JSON.parse(m[1]);
+      for (const lib of Object.keys(dados.libs)) if (soma[lib] !== dados.libs[lib]) aviso(arq, 'versao antiga de ' + lib);
+      if (JSON.stringify(dados.mapas) !== JSON.stringify(recortes)) aviso(arq, 'lista de mapas diferente do app/mapas/mapas.json');
+    }
+    const fotos = new Set([...html.matchAll(/fotos\/[\w./-]+\.(?:webp|jpg|png)/g)].map(x => x[0])
+      .concat([...html.matchAll(/"arq": ?"([^"]+)"/g)].map(x => 'fotos/' + x[1])));
+    for (const f of fotos) if (!soma[f]) aviso(arq, 'foto fora da lista do app: ' + f);
+  }
+  console.log('app              ' + Object.keys(soma).length + ' arquivo(s), ' + (total / 1e6).toFixed(0) + ' MB para guardar no aparelho');
+}
+
 function verificarNavegacaoUnificada(arq, htmlLimpo) {
   const esperadoAtual = /^dia-\d\d\.html$/.test(arq) ? 'roteiro.html' : arq;
 
@@ -396,7 +472,8 @@ function verificarEstruturaAtualizada(arq, htmlLimpo) {
   }
 
   for (const [pagina, id] of [['ingressos.html', 'ingBarra'], ['ingressos.html', 'ingFiltro'], ['seul.html', 'faixas'],
-                              ['mapa.html', 'mapaSlot'], ['mapa.html', 'atlMapa'], ['mapa.html', 'tl']]) {
+                              ['mapa.html', 'mapaSlot'], ['mapa.html', 'atlMapa'], ['mapa.html', 'tl'],
+                              ['app.html', 'appCartao'], ['app.html', 'appBarra'], ['app.html', 'instalar']]) {
     if (arq === pagina && !htmlLimpo.includes('id="' + id + '"')) aviso(arq, 'elemento obrigatorio #' + id + ' ausente');
   }
 
@@ -608,6 +685,7 @@ for (const arq of paginas) {
 }
 
 verificarAgenda();
+verificarApp();
 
 // 4) integridade de links e retorno de financeiro/index.html -> ../index.html
 const finPath = path.join(BASE, 'financeiro', 'index.html');

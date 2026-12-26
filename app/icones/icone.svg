@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Fuji, com as cores do site. Os PNG desta pasta saem deste desenho. -->
+<rect width="512" height="512" fill="#f3ead9"/>
+<circle cx="256" cy="196" r="96" fill="#b82933"/>
+<path d="M0 420 C70 392 128 330 176 262 C190 242 204 226 218 220 L294 220 C308 226 322 242 336 262 C384 330 442 392 512 420 V512 H0Z" fill="#204e46"/>
+<path d="M176 262 C190 242 204 226 218 220 L294 220 C308 226 322 242 336 262 C330 272 318 276 308 268 C300 284 284 288 274 272 C266 296 246 296 238 272 C228 288 212 284 204 268 C194 276 182 272 176 262Z" fill="#fffefa"/></svg>

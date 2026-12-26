@@ -1,0 +1,25 @@
+{
+  "name": "Japão 2027",
+  "short_name": "Japão 2027",
+  "description": "Dias, ingressos e mapas da viagem ao Japão, de 15/03 a 01/04/2027. Abre sem internet.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "id": "/japao-2027/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f0",
+  "theme_color": "#f6f5f0",
+  "categories": ["travel"],
+  "icons": [
+    { "src": "app/icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "app/icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "app/icones/icone-mascara-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "app/icones/icone-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Dia a dia", "url": "./roteiro.html", "icons": [{ "src": "app/icones/atalho-roteiro.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Ingressos", "url": "./ingressos.html", "icons": [{ "src": "app/icones/atalho-ingressos.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Mapa da viagem", "url": "./mapa.html#atlas", "icons": [{ "src": "app/icones/atalho-mapa.png", "sizes": "96x96", "type": "image/png" }] }
+  ]
+}

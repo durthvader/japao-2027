@@ -1,0 +1,80 @@
+{
+ "dados": "2026-12-25",
+ "mapas": [
+  {
+   "id": "geral",
+   "nome": "Japão inteiro",
+   "arquivo": "geral.pmtiles",
+   "versao": "952c37f208e3",
+   "bytes": 3733445,
+   "de": 4,
+   "ate": 10,
+   "area": [
+    90.0,
+    0.0,
+    180.0,
+    66.5133
+   ]
+  },
+  {
+   "id": "osaka",
+   "nome": "Osaka e Kansai",
+   "arquivo": "osaka.pmtiles",
+   "versao": "61ab5e6299fb",
+   "bytes": 5910520,
+   "de": 11,
+   "ate": 15,
+   "area": [
+    134.8242,
+    34.1618,
+    135.8789,
+    35.03
+   ]
+  },
+  {
+   "id": "kyoto",
+   "nome": "Kyoto",
+   "arquivo": "kyoto.pmtiles",
+   "versao": "f320599bf6ce",
+   "bytes": 6495187,
+   "de": 11,
+   "ate": 15,
+   "area": [
+    135.3516,
+    34.7416,
+    136.2305,
+    35.3174
+   ]
+  },
+  {
+   "id": "fuji",
+   "nome": "Kawaguchiko e Mishima",
+   "arquivo": "fuji.pmtiles",
+   "versao": "8774e3d5a3aa",
+   "bytes": 2558203,
+   "de": 11,
+   "ate": 15,
+   "area": [
+    138.3398,
+    34.8859,
+    139.3945,
+    35.8891
+   ]
+  },
+  {
+   "id": "tokyo",
+   "nome": "Tóquio",
+   "arquivo": "tokyo.pmtiles",
+   "versao": "2ce8a0a50cd7",
+   "bytes": 8173471,
+   "de": 11,
+   "ate": 15,
+   "area": [
+    139.3945,
+    35.3174,
+    140.2734,
+    36.0313
+   ]
+  }
+ ]
+}

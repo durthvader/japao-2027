@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Gera as páginas gerais do roteiro (template.html), um dia-NN.html para cada dia
-(dia_template.html) e o calendário de compras (ingressos.ics).
+(dia_template.html), o calendário de compras (ingressos.ics) e a lista do que o app guarda
+no celular (app/arquivos.json, pelo aparelho.py).
 
 Camadas, nesta ordem: dados.json (extrato da planilha) → ajustes.json → otimizacao.json
 (programa dos dias reorganizados) → apresentacao.py (textos). O ingressos.json traz as
@@ -57,6 +58,7 @@ djs, geo_bruto = otimizacao.montar(json.loads(dados), geo_bruto, fpar)
 import ingressos
 compras = ingressos.carregar(geo_bruto)
 import paginas
+import aparelho
 
 # O payload vai inteiro para dentro do HTML, entao o que nao e para o grupo ler nao
 # pode nem chegar la: 'motivo' e a justificativa de cada decisao e 'ajuste'/'ajustes'
@@ -104,6 +106,7 @@ def montar(pagina, head_extra, body_classe=''):
     cabeca = cabeca.replace('/* __SHARED_CSS__ */', shared_css).replace('// __SHARED_JS__', shared_js)
     corpo = corpo.replace('/* __SHARED_CSS__ */', shared_css).replace('// __SHARED_JS__', shared_js)
     corpo = re.sub(r'(US\$|R\$) (?=\d)', '\\1\u00a0', corpo)     # o valor nao quebra de linha
+    corpo = corpo.replace('Wi-Fi', 'Wi\u2011Fi')                   # nem a palavra Wi-Fi, no hifen
     b_cls = f' class="{body_classe}"' if body_classe else ''
     return f'''<!doctype html>
 <html lang="pt-BR">
@@ -116,7 +119,8 @@ def montar(pagina, head_extra, body_classe=''):
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="{ICON}">
-<script>try{{var _th=localStorage.getItem("jp27_theme")||localStorage.getItem("jp27tema")||localStorage.getItem("tema-japao");if(_th)document.documentElement.setAttribute("data-theme",_th);}}catch(e){{}}</script>
+{aparelho.no_head()}
+<script>try{{var _th=localStorage.getItem("jp27_theme")||localStorage.getItem("jp27tema")||localStorage.getItem("tema-japao");if(_th)document.documentElement.setAttribute("data-theme",_th);if(localStorage.getItem("jp27_convite")==="0")document.documentElement.classList.add("sem-convite");}}catch(e){{}}</script>
 {cabeca}
 </head>
 <body{b_cls}>
@@ -253,6 +257,11 @@ PAGINAS = [
         'titulo': 'Preparar a viagem · Japão 2027',
         'desc': 'Tarefas por prazo e lista da mala, com marcações salvas no navegador.',
     },
+    {
+        'id': 'app', 'arquivo': 'app.html', 'label': 'App no celular',
+        'titulo': 'App no celular · Japão 2027',
+        'desc': 'Como instalar o roteiro no celular e usar os dias, as fotos e os mapas sem internet.',
+    },
 ]
 
 # O financeiro possui aplicação própria e API autenticada. Este item só cria o
@@ -263,7 +272,7 @@ NAVEGACAO = PAGINAS + [
 
 # No celular, quatro atalhos na barra e o resto na gaveta "Mais".
 MOBILE_PRIMARY = [('inicio', 'Início'), ('roteiro', 'Roteiro'), ('ingressos', 'Ingressos'), ('mapa', 'Mapa')]
-MOBILE_DRAWER = ['logistica', 'preparacao', 'guias', 'seul', 'financeiro']
+MOBILE_DRAWER = ['logistica', 'preparacao', 'guias', 'seul', 'app', 'financeiro']
 
 NAV_ICONS = {
     'inicio': '<path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-6h4v6"/>',
@@ -274,6 +283,7 @@ NAV_ICONS = {
     'mapa': '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/>',
     'guias': '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
     'preparacao': '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/>',
+    'app': '<rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/>',
     'financeiro': '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
     'mais': '<path d="M4 7h16M4 12h16M4 17h16"/>',
 }
@@ -514,8 +524,8 @@ def gerar_dias():
                    .replace('__FOTOS__', json.dumps(
                        {k.split('-', 3)[3]: v for k, v in fpar.items()
                         if k.startswith(dia['data'] + '-')}, ensure_ascii=False)))
-        head = ('<meta name="description" content="Mapa do dia %d da viagem ao Japão: %s.">'
-                % (n, html_esc(g['titulo'], quote=True)))
+        head = ('<meta name="description" content="Mapa do dia %d da viagem ao Japão: %s.">\n%s'
+                % (n, html_esc(g['titulo'], quote=True), aparelho.mapas_no_head()))
         alvo = os.path.join(BASE, 'dia-%02d.html' % n)
         _html = _travar(montar(pag, head), 'dia-%02d.html' % n)
         io.open(alvo, 'w', encoding='utf-8', newline='\n').write(_html)
@@ -528,6 +538,7 @@ gerar_dias()
 
 blocos, creditos_pagina, checklist = paginas.blocos(
     djs, geo_bruto, fpar, creditos_fotos, montar_etapas(), compras)
+blocos.update(aparelho.blocos())
 
 
 def dia_no_mapa(n, d):
@@ -588,6 +599,11 @@ if sobrou:
 
 shell = re.sub(r'<!-- SECOES_INICIO -->[\s\S]*?<!-- SECOES_FIM -->', '__CONTEUDO__', tpl)
 
+ics = os.path.join(BASE, 'ingressos.ics')
+io.open(ics, 'w', encoding='utf-8', newline='').write(ingressos.agenda(compras))
+print('OK  %-15s %s bytes' % ('ingressos.ics', f'{os.path.getsize(ics):,}'.replace(',', '.')))
+
+feitas = ['dia-%02d.html' % n for n in mapeados]
 for pag in PAGINAS:
     nav_sidebar, nav_mobile = render_nav(pag['id'])
     topbar_html = '' if pag['id'] == 'inicio' else render_topbar(pag['id'], larga=pag['id'] == 'mapa')
@@ -606,19 +622,17 @@ for pag in PAGINAS:
             f'<meta property="og:type" content="website">\n'
             f'<meta property="og:title" content="{pag["titulo"]}">\n'
             f'<meta property="og:description" content="{pag["desc"]}">\n'
-            f'<meta property="og:locale" content="pt_BR">\n'
-            f'<link rel="apple-touch-icon" href="{ICON}">')
-    # mapa.html inclui o Atlas em Leaflet; as demais paginas nao carregam nada extra
+            f'<meta property="og:locale" content="pt_BR">')
+    # mapa.html tem o Atlas; as demais paginas gerais nao abrem mapa de rua
     if pag['id'] == 'mapa':
-        LF = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/'
-        head += ('<link rel="stylesheet" href="' + LF + 'leaflet.min.css">'
-                 '<script src="' + LF + 'leaflet.min.js"></script>')
+        head += '\n' + aparelho.mapas_no_head()
     body_cls = 'has-hero' if pag['id'] == 'inicio' else ''
     alvo = os.path.join(BASE, pag['arquivo'])
     _html = _travar(montar(pag_tpl, head, body_cls), pag['arquivo'])
+    if pag['id'] == 'app':
+        _html = aparelho.tamanhos(_html, feitas)
     io.open(alvo, 'w', encoding='utf-8', newline='\n').write(_html)
+    feitas.append(pag['arquivo'])
     print('OK  %-15s %s bytes' % (pag['arquivo'], f'{os.path.getsize(alvo):,}'.replace(',', '.')))
 
-ics = os.path.join(BASE, 'ingressos.ics')
-io.open(ics, 'w', encoding='utf-8', newline='').write(ingressos.agenda(compras))
-print('OK  %-15s %s bytes' % ('ingressos.ics', f'{os.path.getsize(ics):,}'.replace(',', '.')))
+aparelho.escrever(sorted(feitas))
