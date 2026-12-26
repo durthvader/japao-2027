@@ -1049,16 +1049,6 @@
   "pagina": "https://commons.wikimedia.org/wiki/File%3A%E3%81%86%E3%82%81%E3%81%8D%E3%81%9F%E5%85%AC%E5%9C%92_2025.JPG",
   "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoWABEAPuliqE0pJaOrsAgBcB0JQBhQAxZUC9lBb5tz5AD+R6mv2G58cH8WNyBkUeXFsFtwjkfwtBIC8IHwhJyHsInksg/xmr9MQzsKQAA="
  },
- "2027-03-17-zoo": {
-  "termo": "File:Zoo (Osaka Tennoji-ku) Area hdsr S5 08.jpg",
-  "arq": "paradas/2027-03-17-zoo.webp",
-  "titulo": "Zoo (Osaka Tennoji-ku) Area hdsr S5 08.jpg",
-  "autor": "Hyppolyte de Saint-Rambert",
-  "lic": "CC BY 4.0",
-  "licurl": "https://creativecommons.org/licenses/by/4.0",
-  "pagina": "https://commons.wikimedia.org/wiki/File%3AZoo_%28Osaka_Tennoji-ku%29_Area_hdsr_S5_08.jpg",
-  "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwBACdASoWABEAPs1WoU0npSMiN+gA8BmJYwCsADV7svppwC4iaZuSvgAA/nzdnVS5UoXa4htaAy3gs/XDR8bVxeSgjmLT55+u43roUDDDVCheCflKxHmLvBRv7elAAAA="
- },
  "2027-03-17-sumo": {
   "termo": "File:Practice at Arashio Stable 2014-08-05.jpg",
   "arq": "paradas/2027-03-17-sumo.webp",
@@ -1148,5 +1138,25 @@
   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
   "pagina": "https://commons.wikimedia.org/wiki/File%3AShin_Umeda_City5.jpg",
   "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwBACdASoWABEAPuleqk+pJKOiMBgIASAdCWIAnTLQwZrWwAOejmWy4kuoHU6gAP7jDjBXhCDAc717KlUqJYhUPDUPQGl1XFesWbhs4MZCUYMn0soFIb6nINnsRjx/x8X6popvfipaWawL1+SpghteNg7JB0bGAAA="
+ },
+ "2027-03-17-keitakuen": {
+  "termo": "File:Keitakuen Garden and Osaka City Museum of Fine Arts.jpg",
+  "arq": "paradas/2027-03-17-keitakuen.webp",
+  "titulo": "Keitakuen Garden and Osaka City Museum of Fine Arts.jpg",
+  "autor": "Sakai Yayoi",
+  "lic": "CC0",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "pagina": "https://commons.wikimedia.org/wiki/File%3AKeitakuen_Garden_and_Osaka_City_Museum_of_Fine_Arts.jpg",
+  "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBQCdASoWABEAPulep00pJSOiMAgBIB0JZACdM1jxgEmfs0Xm2Wz2b18INvIQ88soAPeenuE6VKVDmYbMRcSwufKn0za20j3PFjVQDVel4bQjb2L7mn4Uz8D9gQD1nOKUqo73Fi8CRZjOf1Km7oUr1oPjhYgAAAA="
+ },
+ "2027-03-17-tenshiba": {
+  "termo": "File:Statue of Siro Ikegami.jpg",
+  "arq": "paradas/2027-03-17-tenshiba.webp",
+  "titulo": "Statue of Siro Ikegami.jpg",
+  "autor": "Ty19080914",
+  "lic": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File%3AStatue_of_Siro_Ikegami.jpg",
+  "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBACdASoWABEAPuVapk0pJKOiN/VYASAciUAAA1G53adp1IHY7DNYAAD52DGj1XPVY7PS8aqS9mPf7vZbMHn9akyNzJFx0Enqpwy/EahnjJXbGc6pmIe2jgAAAA=="
  }
 }

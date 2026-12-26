@@ -46,7 +46,7 @@ Entraram visitas nas horas que estavam vagas entre as atrações:
 | Pacote | Dia | Visitas novas |
 |---|---|---|
 | `osaka` | 16/03 | Parque Umekita e jantar no Takimi-koji; Dotonbori passa para o almoço |
-| `osaka` | 17/03 | Zoológico de Tennoji e sumô no Kaminari Ichimon |
+| `osaka` | 17/03 | Jardim Keitakuen, gramado Tenshiba e sumô no Kaminari Ichimon |
 | `kyoto` | 19/03 | Kennin-ji e as galerias Teramachi e Shinkyogoku |
 | `kyoto` | 20/03 | Ninna-ji e jantar no Aeon Mall Kyoto |
 | `kyoto` | 21/03 | Heian Jingu, portão Sanmon do Chion-in, parque Maruyama e Kōdai-ji |

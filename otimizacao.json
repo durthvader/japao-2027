@@ -56,7 +56,7 @@
   {
    "pacote": "osaka",
    "dia": "16 e 17/03",
-   "nome": "Parque Umekita e zoológico de Tennoji",
+   "nome": "Parque Umekita, jardim Keitakuen e gramado Tenshiba",
    "motivo": "Ocupam as horas livres entre as atrações, sem mudar de bairro."
   },
   {
@@ -545,7 +545,7 @@
   "2027-03-17": {
    "pacote": "osaka",
    "titulo": "Shitennoji, Shinsekai e o ringue de sumô",
-   "resumo": "Manhã no Shitennoji, fundado em 593, e almoço de kushikatsu no Shinsekai. De lá, o zoológico de Tennoji, colado ao bairro, e a sessão das 16h do Kaminari Ichimon, em que quem quiser veste o mawashi e luta com ex-profissionais. Jantar em Dotonbori.",
+   "resumo": "Manhã no Shitennoji, fundado em 593, e almoço de kushikatsu no Shinsekai. À tarde, o jardim Keitakuen e o gramado Tenshiba, no parque Tennoji, e a sessão das 16h do Kaminari Ichimon, em que quem quiser veste o mawashi e luta com ex-profissionais. Jantar em Dotonbori.",
    "centro": [
     34.658,
     135.505
@@ -564,14 +564,25 @@
     },
     {
      "periodo": "Tarde",
-     "nome": "Zoológico de Tennoji",
+     "nome": "Jardim Keitakuen",
      "area": "Tennoji",
-     "horario": "09:30–17:00 (última entrada 16:00)",
-     "duracao": "1h55",
+     "horario": "09:30–17:00 (última entrada 16:30)",
+     "duracao": "50 min",
+     "bebe": "CARRINHO C/ ESFORÇO",
+     "terreno": "Com carrinho, siga as margens sul e oeste do lago. O resto da volta tem degraus.",
+     "ingresso": 300,
+     "obs": "Jardim terminado em 1918 para a casa da família Sumitomo, que o doou à cidade em 1926. O autor, Ogawa Jihei VII, fez também o parque Maruyama, em Kyoto, parada de 21/03. A volta no lago leva 40 minutos. Adulto ¥300, grátis até 15 anos. A bilheteria só aceita dinheiro."
+    },
+    {
+     "periodo": "Tarde",
+     "nome": "Gramado Tenshiba",
+     "area": "Tennoji",
+     "horario": "07:00–22:00",
+     "duracao": "50 min",
      "bebe": "CARRINHO OK",
-     "terreno": "Caminhos pavimentados.",
-     "ingresso": 800,
-     "obs": "Zoológico de 1915, com uma entrada a 3 minutos da Tsūtenkaku. Comece pela savana, com girafas e zebras: depois das 15h alguns animais são recolhidos. Adulto ¥800, até 15 anos ¥200; antes da idade escolar, grátis."
+     "terreno": "Caminhos planos e largos em volta da grama.",
+     "ingresso": 0,
+     "obs": "Gramado de 7.000 m² na entrada do parque Tennoji, com vista para o Abeno Harukas. Em volta há cafés, loja de conveniência, banheiro com trocador, sala de amamentação e um pátio em que as crianças desenham com água. O parque cerca trechos da grama para replantio, e a placa da entrada mostra quais estão abertos."
     },
     {
      "periodo": "Tarde",
@@ -628,15 +639,47 @@
      "alerta": "As casas têm balcão e poucas mesas: divida as 13 pessoas em dois ou três grupos."
     },
     {
-     "id": "zo",
-     "ativ": "Zoológico de Tennoji",
+     "id": "kt",
+     "ativ": "Jardim Keitakuen",
      "tipo": "parque",
-     "lat": 34.6505,
-     "lng": 135.5082,
-     "hora": "13:20",
+     "lat": 34.64951,
+     "lng": 135.51059,
+     "hora": "13:30",
+     "fim": "14:20",
+     "gmaps": "Keitakuen Garden",
+     "fotoDe": "2027-03-17-keitakuen",
+     "must": [
+      "Pavilhão sobre a água, na margem sul, com vista do jardim inteiro",
+      "Pedras que atravessam o lago até a ilhota ao lado do pavilhão",
+      "Reflexo do museu de 1936 na água"
+     ]
+    },
+    {
+     "id": "tb",
+     "ativ": "Gramado Tenshiba",
+     "tipo": "parque",
+     "lat": 34.6486,
+     "lng": 135.5108,
+     "hora": "14:25",
      "fim": "15:15",
-     "gmaps": "Tennoji Zoo Shinsekai Gate",
-     "fotoDe": "2027-03-17-zoo"
+     "gmaps": "Tenshiba, Tennoji Park",
+     "fotoDe": "2027-03-17-tenshiba"
+    },
+    {
+     "id": "jt",
+     "nome": "Tennoji (JR)",
+     "tipo": "estacao",
+     "lat": 34.6476,
+     "lng": 135.51375,
+     "gmaps": "JR Tennoji Station"
+    },
+    {
+     "id": "j1",
+     "nome": "Imamiya (JR)",
+     "tipo": "estacao",
+     "lat": 34.654,
+     "lng": 135.493,
+     "gmaps": "Imamiya Station, Osaka"
     },
     {
      "id": "sm",
@@ -644,7 +687,7 @@
      "tipo": "espetaculo",
      "lat": 34.652159,
      "lng": 135.493387,
-     "hora": "15:45",
+     "hora": "15:40",
      "fim": "17:30",
      "gmaps": "Osaka Sumo Show Kaminari Ichimon",
      "fotoDe": "2027-03-17-sumo",
@@ -754,21 +797,51 @@
     },
     {
      "de": "p3",
-     "para": "zo",
+     "para": "kt",
+     "modo": "pe",
+     "km": 0.8,
+     "min": 12,
+     "custo": 0,
+     "desc": "Entre no parque pelo portão Shinsekai, com rampa ao lado da escada. Siga a alameda até o museu e contorne-o pela direita."
+    },
+    {
+     "de": "kt",
+     "para": "tb",
      "modo": "pe",
      "km": 0.2,
      "min": 3,
      "custo": 0,
-     "desc": "O portão Shinsekai do zoológico fica na ponta sudeste do bairro."
+     "desc": "Saia pelo mesmo portão e siga rumo sul."
     },
     {
-     "de": "zo",
+     "de": "tb",
+     "para": "jt",
+     "modo": "pe",
+     "km": 0.3,
+     "min": 5,
+     "custo": 0,
+     "desc": "Atravesse a avenida em frente ao parque. A entrada da JR é a Kōen-guchi."
+    },
+    {
+     "de": "jt",
+     "para": "j1",
+     "modo": "trem",
+     "km": 2.2,
+     "min": 4,
+     "custo": 150,
+     "linha": "JR Loop",
+     "cor": "#F15A22",
+     "desc": "Duas estações, no trem das 15h27. Às 15h29 há outro, da linha Yamatoji. Os rápidos não param em Imamiya.",
+     "unico": true
+    },
+    {
+     "de": "j1",
      "para": "sm",
      "modo": "pe",
-     "km": 1.7,
-     "min": 24,
+     "km": 0.3,
+     "min": 4,
      "custo": 0,
-     "desc": "Volte pelo mesmo portão e siga rumo oeste, pelo lado norte dos trilhos da JR."
+     "desc": "Passe sob os trilhos e siga rumo sul."
     },
     {
      "de": "sm",
@@ -844,7 +917,7 @@
      "refs": [
       "sm"
      ],
-     "texto": "O Kaminari Ichimon também abre às 13h30 e às 18h. Na primeira, o zoológico fica para depois, com entrada até as 16h; na segunda, o jantar em Dotonbori começa por volta das 20h15. O plano B é o Osaka Sumo Shinsekai, a 5 minutos a pé da estação Dobutsuen-mae, com shows às 18h e às 20h. O apresentador escolhe voluntários, que lutam com uma roupa acolchoada. Custa ¥12.000 por adulto e ¥6.000 de 3 a 13 anos.",
+     "texto": "O Kaminari Ichimon também abre às 13h30 e às 18h. Na primeira, o jardim fica para depois, com entrada até as 16h30; na segunda, o jantar em Dotonbori começa por volta das 20h15. O plano B é o Osaka Sumo Shinsekai, a 5 minutos a pé da estação Dobutsuen-mae, com shows às 18h e às 20h. O apresentador escolhe voluntários, que lutam com uma roupa acolchoada. Custa ¥12.000 por adulto e ¥6.000 de 3 a 13 anos.",
      "ponto": {
       "nome": "Osaka Sumo Shinsekai",
       "lat": 34.6511,
@@ -866,8 +939,8 @@
     },
     {
      "usa": "2027-03-17/alt4",
-     "titulo": "Mirante do Abeno Harukas no lugar do zoológico",
-     "texto": "Mirante a 300 m de altura, por ¥2.000. Do Shinsekai são 19 minutos a pé ou uma estação de metrô. Dali à arena, a JR leva 4 minutos de Tennoji a Imamiya."
+     "titulo": "Mirante do Abeno Harukas no lugar do gramado",
+     "texto": "Mirante a 300 m de altura, por ¥2.000. Fica a 10 minutos a pé do jardim, ao lado da estação Tennoji, de onde sai o trem para a arena."
     },
     {
      "usa": "2027-03-17/alt0",
@@ -880,9 +953,10 @@
      "refs": [
       "p2",
       "p3",
-      "zo"
+      "kt",
+      "tb"
      ],
-     "texto": "O Janjan Yokocho e a arena de sumô são cobertos. Do templo ao Shinsekai, troque a caminhada pelo metrô de Shitennoji-mae Yuhigaoka a Ebisucho: 18 minutos, com duas trocas, por ¥190. No lugar do zoológico, use a loja Kintetsu, na base do Abeno Harukas, e siga de JR de Tennoji a Imamiya em 4 minutos, por ¥150."
+     "texto": "O Janjan Yokocho e a arena de sumô são cobertos. Do templo ao Shinsekai, troque a caminhada pelo metrô de Shitennoji-mae Yuhigaoka a Ebisucho: 18 minutos, com duas trocas, por ¥190. No lugar do jardim e do gramado, use a loja Kintetsu, na base do Abeno Harukas, a uma estação de metrô de Dobutsuen-mae, por ¥190."
     }
    ]
   },
@@ -5486,14 +5560,14 @@
     "osaka"
    ],
    "titulo": "Osaka: sumô em 17/03 e castelo na florada",
-   "texto": "Em 16/03, Kuromon, Dotonbori, Nakazakicho e Umeda Sky. Em 17/03, Shitennoji, Shinsekai, zoológico e sumô. O castelo fica em 31/03, data prevista para a floração plena, e o Kaiyukan em 01/04, a duas estações da última hospedagem."
+   "texto": "Em 16/03, Kuromon, Dotonbori, Nakazakicho e Umeda Sky. Em 17/03, Shitennoji, Shinsekai, jardim Keitakuen e sumô. O castelo fica em 31/03, data prevista para a floração plena, e o Kaiyukan em 01/04, a duas estações da última hospedagem."
   },
   "4": {
    "pacotes": [
     "osaka"
    ],
    "titulo": "O Osaka Amazing Pass não encaixa neste roteiro",
-   "texto": "As atrações do passe ficam espalhadas: Umeda Sky em 16/03, Shitennoji e zoológico em 17/03 e castelo em 31/03. Entradas e transporte somam ¥2.770 em 16/03 e, sem o sumô, ¥1.820 em 17/03. Compare com o preço vigente do passe de um dia antes de comprar."
+   "texto": "As atrações do passe ficam espalhadas: Umeda Sky em 16/03, Shitennoji e Keitakuen em 17/03 e castelo em 31/03. Entradas e transporte somam ¥2.770 em 16/03 e, sem o sumô, ¥1.470 em 17/03. Compare com o preço vigente do passe de um dia antes de comprar."
   },
   "5": {
    "titulo": "Dois teamLab na mesma viagem",

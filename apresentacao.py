@@ -395,6 +395,7 @@ ATRACOES_GRATUITAS = (
     'meiji jingu + yoyogi park',
     'shibuya crossing',
     'parque umekita',
+    'gramado tenshiba',
     'canal shirakawa',
     'heian jingu',
     'portão sanmon',

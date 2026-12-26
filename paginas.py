@@ -122,8 +122,8 @@ def curto(nome):
     return re.split(r', |: | \(', nome)[0].strip()
 
 
-COMUNS = ('Almoço', 'Aquário', 'Café', 'Canal', 'Compras', 'Jantar', 'Noite', 'Onsen', 'Parque', 'Passeio', 'Portão',
-          'Sumô', 'Zoológico', 'Ônibus')
+COMUNS = ('Almoço', 'Aquário', 'Café', 'Canal', 'Compras', 'Gramado', 'Jantar', 'Jardim', 'Noite', 'Onsen', 'Parque', 'Passeio',
+          'Portão', 'Sumô', 'Ônibus')
 
 
 def enumerar(nomes):

@@ -384,7 +384,7 @@
   "noDia": [
     {"visita": "2027-03-16", "parada": "p6", "nome": "Umeda Sky Building", "adulto": "¥2.000", "jovens": "¥500 até 12 anos", "limite": "22h", "nota": "Compre no 39º andar. A fila cresce na hora do pôr do sol."},
     {"visita": "2027-03-17", "parada": "p2", "nome": "Shitennoji, área central", "adulto": "¥500", "jovens": "grátis até 15 anos", "limite": "16h", "nota": "O terreno do templo é gratuito."},
-    {"visita": "2027-03-17", "parada": "zo", "nome": "Zoológico de Tennoji", "adulto": "¥800", "jovens": "¥200 até 15 anos", "limite": "16h", "nota": "Fecha às 17h. Depois das 15h alguns animais são recolhidos.", "anterior": {"pacote": "osaka", "retirar": true}},
+    {"visita": "2027-03-17", "parada": "kt", "nome": "Jardim Keitakuen", "adulto": "¥300", "jovens": "¥200; até 15 anos grátis", "limite": "16h30", "nota": "Pague em dinheiro. Leve o passaporte dos adolescentes.", "anterior": {"pacote": "osaka", "retirar": true}},
     {"visita": "2027-03-18", "parada": "kz", "nome": "Kiyomizu-dera", "adulto": "¥500", "jovens": "¥200 até 15 anos", "limite": "18h", "nota": "Bilheteria no portão, sem reserva.", "anterior": {"pacote": "kyoto", "visita": "2027-03-21", "parada": "p5"}},
     {"visita": "2027-03-19", "parada": "nj", "nome": "Castelo Nijō", "adulto": "¥1.300", "jovens": "¥400; até 12 anos ¥300", "limite": "16h", "nota": "Inclui o palácio Ninomaru.", "anterior": {"pacote": "kyoto", "visita": "2027-03-20", "parada": "p6"}},
     {"visita": "2027-03-19", "parada": "p4", "nome": "Sanjūsangen-dō", "adulto": "¥600", "jovens": "¥400; até 12 anos ¥300", "limite": "15h30", "nota": "Fecha às 16h até março."},
@@ -405,6 +405,7 @@
   "gratis": [
     {"visita": "2027-03-16", "nome": "Namba Yasaka"},
     {"visita": "2027-03-16", "nome": "Parque Umekita", "anterior": {"pacote": "osaka", "retirar": true}},
+    {"visita": "2027-03-17", "nome": "Gramado Tenshiba", "anterior": {"pacote": "osaka", "retirar": true}},
     {"visita": "2027-03-18", "nome": "Canal Shirakawa e margem do Kamo", "anterior": {"pacote": "kyoto", "retirar": true}},
     {"visita": "2027-03-19", "nome": "Nishi e Higashi Honganji"},
     {"visita": "2027-03-19", "nome": "Gion e Santuário Yasaka"},
