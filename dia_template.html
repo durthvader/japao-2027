@@ -1,11 +1,9 @@
 <title>__TITULO__</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-__TOKENS__
-/* === TOKENS_END === */
 /* __SHARED_CSS__ */
 
-/* ============ AJUSTES DA PÁGINA DO DIA ============ */
+/* ============ CABEÇALHO DO DIA ============ */
 body {
   background: var(--bg);
   color: var(--ink);
@@ -23,65 +21,679 @@ body {
   z-index: 1;
 }
 
-.compact-day .stop-title .stop-name {
-  display: block;
-  font-size: 17px;
+.compact-day .day-hero {
+  margin: 16px 0 18px;
+}
+
+.compact-day [hidden] {
+  display: none !important;
+}
+
+.compact-day .day-hero h1 {
+  font-size: clamp(25px, 3.4vw, 34px);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  margin: 0 0 8px;
+  text-wrap: balance;
+}
+
+.compact-day .day-hero .day-data {
+  font-size: 16px;
   font-weight: 650;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
+  color: var(--t);
+  margin: 0 0 10px;
+}
+
+.day-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.day-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.day-facts .ic {
+  width: 17px;
+  height: 17px;
+  color: var(--t);
+}
+
+.compact-day .day-hero .day-resumo {
+  font-size: 16px;
+  line-height: 1.6;
   color: var(--ink);
+  max-width: 68ch;
+  margin: 0 0 10px;
+}
+
+.day-comprar {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--warm);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.day-comprar .ic {
+  width: 19px;
+  height: 19px;
+  margin-top: 1px;
+  color: var(--warn);
+}
+
+.compact-day .day-comprar a {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* ============ LINHA DO TEMPO ============ */
+.compact-day .timeline {
+  list-style: none;
   margin: 0;
+  padding: 0;
+  display: block;
 }
 
-@media (min-width: 701px) {
-  .compact-day .stop-title .stop-name {
-    font-size: 18px;
-  }
+.tl-row {
+  display: grid;
+  grid-template-columns: 58px 36px minmax(0, 1fr);
+  scroll-margin-top: 92px;
 }
 
-.day-route-head span {
-  font-size: 13px;
+.tl-time {
+  margin: 0;
+  padding-top: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-time time {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.tl-time small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--muted);
 }
 
-/* ============ CHIPS E DETALHES DA PARADA ============ */
-.stop-meta-chips {
+/* o trilho liga as paradas: cheio na cor da linha de trem, pontilhado a pé */
+.tl-rail {
+  position: relative;
+  display: block;
+}
+
+.tl-stop > .tl-rail::before,
+.tl-ponta > .tl-rail::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: color-mix(in srgb, var(--c) 40%, var(--line));
+}
+
+.timeline > .tl-row:first-child > .tl-rail::before {
+  top: 24px;
+}
+
+.timeline > .tl-row:last-child > .tl-rail::before {
+  bottom: auto;
+  height: 24px;
+}
+
+.tl-no {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: 13px auto 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 90%, #000);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.tl-no .ic {
+  width: 15px;
+  height: 15px;
+}
+
+.tl-ponta .tl-no,
+.tl-no.menor {
+  background: var(--surface);
+  color: var(--t);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 55%, var(--line)), 0 0 0 4px var(--bg);
+}
+
+.tl-no.ponto {
+  width: 12px;
+  height: 12px;
+  margin-top: 19px;
+}
+
+@media screen {
+  :root[data-theme="dark"] .tl-no:not(.menor) { color: #14231f; background: var(--c); }
+  :root[data-theme="dark"] .tl-ponta .tl-no { color: var(--t); background: var(--surface); }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tl-no:not(.menor) { color: #14231f; background: var(--c); }
+  :root:not([data-theme="light"]) .tl-ponta .tl-no { color: var(--t); background: var(--surface); }
+}
+
+.tl-rail.trajeto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 0;
+}
+
+.tl-rail.trajeto i {
+  flex: 1 1 6px;
+  min-height: 6px;
+  width: 5px;
+  border-radius: 3px;
+  background: var(--linha, var(--c));
+}
+
+.tl-rail.trajeto i.pe {
+  width: 4px;
+  border-radius: 0;
+  background: radial-gradient(circle, color-mix(in srgb, var(--muted) 70%, var(--bg)) 1.6px, transparent 1.9px) center top / 4px 8px repeat-y;
+}
+
+@media screen {
+  :root[data-theme="dark"] .tl-rail.trajeto i:not(.pe) { background: color-mix(in srgb, var(--linha, var(--c)) 58%, #fff); }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tl-rail.trajeto i:not(.pe) { background: color-mix(in srgb, var(--linha, var(--c)) 58%, #fff); }
+}
+
+/* ---- saída e volta ---- */
+.tl-ponta-txt {
+  padding: 13px 0 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.tl-ponta-txt strong {
+  font-weight: 650;
+}
+
+.tl-ponta-txt p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 68ch;
+}
+
+/* ---- trajetos ---- */
+.trajeto-det {
+  min-width: 0;
+  margin: 0;
+}
+
+.trajeto-det > summary {
+  gap: 14px;
+  min-height: 44px;
+  padding: 9px 15px 9px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.trajeto-det > summary:hover {
+  color: var(--ink);
+}
+
+.trajeto-det > summary::after {
+  margin-inline-start: 0;
+  color: var(--muted);
+}
+
+.trajeto-det > summary > .cadeia {
+  flex: 1;
+}
+
+.cadeia {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
+  align-items: center;
+  gap: 4px 7px;
+  min-width: 0;
 }
 
-.chip {
+.cadeia > span {
   display: inline-flex;
   align-items: center;
-  font-size: 12px;
+  gap: 5px;
+}
+
+.cadeia .ic {
+  width: 17px;
+  height: 17px;
+}
+
+.cadeia b {
   font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 99px;
+  color: var(--ink);
+}
+
+.cadeia .sep {
+  width: 11px;
+  height: 11px;
+  opacity: 0.55;
+}
+
+.trajeto-soma {
+  flex: none;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.etapas {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
   border: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--ink-2);
+  border-radius: 10px;
+  background: var(--surface);
 }
 
-.chip.pago {
+.etapas > li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  padding: 11px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.etapas > li:first-child {
+  border-top: 0;
+}
+
+.etapas .ic {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.etapas .etapa-n {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.etapas .etapa-d {
+  grid-column: 2 / -1;
+  margin: 0;
+  color: var(--muted);
+  max-width: 64ch;
+}
+
+.etapas .etapa-l {
+  grid-column: 2 / -1;
+  margin: 0 0 -8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+
+/* ---- paradas ---- */
+.stop-visit {
+  min-width: 0;
+  margin: 0 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.stop-visit:hover {
+  border-color: color-mix(in srgb, var(--c) 45%, var(--line));
+}
+
+.stop-visit > .stop-summary {
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  min-height: 60px;
+}
+
+.stop-visit > .stop-summary:focus-visible {
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+.stop-visit > .stop-summary::after {
+  order: 2;
+  align-self: flex-start;
+  margin: 15px 14px 0 8px;
+}
+
+.stop-visit[open] > .stop-summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.stop-title {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 0 13px 16px;
+}
+
+.stop-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.stop-quando {
+  display: none;
+}
+
+.stop-stay {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.stop-title .cadeia {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.stop-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.stop-flags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stop-flags .ic {
+  width: 16px;
+  height: 16px;
+}
+
+.stop-flags .is-compra {
+  color: var(--crit);
+}
+
+.stop-flags .is-hora {
+  color: var(--warn);
+}
+
+.stop-thumb {
+  order: 3;
+  position: relative;
+  flex: none;
+  width: 138px;
+  min-height: 92px;
+  background: var(--surface-2) center / cover;
+}
+
+.stop-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stop-visit[open] .stop-thumb {
+  display: none;
+}
+
+/* paradas de logística ficam sem moldura, para os passeios sobressaírem */
+.tl-stop.is-apoio .stop-visit:not([open]) {
+  border-color: transparent;
+  background: transparent;
+}
+
+.tl-stop.is-apoio .stop-visit:not([open]):hover {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.tl-stop.is-apoio .stop-title {
+  padding-left: 0;
+}
+
+.tl-stop.is-apoio .stop-visit[open] .stop-title {
+  padding-left: 16px;
+}
+
+.tl-stop.is-apoio .stop-name {
+  font-size: 16px;
+}
+
+.stop-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px 24px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.stop-main > * {
+  min-width: 0;
+}
+
+.stop-largo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.stop-largo > .etapas {
+  margin: 0;
+}
+
+@media (min-width: 760px) {
+  .stop-main.com-foto {
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+
+  .stop-main.com-foto > .fig {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .stop-main.com-foto > .stop-texto {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .stop-main.com-foto > .stop-largo {
+    grid-column: 1 / -1;
+  }
+}
+
+.stop-texto > p,
+.stop-largo > p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 68ch;
+}
+
+.stop-fatos {
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+
+.stop-fatos > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.stop-fatos dt {
+  color: var(--muted);
+}
+
+.stop-fatos dd {
+  margin: 0;
+  color: var(--ink);
+  max-width: 64ch;
+}
+
+.stop-fatos dd p {
+  margin: 0 0 6px;
+}
+
+.stop-fatos dd p:last-child {
+  margin: 0;
+}
+
+.stop-listas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px 28px;
+}
+
+.stop-listas h4,
+.stop-guia h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.stop-listas ul {
+  list-style: disc;
+  margin: 0;
+  padding: 0 0 0 17px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.stop-listas li {
+  margin-bottom: 5px;
+}
+
+.stop-listas li::marker {
+  color: var(--c);
+}
+
+.stop-listas > .larga {
+  grid-column: 1 / -1;
+}
+
+.stop-guia p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 68ch;
+}
+
+.stop-guia a {
   color: var(--green);
-  background: var(--green-soft);
-  border-color: color-mix(in srgb, var(--green) 32%, var(--line));
+  font-weight: 600;
+  text-underline-offset: 3px;
 }
 
-.chip.gratis {
-  color: var(--ok);
-  background: color-mix(in srgb, var(--ok) 10%, var(--surface));
-  border-color: color-mix(in srgb, var(--ok) 32%, var(--line));
+.aviso-parada {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: var(--warm);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.aviso-parada .ic {
+  width: 19px;
+  height: 19px;
+  margin-top: 1px;
+  color: var(--warn);
+}
+
+.aviso-parada p {
+  margin: 0;
+  max-width: 68ch;
+}
+
+.aviso-parada a {
+  color: var(--ink);
+  font-weight: 650;
+  text-underline-offset: 3px;
 }
 
 .fig {
-  margin: 0 0 12px;
-  max-width: 520px;
+  margin: 0;
   border-radius: 10px;
   overflow: hidden;
-  border: 1px solid var(--line);
   background: var(--surface-2);
 }
 
@@ -94,9 +706,16 @@ body {
 
 .fig-frame img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: auto;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
+}
+
+@media (max-width: 759px) {
+  .fig-frame img {
+    aspect-ratio: 16 / 9;
+  }
 }
 
 .fig .fig-nota {
@@ -105,7 +724,7 @@ body {
   top: 0;
   max-width: 82%;
   line-height: 1.35;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #fff;
   background: rgba(18, 28, 24, 0.78);
@@ -120,248 +739,240 @@ body {
   font-size: 11px;
   line-height: 1.4;
   color: var(--muted);
-  background: var(--surface-2);
-  border-top: 1px solid var(--line);
 }
 
-.bloco {
-  margin-top: 12px;
-}
-
-.bloco:first-child {
-  margin-top: 0;
-}
-
-.bloco .lbl {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  margin: 0 0 5px;
-}
-
-.bloco ul {
+/* ---- passos no aeroporto ---- */
+.passos {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.bloco li {
+.passos li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
   font-size: 14px;
   line-height: 1.55;
-  color: var(--ink);
-  padding-left: 14px;
-  position: relative;
-  margin-bottom: 4px;
 }
 
-.bloco li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 5px;
-  height: 5px;
-  border-radius: 99px;
-  background: var(--c, var(--green));
+.passos time {
+  font-weight: 650;
+  color: var(--t);
+  font-variant-numeric: tabular-nums;
 }
 
-.nota {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--ink-2);
-  margin: 0;
+/* ---- contas do dia ---- */
+.day-cost-summary {
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
 }
 
-.alerta-detalhe {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  font-size: 14px;
-  line-height: 1.5;
-  background: var(--warm);
-  border: 1px solid var(--sand);
-  border-left: 3px solid var(--warn);
-  border-radius: 8px;
-  padding: 10px 12px;
-  margin-top: 12px;
-  color: var(--ink);
+.day-cost-summary h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-.plinks,
+.compact-day .day-pagination-bottom {
+  margin-top: 26px;
+}
+
+@media (max-width: 700px) {
+  .tl-row {
+    grid-template-columns: 30px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+
+  .tl-time {
+    display: none;
+  }
+
+  .stop-quando {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--t);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stop-title {
+    padding: 12px 0 12px 13px;
+  }
+
+  .stop-name {
+    font-size: 17px;
+  }
+
+  .stop-thumb {
+    width: 88px;
+  }
+
+  .stop-visit > .stop-summary::after {
+    margin: 13px 8px 0 4px;
+  }
+
+  .stop-main {
+    padding: 13px;
+  }
+
+  .stop-fatos > div,
+  .passos li {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .etapas > li {
+    padding: 11px 12px;
+    gap: 2px 10px;
+  }
+
+  .trajeto-det > summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 10px;
+    padding-right: 9px;
+  }
+
+  .trajeto-det > summary > .trajeto-soma {
+    grid-row: 2;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .trajeto-det > summary::after {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* durante a viagem, a parada do horário atual */
+.is-agora .stop-visit {
+  border-color: var(--c);
+  box-shadow: 0 0 0 1px var(--c);
+}
+
+.is-agora > .tl-time::after,
+.is-agora .stop-quando::after {
+  content: 'agora';
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--t);
+}
+
+.is-agora .stop-quando::after {
+  display: inline;
+  margin-left: 8px;
+}
+
+/* ---- ações ---- */
 .stop-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
 }
 
-.plink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  max-width: 100%;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.35;
-  text-align: left;
-  white-space: normal;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  padding: 8px 14px;
-  background: var(--surface);
-  color: var(--green);
-  text-decoration: none;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+/* ============ PAINÉIS: ALTERNATIVAS, PASSE E GUIAS ============ */
+.day-texto p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 68ch;
 }
 
-.plink:hover {
-  border-color: var(--green);
-  background: var(--surface-2);
+.day-texto > :last-child {
+  margin-bottom: 0;
 }
 
-/* ============ DESLOCAMENTOS ============ */
-.transfer-legs {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.alt {
   display: grid;
-  gap: 10px;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 6px 18px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 90px;
 }
 
-.transfer-leg {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 8px 10px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+.alt:first-child {
+  border-top: 0;
+  padding-top: 4px;
 }
 
-.transfer-leg .ic {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 99px;
-  display: inline-grid;
-  place-items: center;
-  font-size: 12px;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
+.alt-txt:only-child {
+  grid-column: 1 / -1;
+}
+
+.alt h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
   color: var(--ink);
 }
 
-.transfer-leg .ic.metro {
-  color: #fff;
-  border: 0;
-}
-
-.transfer-leg .tx {
-  flex: 1 1 220px;
-  min-width: 0;
-  font-size: 14px;
-  line-height: 1.45;
+.alt p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--ink);
+  max-width: 68ch;
 }
 
-.transfer-leg .tx em {
-  font-style: normal;
-  display: block;
-  font-size: 13px;
-  color: var(--muted);
+.alt .alt-tipo {
   margin-top: 2px;
-}
-
-.transfer-leg .gos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-}
-
-.transfer-leg .go {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--green);
-  text-decoration: none;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  padding: 6px 12px;
-  background: var(--surface-2);
-  white-space: nowrap;
-}
-
-.transfer-leg .go:hover {
-  border-color: var(--green);
-}
-
-.transfer-leg .go.alt,
-.transfer-stage-links .go.alt {
-  color: var(--muted);
-}
-
-.transfer-stage-main {
-  color: var(--ink);
-}
-
-.transfer-stage-main .station-code {
-  margin-left: 4px;
-  vertical-align: baseline;
-}
-
-.transfer-stage-meta {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 3px;
-  font-variant-numeric: tabular-nums;
-}
-
-.transfer-stage-desc {
-  margin: 5px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.transfer-stage-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 7px;
-}
-
-.transfer-stage-links .go {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--green);
-  text-decoration: none;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  padding: 6px 12px;
-  background: var(--surface-2);
-  white-space: normal;
-}
-
-.transfer-stage-links .go:hover {
-  border-color: var(--green);
-}
-
-.day-return-card-note {
   font-size: 13px;
   color: var(--muted);
-  margin: 0 0 8px;
+}
+
+.alt.on {
+  background: var(--surface-2);
+  box-shadow: 0 0 0 10px var(--surface-2);
+  border-radius: 4px;
+}
+
+.alt-fig {
+  margin: 0;
+  align-self: start;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.alt-fig .photo-trigger {
+  border-radius: 8px;
+}
+
+.alt-fig img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.alt-pe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: 6px;
+}
+
+@media (max-width: 700px) {
+  .alt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .alt-fig img {
+    aspect-ratio: 21 / 9;
+  }
 }
 
 /* ============ MAPA, PINOS E LEGENDA ============ */
@@ -386,13 +997,18 @@ body {
   width: 28px;
   height: 28px;
   border-radius: 99px;
-  background: var(--c, var(--green));
+  background: color-mix(in srgb, var(--c, var(--green)) 90%, #000);
   color: #fff;
-  font-family: var(--f-mono);
-  font-size: 12px;
-  font-weight: 800;
+  font: 700 12px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
   border: 2.5px solid var(--surface);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="dark"] .pin { color: #14231f; background: var(--c, var(--green)); }
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pin { color: #14231f; background: var(--c, var(--green)); }
 }
 
 .pin.sel {
@@ -408,8 +1024,16 @@ body {
   font-size: 0;
 }
 
-.pin.base {
-  background: var(--ink-2);
+.pin.base,
+.pin.via {
+  background: var(--surface);
+  color: var(--t, var(--green));
+  border-color: color-mix(in srgb, var(--c, var(--green)) 60%, var(--line));
+}
+
+.pin .ic {
+  width: 15px;
+  height: 15px;
 }
 
 .pin.alt-pin {
@@ -652,238 +1276,79 @@ body {
   margin-top: 10px;
 }
 
-/* ============ ALTERNATIVAS E PASSE ============ */
-.day-options {
-  display: grid;
-  gap: 10px;
-}
-
-.alt {
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 12px 14px;
-}
-
-.alt.on {
-  border-color: var(--c, var(--green));
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, var(--green)) 22%, transparent);
-}
-
-.alt .tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--green);
-  margin-bottom: 4px;
-}
-
-.alt b {
-  display: block;
-  font-size: 15px;
-  color: var(--ink);
-  margin-bottom: 4px;
-}
-
-.alt p {
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--ink-2);
-  margin: 0;
-}
-
-.alt-fig {
-  margin: 0 0 10px;
-  max-width: 440px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-
-.alt-fig img {
-  width: 100%;
-  aspect-ratio: 21 / 9;
-  object-fit: cover;
-  display: block;
-}
-
-.alt-fig figcaption {
-  padding: 4px 8px;
-  font-size: 10px;
-  color: var(--muted);
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-}
-
-.alt-fig figcaption a {
-  color: var(--green);
-}
-
-.alt-pe {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.passe-box {
-  background: var(--green-soft);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin-top: 10px;
-}
-
-.passe-box .tag {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--green);
-}
-
-.passe-box b {
-  display: block;
-  font-size: 15px;
-  color: var(--ink);
-  margin: 3px 0 4px;
-}
-
-.passe-box p {
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--ink-2);
-  margin: 0;
-}
-
 @keyframes pisca {
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c, var(--green)) 40%, transparent); }
   50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, var(--green)) 22%, transparent); }
 }
 
-.stop-card.pisca {
+.stop-card.pisca .stop-visit {
   border-color: var(--c, var(--green));
   animation: pisca 1s ease-in-out 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stop-card.pisca {
+  .stop-card.pisca .stop-visit {
     animation: none;
     outline: 2px solid var(--c, var(--green));
   }
 }
 
-.rodape {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 0 var(--page-gutter) 32px;
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.rodape p {
-  margin: 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-}
-
-/* ============ GUIAS CONTEXTUAIS DO DIA ============ */
-#daySpecialGuides[hidden] {
-  display: none;
-}
-
-#daySpecialGuides {
-  margin: 0 0 18px;
-}
-
-details.place-guide-box > summary {
-  font: 600 15px/1.4 var(--sans);
-  color: var(--green);
-  padding: 2px 0;
-}
-
-details.place-guide-box[open] > summary {
-  margin-bottom: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-}
-
-.place-guide-body {
-  display: grid;
-  gap: 10px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--ink);
-}
-
-.place-guide-body p {
-  margin: 0;
-  color: var(--ink-2);
-}
-
-.place-guide-body h4 {
-  margin: 6px 0 0;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.airport-schedule h3 {
-  margin: 0 0 10px;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.akihabara-priorities .aki-name {
-  display: block;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.visit-walk a,
-.visit-shopping a {
-  color: var(--green);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 @media print {
-  .plinks,
   .stop-actions,
-  .transfer-actions,
-  .transfer-stage-links,
+  .etapa-l,
+  .js-focus-seg,
   .alt-pe,
   .fig,
-  .alt-fig {
+  .alt-fig,
+  .stop-thumb,
+  #abrirTodas {
     display: none !important;
+  }
+
+  /* no papel, o programa vem antes das alternativas e dos guias */
+  .compact-day {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .day-panels {
+    display: block;
+    order: 1;
+    margin-top: 24px;
+  }
+
+  .alt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tl-leg,
+  .stop-summary,
+  .stop-fatos > div,
+  .alt {
+    break-inside: avoid;
+  }
+
+  .stop-summary,
+  .day-panel > summary {
+    break-after: avoid;
   }
 }
 </style>
 
-<a class="skip-link" href="#dia-roteiro">Ir para os passeios</a>
+<a class="skip-link" href="#dia-roteiro">Ir para o programa do dia</a>
 <!-- __NAV_SIDEBAR__ -->
 <div class="shell">
 <!-- __TOPBAR__ -->
 <main class="compact-day c-__CIDADE__">
-  <div class="day-breadcrumb">
-    <a class="back-link" href="roteiro.html#dia__NDIA__">‹ Roteiro</a>
-    <span id="stageLabel">Dia __NDIA__ de __TOTAL_DIAS__</span>
-  </div>
-
   <nav class="day-pagination day-pagination-top" aria-label="Navegar pelos dias">__TOPO_NAV__</nav>
 
   <header class="day-hero">
-    <p class="eyebrow" id="dayEyebrow"></p>
     <h1>__TITULO__</h1>
+    <p class="day-data" id="dayData"></p>
+    <ul class="day-facts" id="dayFacts" aria-label="O dia em números"></ul>
+    <p class="day-resumo" id="dayResumo"></p>
     <p class="day-lodging" id="dayLodging"></p>
+    <div class="day-comprar" id="dayComprar" hidden></div>
   </header>
 
   <div class="day-panels">
@@ -892,50 +1357,51 @@ details.place-guide-box[open] > summary {
       <div class="day-map-content">
         <div id="day-map" class="map-container" role="region" aria-label="Mapa de __TITULO__"></div>
         <p class="map-legend">
-          <span><i class="legend-dot" aria-hidden="true"></i>Parada</span>
-          <span><i class="legend-dot lodging" aria-hidden="true"></i>Hospedagem</span>
+          <span><i class="legend-dot" aria-hidden="true"></i>Parada, na ordem do programa</span>
+          <span><i class="legend-dot lodging" aria-hidden="true"></i>Hospedagem e transporte</span>
           <span id="legendStationItem" hidden><b class="station-legend-symbol" aria-hidden="true"></b>Estação</span>
           <span id="legendAltItem" hidden><i class="legend-dot alternative" aria-hidden="true"></i>Alternativa</span>
         </p>
         <p class="altleg" id="altleg" hidden></p>
         <div class="map-toolbar">
-          <a class="plink" id="gdia" target="_blank" rel="noopener">Abrir percurso no Google Maps ↗</a>
+          <a class="plink" id="gdia" target="_blank" rel="noopener">Abrir percurso no Google Maps <svg class="ic" aria-hidden="true"><use href="#i-externo"/></svg></a>
         </div>
       </div>
     </details>
 
     <details class="day-panel day-options-disclosure" id="day-alts-disclosure">
-      <summary>Alternativas</summary>
+      <summary id="altsTitulo">Alternativas</summary>
       <div class="day-options" id="alts"></div>
     </details>
 
-    <details class="day-panel day-context" id="day-about-disclosure">
-      <summary>Sobre o dia</summary>
-      <div class="day-context-body" id="dayAbout"></div>
+    <details class="day-panel" id="day-passe-disclosure" hidden>
+      <summary>Passe de transporte</summary>
+      <div class="day-panel-body day-texto" id="dayPasse"></div>
+    </details>
+
+    <details class="day-panel" id="day-guia-disclosure" hidden>
+      <summary id="guiaTitulo">Guia</summary>
+      <div class="day-panel-body day-texto" id="dayGuia"></div>
     </details>
   </div>
 
-  <div id="daySpecialGuides" hidden></div>
-
   <section class="day-route" id="dia-roteiro" aria-labelledby="route-heading">
     <div class="day-route-head">
-      <h2 id="route-heading">Passeios</h2>
-      <span id="routeCount"></span>
+      <h2 id="route-heading">Programa</h2>
+      <button type="button" class="link-simples" id="abrirTodas" aria-expanded="false">Abrir todas as paradas</button>
     </div>
-    <div class="timeline" id="trilha"></div>
-    <div class="day-return" id="dayReturn" hidden></div>
+    <ol class="timeline" id="trilha"></ol>
   </section>
 
   <section class="day-cost-summary" id="dayCosts" aria-labelledby="day-cost-heading">
-    <h2 id="day-cost-heading">Resumo do dia</h2>
-    <div class="day-cost-grid" id="dayCostGrid"></div>
-    <p class="day-cost-note" id="dayCostNote" hidden></p>
+    <h2 id="day-cost-heading">Contas do dia, por adulto</h2>
+    <table class="contas" id="dayContas"></table>
   </section>
 
   __FIM_DIA_NAV__
 </main>
 <footer class="rodape">
-  <p>Os horários sugerem um ritmo para o dia. Os traçados no mapa são aproximados; confirme reservas separadamente e consulte os trechos no Google Maps. Mapa © Esri.</p>
+  <p>Horários de trem e de funcionamento conferidos em dezembro. Confirme os do dia na véspera. Os traçados do mapa são aproximados. Mapa © Esri.</p>
 </footer>
 </div>
 <!-- __NAV_MOBILE__ -->
@@ -964,73 +1430,111 @@ const ehEscuro = () => window.JP27Shared
   : (document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark"
     : matchMedia("(prefers-color-scheme: dark)").matches);
 
-/* ---- indice das paradas ---- */
+/* ---- indice das paradas: passeios recebem número, transporte e hospedagem recebem ícone ---- */
 const P = {};
 GEO.paradas.forEach(p => { P[p.id] = p; });
-const reais = GEO.paradas.filter(p => p.ai != null && p.tipo !== "base");
-reais.forEach((p, i) => { p.n = i + 1; });
-GEO.paradas.forEach(p => { if (p.tipo === "base") p.n = 0; });
-const at = (p) => p.ai != null ? DIA.atividades[p.ai] : null;
+const SEM_NUMERO = { base: 1, hospedagem: 1, evento: 1, estacao: 1 };
+const at = (p) => p && p.ai != null ? DIA.atividades[p.ai] : null;
 const nomeDe = (p) => !p ? "" : (p.nome || (at(p) ? at(p).nome : p.id));
+GEO.paradas.filter(p => p.ai != null && !SEM_NUMERO[p.tipo]).forEach((p, i) => { p.n = i + 1; });
+const ic = (nome, cls) => `<svg class="ic${cls ? " " + cls : ""}" aria-hidden="true"><use href="#i-${nome}"/></svg>`;
 
-/* ---- cabecalho, hospedagem e sobre o dia ---- */
+function iconeParada(p) {
+  const k = (at(p) ? at(p).nome : nomeDe(p)).toLowerCase();
+  if (/\bvoo\b/.test(k)) return "aviao";
+  if (/^(malas|retirada)/.test(k)) return "mala";
+  if (p.tipo === "base" || p.tipo === "hospedagem" || /check-(in|out)|ryokan/.test(k)) return "casa";
+  if (/shinkansen/.test(k)) return "shinkansen";
+  if (/ônibus/.test(k)) return "onibus";
+  return "trem";
+}
+
+/* ---- cabecalho ---- */
 const hb = DIA.hospedagemBase || {};
-const dm = DIA.data.slice(8, 10) + "/" + DIA.data.slice(5, 7) + "/" + DIA.data.slice(0, 4);
-const semanaCap = DIA.semana ? DIA.semana.charAt(0).toUpperCase() + DIA.semana.slice(1) : "";
-el("stageLabel").textContent = (hb.etapaNome || hb.cidadeNome || DIA.base || "") + " · Dia __NDIA__ de __TOTAL_DIAS__";
-el("dayEyebrow").textContent = dm + (semanaCap ? " · " + semanaCap : "");
-
-const baseStop = P.base;
-{
-  const parts = [];
-  if (hb.nome) {
-    const lodgLink = hb.gmaps ? `<a href="${esc(gm(hb.gmaps, null))}" target="_blank" rel="noopener">${esc(hb.nome)} ↗</a>` : esc(hb.nome);
-    parts.push("Hospedagem: " + lodgLink + (hb.endereco ? " (" + esc(hb.endereco) + ")" : ""));
-  } else if (DIA.base) {
-    parts.push("Base: " + esc(DIA.base));
-  }
-  if (baseStop && baseStop.ai == null && baseStop.hora) {
-    parts.push("Saída prevista: " + esc(baseStop.hora));
-  }
-  el("dayLodging").innerHTML = parts.join(" · ");
-}
-
 const t = DIA.total || {};
-const kmPe = GEO.pernas
-  ? GEO.pernas.filter(g => g.modo === "pe").reduce((acc, g) => acc + (g.km || 0), 0)
-  : (t.km_pe || 0);
+const horaTxt = (s) => {
+  const m = String(s || "").match(/^(\d{1,2}):(\d{2})$/);
+  return m ? Number(m[1]) + "h" + (m[2] === "00" ? "" : m[2]) : String(s || "");
+};
+const relogio = (s) => `<time datetime="${esc(s)}">${horaTxt(s)}</time>`;
+const minTxt = (n) => n < 60 ? n + " min" : Math.floor(n / 60) + "h" + (n % 60 ? String(n % 60).padStart(2, "0") : "");
+const distTxt = (km) => km < 1 ? Math.round(km * 1000 / 10) * 10 + " m" : nf(km, 1) + " km";
+const iene = (n) => "¥" + nf(n);
+const lista = (arr) => arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " e " + arr[arr.length - 1];
+
+const kmPe = GEO.pernas.filter(g => g.modo === "pe").reduce((s, g) => s + (g.km || 0), 0);
+const paradaBase = P.base;
+const paradaFim = P.fim;
+const diaVoo = !!(paradaFim && paradaFim.ai != null);
 
 {
-  let aboutHtml = "";
-  if (GEO.resumo) aboutHtml += `<p>${esc(GEO.resumo)}</p>`;
-  if (baseStop && baseStop.ai == null && baseStop.alerta) {
-    aboutHtml += `<p><strong>Saída da hospedagem:</strong> ${esc(baseStop.alerta)}</p>`;
+  const dia = Number(DIA.data.slice(8, 10));
+  const mes = { "03": "março", "04": "abril" }[DIA.data.slice(5, 7)];
+  const semana = DIA.semana.charAt(0).toUpperCase() + DIA.semana.slice(1);
+  el("dayData").textContent = `${semana}, ${dia === 1 ? "1º" : dia} de ${mes}`;
+
+  const fatos = [];
+  if (paradaBase && paradaBase.hora && paradaFim && paradaFim.hora) {
+    fatos.push(["relogio", `${horaTxt(paradaBase.hora)} às ${horaTxt(paradaFim.hora)}`]);
   }
-  aboutHtml += `<p><strong>Percurso previsto:</strong> ${nf(t.km || 0, 1)} km no dia, sendo ${nf(kmPe, 1)} km a pé.</p>`;
-  if (GEO.passe) {
-    aboutHtml += `<div class="passe-box"><span class="tag">Passe recomendado</span><b>${esc(GEO.passe.nome)}</b><p>${esc(GEO.passe.texto)}</p></div>`;
+  fatos.push(["pe", nf(kmPe, 1) + " km a pé"]);
+  if (t.min) fatos.push(["trem", minTxt(t.min) + " em transporte"]);
+  if (DIA.sol) fatos.push(["sol", `sol das ${horaTxt(DIA.sol.nasce)} às ${horaTxt(DIA.sol.poe)}`]);
+  el("dayFacts").innerHTML = fatos.map(f => `<li>${ic(f[0])}${esc(f[1])}</li>`).join("");
+  el("dayResumo").textContent = GEO.resumo || "";
+  el("dayResumo").hidden = !GEO.resumo;
+
+  if (hb.nome) {
+    const link = hb.gmaps ? `<a href="${esc(gm(hb.gmaps, null))}" target="_blank" rel="noopener">${esc(hb.nome)}</a>` : esc(hb.nome);
+    el("dayLodging").innerHTML = (diaVoo ? "Saída do " : "Noite no ") + link + (hb.endereco ? ", " + esc(hb.endereco) : "") + ".";
   }
-  el("dayAbout").innerHTML = aboutHtml;
 }
 
-if (reais.length >= 2) {
-  const seq = reais.map(p => co(p) || p.gmaps || nomeDe(p));
-  el("gdia").href = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(seq[0]) +
-    "&destination=" + encodeURIComponent(seq[seq.length - 1]) +
-    "&waypoints=" + seq.slice(1, -1).map(encodeURIComponent).join("%7C") + "&travelmode=driving";
-} else if (reais.length === 1) {
-  el("gdia").href = gm(reais[0].gmaps || nomeDe(reais[0]), reais[0]);
-} else {
-  el("gdia").hidden = true;
+/* ---- compras com hora marcada, com a marca de "comprado" da página de ingressos ---- */
+const compras = DIA.compras || {};
+const marcadas = (() => {
+  try { return (JSON.parse(localStorage.getItem("jp27_checklist") || "{}") || {}).checked || {}; } catch (e) { return {}; }
+})();
+const comprado = (c) => !!marcadas["compra-" + c.id];
+{
+  const todas = GEO.paradas.flatMap(p => compras[p.id] || []);
+  const faltam = todas.filter(c => c.antes && !comprado(c));
+  const prontas = todas.filter(c => c.antes && comprado(c));
+  const vale = todas.filter(c => !c.antes && !comprado(c));
+  const elo = (c) => `<a href="ingressos.html#${esc(c.id)}">${esc(c.nome)}</a>`;
+  const frases = [];
+  if (faltam.length) frases.push(`Comprar antes: ${lista(faltam.map(c => `${elo(c)} (${esc(c.prazo || (c.aberto ? "venda aberta" : "venda em " + c.curto.toLowerCase()))})`))}.`);
+  if (prontas.length) frases.push(`Comprado: ${lista(prontas.map(elo))}.`);
+  if (vale.length) frases.push(`Vale reservar: ${lista(vale.map(elo))}.`);
+  if (frases.length) {
+    el("dayComprar").innerHTML = ic("ingresso") + `<span>${frases.join(" ")}</span>`;
+    el("dayComprar").hidden = false;
+  }
+}
+
+if (GEO.passe) {
+  el("dayPasse").innerHTML = `<p><strong>${esc(GEO.passe.nome)}</strong></p><p>${esc(GEO.passe.texto)}</p>`;
+  el("day-passe-disclosure").hidden = false;
+}
+
+{
+  const seq = GEO.paradas.filter(p => p.ai != null && p.tipo !== "base").map(p => co(p) || p.gmaps || nomeDe(p));
+  if (seq.length >= 2) {
+    el("gdia").href = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(seq[0]) +
+      "&destination=" + encodeURIComponent(seq[seq.length - 1]) +
+      "&waypoints=" + seq.slice(1, -1).map(encodeURIComponent).join("%7C") + "&travelmode=driving";
+  } else {
+    el("gdia").hidden = true;
+  }
 }
 
 /* ---- horarios, permanencia e codigos de estacoes de Toquio ---- */
 function parseHoraMin(str) {
   if (!str) return null;
-  const m = String(str).trim().match(/^(\d{1,2}):(\d{2})$/);
+  const m = String(str).trim().match(/^(\d{1,2})(?::|h)(\d{2})?$/);
   if (!m) return null;
   const h = Number(m[1]);
-  const min = Number(m[2]);
+  const min = Number(m[2] || 0);
   if (h < 0 || h > 23 || min < 0 || min > 59) return null;
   return h * 60 + min;
 }
@@ -1220,7 +1724,36 @@ function stationCodeBadge(code) {
   return code ? ` <span class="station-code">${esc(code)}</span>` : "";
 }
 
-/* ---- cadeia de deslocamentos entre paradas ---- */
+/* ---- trajetos ---- */
+const ICONE_MODO = { pe: "pe", metro: "metro", trem: "trem", shinkansen: "shinkansen", onibus: "onibus" };
+function modoDe(g) {
+  if (g.modo === "pe") return "pe";
+  const k = normKey(inferLegLineLabel(g));
+  if (g.modo === "onibus" || /\b(onibus|bus|liner|traslado)\b/.test(k)) return "onibus";
+  if (/\bshinkansen\b/.test(k)) return "shinkansen";
+  if (g.modo === "trem" || /\b(jr|keihan|nankai|hankyu|randen|fujikyuko|resort line)\b/.test(k)) return "trem";
+  return "metro";
+}
+const linhaCurta = (g) => inferLegLineLabel(g).replace(/\s*\([^)]*\)/g, "").trim();
+const ehEstacao = (p) => !!p && (p.tipo === "estacao" && p.ai == null);
+const estacaoCurta = (p) => nomeEstacaoLimpo(p).replace(/\s*\([^)]*\)/g, "").replace(/,\s.*$/, "").trim();
+
+/* nome do lugar dentro de uma frase: "Almoço no Nishiki Market" vira "o Nishiki Market" */
+function lugar(p) {
+  if (!p) return "a próxima parada";
+  if (ehEstacao(p)) return `a estação <strong>${esc(estacaoCurta(p))}</strong>`;
+  if (p.id === "fim" && p.ai == null) return `o <strong>${esc(nomeDe(p))}</strong>`;
+  const nome = nomeDe(p).replace(/\s*\([^)]*\)/g, "").replace(/\s+e\s+(volta|check-in|jantar|compras|malas)\b.*$/i, "");
+  if (/^(transfer|shinkansen|retirada|volta|compras \+|check-out e|voo)/i.test(nome)) return "a próxima parada";
+  const m = nome.match(/^(?:almoço|jantar|café da manhã|compras(?: finais)?|noite|sakura|hanami|sumô|malas|pausa|check-in|check-out)\b.*?\s(no|na|em|do|da|nos|nas)\s(.+)$/i);
+  if (m) {
+    const art = { no: "o ", na: "a ", em: "", do: "o ", da: "a ", nos: "os ", nas: "as " }[m[1].toLowerCase()];
+    return art + `<strong>${esc(m[2])}</strong>`;
+  }
+  const seta = nome.split("→");
+  return `<strong>${esc(seta[seta.length - 1].split(",")[0].split(":")[0].replace(/^check-(in|out)\s+/i, "").trim())}</strong>`;
+}
+
 const stops = GEO.paradas.filter(p => p.tipo !== "estacao" || p.ai != null);
 const usedLegs = new Set();
 
@@ -1252,353 +1785,84 @@ for (let i = 0; i < stops.length - 1; i++) {
   const toStop = stops[i + 1];
   const legIdxs = findLegChain(fromStop.id, toStop.id);
   legIdxs.forEach(idx => usedLegs.add(idx));
-  segments.push({ fromStop, toStop, legs: legIdxs.map(idx => GEO.pernas[idx]) });
+  const legs = legIdxs.map(idx => GEO.pernas[idx]);
+  /* numa parada de deslocamento, as pernas até a estação "sai" acontecem dentro dela */
+  const corte = fromStop.sai ? legs.findIndex(g => g.para === fromStop.sai) + 1 : 0;
+  segments.push({ fromStop, toStop, legs, dentro: legs.slice(0, corte), entre: legs.slice(corte) });
 }
 
-function renderModeBadge(legs) {
-  const transitLeg = legs.find(g => g.modo !== "pe");
-  if (!transitLeg) return `<span class="mode-badge">🚶 A pé</span>`;
-  const lbl = inferLegLineLabel(transitLeg);
-  if (transitLeg.modo === "trem") return `<span class="mode-badge">🚆 ${esc(lbl || "Trem")}</span>`;
-  if (transitLeg.modo === "onibus") return `<span class="mode-badge">🚌 ${esc(lbl || "Ônibus")}</span>`;
-  return `<span class="mode-badge">Ⓜ ${esc(lbl || "Metrô")}</span>`;
+const somaMin = (legs) => legs.reduce((s, g) => s + (g.min || 0), 0);
+const somaYen = (legs) => legs.reduce((s, g) => s + (g.custo || 0), 0);
+const comTrecho = (legs) => legs.filter(g => g.min || g.km);
+
+/* resumo do trajeto: a pé 6 min › Sakaisuji 8 min › a pé 2 min */
+function cadeia(legs) {
+  const partes = [];
+  comTrecho(legs).forEach(g => {
+    const m = modoDe(g);
+    const ult = partes[partes.length - 1];
+    if (m === "pe" && ult && ult.m === "pe") { ult.min += g.min || 0; return; }
+    partes.push({ m, min: g.min || 0, nome: m === "pe" ? "" : linhaCurta(g) });
+  });
+  return partes.map(x => `<span>${ic(ICONE_MODO[x.m])}<span>${x.nome ? `<b>${esc(x.nome)}</b> ` : '<span class="visually-hidden">a pé </span>'}${minTxt(x.min)}</span></span>`)
+    .join(ic("seta", "sep"));
 }
 
-function isStationNode(node) {
-  if (!node) return false;
-  if (node.tipo === "estacao") return true;
-  return /\besta[cç][aã]o\b|\bstation\b|\bterminal\b/i.test(nomeDe(node));
-}
-
-function renderTransferCard(seg, segIdx, originText, extraNote) {
-  if (!seg || !seg.legs.length) return "";
-  const hasUnknownMin = seg.legs.some(g => g.min == null);
-  const totalMin = seg.legs.reduce((acc, g) => acc + (g.min || 0), 0);
-  const timeLabel = totalMin > 0 ? (hasUnknownMin ? "~" + totalMin + " min+" : totalMin + " min") : "tempo a conferir";
-
-  const depTime = seg.fromStop ? (seg.fromStop.fim || seg.fromStop.hora || "") : "";
-  const originWithTime = depTime && !originText.includes(depTime)
-    ? depTime + " · " + originText
-    : originText;
-
-  let boardedRail = false;
-  const seenDescs = new Set();
-
-  const stagesHtml = seg.legs.map(perna => {
-    const de = P[perna.de], para = P[perna.para];
-    const metro = perna.modo !== "pe";
-    const dd = (de && co(de)) || (de && de.gmaps) || nomeDe(de);
-    const aa = (para && co(para)) || (para && para.gmaps) || nomeDe(para);
-    const alt = perna.unico ? false
-      : metro ? (perna.km && perna.km <= 2.5) : (perna.km && perna.km >= 0.8);
-    const linhaLbl = inferLegLineLabel(perna);
-    const lineHint = [perna.linha, linhaLbl, perna.desc, perna.nota].filter(Boolean).join(" ");
-
-    const custoStr = perna.custo === null ? "tarifa a cotar" : (perna.custo ? "¥" + nf(perna.custo) : "");
-    const kmStr = perna.km ? nf(perna.km, 1) + " km" : "";
-    const minStr = perna.min == null ? "tempo a conferir" : perna.min + " min";
-    const metaParts = [minStr, custoStr, kmStr].filter(Boolean);
-
-    const rawDesc = String(perna.desc || perna.nota || "").trim();
-    const descKey = normKey(rawDesc);
-    const descTxt = rawDesc && !seenDescs.has(descKey) ? (seenDescs.add(descKey), rawDesc) : "";
-
-    let mainHtml = "";
-    if (!metro) {
-      if (para && para.tipo === "estacao") {
-        const cPara = findStationCode(nomeDe(para), nomeDe(para));
-        mainHtml = `<span class="transfer-field">A pé</span> Caminhe até a estação <strong>${esc(nomeEstacaoLimpo(para))}</strong>${stationCodeBadge(cPara)}`;
-      } else if (de && de.tipo === "estacao") {
-        const cDe = findStationCode(nomeDe(de), nomeDe(de));
-        mainHtml = `<span class="transfer-field">A pé</span> Saia da estação <strong>${esc(nomeEstacaoLimpo(de))}</strong>${stationCodeBadge(cDe)} <span class="transfer-direction">até <strong>${esc(nomeDe(para))}</strong></span>`;
-      } else {
-        mainHtml = `<span class="transfer-field">A pé</span> Caminhe de <strong>${esc(nomeDe(de))}</strong> <span class="transfer-direction">até <strong>${esc(nomeDe(para))}</strong></span>`;
-      }
-    } else if (perna.modo === "onibus") {
-      mainHtml = `<span class="transfer-field">Embarque</span> <strong>${esc(nomeDe(de))}</strong>` +
-        ` · <span class="transfer-field">Linha</span> <strong>${esc(linhaLbl)}</strong>` +
-        ` · <span class="transfer-field">Desça em</span> <strong>${esc(nomeDe(para))}</strong>`;
+function etapas(legs) {
+  const vistos = new Set();
+  return `<ol class="etapas">` + comTrecho(legs).map(g => {
+    const de = P[g.de], para = P[g.para];
+    const m = modoDe(g);
+    const rotulo = inferLegLineLabel(g);
+    const codigo = (p, parte) => {
+      const linhas = rotulo.split("+");
+      const dica = parte === "fim" ? linhas[linhas.length - 1] : linhas[0];
+      return stationCodeBadge(findStationCode(nomeDe(p), dica) || findStationCode(nomeDe(p), nomeDe(p)));
+    };
+    let frase;
+    if (m === "pe") {
+      frase = "Caminhe até " + lugar(para) + (ehEstacao(para) ? codigo(para, "ini") : "");
     } else {
-      const acaoEmbarque = boardedRail ? "Troque na estação" : "Embarque na estação";
-      boardedRail = true;
-      const dePrefixHint = perna.linha || linhaLbl.split("+")[0] || lineHint;
-      const paraPrefixHint = perna.linha || linhaLbl.split("+").slice(-1)[0] || lineHint;
-      const codeDe = findStationCode(nomeDe(de), dePrefixHint) || findStationCode(nomeDe(de), nomeDe(de));
-      const codePara = findStationCode(nomeDe(para), paraPrefixHint) || findStationCode(nomeDe(para), nomeDe(para));
-      const deLabel = isStationNode(de) ? nomeEstacaoLimpo(de) : nomeDe(de);
-      const paraLabel = isStationNode(para) ? nomeEstacaoLimpo(para) : nomeDe(para);
-      const desembarqueField = para && para.tipo === "base" ? "Destino" : "Desça na estação";
-      mainHtml = `<span class="transfer-field">${acaoEmbarque}</span> <strong>${esc(deLabel)}</strong>${stationCodeBadge(codeDe)}` +
-        ` · <span class="transfer-field">Linha</span> <strong>${esc(linhaLbl)}</strong>` +
-        ` <span class="transfer-direction">· <span class="transfer-field">${desembarqueField}</span> <strong>${esc(paraLabel)}</strong>${stationCodeBadge(codePara)}</span>`;
+      const a = ehEstacao(de) ? `<strong>${esc(estacaoCurta(de))}</strong>${codigo(de, "ini")}` : "";
+      const b = ehEstacao(para) ? `<strong>${esc(estacaoCurta(para))}</strong>${codigo(para, "fim")}` : "";
+      frase = esc(linhaCurta(g)) + (a && b ? `, de ${a} a ${b}` : b ? ` até ${b}` : a ? `, embarque em ${a}` : ` até ${lugar(para)}`);
     }
-
-    return `<li class="transfer-stage">
-      <div class="transfer-stage-body">
-        <div class="transfer-stage-main">${mainHtml}</div>
-        <div class="transfer-stage-meta">${esc(metaParts.join(" · "))}</div>
-        ${descTxt ? `<p class="transfer-stage-desc">${esc(descTxt)}</p>` : ""}
-      </div>
-      <div class="transfer-stage-links">
-        <a class="go" target="_blank" rel="noopener" href="${gdir(dd, aa, metro ? "transporte" : "pe")}">${metro ? "transporte ↗" : "a pé ↗"}</a>
-        ${alt ? `<a class="go alt" target="_blank" rel="noopener" href="${gdir(dd, aa, metro ? "pe" : "transporte")}">${metro ? "ou a pé ↗" : "ou transporte ↗"}</a>` : ""}
-      </div>
-    </li>`;
-  }).join("");
-
-  return `<details class="transfer-card" data-seg="${segIdx}">
-    <summary>
-      <span class="journey-origin">${esc(originWithTime)}</span>
-      <span class="journey-modes">${renderModeBadge(seg.legs)}</span>
-      <strong>${esc(timeLabel)}</strong>
-    </summary>
-    <div class="transfer-detail">
-      ${extraNote ? `<p class="day-return-card-note">${esc(extraNote)}</p>` : ""}
-      <ol class="transfer-stages" aria-label="Etapas do deslocamento">${stagesHtml}</ol>
-      <div class="transfer-actions">
-        <button type="button" class="plink js-focus-seg" data-seg="${segIdx}">Ver trecho no mapa</button>
-      </div>
-    </div>
-  </details>`;
+    const num = [g.min == null ? "" : minTxt(g.min), m === "pe" ? (g.km ? distTxt(g.km) : "") : (g.custo ? iene(g.custo) : "")].filter(Boolean).join(", ");
+    const desc = String(g.desc || g.nota || "").trim();
+    const descTxt = desc && !vistos.has(desc) ? (vistos.add(desc), desc) : "";
+    const dd = co(de) || (de && de.gmaps) || nomeDe(de);
+    const aa = co(para) || (para && para.gmaps) || nomeDe(para);
+    const trans = m !== "pe";
+    const outro = g.unico ? false : trans ? (g.km && g.km <= 2.5) : (g.km && g.km >= 0.8);
+    return `<li>${ic(ICONE_MODO[m])}<span>${frase}</span><span class="etapa-n">${esc(num)}</span>` +
+      (descTxt ? `<p class="etapa-d">${esc(descTxt)}</p>` : "") +
+      `<p class="etapa-l"><a target="_blank" rel="noopener" href="${gdir(dd, aa, trans ? "transporte" : "pe")}">Google Maps ${ic("externo")}</a>` +
+      (outro ? `<a target="_blank" rel="noopener" href="${gdir(dd, aa, trans ? "pe" : "transporte")}">${trans ? "Ir a pé" : "Ir de transporte"} ${ic("externo")}</a>` : "") +
+      `</p></li>`;
+  }).join("") + `</ol>`;
 }
 
-/* ---- guias e orientacoes contextuais por data (camada de apresentacao) ---- */
-function renderDaySpecialGuides() {
-  const box = el("daySpecialGuides");
-  if (!box) return;
-  let html = "";
-
-  if (DIA.data === "2027-03-15") {
-    html = `<section class="airport-schedule" aria-label="Etapas da chegada no Aeroporto de Kansai">
-      <h3>Chegada no Aeroporto de Kansai (KIX)</h3>
-      <ul class="airport-highlights">
-        <li><strong>Pouso previsto: 16:25</strong> <span class="airport-badge-bilhete">bilhete</span><br>Voo QR 802 no Terminal 1</li>
-        <li><strong>Aeroporto: 60–120 min</strong> <span class="airport-badge-estimativa">estimativa</span><br>Desembarque, imigração, malas e alfândega</li>
-        <li><strong>Trem até a base</strong> <span class="airport-badge-meta">meta</span><br>Nankai de Kansai Airport até Tengachaya</li>
-      </ul>
-      <ol class="airport-rows">
-        <li><time>16:25</time><div><strong>Pouso em Kansai (KIX)</strong> <span class="airport-badge-bilhete">bilhete</span> · Chegada prevista do voo QR 802.</div></li>
-        <li><time>15–30 min</time><div><strong>Desembarque até a imigração</strong> <span class="airport-badge-estimativa">estimativa</span> · Saída da aeronave e deslocamento pelo terminal.</div></li>
-        <li><time>45–90 min</time><div><strong>Imigração, bagagens e alfândega</strong> <span class="airport-badge-estimativa">estimativa</span> · Tempo somado no aeroporto entre 60 e 120 min; deixe o QR do Visit Japan Web acessível.</div></li>
-        <li><time>~18:15</time><div><strong>Trem Nankai até Tengachaya</strong> <span class="airport-badge-meta">meta</span> · Embarque na estação Kansai Airport pela linha Nankai até Tengachaya e siga a pé até a hospedagem.</div></li>
-      </ol>
-    </section>`;
-  } else if (DIA.data === "2027-03-24") {
-    html = `<details class="day-panel place-guide-box" id="day-disney-guide">
-      <summary>Guia prático da DisneySea (passes, filas, alturas e noite)</summary>
-      <div class="place-guide-body">
-        <h4>Ingressos e Disney Premier Access (DPA)</h4>
-        <ol class="disney-guide-phases">
-          <li><strong>Ingressos apenas digitais:</strong> as bilheterias físicas do parque permanecem fechadas; compre os ingressos pelo site ou aplicativo oficial do Tokyo Disney Resort antes da visita.</li>
-          <li><strong>Priority Pass encerrado:</strong> o Priority Pass gratuito foi encerrado em 31/08/2026. Para encurtar filas nas atrações disputadas, use o <strong>Disney Premier Access (DPA)</strong>.</li>
-          <li><strong>Regras de compra do DPA:</strong> a compra libera no aplicativo após entrar pelas catracas do parque. Uma nova compra de atração abre 60 minutos depois ou quando começar o horário do passe já adquirido. Crianças de até 3 anos acompanham um adulto com DPA respeitando a altura mínima da atração.</li>
-          <li><strong>Tarifas de referência do DPA:</strong> ¥2.500 para <em>Anna and Elsa's Frozen Journey</em>, <em>Soaring: Fantastic Flight</em> e área reservada de <em>Believe! Sea of Dreams</em>; ¥2.000 para <em>Journey to the Center of the Earth</em>, <em>Toy Story Mania!</em>, <em>Peter Pan's Never Land Adventure</em> e <em>Rapunzel's Lantern Festival</em>; ¥1.500 para <em>Indiana Jones Adventure</em>.</li>
-        </ol>
-        <h4>Filas médias e restrições oficiais de altura</h4>
-        <div class="table-scroll">
-          <table class="disney-wait-table">
-            <thead>
-              <tr>
-                <th scope="col">Atração</th>
-                <th scope="col">Fila média</th>
-                <th scope="col">Altura / restrição</th>
-                <th scope="col">DPA</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Soaring: Fantastic Flight</td><td>148 min</td><td>Mín. 102 cm</td><td>¥2.500</td></tr>
-              <tr><td>Anna and Elsa's Frozen Journey</td><td>140 min</td><td>Sentar firme sozinho</td><td>¥2.500</td></tr>
-              <tr><td>Journey to the Center of the Earth</td><td>129 min</td><td>Mín. 117 cm</td><td>¥2.000</td></tr>
-              <tr><td>Toy Story Mania!</td><td>115 min</td><td>Sentar firme sozinho</td><td>¥2.000</td></tr>
-              <tr><td>Tower of Terror</td><td>94 min</td><td>Mín. 102 cm</td><td>—</td></tr>
-              <tr><td>Raging Spirits</td><td>75 min</td><td>117 a 195 cm</td><td>—</td></tr>
-              <tr><td>Rapunzel's Lantern Festival</td><td>70 min</td><td>Permite criança no colo</td><td>¥2.000</td></tr>
-              <tr><td>Peter Pan's Never Land Adventure</td><td>60 min</td><td>Mín. 102 cm</td><td>¥2.000</td></tr>
-              <tr><td>Nemo &amp; Friends SeaRider</td><td>—</td><td>Mín. 90 cm</td><td>—</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h4>Encerramento noturno em março de 2027</h4>
-        <p><strong>Believe! Sea of Dreams</strong> dura cerca de 30 minutos no Mediterranean Harbor. Alguns trechos da borda do porto têm visão obstruída por estruturas; peça orientação a um Cast Member antes de definir o ponto de observação.</p>
-        <p>Os fogos noturnos seguem o calendário de março de 2027 e podem ser cancelados por vento forte mesmo com céu limpo.</p>
-      </div>
-    </details>`;
-  } else if (DIA.data === "2027-03-28") {
-    html = `<details class="day-panel place-guide-box" id="day-akihabara-guide">
-      <summary>Guia de lojas em Akihabara (10 prioridades)</summary>
-      <div class="place-guide-body">
-        <p>Acesso pela <strong>estação Akihabara</strong> (JR e metrô Hibiya <span class="station-code">H16</span>). Visite <strong>Radio Kaikan</strong>, <strong>Super Potato</strong> e <strong>Mandarake Complex</strong> antes das 20h, pois encerram o atendimento mais cedo.</p>
-        <ol class="akihabara-priorities">
-          <li>
-            <span class="aki-name">Yodobashi Camera Multimedia Akiba</span>
-            <dl><dt>Horário</dt><dd>9h30–22h</dd><dt>Destaque</dt><dd>Eletrônicos, câmeras, brinquedos, relógios e praça de alimentação no 8º andar.</dd></dl>
-          </li>
-          <li>
-            <span class="aki-name">Akihabara Radio Kaikan</span>
-            <dl><dt>Horário</dt><dd>10h–20h</dd><dt>Destaque</dt><dd>Dez andares de colecionáveis, figuras, cartas e miniaturas; entrar antes das 20h.</dd></dl>
-          </li>
-          <li>
-            <span class="aki-name">Chūō-dōri (avenida principal)</span>
-            <dl><dt>Domingo</dt><dd>Fechamento para pedestres à tarde</dd><dt>Destaque</dt><dd>Trecho aberto para caminhar com mais espaço entre as lojas do eixo central.</dd></dl>
-          </li>
-          <li>
-            <span class="aki-name">GiGO Akihabara Building 3</span>
-            <dl><dt>Horário</dt><dd>10h–23h30</dd><dt>Acesso</dt><dd>Fliperamas, máquinas de garra e andar retrô; regra municipal limita a entrada de menores de 16 anos após as 18h.</dd></dl>
-          </li>
-          <li>
-            <span class="aki-name">Bic Camera AKIBA</span>
-            <dl><dt>Horário</dt><dd>10h–22h</dd><dt>Destaque</dt><dd>Eletrônicos, áudio, beleza e atendimento tax-free prático.</dd></dl>
-          </li>
-          <li>
-            <span class="aki-name">Don Quijote Akihabara</span>
-            <dl><dt>Horário</dt><dd>24h</dd><dt>Destaque</dt><dd>Doces, lembranças, itens de viagem e artigos de cultura pop para o fim do dia.</dd></dl>
-          </li>
-          <li>
-            <span class="aki-name">at-home cafe</span>
-            <dl><dt>Horário</dt><dd>11h–22h</dd><dt>Destaque</dt><dd>Maid café tradicional do bairro; confira a fila na recepção antes de subir.</dd></dl>
-          </li>
-          <li>
-            <span class="aki-name">Super Potato Akihabara</span>
-            <dl><dt>Horário</dt><dd>11h–20h</dd><dt>Destaque</dt><dd>Consoles clássicos, cartuchos e pequeno fliperama retrô no último andar; priorizar antes das 20h.</dd></dl>
-          </li>
-          <li>
-            <span class="aki-name">Mandarake Complex</span>
-            <dl><dt>Horário</dt><dd>12h–20h</dd><dt>Destaque</dt><dd>Prédio dedicado a mangás, jogos antigos e itens colecionáveis usados; priorizar antes das 20h.</dd></dl>
-          </li>
-          <li>
-            <span class="aki-name">Seijo Ishii (atré Akihabara 1)</span>
-            <dl><dt>Horário</dt><dd>8h–22h30</dd><dt>Destaque</dt><dd>Supermercado ao lado da estação para frutas, lanches e bebidas do retorno ao hotel.</dd></dl>
-          </li>
-        </ol>
-      </div>
-    </details>`;
-  } else if (DIA.data === "2027-04-01") {
-    html = `<section class="airport-schedule" aria-label="Etapas da saída no Aeroporto de Kansai">
-      <h3>Saída pelo Aeroporto de Kansai (KIX)</h3>
-      <ul class="airport-highlights">
-        <li><strong>Check-out: até 10:00</strong> <span class="airport-badge-meta">meta</span><br>Hospedagem em Bentencho</li>
-        <li><strong>Antecedência: ~3h</strong> <span class="airport-badge-estimativa">estimativa</span><br>Chegada ao KIX por volta das 15:30</li>
-        <li><strong>Voo de volta: 18:55</strong> <span class="airport-badge-bilhete">bilhete</span><br>LA 5306 · KIX → Doha</li>
-      </ul>
-      <ol class="airport-rows">
-        <li><time>Até 10:00</time><div><strong>Check-out em Bentencho</strong> <span class="airport-badge-meta">meta</span> · Deixe as malas fechadas e separe os itens comprados com isenção fiscal em acesso fácil.</div></li>
-        <li><time>~14:00</time><div><strong>Saída para o aeroporto (margem de ~3h)</strong> <span class="airport-badge-estimativa">estimativa</span> · Trem JR Kansai Airport Rapid saindo de JR Bentencho (cerca de 1h de percurso).</div></li>
-        <li><time>~15:30</time><div><strong>Quiosque da alfândega para Tax-Free antes do check-in</strong> <span class="airport-badge-meta">meta</span> · Pela regra vigente desde 01/11/2026, valide as compras no quiosque da alfândega com os bens acessíveis para conferência antes de despachar a bagagem.</div></li>
-        <li><time>16:00–17:30</time><div><strong>Check-in, despacho, segurança e imigração</strong> <span class="airport-badge-estimativa">estimativa</span> · Siga para o portão indicado nos painéis do Terminal 1.</div></li>
-        <li><time>18:55</time><div><strong>Embarque e decolagem do voo LA 5306</strong> <span class="airport-badge-bilhete">bilhete</span> · Retorno via Doha.</div></li>
-      </ol>
-    </section>`;
-  }
-
-  if (html) {
-    box.innerHTML = html;
-    box.hidden = false;
-  }
+function linhaTrajeto(seg, idx) {
+  const legs = comTrecho(seg.entre);
+  if (!legs.length) return "";
+  const yen = somaYen(legs);
+  const soma = [legs.length > 1 ? minTxt(somaMin(legs)) : "", yen ? iene(yen) : ""].filter(Boolean).join(", ");
+  const trilho = legs.map(g => modoDe(g) === "pe"
+    ? `<i class="pe" style="flex-grow:${g.min || 1}"></i>`
+    : `<i style="flex-grow:${g.min || 1};--linha:${esc(g.cor || "var(--c)")}"></i>`).join("");
+  const altura = Math.min(150, 44 + Math.max(0, somaMin(legs) - 15) * 0.9);
+  return `<li class="tl-row tl-leg">
+    <span class="tl-time"></span>
+    <span class="tl-rail trajeto" style="min-height:${Math.round(altura)}px" aria-hidden="true">${trilho}</span>
+    <details class="trajeto-det">
+      <summary><span class="cadeia"><span class="visually-hidden">Trajeto: </span>${cadeia(legs)}</span>${soma ? `<span class="trajeto-soma">${esc(soma)}</span>` : ""}</summary>
+      ${etapas(legs)}
+      <button type="button" class="link-simples js-focus-seg" data-seg="${idx}">Ver trajeto no mapa</button>
+    </details>
+  </li>`;
 }
 
-function renderStopSpecialNotes(p) {
-  if (!p) return "";
-  if (DIA.data === "2027-03-26") {
-    if (p.id === "p1") {
-      return `<div class="visit-walk">
-        <h4>Percurso a pé no Sensō-ji</h4>
-        <p>Siga a sequência <strong>Kaminarimon → Nakamise → Hōzōmon → Salão principal do Sensō-ji</strong>. Para desviar da multidão central ou circular melhor com carrinho, use as ruas secundárias <strong>Denpōin-dōri</strong> e <strong>Shin-Nakamise</strong>.</p>
-      </div>
-      <div class="visit-shopping">
-        <h4>Compras perto do templo</h4>
-        <p>A <strong>Don Quijote Asakusa</strong> (loja 326) fica a poucos passos da área do templo e concentra lembranças, doces e farmácia. <a href="https://www.google.com/maps/search/?api=1&query=Don+Quijote+Asakusa+Tokyo" target="_blank" rel="noopener">Abrir Don Quijote Asakusa no Google Maps ↗</a></p>
-      </div>`;
-    }
-    if (p.id === "p5") {
-      return `<div class="visit-walk">
-        <h4>Margem prática de acesso</h4>
-        <p>Chegue <strong>15 minutos antes da sessão</strong> ao acesso pelo <strong>4º andar do Tokyo Solamachi</strong>. O ingresso tem hora marcada e a entrada abre apenas na janela reservada.</p>
-      </div>`;
-    }
-  }
-  if (DIA.data === "2027-03-27") {
-    if (p.id === "p1") {
-      return `<div class="visit-walk">
-        <h4>Margem de entrada e vestuário</h4>
-        <p>Chegue <strong>15 minutos antes da janela reservada</strong>. O circuito tem salas com água até o joelho e pisos espelhados: vista roupa dobrável até o joelho e evite saias.</p>
-      </div>`;
-    }
-    if (p.id === "p3") {
-      return `<div class="visit-walk">
-        <h4>Horário de movimento</h4>
-        <p>As barracas e lojas voltadas ao público funcionam principalmente das <strong>9h às 14h</strong>.</p>
-      </div>`;
-    }
-  }
-  if (DIA.data === "2027-03-29") {
-    if (p.id === "p4") {
-      return `<div class="visit-shopping">
-        <h4>6º andar (6F): Nintendo TOKYO e Pokémon Center Shibuya</h4>
-        <p>As duas lojas ficam juntas no <strong>6º andar (6F)</strong> do Shibuya PARCO e funcionam das <strong>10h às 21h</strong>, abrindo uma hora antes do restante do comércio do prédio (11h).</p>
-      </div>`;
-    }
-    if (p.id === "p6") {
-      return `<div class="visit-walk">
-        <h4>Margem e condições do terraço</h4>
-        <p>Chegue <strong>15 minutos antes da sessão marcada</strong>. A cobertura externa pode fechar em caso de vento forte ou chuva, mantendo aberto o mirante interno.</p>
-      </div>`;
-    }
-  }
-  return "";
-}
-
-renderDaySpecialGuides();
-
-/* ---- avisos criticos sempre visiveis e renderizacao das paradas ---- */
-function extrairAlertasCriticos(p, a) {
-  const chips = [];
-  const seen = new Set();
-  const add = (cls, text) => {
-    const key = text.toLowerCase();
-    if (seen.has(key)) return;
-    seen.add(key);
-    chips.push({ cls, text });
-  };
-
-  const bebe = a ? (a.bebe || "") : "";
-  const hor = a ? (a.horario || "") : "";
-  const obs = a ? (a.obs || "") : "";
-  const ter = a ? (a.terreno || "") : "";
-  const al = p.alerta || "";
-  const tudo = [al, hor, obs, ter].join(" ");
-
-  if (bebe === "CANGURU") add("crit", "Exige canguru");
-  else if (bebe === "CARRINHO NÃO ENTRA") add("crit", "Carrinho não entra · usar canguru");
-  else if (bebe === "CARRINHO C/ ESFORÇO") add("warn", "Carrinho com esforço");
-  else if (bebe === "A CONFIRMAR") add("warn", "Acesso com carrinho a confirmar");
-  else if (/\b(?:usar|levar)\s+canguru\b/i.test(tudo)) add("warn", "Levar canguru");
-
-  if (/reserva confirmada/i.test(al + " " + obs)) {
-    add("info", "Reserva confirmada");
-  } else if (/hora marcada|esgot/i.test(tudo)) {
-    add("crit", "Ingresso com hora marcada");
-  } else if (/\b(?:exige reserva|reserva prévia|venda online|vendid[oa]s?\s+online|comprar\s+(?:os\s+)?(?:ingressos?\s+)?(?:online|antecipad[oa]s?|antecipadamente|com antecedência)|ingressos? antecipados?|venda prevista|venda anunciada|venda padrão|venda\s+(?:abre|abrir))\b/i.test(tudo) ||
-             /\breserv(?:ar|em)\s+(?:os?\s+|as?\s+)?(?:\d+\s+)?(?:assentos?|lugares?|ingressos?|espaços?|mesas?|horários?|antes|online|com antecedência)/i.test(tudo)) {
-    add("warn", "Reserva / compra antecipada");
-  }
-
-  let mWin = hor.match(/(?:últ\.?\s*(?:entrada)?|última entrada)\s*[:.]?\s*(\d{1,2}[:h]\d{2})/i)
-    || al.match(/última entrada\s*(?:às\s*)?(\d{1,2}[:h]\d{2})/i);
-  if (mWin) {
-    add("warn", "Última entrada " + mWin[1]);
-  } else {
-    const mAte = hor.match(/^(?:checkout|malas|só|até)[^0-9]*(\d{1,2}[:h]\d{2})/i)
-      || (ter + " " + al).match(/\b(?:ir|chegar)\s+(?:até|às)\s*(\d{1,2}[:h]\d{2})/i);
-    if (mAte) {
-      const prefix = /checkout/i.test(hor) ? "Checkout até " : (/chegar às/i.test(al) ? "Chegar às " : "Até ");
-      add("warn", prefix + mAte[1]);
-    }
-  }
-
-  if (/multa/i.test(al)) add("warn", "Área com proibição de fotos");
-  return chips;
-}
-
+/* ---- fotos ---- */
 const ZOOM_ICON_SVG = '<span class="photo-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></span>';
 
 function photoTriggerAttrs(f, title, nota) {
@@ -1618,7 +1882,7 @@ function fotoCredito(f) {
   if (!f) return "";
   const autor = f.autor || "Wikimedia Commons";
   const autorHtml = f.pagina
-    ? `<a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(autor)} ↗</a>`
+    ? `<a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(autor)}</a>`
     : esc(autor);
   const licHtml = f.lic
     ? ` (${f.licurl ? `<a href="${esc(f.licurl)}" target="_blank" rel="noopener">${esc(f.lic)}</a>` : esc(f.lic)})`
@@ -1626,16 +1890,15 @@ function fotoCredito(f) {
   return autorHtml + licHtml;
 }
 
-function foto(p) {
+function foto(p, titulo) {
   const f = FOTOS[p.id];
   if (!f) return "";
-  const titulo = nomeDe(p);
   const nota = p.fotonota || "";
   return `<figure class="fig">
     <div class="fig-frame" style="background-image:url(${f.lqip})">
       <button type="button" class="photo-trigger" ${photoTriggerAttrs(f, titulo, nota)}>
         <img src="fotos/${esc(f.arq)}" alt="${esc(titulo)}" loading="lazy" decoding="async"
-          width="620" height="349"${p.foco ? ` style="object-position:${esc(p.foco)}"` : ""}>
+          width="620" height="465"${p.foco ? ` style="object-position:${esc(p.foco)}"` : ""}>
         ${ZOOM_ICON_SVG}
       </button>
       ${nota ? `<b class="fig-nota">${esc(nota)}</b>` : ""}
@@ -1644,137 +1907,228 @@ function foto(p) {
   </figure>`;
 }
 
-function bloco(lbl, arr) {
-  if (!arr || !arr.length) return "";
-  return `<div class="bloco"><p class="lbl">${lbl}</p><ul>${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+/* ---- complementos de algumas paradas ---- */
+const maps = (q, txt) => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${esc(txt)}</a>`;
+const COMPLEMENTOS = {
+  "2027-03-26:p1": `<h4>Percurso e compras</h4>
+    <p>Kaminarimon, Nakamise, Hōzōmon e salão principal, nessa ordem. As ruas paralelas Denpōin-dōri e Shin-Nakamise têm menos gente e servem melhor aos carrinhos. A ${maps("Don Quijote Asakusa Tokyo", "Don Quijote de Asakusa")} fica a poucos passos e reúne lembranças, doces e farmácia.</p>`,
+  "2027-04-01:fim": `<h4>No aeroporto, nesta ordem</h4>
+    <ol class="passos">
+      <li><time>15h06</time><span>Chegada do trem ao KIX.</span></li>
+      <li><time>15h15</time><span>Quiosque da alfândega para confirmar as compras tax-free, com os produtos à mão. Depois do despacho não há como mostrá-los.</span></li>
+      <li><time>15h45</time><span>Balcão da Qatar: malas, carrinhos e cartões de embarque.</span></li>
+      <li><time>17h30</time><span>Segurança e imigração.</span></li>
+      <li><time>18h55</time><span>Decolagem do LA 5306, operado pela Qatar.</span></li>
+    </ol>`
+};
+
+/* ---- avisos que ficam visíveis com a parada fechada ---- */
+const ROTULO_COMPRA = { ingresso: "Ingresso com hora marcada", data: "Ingresso com data marcada", transporte: "Reservar assento", mesa: "Reservar mesa" };
+function avisosCurtos(p, a) {
+  const saida = [];
+  const add = (cls, icone, texto) => saida.push(`<span class="${cls}">${ic(icone)}${esc(texto)}</span>`);
+  (compras[p.id] || []).filter(c => c.antes).forEach(c => {
+    if (comprado(c)) add("is-ok", "check", "Comprado");
+    else add("is-compra", "ingresso", ROTULO_COMPRA[c.tipo] || "Reserva");
+  });
+  const bebe = a ? a.bebe : "";
+  if (bebe === "CANGURU") add("", "bebe", "Só com canguru");
+  else if (bebe === "CARRINHO NÃO ENTRA") add("", "bebe", "Carrinho não entra");
+  else if (bebe === "CARRINHO C/ ESFORÇO") add("", "carrinho", "Carrinho com esforço");
+  /* a última entrada só importa quando o grupo chega a menos de duas horas dela */
+  const ult = a && String(a.horario || "").match(/últ(?:ima|\.)?\s*(?:entrada)?\s*(\d{1,2}h(?:\d{2})?)/i);
+  const chega = parseHoraMin(p.hora);
+  if (ult && chega != null && parseHoraMin(ult[1]) - chega <= 120) add("is-hora", "relogio", "Última entrada " + ult[1]);
+  if (/multa/i.test(p.alerta || "")) add("is-hora", "alerta", "Fotos proibidas nas vielas");
+  return saida.join("");
 }
 
-function renderAdmissionChip(a) {
-  if (!a) return "";
-  if (a.ingresso != null && a.ingresso > 0) return `<span class="chip pago">¥${nf(a.ingresso)}</span>`;
-  if (a.ingressoGratis === true) return `<span class="chip gratis">grátis</span>`;
-  return "";
-}
+const paragrafos = (s) => String(s || "").split(/\n+/).map(x => x.trim()).filter(x => x && x !== "—").map(x => `<p>${esc(x)}</p>`).join("");
+const itens = (titulo, arr) => arr && arr.length ? `<div><h4>${titulo}</h4><ul>${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
 
-function renderAdmissionText(a) {
-  if (!a) return "";
-  if (a.ingresso != null && a.ingresso > 0) return "¥" + nf(a.ingresso);
-  if (a.ingressoGratis === true) return "grátis";
-  return "";
-}
-
-let anterior = null;
-const timelineParts = [];
-let stopCount = 0;
-
-for (let i = 0; i < stops.length; i++) {
-  const p = stops[i];
-  const segIdx = i - 1;
-  const seg = segIdx >= 0 ? segments[segIdx] : null;
-
-  if (p.id === "base" && p.ai == null) {
-    anterior = p;
-    continue;
-  }
-
-  if (p.id === "fim" && p.ai == null) {
-    const returnHtml = renderTransferCard(seg, segIdx, "Retorno à hospedagem · " + nomeDe(p), p.hora ? "Chegada prevista às " + p.hora : "");
-    if (returnHtml) {
-      el("dayReturn").innerHTML = returnHtml;
-      el("dayReturn").hidden = false;
-    } else if (p.nome || p.hora) {
-      el("dayReturn").innerHTML = `<div class="day-cost-summary" style="margin:0"><p class="nota"><strong>Retorno à hospedagem:</strong> ${esc(nomeDe(p))}${p.hora ? " · " + esc(p.hora) : ""}</p></div>`;
-      el("dayReturn").hidden = false;
-    }
-    continue;
-  }
-
-  if (seg && seg.legs.length) {
-    const originText = seg.fromStop.id === "base" && seg.fromStop.ai == null
-      ? "Saída da hospedagem → " + nomeDe(p)
-      : "De " + nomeDe(seg.fromStop) + " → " + nomeDe(p);
-    timelineParts.push(renderTransferCard(seg, segIdx, originText, ""));
-  }
-
+function linhaParada(p, i) {
   const a = at(p);
-  const ant = anterior;
-  anterior = p;
-  stopCount++;
+  const bruto = a ? a.nome : nomeDe(p);
+  const opcional = /\(opcional\)/i.test(bruto);
+  const titulo = bruto.replace(/\s*\(opcional\)/i, "");
+  const seg = segments[i] || null;
+  const dentro = seg ? comTrecho(seg.dentro) : [];
+  const apoio = !!SEM_NUMERO[p.tipo] || !a;
 
-  const titulo = a ? a.nome : nomeDe(p);
-  const admText = renderAdmissionText(a);
-  const durUnica = duracaoParada(p, a);
-  const stayParts = [];
-  if (durUnica) stayParts.push(durUnica);
-  if (admText) stayParts.push(admText);
-  if (a && a.area) stayParts.push(a.area);
+  const meta = [duracaoParada(p, a), a && a.area !== titulo ? a.area : "",
+    a && a.ingresso > 0 ? iene(a.ingresso) : (a && a.ingressoGratis ? "grátis" : ""), opcional ? "opcional" : ""].filter(Boolean);
+  const avisos = avisosCurtos(p, a);
+  const f = FOTOS[p.id];
+  const horario = p.hora ? `${relogio(p.hora)}${p.fim ? `<small>até ${horaTxt(p.fim)}</small>` : ""}` : "";
 
-  const critAlerts = extrairAlertasCriticos(p, a);
-  const metaChips = [];
-  const admChip = renderAdmissionChip(a);
-  if (admChip) metaChips.push(admChip);
-  if (a && a.horario && a.horario !== "—") metaChips.push(`<span class="chip">Horário: ${esc(a.horario)}</span>`);
-  if (a && a.bebe && a.bebe !== "—") metaChips.push(`<span class="chip">${esc(a.bebe)}</span>`);
+  const fatos = [];
+  if (a && a.horario && a.horario !== "—") fatos.push(["Horário", `<p>${esc(a.horario)}</p>`]);
+  if (a && a.ingresso > 0) fatos.push(["Ingresso", `<p>${iene(a.ingresso)} por adulto</p>`]);
+  if (a && a.terreno && a.terreno !== "—") fatos.push(["Carrinho", paragrafos(a.terreno)]);
+  if (p.endereco) fatos.push(["Endereço", `<p>${esc(p.endereco)}</p>`]);
 
-  const antLink = ant
-    ? `<a class="plink" target="_blank" rel="noopener" href="${gdir(co(ant) || ant.gmaps || nomeDe(ant), co(p) || p.gmaps || titulo, "transit")}">Como chegar de ${esc(nomeDe(ant))} ↗</a>`
-    : "";
+  const caixas = (compras[p.id] || []).map(c => {
+    const texto = comprado(c)
+      ? `${esc(c.nome)}: comprado.`
+      : `${esc(c.nome)}${c.tipo === "data" ? "" : `, para as ${horaTxt(c.hora)}`}. ${c.prazo ? esc(c.quando) : `${c.tipo === "mesa" ? "Reserva" : "Venda"}: ${esc(c.quando.charAt(0).toLowerCase() + c.quando.slice(1))}`}.`;
+    return `<div class="aviso-parada">${ic(comprado(c) ? "check" : "ingresso")}<p>${texto} <a href="ingressos.html#${esc(c.id)}">Preços e regras da compra</a></p></div>`;
+  }).join("");
 
-  timelineParts.push(`<article class="stop-card compact-stop" id="c-${esc(p.id)}" data-id="${esc(p.id)}">
+  const texto = paragrafos(a ? a.obs : p.texto) + (fatos.length ? `<dl class="stop-fatos">${fatos.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl>` : "");
+  const listas = itens("O que ver", p.must) + itens("Comer", p.comidas) + itens("Comprar", p.compras);
+  const extra = COMPLEMENTOS[DIA.data + ":" + p.id] || "";
+  const ant = i > 0 ? stops[i - 1] : null;
+
+  const no = p.n ? `<span class="tl-no">${p.n}</span>`
+    : a ? `<span class="tl-no menor">${ic(iconeParada(p))}</span>`
+    : `<span class="tl-no ponto"></span>`;
+
+  return `<li class="tl-row tl-stop stop-card${apoio ? " is-apoio" : ""}" id="c-${esc(p.id)}" data-id="${esc(p.id)}">
+    <p class="tl-time">${horario}</p>
+    <span class="tl-rail" aria-hidden="true">${no}</span>
     <details class="stop-visit">
       <summary class="stop-summary">
-        <span class="stop-slot">${esc(p.hora || "—")}${p.fim ? `<small>até ${esc(p.fim)}</small>` : ""}</span>
         <span class="stop-title">
-          <span class="stop-name">${esc(titulo)}</span>
-          ${stayParts.length ? `<span class="stop-stay">${esc(stayParts.join(" · "))}</span>` : ""}
-          ${critAlerts.length ? `<span class="stop-alerts">${critAlerts.map(al => `<span class="alert-chip ${al.cls}">${esc(al.text)}</span>`).join("")}</span>` : ""}
+          <span class="stop-quando">${horaTxt(p.hora)}${p.fim ? " às " + horaTxt(p.fim) : ""}</span>
+          <h3 class="stop-name">${esc(titulo)}</h3>
+          ${meta.length ? `<span class="stop-stay">${esc(meta.join(" · "))}</span>` : ""}
+          ${dentro.length ? `<span class="cadeia">${cadeia(dentro)}</span>` : ""}
+          ${avisos ? `<span class="stop-flags">${avisos}</span>` : ""}
         </span>
+        ${f ? `<span class="stop-thumb" style="background-image:url(${f.lqip})"><img src="fotos/${esc(f.arq)}" alt="" loading="lazy" decoding="async"${p.foco ? ` style="object-position:${esc(p.foco)}"` : ""}></span>` : ""}
       </summary>
-      <div class="stop-main">
-        ${metaChips.length ? `<div class="stop-meta-chips">${metaChips.join("")}</div>` : ""}
-        ${foto(p)}
-        ${renderStopSpecialNotes(p)}
-        ${a && a.obs && a.obs !== "—" ? `<div class="bloco"><p class="lbl">Contexto</p><p class="nota">${esc(a.obs)}</p></div>` : ""}
-        ${bloco("O que ver", p.must)}
-        ${bloco("Comer", p.comidas)}
-        ${bloco("Comprar", p.compras)}
-        ${a && a.terreno && a.terreno !== "—" ? `<div class="bloco"><p class="lbl">Com carrinho</p><p class="nota">${esc(a.terreno)}</p></div>` : ""}
-        ${p.endereco ? `<div class="bloco"><p class="lbl">Endereço</p><p class="nota">${esc(p.endereco)}${p.confere ? " · " + esc(p.confere) : ""}</p></div>` : ""}
-        ${p.alerta ? `<div class="alerta-detalhe"><span aria-hidden="true">⚠</span><span>${esc(p.alerta)}</span></div>` : ""}
-        <div class="stop-actions">
-          <button type="button" class="plink js-focus-stop" data-id="${esc(p.id)}">Ver no mapa</button>
-          <a class="plink" target="_blank" rel="noopener" href="${gm(p.gmaps || titulo, p)}">Abrir no Google Maps ↗</a>
-          ${antLink}
+      <div class="stop-main${f && texto ? " com-foto" : ""}">
+        ${texto ? `<div class="stop-texto">${texto}</div>` : ""}
+        ${foto(p, titulo)}
+        <div class="stop-largo">
+          ${caixas}
+          ${p.alerta ? `<div class="aviso-parada">${ic("alerta")}<p>${esc(p.alerta)}</p></div>` : ""}
+          ${dentro.length ? etapas(dentro) : ""}
+          ${extra ? `<div class="stop-guia">${extra}</div>` : ""}
+          ${listas ? `<div class="stop-listas">${listas}</div>` : ""}
+          <div class="stop-actions">
+            <button type="button" class="plink js-focus-stop" data-id="${esc(p.id)}">${ic("pino")}Ver no mapa</button>
+            <a class="plink" target="_blank" rel="noopener" href="${gm(p.gmaps || titulo, p)}">Google Maps ${ic("externo")}</a>
+            ${ant ? `<a class="plink" target="_blank" rel="noopener" href="${gdir(co(ant) || ant.gmaps || nomeDe(ant), co(p) || p.gmaps || titulo, "transit")}">Rota desde a parada anterior ${ic("externo")}</a>` : ""}
+          </div>
         </div>
       </div>
     </details>
-  </article>`);
+  </li>`;
 }
 
-el("trilha").innerHTML = timelineParts.join("");
-el("routeCount").textContent = stopCount + (stopCount === 1 ? " parada" : " paradas");
+function linhaPonta(p, frase, texto) {
+  return `<li class="tl-row tl-ponta">
+    <p class="tl-time">${p.hora ? relogio(p.hora) : ""}</p>
+    <span class="tl-rail" aria-hidden="true"><span class="tl-no menor">${ic("casa")}</span></span>
+    <div class="tl-ponta-txt"><span class="stop-quando">${horaTxt(p.hora)}</span>${frase} <strong>${esc(nomeDe(p))}</strong>${texto ? `<p>${esc(texto)}</p>` : ""}</div>
+  </li>`;
+}
 
-/* ---- resumo de custos do dia ---- */
+{
+  const linhas = [];
+  stops.forEach((p, i) => {
+    const seg = i > 0 ? segments[i - 1] : null;
+    const trajeto = seg ? linhaTrajeto(seg, i - 1) : "";
+    if (p.id === "base" && p.ai == null) {
+      if (p.alerta || (segments[0] && comTrecho(segments[0].legs).length)) linhas.push(linhaPonta(p, "Saída do", p.alerta));
+      return;
+    }
+    linhas.push(trajeto);
+    if (p.id === "fim" && p.ai == null) linhas.push(linhaPonta(p, trajeto ? "Chegada ao" : "Noite no", p.alerta));
+    else linhas.push(linhaParada(p, i));
+  });
+  el("trilha").innerHTML = linhas.join("");
+}
+
+/* ---- abrir todas ---- */
+el("abrirTodas").addEventListener("click", () => {
+  const abrir = el("abrirTodas").getAttribute("aria-expanded") !== "true";
+  el("trilha").querySelectorAll("details.stop-visit").forEach(d => { d.open = abrir; });
+  el("abrirTodas").setAttribute("aria-expanded", String(abrir));
+  el("abrirTodas").textContent = abrir ? "Fechar todas as paradas" : "Abrir todas as paradas";
+});
+
+/* ---- durante a viagem, marca a parada do horário atual no Japão ---- */
+function marcarAgora() {
+  const jst = new Date(Date.now() + 9 * 3600e3).toISOString();
+  el("trilha").querySelectorAll(".is-agora").forEach(n => n.classList.remove("is-agora"));
+  if (jst.slice(0, 10) !== DIA.data) return;
+  const min = parseHoraMin(jst.slice(11, 16));
+  let atual = null;
+  stops.forEach(p => { const h = parseHoraMin(p.hora); if (h != null && h <= min) atual = p; });
+  const linha = atual && el("c-" + atual.id);
+  if (linha) linha.classList.add("is-agora");
+}
+marcarAgora();
+setInterval(marcarAgora, 60000);
+
+/* ---- contas do dia ---- */
 {
   const ing = t.ingresso || 0;
   const transp = t.transp || 0;
-  const pend = !!t.transportePendente;
-  const transpTxt = pend && transp === 0 ? "A cotar" : "¥" + nf(transp);
-  const totTxt = pend && transp === 0 && ing === 0 ? "A cotar" : "¥" + nf(transp + ing);
-
-  el("dayCostGrid").innerHTML =
-    `<div class="day-cost-item"><b>¥${nf(ing)}</b><span>Ingressos</span></div>` +
-    `<div class="day-cost-item"><b>${esc(transpTxt)}</b><span>${pend ? "Transporte parcial" : "Transporte"}</span></div>` +
-    `<div class="day-cost-item"><b>${esc(totTxt)}</b><span>Total por adulto</span></div>` +
-    `<div class="day-cost-item"><b>${nf(kmPe, 1)} km</b><span>A pé · ${nf(t.km || 0, 1)} km total</span></div>`;
-
-  if (t.nota) {
-    el("dayCostNote").textContent = t.nota;
-    el("dayCostNote").hidden = false;
+  const pagos = DIA.atividades.filter(a => a.ingresso > 0).map(a => `${a.nome.replace(/,.*$|\s*\([^)]*\)/g, "")} ${iene(a.ingresso)}`);
+  const vezes = new Map();
+  GEO.pernas.filter(g => g.custo > 0).forEach(g => {
+    const k = `${linhaCurta(g)} ${iene(g.custo)}`;
+    vezes.set(k, (vezes.get(k) || 0) + 1);
+  });
+  const trechos = [...vezes].map(([k, n]) => n > 1 ? `${n} × ${k}` : k);
+  const resto = Math.round(transp - somaYen(GEO.pernas));
+  if (resto > 0) {
+    const dono = DIA.atividades.find(a => a.transp === resto);
+    trechos.unshift(`${dono ? dono.nome : "Outros trechos"} ${iene(resto)}`);
   }
+  const linha = (rotulo, detalhe, valor) => `<tr><th scope="row">${rotulo}${detalhe ? `<small>${esc(detalhe)}</small>` : ""}</th><td>${valor}</td></tr>`;
+  el("dayContas").innerHTML = "<tbody>" +
+    linha("Ingressos", pagos.join(", ") || "Nenhum ingresso pago hoje", iene(ing)) +
+    linha("Transporte", trechos.join(", ") || "Nenhuma passagem hoje", iene(transp)) + "</tbody><tfoot>" +
+    linha("Total", `Cerca de R$ ${nf(Math.round((ing + transp) * 0.033))}. Refeições e compras ficam fora.`, iene(ing + transp)) + "</tfoot>";
 }
 
-/* ---- alternativas (somente leitura, sem troca persistente) ---- */
+/* ---- guias do dia ---- */
+const GUIAS = {
+  "2027-03-24": ["Filas e passes da DisneySea", `
+    <p>Os ingressos são digitais: as bilheterias do parque ficam fechadas. O Priority Pass gratuito acabou em 31/08/2026, e quem quer encurtar a fila compra o Disney Premier Access (DPA) no aplicativo.</p>
+    <p>A compra do DPA abre depois das catracas. A seguinte é liberada em 60 minutos ou quando começa o horário do passe anterior. Crianças de até 3 anos acompanham um adulto com DPA, respeitada a altura mínima.</p>
+    <div class="tabela-rola"><table class="tabela">
+      <thead><tr><th scope="col">Atração</th><th scope="col">Fila média</th><th scope="col">Altura</th><th scope="col">DPA</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Soaring: Fantastic Flight</th><td>148 min</td><td>102 cm</td><td>¥2.500</td></tr>
+        <tr><th scope="row">Anna and Elsa's Frozen Journey</th><td>140 min</td><td>sentar firme sozinho</td><td>¥2.500</td></tr>
+        <tr><th scope="row">Journey to the Center of the Earth</th><td>129 min</td><td>117 cm</td><td>¥2.000</td></tr>
+        <tr><th scope="row">Toy Story Mania!</th><td>115 min</td><td>sentar firme sozinho</td><td>¥2.000</td></tr>
+        <tr><th scope="row">Tower of Terror</th><td>94 min</td><td>102 cm</td><td>não tem</td></tr>
+        <tr><th scope="row">Raging Spirits</th><td>75 min</td><td>117 a 195 cm</td><td>não tem</td></tr>
+        <tr><th scope="row">Rapunzel's Lantern Festival</th><td>70 min</td><td>criança no colo</td><td>¥2.000</td></tr>
+        <tr><th scope="row">Peter Pan's Never Land Adventure</th><td>60 min</td><td>102 cm</td><td>¥2.000</td></tr>
+        <tr><th scope="row">Indiana Jones Adventure</th><td>variável</td><td>117 cm</td><td>¥1.500</td></tr>
+        <tr><th scope="row">Nemo &amp; Friends SeaRider</th><td>variável</td><td>90 cm</td><td>não tem</td></tr>
+      </tbody></table></div>
+    <p>À noite, Believe! Sea of Dreams dura cerca de 30 minutos no Mediterranean Harbor. Parte da borda tem visão obstruída: pergunte a um funcionário antes de escolher o lugar. A área reservada custa ¥2.500 no DPA. Os fogos podem ser cancelados por vento, mesmo com céu limpo.</p>`],
+  "2027-03-28": ["Lojas de Akihabara", `
+    <p>A estação Akihabara atende JR e metrô Hibiya. Radio Kaikan, Super Potato e Mandarake fecham às 20h: comece por elas.</p>
+    <div class="tabela-rola"><table class="tabela">
+      <thead><tr><th scope="col">Loja</th><th scope="col">Horário</th><th scope="col">O que tem</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Akihabara Radio Kaikan</th><td>10h às 20h</td><td>Dez andares de figuras, cartas e miniaturas</td></tr>
+        <tr><th scope="row">Super Potato</th><td>11h às 20h</td><td>Consoles clássicos, cartuchos e fliperama retrô no último andar</td></tr>
+        <tr><th scope="row">Mandarake Complex</th><td>12h às 20h</td><td>Mangás, jogos antigos e colecionáveis usados</td></tr>
+        <tr><th scope="row">Yodobashi Camera</th><td>9h30 às 22h</td><td>Eletrônicos, câmeras, brinquedos e restaurantes no 8º andar</td></tr>
+        <tr><th scope="row">Bic Camera AKIBA</th><td>10h às 22h</td><td>Eletrônicos, áudio e beleza</td></tr>
+        <tr><th scope="row">GiGO Building 3</th><td>10h às 23h30</td><td>Fliperamas e máquinas de garra; menores de 16 anos só até as 18h</td></tr>
+        <tr><th scope="row">at-home cafe</th><td>11h às 22h</td><td>Maid café tradicional do bairro; veja a fila na recepção</td></tr>
+        <tr><th scope="row">Don Quijote</th><td>24 horas</td><td>Doces, lembranças e artigos de cultura pop</td></tr>
+        <tr><th scope="row">Seijo Ishii, no atré 1</th><td>8h às 22h30</td><td>Supermercado ao lado da estação: frutas, lanches e bebidas</td></tr>
+      </tbody></table></div>`]
+};
+if (GUIAS[DIA.data]) {
+  el("guiaTitulo").textContent = GUIAS[DIA.data][0];
+  el("dayGuia").innerHTML = GUIAS[DIA.data][1];
+  el("day-guia-disclosure").hidden = false;
+}
+
+/* ---- alternativas ---- */
 const LBL = { troca: "Troca", corte: "Corte", extra: "Se sobrar tempo", planob: "Plano B", aviso: "Atenção" };
 function altFoto(x, i) {
   if (FOTOS["alt" + i]) return FOTOS["alt" + i];
@@ -1786,6 +2140,7 @@ const altsList = GEO.alternativas || [];
 if (!altsList.length) {
   el("day-alts-disclosure").hidden = true;
 } else {
+  el("altsTitulo").textContent = `Alternativas (${altsList.length})`;
   el("alts").innerHTML = altsList.map((x, i) => {
     const temMapa = !!(x.ponto || (x.refs && x.refs.length));
     const f = altFoto(x, i);
@@ -1797,13 +2152,15 @@ if (!altsList.length) {
         </button>
         <figcaption class="photo-credit">Foto: ${fotoCredito(f)}</figcaption>
       </figure>` : ""}
-      <span class="tag">${esc(LBL[x.tipo] || x.tipo || "Alternativa")}</span>
-      <b>${esc(x.titulo)}</b>
-      <p>${esc(x.texto)}</p>
-      ${(temMapa || x.ponto) ? `<div class="alt-pe">
-        ${temMapa ? `<button type="button" class="plink js-focus-alt" data-alt="${i}">Ver no mapa</button>` : ""}
-        ${x.ponto ? `<a class="plink" target="_blank" rel="noopener" href="${gm(x.ponto.gmaps || x.ponto.nome, x.ponto)}">${esc(x.ponto.nome)} no Google Maps ↗</a>` : ""}
-      </div>` : ""}
+      <div class="alt-txt">
+        <h3>${esc(x.titulo)}</h3>
+        <p class="alt-tipo">${esc(LBL[x.tipo] || x.tipo || "Alternativa")}</p>
+        <p>${esc(x.texto)}</p>
+        ${temMapa ? `<div class="alt-pe">
+          <button type="button" class="link-simples js-focus-alt" data-alt="${i}">Ver no mapa</button>
+          ${x.ponto ? `<a class="link-simples" target="_blank" rel="noopener" href="${gm(x.ponto.gmaps || x.ponto.nome, x.ponto)}">Google Maps ${ic("externo")}</a>` : ""}
+        </div>` : ""}
+      </div>
     </article>`;
   }).join("");
 
@@ -1811,8 +2168,8 @@ if (!altsList.length) {
   if (tipos.length) {
     el("legendAltItem").hidden = false;
     el("altleg").innerHTML = "Pinos tracejados: " +
-      tipos.map(l => `<b>${esc(l[0])}</b>${esc(l.toLowerCase())}`).join(" · ") +
-      ". Clique em um pino ou em uma alternativa para destacar.";
+      tipos.map(l => `<b>${esc(l[0])}</b>${esc(l.toLowerCase())}`).join(", ") +
+      ". Toque em um pino ou em uma alternativa para destacar.";
     el("altleg").hidden = false;
   }
 }
@@ -1925,9 +2282,8 @@ function initLeafletMap() {
   const cor = getComputedStyle(document.querySelector(".compact-day")).getPropertyValue("--c").trim() || "#204e46";
   let stationCount = 0;
 
-  const MES_CURTO = { "03": "MAR", "04": "ABR" };
   const dataCurta = DIA.data
-    ? `${DIA.data.slice(8, 10)} DE ${MES_CURTO[DIA.data.slice(5, 7)] || DIA.data.slice(5, 7)}`
+    ? `${DIA.data.slice(8, 10)}/${DIA.data.slice(5, 7)}`
     : "";
 
   function resumoCurtoPopup(texto) {
@@ -1957,11 +2313,11 @@ function initLeafletMap() {
         : "";
       const linesHtml = stInfo.lines.length
         ? `<u>${esc(stInfo.lines.join(" · "))}</u>`
-        : (p.hora ? `<u>${esc(p.hora)}</u>` : "");
+        : (p.hora ? `<u>${horaTxt(p.hora)}</u>` : "");
       m.bindPopup(
         `<b>${esc(nomeDe(p))}${codesHtml}</b>` +
         linesHtml +
-        `<a href="${gm(p.gmaps || nomeDe(p), p)}" target="_blank" rel="noopener">Abrir estação no Google Maps ↗</a>`
+        `<a href="${gm(p.gmaps || nomeDe(p), p)}" target="_blank" rel="noopener">Abrir estação no Google Maps</a>`
       );
       marcas[p.id] = m;
       stationCount++;
@@ -1970,7 +2326,7 @@ function initLeafletMap() {
 
     const ico = L.divIcon({
       className: "",
-      html: `<div class="pin ${apoio ? "apoio" : ""}${p.tipo === "base" ? " base" : ""}" data-id="${esc(p.id)}">${apoio ? "" : p.n}</div>`,
+      html: `<div class="pin${apoio ? " apoio" : ""}${p.n || apoio ? "" : " via"}" data-id="${esc(p.id)}">${apoio ? "" : (p.n || ic(iconeParada(p)))}</div>`,
       iconSize: apoio ? [14, 14] : [28, 28],
       iconAnchor: apoio ? [7, 7] : [14, 14]
     });
@@ -1983,7 +2339,7 @@ function initLeafletMap() {
       : "";
     const eyebrowParts = [];
     if (dataCurta) eyebrowParts.push(dataCurta);
-    if (p.hora) eyebrowParts.push(p.fim ? `${p.hora}–${p.fim}` : p.hora);
+    if (p.hora) eyebrowParts.push(p.fim ? `${horaTxt(p.hora)} às ${horaTxt(p.fim)}` : horaTxt(p.hora));
     if (a && a.area) eyebrowParts.push(a.area);
     const horarioHtml = (a && a.horario && a.horario !== "—")
       ? `<strong class="pop-hours">Funcionamento: ${esc(a.horario)}</strong>`
@@ -1992,7 +2348,7 @@ function initLeafletMap() {
     const descHtml = descTxt ? `<p class="pop-desc">${esc(descTxt)}</p>` : "";
     const temCard = !apoio && !!el("c-" + p.id);
     const irCardBtn = temCard
-      ? `<button type="button" class="popup-link js-go-stop" data-id="${esc(p.id)}">Ver detalhes nos passeios ↓</button>`
+      ? `<button type="button" class="popup-link js-go-stop" data-id="${esc(p.id)}">Ver no programa do dia</button>`
       : "";
     m.bindPopup(
       `<div class="place-popup">` +
@@ -2004,7 +2360,7 @@ function initLeafletMap() {
         (p.aprox ? '<span class="pop-approx">Ponto aproximado</span>' : "") +
         `<div class="popup-actions">` +
           irCardBtn +
-          `<a class="popup-link" href="${gm(p.gmaps || nomeDe(p), p)}" target="_blank" rel="noopener">Abrir no Google Maps ↗</a>` +
+          `<a class="popup-link" href="${gm(p.gmaps || nomeDe(p), p)}" target="_blank" rel="noopener">Abrir no Google Maps</a>` +
         `</div>` +
       `</div>`,
       { maxWidth: 310 }
@@ -2061,8 +2417,8 @@ function initLeafletMap() {
         `<h3>${esc(x.ponto.nome)}</h3>` +
         (altDesc ? `<p class="pop-desc">${esc(altDesc)}</p>` : "") +
         `<div class="popup-actions">` +
-          `<button type="button" class="popup-link js-go-alt" data-alt="${i}">Ver nas alternativas ↓</button>` +
-          `<a class="popup-link" href="${gm(x.ponto.gmaps || x.ponto.nome, x.ponto)}" target="_blank" rel="noopener">Abrir no Google Maps ↗</a>` +
+          `<button type="button" class="popup-link js-go-alt" data-alt="${i}">Ver nas alternativas</button>` +
+          `<a class="popup-link" href="${gm(x.ponto.gmaps || x.ponto.nome, x.ponto)}" target="_blank" rel="noopener">Abrir no Google Maps</a>` +
         `</div>` +
       `</div>`,
       { maxWidth: 310 }
@@ -2138,7 +2494,7 @@ function altPin(x) {
   return n ? n.querySelector(".alt-pin") : null;
 }
 
-function abrirParada(id, rolar) {
+function abrirParada(id, rolar, salto) {
   const card = el("c-" + id);
   if (!card) return;
   const det = card.querySelector("details.stop-visit");
@@ -2146,8 +2502,16 @@ function abrirParada(id, rolar) {
   document.querySelectorAll(".pin.sel").forEach(n => n.classList.remove("sel"));
   const pin = document.querySelector(`.pin[data-id="${id}"]`);
   if (pin) pin.classList.add("sel");
-  if (rolar) card.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (rolar) card.scrollIntoView(salto ? { block: "start" } : { behavior: "smooth", block: "center" });
 }
+
+/* a página de ingressos aponta direto para uma parada: dia-06.html#c-p7 */
+function abrirDoEndereco() {
+  const m = location.hash.match(/^#c-([\w-]+)$/);
+  if (m) abrirParada(m[1], true, true);
+}
+window.addEventListener("hashchange", abrirDoEndereco);
+abrirDoEndereco();
 
 function mostrarAlt(i, fromPin) {
   const x = altsList[i];

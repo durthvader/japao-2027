@@ -1,0 +1,2 @@
+# O formato iCalendar pede linhas com CRLF; sem isto o Git publicaria o arquivo com LF.
+*.ics -text

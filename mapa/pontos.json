@@ -1540,7 +1540,8 @@
      "nome": "Torre de Kyoto",
      "lat": 34.98755,
      "lng": 135.75933,
-     "gmaps": "Kyoto Tower"
+     "gmaps": "Kyoto Tower",
+     "foto": "File:Observation deck at Kyoto Tower with staff cleaning the windows, Japan.jpg"
     }
    },
    {
@@ -1551,7 +1552,8 @@
      "nome": "Museu Nacional de Kyoto",
      "lat": 34.99,
      "lng": 135.7726,
-     "gmaps": "Kyoto National Museum"
+     "gmaps": "Kyoto National Museum",
+     "foto": "File:At Kyoto 2024 514.jpg"
     }
    }
   ],
@@ -1806,7 +1808,7 @@
      "Loja do museu na saída, com edições próprias do teamLab Biovortex"
     ],
     "alerta": "Reservar ingresso com data e hora assim que a venda abrir, de 2 a 3 meses antes. 20 de março de 2027 é sábado e início do feriado do Equinócio. Adulto: preço dinâmico de ¥3.600 a ¥5.600; bilheteria, mais ¥200, conforme disponibilidade. Fundamental II ao médio: ¥2.800; 4 a 12 anos: ¥1.800; até 3 anos: gratuito. A saída encerra a visita, sem reentrada. Fecha às 21:00, com última entrada 19:30; planejar de 2h a 3h a partir da sessão pretendida das 18:00. Deixar o carrinho no guarda-volumes gratuito da entrada e usar canguru. Há salas escuras, luz forte, som alto e projeções em movimento; avaliar a tolerância das crianças e combinar um ponto de reencontro para as 13 pessoas. O Athletics Forest exige tênis; consultar o empréstimo de calçado. Usar poncho na sala das bolhas para evitar molhar a roupa. Há armário gratuito para casaco e bolsa e banheiros na entrada e no andar do meio. Fecha na 1ª e na 3ª terça do mês. Conferir o calendário oficial antes da visita de sábado, 20/03.",
-    "foto": "File:TOKIO INKARAMI in Tadasu Forest Shimogamo Shrine 01.jpg",
+    "foto": "File:TOKIO INKARAMI in Tadasu Forest Shimogamo Shrine 06.jpg",
     "fotonota": "Foto ilustrativa de outra obra do teamLab em Kyoto, no Santuário Shimogamo"
    },
    {
@@ -2160,7 +2162,7 @@
     "hora": "10:10",
     "fim": "11:10",
     "gmaps": "Ginkaku-ji, Kyoto",
-    "foto": "Ginkakuji Silver Pavilion",
+    "foto": "File:Ginkakuji 20181015e.jpg",
     "must": [
      "O Ginshadan, o \"Mar de Areia Prateada\": um tapete de areia branca riscado em ondas, refeito à mão toda semana",
      "Kogetsudai, o cone de areia associado à reflexão da lua",
@@ -2203,7 +2205,7 @@
     "hora": "13:15",
     "fim": "14:15",
     "gmaps": "Nanzen-ji, Kyoto",
-    "foto": "Nanzenji Suirokaku aqueduct",
+    "foto": "File:Nanzen-ji Temple 南禅寺10 - panoramio.jpg",
     "must": [
      "Suirokaku, aqueduto de tijolo vermelho de 1888, com arcos romanos. Ainda leva água do lago Biwa e pode ser visto do chão.",
      "O portão Sanmon, de 1628: 22 m de madeira, um dos maiores do Japão, plantado no meio do terreno aberto",
@@ -2533,7 +2535,8 @@
      "nome": "Parque Maruyama",
      "lat": 35.00376,
      "lng": 135.78148,
-     "gmaps": "Maruyama Park, Kyoto"
+     "gmaps": "Maruyama Park, Kyoto",
+     "foto": "File:Giant Gion weeping sakura (51472103367).jpg"
     }
    },
    {
@@ -2643,7 +2646,7 @@
     "hora": "13:50",
     "fim": "15:10",
     "gmaps": "Oishi Park, Fujikawaguchiko",
-    "foto": "Oishi Park Kawaguchiko",
+    "foto": "File:Mount Fuji from Oishi Park.jpg",
     "must": [
      "Margem norte para fotografar o Fuji atrás da faixa de flores, de costas para o lago",
      "Kawaguchiko Natural Living Center, dentro do parque: loja, banheiro e café quente, com sorvete e doce de amora da região",

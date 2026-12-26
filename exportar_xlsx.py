@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Grava o roteiro final — com todos os ajustes aplicados — numa planilha nova.
 
-    python exportar_xlsx.py
+    python exportar_xlsx.py [destino.xlsx]
 
-Sai em 'Roteiro Japao - FINAL.xlsx', na pasta acima, ao lado da planilha original.
+Sem destino, sai em 'Roteiro Japao - FINAL.xlsx', na pasta acima, ao lado da planilha
+original. O programa vem de otimizacao.montar(), o mesmo que o gerar_site.py publica.
 
 Por que um arquivo separado e nao a planilha de sempre:
 
@@ -15,19 +16,21 @@ Por que um arquivo separado e nao a planilha de sempre:
   * A planilha original tem a aba do acerto financeiro entre as familias. Este arquivo
     nasce do zero, so com o roteiro, entao pode ser mandado para o grupo inteiro.
 
-Ou seja: a fonte continua sendo a planilha antiga mais o ajustes.json. Este arquivo e
-uma fotografia do resultado, para ler, imprimir e compartilhar.
+Ou seja: a fonte continua sendo a planilha antiga mais o ajustes.json e o
+otimizacao.json. Este arquivo e uma fotografia do resultado, para ler, imprimir e
+compartilhar.
 """
-import io, os, json, datetime
+import io, os, sys, json, datetime
 
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-import ajustes
+import otimizacao
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-DESTINO = os.path.join(os.path.dirname(BASE), 'Roteiro Japao - FINAL.xlsx')
+DESTINO = (sys.argv[1] if len(sys.argv) > 1 else
+           os.path.join(os.path.dirname(BASE), 'Roteiro Japao - FINAL.xlsx'))
 
 TINTA = {'osaka': 'FFE8D9', 'kyoto': 'E5E9F7', 'fuji': 'DEEDE4', 'tokyo': 'F3E2EE'}
 ESCURO, MEIO, CLARO = '1F2933', '52606D', 'F5F7FA'
@@ -113,11 +116,15 @@ def aba_mudancas(wb):
         if tipo == 'nota':
             alvo = (op.get('texto', '')[:120] + '…') if op.get('texto') else ''
         ws.append([n, tipo, dia, alvo, op.get('motivo', '')])
-        for i in range(1, 6):
-            c = ws.cell(row=ws.max_row, column=i)
-            c.alignment = Alignment(vertical='top', wrap_text=i >= 4)
+    cfg = otimizacao.carregar()
+    for m in cfg['mudancas']:
+        if cfg['pacotes'][m['pacote']]:
+            ws.append([ws.max_row, 'mover', m['dia'], m['nome'], m['motivo']])
+    for linha in ws.iter_rows(min_row=2, max_col=5):
+        for c in linha:
+            c.alignment = Alignment(vertical='top', wrap_text=c.column >= 4)
             c.border = BORDA
-    return len(ops['operacoes'])
+    return ws.max_row - 1
 
 
 def aba_simples(wb, nome, titulos, larguras, linhas):
@@ -133,8 +140,9 @@ def aba_simples(wb, nome, titulos, larguras, linhas):
 
 
 def main():
-    dados = json.loads(io.open(os.path.join(BASE, 'dados.json'), encoding='utf-8').read())
-    djs = ajustes.aplicar(dados)
+    def ler(*caminho):
+        return json.loads(io.open(os.path.join(BASE, *caminho), encoding='utf-8').read())
+    djs, _ = otimizacao.montar(ler('dados.json'), ler('mapa', 'pontos.json'), {})
 
     wb = openpyxl.Workbook()
     wb.remove(wb.active)
@@ -145,12 +153,9 @@ def main():
     for linha, estilo in [
         ('Japão 2027 — roteiro de referência', 'titulo'),
         ('15 de março a 1 de abril de 2027 · 18 dias / 17 noites · 13 pessoas', 'sub'),
-        ('Voos via Doha confirmados. Programação anterior restaurada; 18/03 Kyoto livre, 01/04 Osaka livre até o aeroporto.', 'nota'),
-        ('Opção A adotada: Osaka 15–18/03, Kyoto 18–22/03, Fuji 22–23/03, Tóquio 23–30/03 e Osaka 30/03–01/04.', 'nota'),
-        ('Tóquio até 30/03; compras originais em 31/03; 01/04 livre até o aeroporto. Osaka inicial confirmada de 15–18/03; Kyoto e Osaka final pendentes.', 'nota'),
+        ('Osaka de 15 a 18/03, Kyoto de 18 a 22/03, Fuji de 22 a 23/03, Tóquio de 23 a 30/03 e Osaka de 30/03 a 01/04.', 'nota'),
         ('', ''),
-        ('Gerado em %s a partir da planilha original mais as decisões tomadas depois dela.' % hoje, ''),
-        ('Esta é uma fotografia do resultado: a aba Roteiro já vem com tudo aplicado.', ''),
+        ('Gerado em %s, com o mesmo programa do site.' % hoje, ''),
         ('', ''),
         ('Roteiro — os %d dias de referência, com total estimado por dia.' % len(djs['dias']), ''),
         ('Mudanças — o que foi trocado em relação à planilha original, e por quê.', ''),
@@ -158,8 +163,6 @@ def main():
         ('Voos e Hospedagem — como estão lançados.', ''),
         ('', ''),
         ('Não edite este arquivo esperando que o site mude: ele é a saída, não a entrada.', 'nota'),
-        ('O site aplica a planilha original, ajustes.json e a remarcação confirmada em remarcacao.json.', 'nota'),
-        ('Custos desconhecidos não são zero. Hospedagens são registros anteriores e necessidades pendentes.', 'nota'),
     ]:
         capa.append([linha])
         c = capa.cell(row=capa.max_row, column=1)

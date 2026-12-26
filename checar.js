@@ -5,7 +5,8 @@
  * Olha o que o gerar_site.py nao tem como ver: se o JavaScript embutido realmente
  * roda, se alguma perna do mapa aponta para uma parada que nao existe, se duas
  * paradas do mesmo dia acabaram com a mesma foto, se algum card de alternativa
- * ficou sem destino, e se sobrou bastidor ou nome pessoal dentro do HTML.
+ * ficou sem destino, se um link leva a uma parada ou compra que mudou de lugar,
+ * e se sobrou bastidor ou nome pessoal dentro do HTML.
  *
  * Sai com codigo 1 se achar qualquer coisa — da para pendurar num hook.
  */
@@ -36,8 +37,10 @@ function constante(html, nome) {
 const PAGINAS_SITE = [
   'index.html',
   'roteiro.html',
+  'ingressos.html',
   'logistica.html',
   'mapa.html',
+  'seul.html',
   'guias.html',
   'preparacao.html',
 ];
@@ -51,8 +54,8 @@ const OBSOLETAS = [
   'planob.html',
 ];
 const AREAS_SIDEBAR = [...PAGINAS_SITE, 'financeiro/index.html'];
-const AREAS_BOTTOM_NAV = ['index.html', 'roteiro.html', 'mapa.html', 'preparacao.html'];
-const AREAS_MORE_DRAWER = ['logistica.html', 'guias.html', 'financeiro/index.html'];
+const AREAS_BOTTOM_NAV = ['index.html', 'roteiro.html', 'ingressos.html', 'mapa.html'];
+const AREAS_MORE_DRAWER = ['logistica.html', 'preparacao.html', 'guias.html', 'seul.html', 'financeiro/index.html'];
 const ESQUEMAS_EXTERNOS = /^(https?:|mailto:|tel:|data:|javascript:)/i;
 const SAZONAL_PROIBIDO = [
   { rotulo: 'Starbright Christmas', re: /starbright\s+christmas/i },
@@ -192,6 +195,58 @@ function verificarLinks(arqRel, htmlLimpo, baseDir) {
     resolvidos.push({ href: l.href, limpo: norm, destino, ariaCurrent: l.ariaCurrent });
   }
   return resolvidos;
+}
+
+/* Um link com # para outra pagina nao quebra quando a parada muda de dia: ele abre a pagina
+ * no topo e ninguem percebe. As ancoras fixas estao no HTML; os cartoes das paradas (c-p3)
+ * o navegador monta, entao a conferencia deles e pela lista de paradas do dia. */
+const cacheAncoras = Object.create(null);
+function ancorasDe(arq) {
+  if (cacheAncoras[arq]) return cacheAncoras[arq];
+  const html = fs.readFileSync(path.join(BASE, arq), 'utf8');
+  const ids = new Set([...limparHtmlParaInspecao(html).matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
+  if (/^dia-/.test(arq)) {
+    const geo = constante(html, 'GEO');
+    for (const p of (geo && geo.paradas) || []) ids.add('c-' + p.id);
+  }
+  return (cacheAncoras[arq] = ids);
+}
+
+function verificarAncoras(arq, html) {
+  const vistos = new Set();
+  // vale tambem para os enderecos que chegam dentro dos dados, como os pinos do mapa
+  for (const m of html.matchAll(/["']([a-z0-9-]+\.html)?#([A-Za-z][\w-]*)["']/g)) {
+    if (vistos.has(m[0]) || /^i-/.test(m[2])) continue;
+    vistos.add(m[0]);
+    const destino = m[1] || arq;
+    if (!m[1] && !html.includes('href="#' + m[2] + '"')) continue;
+    if (!fs.existsSync(path.join(BASE, destino))) continue;      // ja apontado em verificarLinks
+    if (!ancorasDe(destino).has(m[2])) aviso(arq, 'link para um ponto que nao existe: ' + destino + '#' + m[2]);
+  }
+  for (const m of new Set([...html.matchAll(/href="#(i-[\w-]+)"/g)].map(x => x[1]))) {
+    if (!html.includes('<symbol id="' + m + '"')) aviso(arq, 'icone inexistente no sprite: ' + m);
+  }
+}
+
+/* Um lembrete por venda que ainda vai abrir; quem ja esta a venda fica fora do calendario. */
+function verificarAgenda() {
+  const f = path.join(BASE, 'ingressos.ics');
+  if (!fs.existsSync(f)) {
+    aviso('ingressos.ics', 'calendario de compras ausente');
+    return;
+  }
+  const ics = fs.readFileSync(f, 'utf8');
+  const eventos = (ics.match(/^BEGIN:VEVENT\r$/gm) || []).length;
+  const html = limparHtmlParaInspecao(fs.readFileSync(path.join(BASE, 'ingressos.html'), 'utf8'));
+  const itens = [...html.matchAll(/<li class="ing-item[^>]*>/g)].map(m => m[0]);
+  const futuros = itens.filter(i => !/data-aberto/.test(i)).length;
+  if (!eventos || eventos !== futuros) {
+    aviso('ingressos.ics', eventos + ' lembretes para ' + futuros + ' vendas futuras');
+  }
+  if (ics.split('\r\n').some(l => Buffer.byteLength(l) > 75)) {
+    aviso('ingressos.ics', 'linha com mais de 75 bytes, que alguns calendarios recusam');
+  }
+  console.log('ingressos.ics    ' + eventos + ' lembrete(s)');
 }
 
 function verificarNavegacaoUnificada(arq, htmlLimpo) {
@@ -340,6 +395,11 @@ function verificarEstruturaAtualizada(arq, htmlLimpo) {
     }
   }
 
+  for (const [pagina, id] of [['ingressos.html', 'ingBarra'], ['ingressos.html', 'ingFiltro'], ['seul.html', 'faixas'],
+                              ['mapa.html', 'mapaSlot'], ['mapa.html', 'atlMapa'], ['mapa.html', 'tl']]) {
+    if (arq === pagina && !htmlLimpo.includes('id="' + id + '"')) aviso(arq, 'elemento obrigatorio #' + id + ' ausente');
+  }
+
   if (arq === 'preparacao.html') {
     if (!/<[a-z0-9]+\b[^>]*\bid\s*=\s*(?:"prepProgressBar"|'prepProgressBar'|prepProgressBar(?=\s|>))/i.test(htmlLimpo)) {
       aviso(arq, 'elemento obrigatorio #prepProgressBar ausente em preparacao.html');
@@ -471,6 +531,7 @@ for (const arq of paginas) {
   // 2b) reducao visual, integridade de links internos, navegacao unificada e estruturas da atualizacao
   verificarReducaoVisual(arq, htmlLimpo);
   verificarLinks(arq, htmlLimpo, BASE);
+  verificarAncoras(arq, html);
   verificarNavegacaoUnificada(arq, htmlLimpo);
   verificarEstruturaAtualizada(arq, htmlLimpo);
 
@@ -545,6 +606,8 @@ for (const arq of paginas) {
     + ' alternativas=' + String((geo.alternativas || []).length).padEnd(2)
     + ' fotos=' + arqs.length);
 }
+
+verificarAgenda();
 
 // 4) integridade de links e retorno de financeiro/index.html -> ../index.html
 const finPath = path.join(BASE, 'financeiro', 'index.html');

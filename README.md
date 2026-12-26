@@ -5,10 +5,12 @@ As regras de escrita do roteiro e do painel financeiro estão em [core/regras.md
 Site do roteiro da viagem ao Japão de 15/03 a 01/04/2027 — 18 dias e 17 noites
 entre Osaka, Kyoto, Kawaguchiko e Tokyo, para 13 pessoas.
 
-O site tem 6 páginas geradas do roteiro (`index.html`, `roteiro.html`, `logistica.html`,
-`mapa.html`, `guias.html` e `preparacao.html`), o painel `financeiro/index.html` (Contas, Pix e Compras) e 18 páginas diárias (`dia-01.html` a `dia-18.html`). O gerador embute os dados,
-o CSS compartilhado e o JavaScript compartilhado no HTML; as fotos ficam em arquivos locais.
-Mapas Leaflet carregam tiles pela internet.
+O site tem 8 páginas gerais (`index.html`, `roteiro.html`, `ingressos.html`,
+`logistica.html`, `mapa.html`, `seul.html`, `guias.html` e `preparacao.html`), 18 páginas
+diárias (`dia-01.html` a `dia-18.html`), o calendário de compras `ingressos.ics` e o painel
+`financeiro/index.html` (Contas, Pix e Compras). O gerador embute os dados, o CSS e o
+JavaScript compartilhados no HTML; as fotos ficam em arquivos locais. Mapas Leaflet carregam
+tiles pela internet.
 
 ## Viagem atual
 
@@ -16,18 +18,51 @@ Mapas Leaflet carregam tiles pela internet.
 a 01/04/2027, com 18 dias e 17 noites. Retorno a Fortaleza em 02/04 às 16h55.
 
 Bases: Osaka 15–18/03, Kyoto 18–22/03, Kawaguchiko 22–23/03, Tóquio 23–30/03
-e Osaka 30/03–01/04. Tempo livre em Kyoto após o transfer de 18/03 e em Osaka
-em 01/04 até a saída ao aeroporto.
+e Osaka 30/03–01/04.
 
-A página `index.html` abre como “Visão geral” no menu e reúne datas, bases,
-pendências atuais e números da viagem. Em `logistica.html` (“Voos e hospedagens”),
-o “Histórico de reservas” fica recolhido; registros cancelados continuam disponíveis
-para conferir cobranças e reembolsos. `apresentacao.py` prepara os textos do site
-e preserva os dados e o histórico nos arquivos de origem. As planilhas mantêm sua
-formatação.
+A página `index.html` abre como “Visão geral” no menu e reúne as próximas compras, as
+cinco etapas, o que falta resolver e o custo por adulto. Em `logistica.html` (“Voos e
+hospedagens”), as “Reservas canceladas” ficam recolhidas, para conferir cobranças e
+reembolsos. As planilhas mantêm sua formatação.
+
+## Programa de 25/12/2026
+
+18/03 e 01/04, antes livres, têm programa. Voos, hospedagens e cidades de cada noite não
+mudaram. O torneio de sumô de 17/03 deu lugar a uma sessão no Kaminari Ichimon, em que o
+visitante veste o mawashi e luta com ex-profissionais. Os outros passeios continuam no
+roteiro. Seis visitas trocaram de dia, em dois pacotes que se desligam em separado:
+
+| Pacote | Visita | Saiu de | Foi para |
+|---|---|---|---|
+| `osaka` | Kaiyukan e almoço no Tempozan | 16/03 | 01/04 |
+| `osaka` | Castelo de Osaka | 17/03 | 31/03 |
+| `kyoto` | Nishiki Market | 19/03 | 18/03 |
+| `kyoto` | Kiyomizu-dera, Sannenzaka e Ninenzaka | 21/03 | 18/03 |
+| `kyoto` | Castelo Nijō | 20/03 | 19/03 |
+| `kyoto` | Canal Shirakawa | 19/03 | 18/03 |
+
+Entraram visitas nas horas que estavam vagas entre as atrações:
+
+| Pacote | Dia | Visitas novas |
+|---|---|---|
+| `osaka` | 16/03 | Parque Umekita e jantar no Takimi-koji; Dotonbori passa para o almoço |
+| `osaka` | 17/03 | Zoológico de Tennoji e sumô no Kaminari Ichimon |
+| `kyoto` | 19/03 | Kennin-ji e as galerias Teramachi e Shinkyogoku |
+| `kyoto` | 20/03 | Ninna-ji e jantar no Aeon Mall Kyoto |
+| `kyoto` | 21/03 | Heian Jingu, portão Sanmon do Chion-in, parque Maruyama e Kōdai-ji |
+
+O motivo de cada troca está em `mudancas`, no `otimizacao.json`. Para voltar um pacote ao
+programa anterior, troque-o para `false` em `pacotes`, no mesmo arquivo, e gere o site. Os
+dias e os mapas acompanham, e as compras voltam pelos campos `anterior` do `ingressos.json`
+e do `paginas.json`. Os textos corridos do `paginas.json` que citam esses dias, como os de
+`seul.html`, precisam de revisão à mão.
+
+O bate e volta a Seul é uma alternativa em página própria e não entra nos dias nem nos
+totais. O caminho de cada formato fica em `seul.rotas`, no `paginas.json`. A decisão tem
+prazo: 31/01/2027.
 
 <details>
-<summary>Histórico de edição do roteiro</summary>
+<summary>Histórico: remarcação de setembro e outubro de 2026</summary>
 
 ## Remarcação de 26/09/2026
 
@@ -58,8 +93,8 @@ preservam os registros de reserva anteriores. O extrato mantém esses registros
 em `reservaCheckin`, `reservaCheckout`, `reservaNoites` e `referenciaAnterior`.
 Kyoto está reservado no Laon Inn Gion Nawate em 18–22/03, quatro quartos. O total pago é ¥282.616; R$10.295 é a referência aproximada exibida pelo Booking. A política de cancelamento da tarifa contratada não aparece no print final. Os registros cancelados ficam no histórico recolhido da Logística para conferência de cobranças ou reembolsos.
 
-Custos sem cotação ficam explícitos. O subtotal de hotéis reúne referências
-antigas e não representa 17 noites cotadas. A alimentação usa 18 dias. O histórico
+As cinco hospedagens ativas cobrem as 17 noites e somam R$ 38.818,15 para o grupo. O
+transporte tem tarifa em todos os trechos. A alimentação usa 18 dias a ¥6.000. O histórico
 do radar de agosto foi identificado separadamente e não orienta os voos atuais.
 
 `mapa.html` e as páginas `dia-NN.html` carregam o Leaflet e os tiles do mapa pela
@@ -70,19 +105,23 @@ deslocamentos e alternativas continuam funcionando offline.
 
 | Área | Arquivo | O que mostra |
 |---|---|---|
-| Visão geral | `index.html` | Datas, bases, pendências atuais, números estimados de distância e custos e estimativa da sakura |
-| Dia a dia | `roteiro.html` | Lista dos 18 dias com abas por etapa, Plano B recolhível e notas do roteiro |
-| Páginas diárias | `dia-01.html`–`dia-18.html` | Roteiro de cada dia com horários, deslocamentos, mapa, guias contextuais, alternativas, custos e fotos ampliáveis |
-| Voos e hospedagens | `logistica.html` | Voos via Doha, estadias com abas por etapa, orientações de chegada e saída em Kansai e histórico recolhido |
-| Mapa da viagem | `mapa.html` | Percurso entre bases, atlas de paradas em Leaflet com filtros e timelapse dos 18 dias |
-| Guias | `guias.html` | Lugares para comer por bairro, etiqueta à mesa, lojas e orientações de tax-free |
-| Preparar a viagem | `preparacao.html` | Checklist interativo com progresso e exportação JSON, prazos, documentos e lista de bagagem |
+| Visão geral | `index.html` | Próximas compras, etapas com os dias, pendências, custo por adulto e entrada no Japão |
+| Dia a dia | `roteiro.html` | Lista dos 18 dias com abas por etapa, planos para chuva e notas do roteiro |
+| Páginas diárias | `dia-01.html`–`dia-18.html` | Horários, deslocamentos, mapa, compras do dia, alternativas, custos e fotos ampliáveis |
+| Ingressos | `ingressos.html` | O que comprar antes, com data de venda em Fortaleza, preço, link e plano B; o que pagar no dia; o que é grátis |
+| Voos e hospedagens | `logistica.html` | Voos via Doha, chegada e saída em Kansai, deslocamentos com mala, envio de bagagem e estadias |
+| Mapa da viagem | `mapa.html` | Percurso entre bases, todas as paradas em Leaflet com filtros e a viagem dia por dia |
+| Bate e volta a Seul | `seul.html` | Um ou dois dias: voos, horas úteis, programa, custo, documentos e o que sai do roteiro |
+| Comida e compras | `guias.html` | Onde comer e comprar em cada cidade, no dia em que o grupo passa, e regras do tax-free |
+| Preparar a viagem | `preparacao.html` | Checklist com progresso e exportação JSON, tarefas por prazo e lista de bagagem |
 | Financeiro | `financeiro/index.html` | Aplicação separada com acesso autenticado para o acerto entre famílias |
 
 ### Interface e recursos
 
-- **Navegação e abas:** a barra lateral exibe ícones e o contador de itens (`nav-count`). As 5 páginas internas e as 18 páginas diárias exibem a barra superior `.topbar`; `index.html` abre diretamente com a foto de capa. `Dia a dia` (`roteiro.html`) e `Voos e hospedagens` (`logistica.html`) filtram as etapas no topo por abas.
+- **Navegação e abas:** a barra lateral exibe ícones e o contador de itens (`nav-count`). No celular, uma barra inferior traz Início, Roteiro, Ingressos, Mapa e Mais. As 7 páginas internas e as 18 páginas diárias exibem a barra superior `.topbar`; `index.html` abre diretamente com a foto de capa. `Dia a dia` (`roteiro.html`) e `Voos e hospedagens` (`logistica.html`) filtram as etapas no topo por abas.
 - **Mapas e fotos:** os mapas Leaflet exibem marcadores de estações, régua de escala transparente e botão de mira GPS para mostrar a posição do viajante no mapa. Tocar na foto de uma parada abre o visualizador ampliado.
+- **Compras:** marcar um item em `ingressos.html` tira o aviso da página inicial, da lista de dias e da página do dia. O `ingressos.ics` leva os lembretes para o calendário do celular, com alarme um dia e meia hora antes de cada venda.
+- **Impressão:** todas as páginas têm folha própria, em tema claro e com os blocos recolhidos abertos quando fazem falta no papel.
 - **Checklist interativo:** em `Preparar a viagem` (`preparacao.html`), os viajantes marcam tarefas concluídas, acompanham o progresso na barra e exportam ou importam o estado em JSON.
 - **Guias práticos contextuais:** as páginas trazem orientações práticas para DisneySea, Akihabara, Asakusa, SKYTREE, teamLab Planets, Shibuya PARCO e para a chegada e a saída em Kansai.
 
@@ -153,8 +192,17 @@ incluir o financeiro nas seções ou no payload de dados do roteiro.
 
 ## Revisar textos
 
-Leia [core/regras.md](core/regras.md). Os textos do roteiro ficam nos templates e
-na camada de apresentação. Para regerar e validar com o extrato existente:
+Leia [core/regras.md](core/regras.md). Cada tipo de texto tem um lugar:
+
+| Texto | Arquivo |
+|---|---|
+| Paradas, trechos, alternativas e notas dos dias | `otimizacao.json` |
+| Ingressos, reservas e preços pagos no dia | `ingressos.json` |
+| Deslocamentos, hospedagens, malas, checklist, guias e Seul | `paginas.json` |
+| Títulos e textos fixos das páginas | `template.html` e `dia_template.html` |
+| Grafia de nomes e horas | `apresentacao.py` |
+
+Para regerar e validar com o extrato existente:
 
 ```bash
 python gerar_site.py --usar-extrato-existente
@@ -162,8 +210,9 @@ node checar.js
 ```
 
 Esse comando usa o arquivo local `dados.json`. `node checar.js` verifica o JavaScript
-embutido, os links internos, a navegação unificada, os payloads `DADOS` e `GEO` e
-bloqueia termos privados. O financeiro tem sua própria interface na pasta
+embutido, os links internos e as âncoras, a navegação unificada, os payloads `DADOS` e
+`GEO` e os lembretes do `ingressos.ics`, e bloqueia termos privados. O gerador para quando
+uma compra ou um guia aponta para uma parada que não existe. O financeiro tem sua própria interface na pasta
 `financeiro/` e recebe os dados pela API privada.
 
 ## Regerar depois de mexer na planilha
@@ -179,21 +228,25 @@ node checar.js
 ```
 
 `gerar_site.py` verifica se a planilha mudou, chama `extrair.py` para atualizar
-`dados.json`, gera as 6 páginas do roteiro (`index.html`, `roteiro.html`,
-`logistica.html`, `mapa.html`, `guias.html` e `preparacao.html`) e regera um
-`dia-NN.html` para cada dia que tiver camada geográfica em `mapa/pontos.json`.
+`dados.json`, gera as 8 páginas gerais e o `ingressos.ics` e regera um `dia-NN.html`
+para cada dia que tiver camada geográfica em `mapa/pontos.json`.
 Depois de validar com `node checar.js`, o conteúdo pode ir para o repositório
 publicado pelo GitHub Pages.
 
 ### Mudar o roteiro sem mexer na planilha
 
 `dados.json` é o extrato do `.xlsx` e **não se edita à mão**. A planilha consolidada
-contém os passeios atuais; novas mudanças nas atividades devem ser feitas nela.
+contém o programa de 06/10/2026, e o `otimizacao.json` aplica por cima o de 25/12/2026.
+O formato está descrito no começo do `otimizacao.py`: dias inteiros em `dias`, ajustes
+pontuais em `correcoes`, textos finais em `textos`. Uma correção que não encontra o
+original interrompe a geração, para nenhuma mudança se perder em silêncio. Mudanças no
+programa entram nesse arquivo.
+
 O extrator identifica datas, `TOTAL DO DIA` e rótulos do resumo, acompanhando o
 crescimento da aba. `ajustes.json` preserva as decisões históricas para leitura e
 para extratos antigos que ainda não tenham o marcador de consolidação.
 
-Operações: `mover` (com `para: null` para cortar), `reordenar` e `nota` (só registra a
+Operações do `ajustes.json`: `mover` (com `para: null` para cortar), `reordenar` e `nota` (só registra a
 análise). Cada uma leva um `motivo`, que o site mostra no card do dia, e um `campos`
 opcional. **`campos` importa:** distância, tempo e custo de uma parada são sempre "de onde
 eu vinha até aqui" — ao mudar a parada de dia esses números passam a descrever um trajeto
@@ -264,29 +317,34 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
 
 ## Arquivos
 
-- `index.html`, `roteiro.html`, `logistica.html`, `mapa.html`, `guias.html`, `preparacao.html` — páginas geradas do roteiro. **Não edite à mão.**
+- `index.html`, `roteiro.html`, `ingressos.html`, `logistica.html`, `mapa.html`, `seul.html`, `guias.html`, `preparacao.html` e `ingressos.ics` — gerados. **Não edite à mão.**
 - `dia-01.html`–`dia-18.html` — páginas diárias geradas. **Não edite à mão.**
-- `template.html` — HTML, CSS e JS base das 6 páginas do roteiro.
+- `template.html` — HTML, CSS e JS das 8 páginas gerais. Cada `{{bloco}}` é preenchido pelo `paginas.py`.
 - `dia_template.html` — HTML, CSS e JS base das páginas diárias.
 - `core/shared.css` e `core/shared.js` — estilos, tema claro/escuro e menu móvel embutidos em todas as páginas pelo gerador.
+- `core/icones.svg` — os ícones de traço, embutidos no começo de cada página.
 - `mapa/pontos.json` — coordenadas, horários, trechos e curadoria de cada dia mapeado.
 - `extrair.py` — lê a planilha e grava `dados.json`.
-- `gerar_site.py` — junta os templates, `core/shared.css`, `core/shared.js`, `dados.json` e `mapa/pontos.json` para gerar as 6 páginas do roteiro e os `dia-NN.html`.
+- `gerar_site.py` — junta os templates, `core/` e os dados e escreve as páginas e o `ingressos.ics`.
+- `otimizacao.py` / `otimizacao.json` — o programa de 25/12/2026. `otimizacao.montar()` encadeia extrato, decisões, programa e textos, para o site e a planilha exportada saírem iguais.
+- `ingressos.py` / `ingressos.json` — compras, preços e datas de venda. As datas são escritas no horário do Japão e convertidas para Fortaleza.
+- `paginas.py` / `paginas.json` — blocos e textos das páginas gerais.
+- `apresentacao.py` — textos e grafia do site; preserva os dados e o histórico nos arquivos de origem.
 - `checar.js` — valida JavaScript, links internos, navegação unificada, estruturas das páginas, payloads e regras de conteúdo após a geração.
 - `dados.json` — o roteiro extraído da planilha. **Fora do repositório.**
 - `ajustes.py` / `ajustes.json` — a camada de decisões por cima do extrato; o
   `.json` fica **fora do repositório** porque guarda o motivo de cada uma.
 - `exportar_xlsx.py` — grava o roteiro já ajustado em `Roteiro Japao - FINAL.xlsx`,
-  na pasta acima. A planilha original consolidada fornece os passeios; o arquivo
-  FINAL é uma exportação. O marcador de revisão evita repetir os ajustes históricos.
+  na pasta acima, com o mesmo programa do site. Aceita outro destino como argumento.
+  O marcador de revisão evita repetir os ajustes históricos.
 - `fotos.py` — baixa as fotos do Commons e grava `fotos/` + `creditos.json`.
 - `fotos/` — as imagens em WebP, mais os créditos em `creditos.json` e `paradas.json`.
 
 ## Sobre as fotos
 
-`index.html` exibe a foto de abertura na capa; as páginas internas usam fundo uniforme.
-As fotos das paradas aparecem quando a pessoa abre o detalhe de um lugar em `dia-NN.html`
-ou o marcador no Atlas em `mapa.html`.
+`index.html` exibe a foto de abertura na capa e uma foto por etapa. Os cartões de
+`roteiro.html` e as paradas de `dia-NN.html` trazem miniaturas; a foto inteira aparece ao
+abrir a parada ou o marcador em `mapa.html`.
 
 As imagens vêm do **Wikimedia Commons**, com licença que permite redistribuição, e ficam
 reduzidas e recomprimidas em WebP dentro de `fotos/`:
@@ -294,13 +352,15 @@ reduzidas e recomprimidas em WebP dentro de `fotos/`:
 | Uso | Foto | Autor | Licença |
 |---|---|---|---|
 | Abertura (`index.html`) | Fuji refletido no lago Kawaguchi | Marion & Christoph Aistleitner | CC0 |
-| Arquivo `fuji` (reserva) | Pagode Chureito com sakura | bruchez (Flickr) | CC BY-SA 2.0 |
-| Arquivo `osaka` (reserva) | Dotonbori da ponte Ebisu | Type specimen | CC BY-SA 3.0 |
-| Arquivo `kyoto` (reserva) | Túnel de torii de Fushimi Inari | Luka Peternel | CC BY-SA 4.0 |
-| Arquivo `tokyo` (reserva) | Cruzamento de Shibuya | Benh Lieu Song | CC BY-SA 2.0 |
+| Etapa Kawaguchiko | Pagode Chureito com sakura | bruchez (Flickr) | CC BY-SA 2.0 |
+| Etapa Osaka | Dotonbori da ponte Ebisu | Type specimen | CC BY-SA 3.0 |
+| Etapa Kyoto | Túnel de torii de Fushimi Inari | Luka Peternel | CC BY-SA 4.0 |
+| Etapa Tóquio | Cruzamento de Shibuya | Benh Lieu Song | CC BY-SA 2.0 |
 
-Os créditos completos, com link para a página de origem e para a licença, ficam no
-rodapé de `index.html` e dentro do detalhe de cada parada — CC BY-SA exige atribuição.
+Os créditos completos, com link para a página de origem e para a licença, ficam no rodapé
+das páginas com foto e dentro do detalhe de cada parada — CC BY-SA exige atribuição.
+
+O contorno do litoral em `mapa.html` vem do Natural Earth 1:10m, em domínio público.
 
 Para trocar a foto de abertura ou as fotos das paradas depois da viagem: atualize os
 arquivos em `fotos/` seguindo o padrão `hero-lg.webp` / `hero-sm.webp` (ou
@@ -309,7 +369,7 @@ O script `fotos.py` mostra a compressão usada (`pip install Pillow`, depois `py
 
 ## GRAND PIA 2 confirmado
 
-30/03/2027 às 15h a 01/04/2027 às 10h. Malas após 12h na chegada; código previsto em 28/03. O guia informa guarda-volumes pós-checkout por $5 por volume, mediante solicitação; confirmar moeda e carrinhos. Os acessos de Bentencho ainda sem tarifa ficam vazios na planilha e aparecem como “A cotar” no site. O subtotal de transporte é parcial.
+30/03/2027 às 15h a 01/04/2027 às 10h. Malas após 12h na chegada; código previsto em 28/03. O guia informa guarda-volumes pós-checkout por $5 por volume, mediante solicitação; confirmar moeda e carrinhos. As tarifas dos acessos de Bentencho estão no `otimizacao.json`.
 
 <details>
 <summary>Comprovantes e registros de reservas anteriores</summary>
@@ -318,4 +378,4 @@ Booking, prints de 06/10/2026: K-style (4 quartos, 19–22/03) R$7.313; La Vista
 
 </details>
 
-Laon confirmado em 06/10/2026. Acessos de Gion revisados sem acrescentar atrações; novas tarifas ficam a cotar. Endereço oficial: 16-1 Yamatocho, Higashiyama-ku, Kyoto 605-0802. O marcador geográfico é aproximado. Os arquivos publicados omitem localizadores, PIN, e-mail e endereços de confirmação privados. A lista de cálculo do XLSX é conferida para remover referências a células que deixaram de conter fórmulas.
+Laon confirmado em 06/10/2026. As tarifas dos acessos de Gion estão no `otimizacao.json`. Endereço oficial: 16-1 Yamatocho, Higashiyama-ku, Kyoto 605-0802. O marcador geográfico é aproximado. Os arquivos publicados omitem localizadores, PIN, e-mail e endereços de confirmação privados. A lista de cálculo do XLSX é conferida para remover referências a células que deixaram de conter fórmulas.

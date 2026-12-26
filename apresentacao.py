@@ -1,5 +1,6 @@
 """Textos da viagem atual para o site; os registros de origem ficam preservados."""
 import copy
+import re
 
 
 TROCAS = [
@@ -319,6 +320,50 @@ def limpar_textos(valor):
     return valor
 
 
+# Em texto corrido a cidade é Tóquio. "Tokyo" fica nos nomes próprios, como Tokyo Skytree.
+GRAFIA = (
+    ('Estação de Tokyo', 'Estação de Tóquio'),
+    ('Museu Nacional de Tokyo', 'Museu Nacional de Tóquio'),
+    ('→ Tokyo', '→ Tóquio'),
+    ('Tokyo →', 'Tóquio →'),
+    ('Tokyo / Ojima', 'Tóquio / Ojima'),
+    ('sentido Tokyo', 'sentido Tóquio'),
+    ('Ryokan — deixar as malas', 'Malas no ryokan'),
+)
+RELOGIO = ('hora', 'fim', 'nasce', 'poe')       # campos que o código lê como 08:30
+NOMES = ('nome', 'titulo', 'ativ')              # 'ativ' liga a parada ao nome da atividade
+TRAJETOS = {
+    'KIX → Tengachaya e check-in': 'Do KIX a Tengachaya e check-in',
+    'Transfer Osaka → Kyoto pela Keihan': 'De Osaka a Kyoto pela Keihan',
+    'Shinkansen Kyoto → Mishima': 'Shinkansen de Kyoto a Mishima',
+    'Transfer: ônibus Mishima → Kawaguchiko': 'Ônibus de Mishima a Kawaguchiko',
+    'Transfer: Kawaguchiko → Tóquio, de ônibus': 'Ônibus de Kawaguchiko a Shinjuku',
+    'Shinjuku → Ojima e check-in': 'De Shinjuku a Ojima e check-in',
+    'Shinkansen Nozomi Tóquio → Shin-Osaka': 'Shinkansen Nozomi de Tóquio a Shin-Osaka',
+    'Shin-Osaka → GRAND PIA 2 e check-in': 'De Shin-Osaka ao GRAND PIA 2 e check-in',
+    'Transfer Bentencho → Aeroporto KIX': 'De Bentencho ao aeroporto KIX',
+    'Voo LA 5306: KIX 18:55 → Doha': 'Voo LA 5306 para Doha, às 18h55',
+}
+
+
+def grafar(valor, chave=''):
+    """Última passada nos textos dos dias, depois de todas as camadas: 08:30 vira 8h30, 19:00 vira 19h."""
+    if isinstance(valor, str):
+        if chave in RELOGIO:
+            return valor
+        for antes, depois in GRAFIA:
+            valor = valor.replace(antes, depois)
+        if chave in NOMES:
+            valor = TRAJETOS.get(valor, valor).replace(' — ', ', ')
+        return re.sub(r'(?<![\d:])([01]?\d|2[0-4]):([0-5]\d)(?!:?\d)',
+                      lambda m: '%dh%s' % (int(m.group(1)), '' if m.group(2) == '00' else m.group(2)), valor)
+    if isinstance(valor, list):
+        return [grafar(v, chave) for v in valor]
+    if isinstance(valor, dict):
+        return {k: grafar(v, k) for k, v in valor.items()}
+    return valor
+
+
 NOTAS = {
     1: ('20–22/03: fim de semana prolongado', 'O equinócio é domingo 21/03 e o feriado compensatório é segunda 22/03. Os passeios de Kyoto ocorrem em 19–21/03, e o transfer para Kawaguchiko em 22/03. Escolher o ônibus de Mishima antes do trem; venda padrão JR em 22/02 às 10h do Japão = 21/02 às 22h de Fortaleza, sujeita às regras do produto.'),
     2: ('KYOTO: passeios e dia livre', '18/03 fica livre após o transfer e o check-in. Em 19/03: templos, Nishiki e Gion. Em 20/03: Arashiyama, Tenryū-ji, Monkey Park, Ryōan-ji, Kinkaku-ji, Nijō e Biovortex. Em 21/03: Fushimi Inari e circuito leste.'),
@@ -349,6 +394,11 @@ ATRACOES_GRATUITAS = (
     'ueno park',
     'meiji jingu + yoyogi park',
     'shibuya crossing',
+    'parque umekita',
+    'canal shirakawa',
+    'heian jingu',
+    'portão sanmon',
+    'parque maruyama',
 )
 
 

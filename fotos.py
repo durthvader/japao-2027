@@ -148,7 +148,8 @@ def paradas():
                 continue
             chave = '%s-%s' % (data, par['id'])
             nome = 'paradas/%s.webp' % chave
-            if saida.get(chave, {}).get('termo') == termo and                os.path.exists(os.path.join(DEST, nome)):
+            feita = saida.get(chave, {})       # o arquivo pode ter o nome de outro dia
+            if feita.get('termo') == termo and os.path.exists(os.path.join(DEST, feita['arq'])):
                 continue                       # ja baixada, e o termo nao mudou
             if termo.startswith('File:'):
                 m = consultar([termo[5:]], 1400)[termo[5:]]

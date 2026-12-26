@@ -1,0 +1,545 @@
+{
+ "_doc": "Textos das páginas gerais: deslocamentos entre hospedagens, hospedagens, malas, checklist, guias e alternativas para chuva. O paginas.py transforma cada lista em HTML. 'visita' + 'parada' ligam um item ao dia e param a geração se a parada não existir. No checklist, 'id' é a chave gravada no navegador e 'legado' traz as chaves antigas, para as marcações feitas antes não se perderem: não reaproveite um id. 'anterior' guarda os campos que valem quando o pacote indicado está desligado no otimizacao.json; com \"retirar\": true, o item sai da lista nesse caso.",
+
+ "capas": {
+  "2027-03-15": "base", "2027-03-16": "p6", "2027-03-17": "p3", "2027-03-18": "sn", "2027-03-19": "nj", "2027-03-20": "p5",
+  "2027-03-21": "p1", "2027-03-22": "hero", "2027-03-23": "p2", "2027-03-24": "p2", "2027-03-25": "p1", "2027-03-26": "p1",
+  "2027-03-27": "p1", "2027-03-28": "p4", "2027-03-29": "p1", "2027-03-30": "p2", "2027-03-31": "cs", "2027-04-01": "kk",
+  "anterior": [
+   {"pacote": "osaka", "2027-03-17": "p4", "2027-03-31": "p2", "2027-04-01": "osaka"},
+   {"pacote": "kyoto", "2027-03-18": "kyoto", "2027-03-19": "p7"}
+  ]
+ },
+
+ "capasEtapas": {
+  "osaka": "osaka", "kyoto": "kyoto", "fuji": "fuji", "tokyo": "tokyo", "osaka_final": "2027-03-31/cs",
+  "anterior": {"pacote": "osaka", "osaka_final": "2027-03-31/p2"}
+ },
+
+ "trechos": [
+  {
+   "data": "2027-03-15", "de": "base", "ate": "p1",
+   "nome": "Aeroporto de Kansai → Airbnb Tengachaya",
+   "sai": "18:35", "chega": "19:30",
+   "texto": "Airport Express da Nankai, direto. O Rapi:t leva 35 minutos, com assento marcado, por ¥1.670. O último trem sai às 23h55."
+  },
+  {
+   "data": "2027-03-18", "de": "p1", "ate": "lg",
+   "nome": "Airbnb Tengachaya → Laon Inn, em Kyoto",
+   "sai": "08:50", "chega": "10:25",
+   "texto": "Metrô Sakaisuji até Kitahama e expresso da Keihan até Gion-Shijo, a 300 m do hotel. Uma troca, com elevador.",
+   "anterior": {"pacote": "kyoto", "ate": "p2"}
+  },
+  {
+   "data": "2027-03-22", "de": "base", "ate": "e3",
+   "nome": "Laon Inn → La Vista, em Kawaguchiko",
+   "sai": "06:45", "chega": "13:20",
+   "texto": "Shinkansen das 8h15 até Mishima e ônibus das 11h20 até o lago, os dois com reserva.",
+   "compras": ["shinkansen-fuji", "onibus-fuji"]
+  },
+  {
+   "data": "2027-03-23", "de": "p3", "ate": "fim",
+   "nome": "Kawaguchiko → Hotel Oojima, em Tóquio",
+   "sai": "15:00", "chega": "17:45",
+   "texto": "Ônibus expresso até o terminal Busta Shinjuku e metrô direto até Ojima.",
+   "compras": ["onibus-toquio"]
+  },
+  {
+   "data": "2027-03-30", "de": "base", "ate": "p3",
+   "nome": "Hotel Oojima → GRAND PIA 2, em Osaka",
+   "sai": "08:30", "chega": "13:10",
+   "texto": "Metrô até a Estação de Tóquio, Nozomi das 9h50 até Shin-Osaka e JR até Bentencho.",
+   "compras": ["shinkansen-osaka"]
+  },
+  {
+   "data": "2027-04-01", "de": "mg", "ate": "kx",
+   "nome": "GRAND PIA 2 → Aeroporto de Kansai",
+   "sai": "13:40", "chega": "15:06",
+   "texto": "JR direto de Bentencho, às 14h01. Embarque nos carros 1 a 4: a composição se divide, e só essa parte vai ao aeroporto.",
+   "anterior": {"pacote": "osaka", "de": "p1", "ate": "p2"}
+  }
+ ],
+
+ "hospedagens": [
+  {
+   "etapa": "osaka",
+   "fatos": [
+    ["Chegada", "15/03, por volta das 19h30. As instruções de entrada estão na reserva do Airbnb."],
+    ["Saída", "18/03 às 8h50"],
+    ["Estação", "Tengachaya (Nankai e metrô Sakaisuji), a 200 m"]
+   ],
+   "falta": "Pergunte ao anfitrião onde deixar três carrinhos e a que horas o código passa a valer."
+  },
+  {
+   "etapa": "kyoto",
+   "fatos": [
+    ["Chegada", "18/03. O hotel guarda as malas às 10h25; o check-in vai das 15h às 23h."],
+    ["Saída", "22/03 às 6h45, antes do limite das 10h"],
+    ["Estação", "Gion-Shijo (Keihan), a 300 m"],
+    ["Pago", "¥282.616 por quatro quartos"]
+   ],
+   "falta": "Pergunte sobre a regra de cancelamento da tarifa e a taxa de hospedagem da cidade, de ¥200 ou ¥400 por pessoa e por noite, conforme a diária. Confirme também até que horas a recepção aceita as malas da Yamato em 21/03."
+  },
+  {
+   "etapa": "fuji",
+   "fatos": [
+    ["Chegada", "22/03. As malas ficam no hotel às 13h20; o check-in vai das 15h às 19h."],
+    ["Saída", "23/03, com traslado gratuito até a estação"],
+    ["Refeições", "Jantar e café da manhã na diária"]
+   ],
+   "falta": "Veja na reserva até quando o cancelamento é gratuito."
+  },
+  {
+   "etapa": "tokyo",
+   "fatos": [
+    ["Chegada", "23/03, por volta das 17h45. As instruções de entrada estão na reserva do Airbnb."],
+    ["Saída", "30/03 às 8h30"],
+    ["Estação", "Ojima (Toei Shinjuku), a 200 m pela saída A4, com elevador"]
+   ],
+   "falta": "Confira no comprovante o valor e o número de hóspedes. Combine quem recebe as malas da Yamato na noite de 23/03."
+  },
+  {
+   "etapa": "osaka_final",
+   "fatos": [
+    ["Chegada", "30/03. Recebe malas a partir das 12h; o check-in abre às 15h, por teclado. O código chega em 28/03."],
+    ["Saída", "01/04 até as 10h. Sair mais tarde custa US$ 35 por hora e depende de acordo."],
+    ["Estação", "Bentencho (JR e metrô Chuo), a 600 m"],
+    ["Cancelar", "Gratuito até as 15h de 29/03, no horário do Japão"]
+   ],
+   "falta": "Peça a guarda das malas para 01/04: US$ 5 por volume. Pergunte pelos três carrinhos."
+  }
+ ],
+
+ "malas": [
+  ["15/03", "Do aeroporto a Tengachaya", "Com o grupo, no trem. Os vagões das pontas costumam ir mais vazios."],
+  ["18/03", "De Osaka a Kyoto", "Com o grupo. O Laon guarda tudo desde as 10h25."],
+  ["21/03", "De Kyoto a Tóquio", "As malas grandes ficam na recepção do Laon à noite, e a Yamato entrega em Ojima na noite de 23/03. Cada pessoa segue para o Fuji com uma mochila, porque o ônibus de Mishima aceita um volume por passageiro."],
+  ["Até 29/03", "De Tóquio ao aeroporto", "A Yamato leva de Ojima para o Terminal 1 do KIX, com pelo menos dois dias de antecedência. O balcão entrega em 01/04. Bentencho fica só com a bagagem de duas noites."]
+ ],
+
+ "envios": [
+  ["120", "15 kg", "¥2.170", "¥2.827"],
+  ["140", "20 kg", "¥2.780", "¥3.432"],
+  ["160", "25 kg", "¥3.160", "¥3.817"]
+ ],
+
+ "preparacao": {
+  "antes": [
+   {
+    "titulo": "Agora",
+    "itens": [
+     {
+      "id": "prep-bilhetes", "legado": ["prep-compras-1"],
+      "nome": "Conferir os bilhetes dos 13",
+      "texto": "Abra as reservas nos sites da LATAM e da Qatar e confira nomes, datas de nascimento, assentos, franquia de bagagem e os três bebês ligados a um adulto. Pergunte à LATAM se Fortaleza–Guarulhos está vinculado aos voos internacionais: é isso que garante a remarcação se um trecho atrasar.",
+      "link": "logistica.html#voos", "linkTexto": "Ver os seis voos"
+     },
+     {
+      "id": "prep-bercos", "legado": ["prep-compras-3"],
+      "nome": "Pedir berço e assentos juntos",
+      "texto": "O berço depende de vaga e do peso do bebê, e só vale com a confirmação da Qatar em cada trecho. Se algum bebê completar 2 anos até 02/04, a companhia passa a exigir assento próprio. Pergunte também onde os carrinhos são entregues em Doha e em Guarulhos."
+     },
+     {
+      "id": "prep-passaportes", "legado": [],
+      "nome": "Conferir passaportes e autorizações dos menores",
+      "texto": "O passaporte precisa ter chip e valer até o fim da viagem. Criança ou adolescente que viaja sem um dos pais leva autorização do outro, com firma reconhecida ou registrada no próprio passaporte.",
+      "link": "https://www.gov.br/pf/pt-br/assuntos/passaporte/ajuda/duvidas_/documentacao/documentacao-autorizacao-para-menor-informacoes-e", "linkTexto": "Regras da Polícia Federal"
+     },
+     {
+      "id": "prep-hospedagens", "legado": ["prep-compras-0", "prep-compras-2"],
+      "nome": "Resolver o que falta nas hospedagens",
+      "texto": "Cada estadia tem uma pergunta em aberto. As mais urgentes: quem recebe as malas em Ojima em 23/03 e onde elas ficam em Bentencho depois das 10h de 01/04.",
+      "link": "logistica.html#hospLista", "linkTexto": "Ver as perguntas de cada hospedagem"
+     },
+     {
+      "id": "prep-seguro", "legado": ["prep-compras-4"],
+      "nome": "Contratar o seguro de 13/03 a 02/04",
+      "texto": "A apólice precisa cobrir os 13, da saída de Fortaleza à volta, com a conexão no Qatar. Confira o limite de despesas médicas dos bebês. Se a ida a Seul for aprovada, inclua a Coreia do Sul."
+     },
+     {
+      "id": "prep-seul", "legado": [],
+      "nome": "Decidir sobre Seul até 31/01",
+      "texto": "A decisão muda a compra do Shinkansen de 30/03, que abre em 28/02 às 22h em Fortaleza. Os adultos também precisam de tempo para a autorização de entrada na Coreia.",
+      "link": "seul.html", "linkTexto": "Comparar as opções"
+     }
+    ]
+   },
+   {
+    "titulo": "Janeiro e fevereiro",
+    "itens": [
+     {
+      "id": "prep-guarulhos", "legado": ["prep-compras-25"],
+      "nome": "Escolher onde esperar em Guarulhos",
+      "texto": "O voo de Fortaleza chega às 14h45 de 13/03 e o próximo sai às 2h10. São 11h25, tempo para alugar um quarto por algumas horas perto do aeroporto. A volta ao terminal internacional é até as 23h10."
+     },
+     {
+      "id": "prep-internet", "legado": ["prep-compras-21", "prep-compras-22"],
+      "nome": "Escolher a internet no Japão",
+      "texto": "eSIM nos celulares compatíveis e Wi-Fi portátil para os demais. O plano precisa cobrir 18 dias, de 15/03 a 01/04. No Wi-Fi portátil, confira se o balcão do KIX fica aberto depois das 17h30, na chegada, e onde devolver o aparelho em 01/04."
+     },
+     {
+      "id": "prep-disney", "legado": ["prep-compras-9"],
+      "nome": "Criar a conta no aplicativo da Disney",
+      "texto": "O Tokyo Disney Resort App vende os passes de fila e as refeições durante a visita de 24/03. Cadastre o cartão internacional e teste antes da viagem.",
+      "link": "dia-10.html#day-guia-disclosure", "linkTexto": "Filas e passes da DisneySea"
+     }
+    ]
+   },
+   {
+    "titulo": "Na semana da viagem",
+    "itens": [
+     {
+      "id": "prep-vjw", "legado": ["prep-compras-26"],
+      "nome": "Preencher o Visit Japan Web",
+      "texto": "Informe a chegada em 15/03 pelo QR 802 e o endereço do Airbnb de Tengachaya. Um adulto pode registrar as crianças na própria conta. O QR substitui os formulários de papel da imigração e da alfândega.",
+      "link": "https://services.digital.go.jp/en/visit-japan-web/", "linkTexto": "Abrir o Visit Japan Web"
+     },
+     {
+      "id": "prep-suica", "legado": ["prep-compras-6", "prep-compras-27"],
+      "nome": "Preparar o cartão de transporte",
+      "texto": "No iPhone, adicione o Suica pela Carteira, teste a recarga com o cartão internacional e saia do Brasil com ¥3.000 a ¥5.000 por pessoa. Quem usa Android compra um cartão ICOCA na estação do KIX. Os dois valem em todas as cidades do roteiro."
+     },
+     {
+      "id": "prep-offline", "legado": [],
+      "nome": "Salvar comprovantes no celular",
+      "texto": "Bilhetes, reservas, ingressos e endereços precisam abrir sem internet. Combine entre as famílias quem leva cada comprovante impresso."
+     }
+    ]
+   },
+   {
+    "titulo": "Durante a viagem",
+    "itens": [
+     {
+      "id": "prep-envio-kyoto", "legado": ["prep-compras-29"],
+      "nome": "21/03: despachar as malas grandes de Kyoto",
+      "texto": "Combine a coleta da Yamato com a recepção do Laon no check-in, em 18/03. O grupo volta ao hotel às 20h45 e sai às 6h45 do dia seguinte. A entrega em Ojima é na noite de 23/03. Separe uma mochila por pessoa para o Fuji.",
+      "link": "logistica.html#malas", "linkTexto": "Plano das malas"
+     },
+     {
+      "id": "prep-codigo", "legado": [],
+      "nome": "28/03: conferir o código do GRAND PIA 2",
+      "texto": "O anfitrião envia o código da porta pelo Airbnb até esse dia. Se ele não chegar, escreva antes da viagem de 30/03."
+     },
+     {
+      "id": "prep-envio-kix", "legado": [],
+      "nome": "Até 29/03: despachar as malas grandes para o aeroporto",
+      "texto": "A Yamato pede pelo menos dois dias entre Ojima e o KIX, com pagamento por cartão. Quem despacha em 28 ou 29/03 manda junto as compras de Tóquio."
+     },
+     {
+      "id": "prep-taxfree", "legado": ["prep-compras-28"],
+      "nome": "01/04: passar na alfândega antes do check-in",
+      "texto": "Leve ao quiosque do KIX os passaportes, os recibos e os produtos comprados com tax-free, ainda com as malas na mão. A loja devolve o imposto depois dessa conferência.",
+      "link": "guias.html#taxfree", "linkTexto": "Como funciona o tax-free"
+     }
+    ]
+   }
+  ],
+
+  "mala": [
+   {
+    "titulo": "Documentos e dinheiro",
+    "itens": [
+     {"id": "mala-passaporte", "legado": ["prep-mala-0"], "nome": "Passaporte original de cada pessoa", "texto": "No Japão, visitantes precisam andar com o passaporte, e as lojas pedem o documento no tax-free. Guarde uma foto de cada um no celular."},
+     {"id": "mala-papeis", "legado": ["prep-mala-1", "prep-mala-5"], "nome": "Bilhetes, seguro e autorizações em papel", "texto": "Uma pasta por família, com o telefone de emergência da seguradora."},
+     {"id": "mala-dinheiro", "legado": ["prep-mala-2", "prep-mala-4"], "nome": "Dois cartões internacionais e ienes em espécie", "texto": "Libere o uso no exterior e confira os limites. Barracas de mercado e alguns templos só aceitam dinheiro. Ao trocar, compare o custo final, com tarifas e imposto."},
+     {"id": "mala-moedas", "legado": ["prep-mala-3"], "nome": "Porta-moedas", "texto": "O troco vem em moedas de até ¥500, cerca de R$ 17."},
+     {"id": "mala-cadeado", "legado": ["prep-mala-6"], "nome": "Cadeados TSA e etiquetas", "texto": "Escreva nome, telefone com +55 e e-mail. As etiquetas ajudam a separar as malas que viajam pela Yamato."},
+     {"id": "mala-caneta", "legado": ["prep-mala-7"], "nome": "Caneta na bagagem de mão", "texto": "Para formulários de papel na imigração e na alfândega."}
+    ]
+   },
+   {
+    "titulo": "Roupas e calçados",
+    "itens": [
+     {"id": "mala-camadas", "legado": ["prep-mala-8"], "nome": "Roupa em camadas", "texto": "As manhãs ficam entre 5 e 7 °C, e as tardes chegam a 14 ou 17 °C. Leve camiseta térmica, malha leve e um casaco que corte o vento."},
+     {"id": "mala-tenis", "legado": ["prep-mala-9"], "nome": "Tênis amaciado e um par reserva", "texto": "O roteiro soma {kmPe} km a pé entre as paradas, {kmPeDia} km por dia em média e {kmPePico} km em {diaPico}, fora o que se anda dentro de parques e templos."},
+     {"id": "mala-facil", "legado": ["prep-mala-10", "prep-mala-11"], "nome": "Calçado fácil de tirar e meias sem furos", "texto": "Nijō, Sanjūsangen-dō, o ryokan e os restaurantes de tatame pedem para tirar os sapatos. Duas ou três meias térmicas ajudam no piso frio."},
+     {"id": "mala-frio", "legado": ["prep-mala-12"], "nome": "Gorro, cachecol e luvas", "texto": "Kawaguchiko chega perto de 0 °C à noite e ao amanhecer, em 22 e 23/03."},
+     {"id": "mala-lavar", "legado": ["prep-mala-13"], "nome": "Roupa que seca rápido", "texto": "Com uma lavagem a cada quatro ou cinco dias, a mala fica menor. Confira quais hospedagens têm máquina."}
+    ]
+   },
+   {
+    "titulo": "Eletrônicos",
+    "itens": [
+     {"id": "mala-adaptador", "legado": ["prep-mala-14", "prep-mala-16"], "nome": "Adaptadores para tomada tipo A", "texto": "O Japão usa 100 V e dois pinos chatos. Um adaptador e uma régua por quarto carregam vários aparelhos. Confira se os carregadores são bivolt."},
+     {"id": "mala-powerbank", "legado": ["prep-mala-15"], "nome": "Power bank na bagagem de mão", "texto": "A partir de 2027, as companhias japonesas aceitam até dois por pessoa, de no máximo 100 Wh cada, cerca de 27.000 mAh. Eles ficam fora do compartimento superior e não podem ser usados a bordo. Confira a regra da Qatar e da LATAM.", "link": "https://www.ana.co.jp/ja/jp/special-notice/001379.html?p1=top&p2=ja&p3=global", "linkTexto": "Aviso da ANA, em japonês"},
+     {"id": "mala-cabos", "legado": ["prep-mala-17", "prep-mala-18"], "nome": "Fones de ouvido e cabo de 2 metros", "texto": "A ida soma 41h10 entre aeroportos e a volta, 34 horas. Em parte dos trens-bala, só a janela e as pontas da fileira têm tomada."}
+    ]
+   },
+   {
+    "titulo": "Farmácia e higiene",
+    "itens": [
+     {"id": "mala-remedios", "legado": ["prep-mala-21", "prep-mala-22"], "nome": "Remédios de uso contínuo, com receita", "texto": "O Japão restringe princípios ativos e quantidades, inclusive de remédios vendidos sem receita no Brasil. Leve as embalagens originais e confira cada um antes.", "link": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1_00001.html", "linkTexto": "Regras do Ministério da Saúde japonês"},
+     {"id": "mala-bolhas", "legado": ["prep-mala-19", "prep-mala-20"], "nome": "Curativos para bolhas", "texto": "Inclua a pomada ou o adesivo que a família já usa depois de andar muito."},
+     {"id": "mala-pele", "legado": ["prep-mala-23", "prep-mala-39"], "nome": "Protetor labial, hidratante e colírio", "texto": "O ar é seco em março e mais ainda na cabine do avião."},
+     {"id": "mala-sol", "legado": ["prep-mala-25"], "nome": "Protetor solar e óculos de sol", "texto": "Para as caminhadas abertas de Fushimi Inari, Ueno e Kawaguchiko."},
+     {"id": "mala-higiene", "legado": ["prep-mala-24", "prep-mala-26", "prep-mala-27"], "nome": "Higiene em frascos de até 100 ml", "texto": "O suficiente para a espera em Guarulhos, os voos e a primeira noite. O Airbnb de Tóquio não repõe sabonete nem papel; as drogarias vendem refis por ¥200 a ¥400."}
+    ]
+   },
+   {
+    "titulo": "Para os passeios",
+    "itens": [
+     {"id": "mala-toalhinha", "legado": ["prep-mala-28"], "nome": "Toalhinha de mão", "texto": "Muitos banheiros de estações, parques e templos não têm papel nem secador."},
+     {"id": "mala-sacolas", "legado": ["prep-mala-29", "prep-mala-30"], "nome": "Sacola dobrável e sacolinhas para o lixo", "texto": "As lojas cobram pela sacola e há poucas lixeiras na rua."},
+     {"id": "mala-ziplock", "legado": ["prep-mala-31"], "nome": "Saquinhos com fecho", "texto": "Para os líquidos da cabine, os recibos do tax-free e os lanches dos bebês."},
+     {"id": "mala-chuva", "legado": ["prep-mala-32"], "nome": "Capa de chuva para quem leva bebê", "texto": "Guarda-chuva se compra lá, por ¥500 a ¥700, em qualquer loja de conveniência."}
+    ]
+   },
+   {
+    "titulo": "Bebês",
+    "itens": [
+     {"id": "mala-canguru", "legado": ["prep-mala-33"], "nome": "Canguru, um por bebê", "texto": "Monkey Park, os dois teamLab e o Shibuya Sky barram carrinhos, e a Sannenzaka é uma escadaria."},
+     {"id": "mala-carrinho", "legado": ["prep-mala-34"], "nome": "Carrinho leve e dobrável", "texto": "Precisa caber nos elevadores das estações e no bagageiro dos ônibus. O Kaiyukan aceita até 85 cm de largura."},
+     {"id": "mala-bebe-remedio", "legado": ["prep-mala-35"], "nome": "Remédios dos bebês, com receita do pediatra", "texto": "As bulas japonesas costumam vir só em japonês. Leve o antitérmico, o soro nasal e a pomada que eles já usam."},
+     {"id": "mala-fraldas", "legado": ["prep-mala-36"], "nome": "Fraldas e lenços para os voos e mais dois dias", "texto": "Depois, as drogarias vendem Merries, Moony e Pampers."}
+    ]
+   },
+   {
+    "titulo": "Na cabine do avião",
+    "itens": [
+     {"id": "mala-conforto", "legado": ["prep-mala-37", "prep-mala-38"], "nome": "Almofada e máscara de dormir", "texto": "Os trechos longos duram 13h45 e 9h na ida, 11h10 e 15h10 na volta. Quem tem indicação médica de meia de compressão leva na cabine."},
+     {"id": "mala-muda", "legado": ["prep-mala-40", "prep-mala-41"], "nome": "Agasalho e uma muda de roupa por pessoa", "texto": "As malas despachadas ficam fora de alcance nas conexões. Para os bebês, calcule fraldas e comida com folga para atrasos."}
+    ]
+   }
+  ],
+
+  "emCasa": [
+   ["Secador de cabelo", "A rede japonesa é de 100 V. Confira nas hospedagens; hotéis e Airbnbs costumam ter."],
+   ["Pijama grosso e chinelo", "O ryokan de Kawaguchiko empresta yukata e chinelo."],
+   ["Roupa de banho para o onsen", "Entra-se sem roupa, em alas separadas."],
+   ["Frascos grandes", "Xampu e pasta de dente se compram em qualquer drogaria."]
+  ]
+ },
+
+ "comer": [
+  {"cidade": "osaka", "visita": "2027-03-16", "parada": "p1", "nome": "Kuromon Ichiba", "texto": "Mercado coberto de 580 m em Nipponbashi. Ostra grelhada, wagyu na brasa, sashimi e melão para o café da manhã."},
+  {"cidade": "osaka", "visita": "2027-03-16", "parada": "tk", "nome": "Takimi-koji", "texto": "Rua cenográfica dos anos 1920 no subsolo do Umeda Sky, com okonomiyaki, kushikatsu e tonkatsu.", "anterior": {"pacote": "osaka", "retirar": true}},
+  {"cidade": "osaka", "visita": "2027-03-17", "parada": "p3", "nome": "Shinsekai", "texto": "Kushikatsu aos pés da torre Tsūtenkaku, por ¥130 a ¥250 o espeto. Os restaurantes abrem por volta das 11h."},
+  {"cidade": "osaka", "visita": "2027-03-17", "parada": "p5", "nome": "Dotonbori e Hozenji Yokocho", "texto": "Takoyaki, okonomiyaki e ramen à beira do canal. O grupo também almoça ali em 16/03 e janta em 30/03. Das 19h às 21h a ponte Ebisubashi fica cheia."},
+  {"cidade": "osaka", "visita": "2027-03-31", "parada": "p2", "nome": "Tenjinbashi-suji", "texto": "Galeria de bairro com 2,6 km, cafés antigos e preços mais baixos que os de Dotonbori."},
+  {"cidade": "osaka", "visita": "2027-04-01", "parada": "tp", "nome": "Naniwa Kuishinbo Yokocho", "texto": "Praça de alimentação com cenário dos anos 1960, ao lado do aquário. Acomoda 13 pessoas sem reserva.", "anterior": {"pacote": "osaka", "visita": "2027-03-16", "parada": "p4"}},
+  {"cidade": "kyoto", "visita": "2027-03-18", "parada": "nk", "nome": "Nishiki Market", "texto": "Cerca de 130 bancas em 400 m: tako tamago, croquetes, yuba e mochi. Come-se em pé, na frente da banca.", "anterior": {"pacote": "kyoto", "visita": "2027-03-19", "parada": "p6"}},
+  {"cidade": "kyoto", "visita": "2027-03-19", "parada": "al", "nome": "Estação de Kyoto", "texto": "Oito casas de ramen no 10º andar e refeições prontas no subsolo da Isetan. Depois das 12h há fila.", "anterior": {"pacote": "kyoto", "parada": "e5"}},
+  {"cidade": "kyoto", "visita": "2027-03-20", "parada": "jt", "nome": "Aeon Mall Kyoto", "texto": "Praça de alimentação com área para crianças, a 8 minutos a pé da Estação de Kyoto. Fecha às 21h.", "anterior": {"pacote": "kyoto", "retirar": true}},
+  {"cidade": "kyoto", "visita": "2027-03-21", "parada": "e9", "nome": "Pontocho", "texto": "Beco de 2 m de largura à beira do Kamo, também em 19/03. Para 13 pessoas, reserve.", "compra": "mesa-pontocho"},
+  {"cidade": "fuji", "visita": "2027-03-22", "parada": "p5", "nome": "Jantar no ryokan", "texto": "Bufê japonês e ocidental, com hōtō, o macarrão da região. Escolha a sessão no check-in."},
+  {"cidade": "tokyo", "visita": "2027-03-25", "parada": "p4", "nome": "Omoide Yokocho", "texto": "Dois becos com cerca de 60 casinhas de yakitori, de cinco ou seis lugares. Passe para ver e jante por perto."},
+  {"cidade": "tokyo", "visita": "2027-03-26", "parada": "p2", "nome": "Hoppy-dori", "texto": "Duas quadras de izakayas com mesas na calçada, em Asakusa. Chegue ao meio-dia para juntar mesas."},
+  {"cidade": "tokyo", "visita": "2027-03-26", "parada": "p6", "nome": "Solamachi", "texto": "Restaurantes nos andares 6 e 7, na base da Skytree, com elevador, cadeirão e fraldário."},
+  {"cidade": "tokyo", "visita": "2027-03-27", "parada": "p3", "nome": "Mercado externo do Tsukiji", "texto": "Cerca de 400 bancas. O melhor movimento vai das 9h às 14h."},
+  {"cidade": "tokyo", "visita": "2027-03-28", "parada": "p3", "nome": "Ameyoko", "texto": "Kebab, gyoza e frutos do mar sob os trilhos, entre Ueno e Okachimachi. Leve dinheiro vivo."}
+ ],
+
+ "compras": [
+  {"cidade": "osaka", "visita": "2027-03-16", "parada": "p7", "nome": "Nakazakicho", "texto": "Brechós, cerâmica e papelaria de autor em casas de madeira. Cada loja define a própria folga."},
+  {"cidade": "osaka", "visita": "2027-03-31", "parada": "p4", "nome": "Den Den Town", "texto": "Eletrônicos, games e figuras, das 11h às 20h. As lojas são apertadas: os carrinhos ficam na porta, em turnos."},
+  {"cidade": "osaka", "visita": "2027-03-31", "parada": "p3", "nome": "Shinsaibashi-suji", "texto": "Galeria coberta de 600 m com drogarias, Uniqlo, GU e Daimaru, também em 30/03."},
+  {"cidade": "kyoto", "visita": "2027-03-18", "parada": "nk", "nome": "Aritsugu, no Nishiki", "texto": "Facas com gravação do nome. Conte com fila e leve na mala despachada.", "anterior": {"pacote": "kyoto", "visita": "2027-03-19", "parada": "p6"}},
+  {"cidade": "kyoto", "visita": "2027-03-18", "parada": "sn", "nome": "Sannenzaka e Ninenzaka", "texto": "Cerâmica, incenso, tenugui e yatsuhashi. A maioria das lojas fecha às 18h.", "anterior": {"pacote": "kyoto", "visita": "2027-03-21", "parada": "p6"}},
+  {"cidade": "kyoto", "visita": "2027-03-19", "parada": "tm", "nome": "Teramachi e Shinkyogoku", "texto": "Galerias cobertas e paralelas entre a Shijo e a Sanjo: lembranças, roupas, farmácias, papelaria e chá. Muitas lojas fecham às 19h.", "anterior": {"pacote": "kyoto", "retirar": true}},
+  {"cidade": "tokyo", "visita": "2027-03-26", "parada": "p1", "nome": "Nakamise e Asakusa", "texto": "Leques, meias tabi e doces a caminho do Sensoji."},
+  {"cidade": "tokyo", "visita": "2027-03-26", "parada": "p3", "nome": "Kappabashi", "texto": "Cerca de 170 lojas de facas, panelas e réplicas de comida. Entre na loja de facas até as 16h, para dar tempo de gravar."},
+  {"cidade": "tokyo", "visita": "2027-03-27", "parada": "p5", "nome": "Ginza", "texto": "Itoya, com doze andares de papelaria, Uniqlo e Muji. Aos sábados a avenida fecha aos carros até as 17h."},
+  {"cidade": "tokyo", "visita": "2027-03-28", "parada": "p4", "nome": "Akihabara", "texto": "Eletrônicos, games e colecionáveis. A página do dia traz as lojas com o horário de cada uma."},
+  {"cidade": "tokyo", "visita": "2027-03-29", "parada": "p3", "nome": "Kiddy Land, em Omotesando", "texto": "Cinco andares de brinquedos, com Snoopy, Ghibli, Sanrio e Rilakkuma."},
+  {"cidade": "tokyo", "visita": "2027-03-29", "parada": "p4", "nome": "Shibuya Parco, 6º andar", "texto": "Nintendo TOKYO, Pokémon Center e Jump Shop, abertos desde as 10h. Retire a senha do andar ao chegar."}
+ ],
+
+ "chuva": [
+  {"cidade": "osaka", "nome": "Chuva em Osaka", "texto": "Troque a ordem e fique sob cobertura: Kuromon, Kaiyukan, Umeda Sky pelo elevador interno, Senba Center Building e a galeria de Shinsaibashi."},
+  {"cidade": "kyoto", "nome": "Chuva em Kyoto", "texto": "Nishiki, Sanjūsangen-dō, o palácio Ninomaru do Nijō e a Estação de Kyoto são cobertos. Com o bambuzal molhado, comece pelo Tenryū-ji."},
+  {"cidade": "kyoto", "nome": "Ônibus lotado no feriado, de 20 a 22/03", "texto": "Prefira Keihan, Hankyu e metrô. Ao cotar van ou táxi, informe 13 pessoas, a idade das crianças, os carrinhos e as malas."},
+  {"cidade": "fuji", "nome": "Fuji encoberto", "texto": "Mantenha o Oishi Park pela margem do lago, o onsen e o jantar. Compre o teleférico só com céu limpo; sem ele, dá para antecipar o ônibus para Tóquio."},
+  {"cidade": "tokyo", "nome": "Chuva em Tóquio", "texto": "teamLab Planets, Museu Nacional, Solamachi e as lojas de Akihabara são cobertos. A vista da Skytree e do Shibuya Sky depende das nuvens."},
+  {"cidade": "tokyo", "nome": "Shibuya Sky esgotado", "texto": "O observatório do Governo Metropolitano, no 45º andar, em Shinjuku, é gratuito e abre até as 22h."}
+ ],
+
+ "seul": {
+  "_doc": "Página seul.html. Em 'faixas', cada trecho é [início, fim, tipo, texto], no horário local (Japão e Coreia têm o mesmo fuso); depois da meia-noite a hora segue contando: 25:00 é 1h. As horas úteis em Seul são somadas daqui.",
+  "rotas": [
+   {"nome": "Roteiro atual, sem Seul", "cidades": ["Tóquio", "Osaka"], "trechos": [["shinkansen", "Trem-bala", "30/03"]]},
+   {"nome": "Com dois dias em Seul", "cidades": ["Tóquio", "Seul", "Osaka"], "trechos": [["aviao", "Avião", "30/03, 8h10"], ["aviao", "Avião", "31/03, 18h50"]]},
+   {"nome": "Com um dia em Seul", "cidades": ["Osaka", "Seul", "Osaka"], "trechos": [["aviao", "Avião", "31/03, 8h30"], ["aviao", "Avião", "31/03, 18h50"]]}
+  ],
+  "comparacao": [
+   ["Datas", "30 e 31/03", "31/03"],
+   ["Tempo em Seul", "{doisHoras} de passeio, fora a noite", "{umHoras}, ou {tardeHoras} com a volta no último voo"],
+   ["Saída", "5h16, de Ojima", "5h47, de Bentencho"],
+   ["Chegada a Bentencho", "22h25", "22h25, ou perto da 1h, de táxi, com o último voo"],
+   ["Voos", "De Tóquio (Haneda) a Seul (Gimpo) e de Seul a Osaka (Kansai)", "De Osaka (Kansai) a Seul (Gimpo), ida e volta no mesmo dia"],
+   ["Passagens por adulto", "¥19.100 de Tóquio a Seul e US$ 105 a 114 de Seul a Osaka. O grupo deixa de pagar ¥14.920 pelo trem de Tóquio a Osaka", "US$ 210 a 226, ida e volta. A Peach anuncia trechos a partir de ¥5.280, mais taxas"],
+   ["Sai do roteiro", "O trem para Osaka e a noite em Dotonbori, em 30/03; o castelo e o jantar, em 31/03", "O castelo e o jantar de 31/03, só para quem viaja"],
+   ["Já pago e sem uso", "A noite de 30/03 no GRAND PIA 2", "Nada"],
+   ["Com os bebês", "Dá certo: um voo por dia e uma noite inteira de sono", "Evite: são quase 17 horas fora, com dois voos"]
+  ],
+  "faixas": [
+   {
+    "id": "dois",
+    "nome": "Dois dias, com uma noite",
+    "linhas": [
+     {
+      "dia": "30/03",
+      "partes": [
+       ["05:16", "08:10", "chao", "De Ojima a Haneda e embarque"],
+       ["08:10", "10:50", "voo", "Voo de Haneda a Gimpo"],
+       ["10:50", "12:00", "chao", "Imigração e trem até o centro"],
+       ["12:00", "22:00", "seul", "Passeio em Seul"],
+       ["22:00", "25:00", "noite", "Hotel em Seul"]
+      ]
+     },
+     {
+      "dia": "31/03",
+      "partes": [
+       ["05:00", "08:30", "noite", "Hotel em Seul"],
+       ["08:30", "16:30", "seul", "Passeio em Seul"],
+       ["16:30", "18:50", "chao", "Trem até Gimpo e embarque"],
+       ["18:50", "20:35", "voo", "Voo de Gimpo a Kansai"],
+       ["20:35", "22:25", "chao", "Imigração e trem até Bentencho"]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "um",
+    "nome": "Um dia, com volta por Gimpo",
+    "linhas": [
+     {
+      "dia": "31/03",
+      "partes": [
+       ["05:47", "08:30", "chao", "De Bentencho ao Terminal 2 do KIX e embarque"],
+       ["08:30", "10:30", "voo", "Voo de Kansai a Gimpo"],
+       ["10:30", "11:30", "chao", "Imigração e trem até o centro"],
+       ["11:30", "17:00", "seul", "Passeio em Seul"],
+       ["17:00", "18:50", "chao", "Trem até Gimpo e embarque"],
+       ["18:50", "20:35", "voo", "Voo de Gimpo a Kansai"],
+       ["20:35", "22:25", "chao", "Imigração e trem até Bentencho"]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tarde",
+    "nome": "Um dia, com o último voo de volta",
+    "linhas": [
+     {
+      "dia": "31/03",
+      "partes": [
+       ["05:47", "08:30", "chao", "De Bentencho ao Terminal 2 do KIX e embarque"],
+       ["08:30", "10:30", "voo", "Voo de Kansai a Gimpo"],
+       ["10:30", "11:30", "chao", "Imigração e trem até o centro"],
+       ["11:30", "18:30", "seul", "Passeio em Seul"],
+       ["18:30", "21:00", "chao", "Trem até Incheon e embarque"],
+       ["21:00", "22:45", "voo", "Voo de Incheon a Kansai"],
+       ["22:45", "24:45", "chao", "Imigração, trem ou ônibus e táxi até Bentencho"]
+      ]
+     }
+    ]
+   }
+  ],
+  "dois": [
+   [
+    "30/03, terça",
+    [
+     ["5h16", "De Ojima a Haneda", "Metrô e trem até o Terminal 3, com chegada às 6h16, por ¥791. Cada pessoa leva só uma mochila."],
+     ["8h10", "Voo até Gimpo", "JL 91, com pouso por volta das 10h50. As alternativas são o KE 2112, às 8h40, também do Terminal 3, e o NH 861, às 8h45, do Terminal 2."],
+     ["12h", "Hotel no centro", "O trem AREX leva cerca de 22 minutos de Gimpo à Estação de Seul, por ₩1.650. Procure hotel em Myeongdong, Euljiro ou Jongno."],
+     ["13h30", "Palácio Changdeokgung", "Abre das 9h às 18h e custa ₩3.000; menores de 18 anos não pagam. O jardim secreto tem ingresso à parte, de ₩5.000. O Gyeongbokgung fecha às terças, por isso fica para o dia seguinte."],
+     ["16h", "Bukchon", "Casas tradicionais nas ladeiras ao lado do palácio. As ruas residenciais recebem visitantes das 10h às 17h, com multa de ₩100.000 fora desse horário."],
+     ["18h", "N Seoul Tower", "Teleférico ou ônibus até o alto do Namsan. O sol se põe às 18h52."],
+     ["20h", "Myeongdong", "Barracas de comida, lojas de cosméticos e o hotel por perto."]
+    ]
+   ],
+   [
+    "31/03, quarta",
+    [
+     ["9h", "Palácio Gyeongbokgung", "O maior da cidade, com troca da guarda às 10h. A entrada é grátis: 31/03 é a última quarta-feira do mês."],
+     ["12h", "Mercado Gwangjang", "Almoço nos balcões, com panqueca de feijão, mandu e kimbap."],
+     ["14h", "Hongdae", "Cafés, lojas e música de rua, na mesma linha de trem do aeroporto."],
+     ["16h30", "Trem até Gimpo", "Cerca de 15 minutos desde Hongdae."],
+     ["18h50", "Voo até Kansai", "Peach MM744, com pouso às 20h35. O trem das 21h28 chega a Bentencho às 22h25."]
+    ]
+   ]
+  ],
+  "um": [
+   [
+    "31/03, quarta",
+    [
+     ["5h47", "De Bentencho ao KIX", "Trem até as 6h42, por ¥1.850, e ônibus gratuito de dez minutos até o Terminal 2. O check-in da Peach fecha 50 minutos antes do voo."],
+     ["8h30", "Voo até Gimpo", "Peach MM735, com pouso às 10h30."],
+     ["11h30", "Palácio Gyeongbokgung", "Entrada grátis na última quarta-feira do mês. A troca da guarda da tarde é às 14h."],
+     ["13h", "Bukchon e Insadong", "Almoço e lojas de artesanato a pé do palácio."],
+     ["15h30", "Myeongdong", "Comida de rua e cosméticos. Com o último voo de volta, dá para subir o Namsan antes de ir a Incheon."],
+     ["17h", "Trem até Gimpo", "Chegue uma hora antes do fechamento do check-in."],
+     ["18h50", "Voo até Kansai", "Peach MM744, com pouso às 20h35. O trem das 21h28 chega a Bentencho às 22h25."]
+    ]
+   ]
+  ],
+  "mudancas": [
+   [
+    "Em dois dias",
+    ["Em 30/03 o grupo voa de Tóquio a Seul, em vez de pegar o trem para Osaka. Shinsaibashi e o jantar em Dotonbori saem desse dia; Dotonbori continua em 16 e 17/03.", "Na noite de 31/03 o voo de Seul pousa em Osaka, no mesmo aeroporto da volta para casa. Ninguém volta a Tóquio.", "Em 31/03 saem o Castelo de Osaka, a Tenjinbashi-suji e o jantar de despedida. O castelo cabe na manhã de 17/03, ainda sem as cerejeiras abertas.", "O GRAND PIA 2 fica pago e vazio na noite de 30/03. Avise o anfitrião de que o grupo chega em 31/03, depois das 22h.", "Entre o pouso em Kansai e o voo para Doha há 22 horas. Se a volta atrasar, ainda resta a manhã de 01/04."]
+   ],
+   [
+    "Em um dia",
+    ["Só o programa de 31/03 muda, e só para quem viaja. O resto do grupo vai ao castelo.", "O jantar de despedida passa para 30/03, em Dotonbori."]
+   ]
+  ],
+  "documentos": [
+   ["K-ETA", "Os adultos brasileiros precisam dessa autorização eletrônica, de ₩10.000, válida por três anos. A resposta leva até 72 horas; peça um ou dois meses antes. Quem tem até 17 anos não precisa."],
+   ["e-Arrival Card", "Quem viaja sem K-ETA, como os adolescentes e os bebês, preenche o cartão de chegada pela internet, de graça, nos três dias antes do voo."],
+   ["Volta ao Japão", "É uma nova entrada no país: preencha outro Visit Japan Web para 31/03."],
+   ["Taxa de saída", "O Japão cobra ¥3.000 em cada saída, a partir de 2 anos de idade. O valor costuma vir na passagem."],
+   ["Q-CODE", "A Coreia pede esse questionário de saúde a quem passou por países de uma lista que muda. Confira na semana da viagem."],
+   ["Seguro e internet", "A apólice e o eSIM precisam incluir a Coreia do Sul."],
+   ["Malas", "Na opção de dois dias, as malas grandes vão de Ojima ao KIX pela Yamato até 28/03, e o balcão entrega em 01/04."]
+  ],
+  "prazos": [
+   ["31/01", "Decidir e comprar os voos", "Definir quem vai e em qual formato."],
+   ["Fevereiro", "Pedir o K-ETA", "Um pedido por adulto, logo depois da compra."],
+   ["28/02, 22h", "Última chance de mudar de ideia", "Abre a venda do Shinkansen de 30/03. Quem vai a Seul em dois dias não compra: chega a Osaka de avião."],
+   ["28/03", "Fechar malas e formulários", "Despachar as malas grandes, preencher o e-Arrival Card e o Visit Japan Web da volta."]
+  ],
+  "descartadas": [
+   ["18 e 19/03", "O grupo troca de Osaka para Kyoto em 18/03. A viagem tiraria o Kiyomizu, o Castelo Nijō e a primeira noite em Gion."],
+   ["25 e 26/03", "Caem no Shinjuku Gyoen com as cerejeiras abertas e no ingresso da Skytree, comprado com data e hora."],
+   ["Um dia, saindo de Tóquio", "A passagem direta custa cerca de ¥62.000 e sobram menos de 5 horas na cidade."],
+   ["Madrugada saindo de Haneda", "Sai entre 1h30 e 2h10 e volta perto da meia-noite. Rende 13 horas na cidade, com duas noites mal dormidas."]
+  ],
+  "voos": [
+   ["Haneda a Gimpo", "JL 91, 8h10, com pouso por volta das 10h50", "KE 2112, 8h40 às 11h15; NH 861, 8h45 às 11h20"],
+   ["Gimpo a Kansai", "MM744, 18h50 às 20h35", "KE 2119, 16h50 às 18h40; Korean Air (antigo OZ1165), 17h50 às 19h25"],
+   ["Incheon a Kansai", "MM710 ou KE739, 21h às 22h45", "Korean Air (antigo OZ116), 19h05 às 20h55; RF314, 19h25 às 21h15"],
+   ["Kansai a Gimpo", "MM735, 8h30 às 10h30", "MM737, 10h20 às 12h20"],
+   ["Kansai a Incheon", "MM701, 7h40 às 9h45", "Sai antes do primeiro trem útil de Bentencho"]
+  ],
+  "comprar": [
+   ["JAL", "De Haneda a Gimpo", "https://www.jal.co.jp/flights/en-jp/flights-to-seoul"],
+   ["Korean Air", "De Haneda a Gimpo", "https://www.koreanair.com/"],
+   ["ANA", "De Haneda a Gimpo", "https://www.ana.co.jp/en/jp/"],
+   ["Peach", "Entre Kansai e Gimpo", "https://booking.flypeach.com/en/?q=%5B%7B%22departure_date%22%3A%22%22%2C%22departure_airport_code%22%3A%22KIX%22%2C%22arrival_airport_code%22%3A%22GMP%22%2C%22is_return%22%3Afalse%7D%5D"]
+  ],
+  "confirmar": [
+   "Os horários são da temporada de inverno, que vai até 27/03. A Peach já vende as datas seguintes, e a hora do voo aparece na busca dela. Confira a de 31/03 antes de decidir, e a de 30/03 no site da JAL, da Korean Air ou da ANA.",
+   "As tarifas são por adulto e foram vistas em 24 e 25/12. A Peach cobra à parte por mala despachada e assento marcado.",
+   "A viagem conta como saída do Japão. Antes de comprar com tax-free em Tóquio, pergunte à loja como fica a conferência na alfândega de quem viaja em 30/03."
+  ],
+  "fontes": [
+   ["K-ETA", "https://www.k-eta.go.kr/portal/guide/viewetaalification.do?locale=EN"],
+   ["Imigração da Coreia, e-Arrival Card", "https://www.immigration.go.kr/bbs/immigration/223/593810/artclView.do"],
+   ["Q-CODE", "https://qcode.kdca.go.kr"],
+   ["Peach, voos à venda de 28/03 a 30/10/2027", "https://www.flypeach.com/en/lm/st/s_schedule"],
+   ["Peach, tarifas de 28/03 a 30/10/2027", "https://www.flypeach.com/application/files/1317/9687/4511/en_27S_As_of_14Dec26_int.pdf"],
+   ["Peach, horários do inverno", "https://www.flypeach.com/application/files/7617/9245/8563/20261021_W26_20261025-20270327_int_EN.pdf"],
+   ["Peach, check-in no KIX", "https://www.flypeach.com/en/lm/ai/airports/airportguide_international/kix"],
+   ["Korean Air, Osaka a Seul", "https://www.koreanair.com/flights/en/flights-from-osaka-to-seoul"],
+   ["Voos entre Haneda e Gimpo em dezembro, com terminais", "https://tabire.co/blog/haneda-gimpo-flight-guide"],
+   ["Voos entre Haneda e Gimpo, com chegadas", "https://info.flightmapper.net/route/YY_HND_GMP"],
+   ["Voos entre Gimpo e Kansai", "https://info.flightmapper.net/route/YY_GMP_KIX"],
+   ["Tarifas de Osaka a Seul", "https://www.momondo.com/flights/osaka/seoul"],
+   ["Tarifas de Haneda a Gimpo", "https://www.hotelscombined.jp/flight-routes/Tokyo-Haneda-HND/Seoul-Gimpo-Intl-GMP.ksp"],
+   ["Trem do aeroporto, AREX", "https://www.arex.or.kr"],
+   ["Gyeongbokgung", "https://english.seoul.go.kr/gyeongbokgung-palace/"],
+   ["Changdeokgung", "https://www.theseoulguide.com/changdeokgung-palace/"],
+   ["Horário de visita em Bukchon", "https://view.asiae.co.kr/en/article/2025022807432922534"]
+  ]
+ }
+}
