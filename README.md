@@ -146,8 +146,13 @@ passam de um para o outro por “Exportar” e “Importar”, em `preparacao.ht
 ### Avisos no celular
 
 O app manda notificações nas datas de compra e na contagem até o embarque. Cada pessoa liga no
-próprio aparelho, em `app.html#avisos`, e escolhe um tipo ou os dois. No iPhone, os avisos pedem o
-app instalado e o iOS 16.4 ou mais novo.
+próprio aparelho. Na primeira abertura, o app instalado pergunta se ela quer os avisos, e “Ligar
+avisos” liga os dois tipos. Quem responde “Agora não” encontra o convite na página inicial. Em
+`app.html#avisos` dá para escolher um tipo só, mandar um teste e desligar.
+
+No iPhone, os avisos pedem o app instalado e o iOS 16.4 ou mais novo. O sistema só aceita o pedido
+de permissão que sai de um toque, e quem nega não é perguntado de novo. Por isso a pergunta do app
+vem antes da do sistema.
 
 | Tipo | Quando chega, no horário de Fortaleza |
 |---|---|
@@ -166,8 +171,8 @@ O `avisos.py` monta a agenda em `app/avisos.json` com as datas do `ingressos.jso
 Quem envia é um serviço separado, na Cloudflare, que lê a agenda no site publicado. Uma data
 corrigida aqui vale para os avisos depois do push. O serviço guarda o endereço de entrega criado
 pelo navegador e as escolhas, sem nome, e-mail ou telefone, e apaga tudo em 02/05/2027. O código e
-as instruções ficam em `../avisos-private/`. O `app/avisos.js` cuida do cartão, e o `sw.js` mostra
-a notificação e abre a página dela.
+as instruções ficam em `../avisos-private/`. O `app/avisos.js` cuida da pergunta e do cartão, e o
+`sw.js` mostra a notificação e abre a página dela.
 
 ### Refazer os mapas
 
@@ -406,7 +411,7 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
 - `sw.js` — guarda o site no aparelho e responde quando falta internet.
 - `manifest.webmanifest` — nome, ícones e atalhos do app instalado.
 - `app/app.js` — instalação, andamento do download e avisos do app. Todas as páginas o carregam.
-- `app/avisos.js` — o cartão que liga, testa e desliga as notificações. Também roda em todas as páginas, para acertar o endereço de entrega quando o navegador o troca.
+- `app/avisos.js` — a pergunta da primeira abertura e o cartão que liga, testa e desliga as notificações. Também roda em todas as páginas, para acertar o endereço de entrega quando o navegador o troca.
 - `app/mapa.js` — desenha os mapas, com as cores do site. `app/lib/` traz o Leaflet, o leitor de PMTiles e as licenças.
 - `app/icones/` — os ícones do app. `app/mapas/` — os recortes que o `mapas.py` grava.
 - `aparelho.py` — monta a lista do que o app guarda, com o tamanho e a soma de cada arquivo.

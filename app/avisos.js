@@ -4,8 +4,9 @@
    app/avisos.json, e quem envia é um serviço na Cloudflare. Ele guarda o endereço
    de entrega criado pelo navegador e as escolhas, e o sw.js mostra o que chega.
 
-   Roda depois do app/app.js. O cartão fica em app.html; nas outras páginas, este
-   arquivo só confere se o endereço de entrega mudou.
+   Roda depois do app/app.js. O cartão fica em app.html. Na primeira abertura do app
+   instalado, uma pergunta oferece os avisos. Nas outras páginas, este arquivo só
+   confere se o endereço de entrega mudou.
    ========================================================================== */
 (function () {
   "use strict";
@@ -21,6 +22,7 @@
   let ligado = null;        // {contagem, compras, endereco, em}; null = desligado neste aparelho
   try { ligado = JSON.parse(ler("avisos") || "null") || null; } catch (e) { /* anotação ilegível: começa desligado */ }
   let ocupado = "", recado = "";
+  let pergunta = null;      // <dialog> da primeira abertura do app
 
   /* jp27_avisos: vazio = a pessoa ainda não decidiu; 0 = desligou; senão, o que está ligado */
   function anotar(v) { ligado = v; gravar("avisos", v ? JSON.stringify(v) : "0"); }
@@ -103,6 +105,8 @@
     : android ? "Segure o ícone do navegador na tela inicial, toque em Informações do app e em Notificações, e permita."
       : "Abra as configurações do computador e ative as notificações do navegador.";
 
+  const VOLTE = ` Depois, abra ${instalado ? "o app" : "esta página"} de novo.`;
+
   const proximos = (n) => {
     if (!agenda) return [];
     const querer = ligado && TIPOS.some((t) => ligado[t]) ? ligado : marcadas();
@@ -120,7 +124,7 @@
       return iphone ? { titulo: "Atualize o iPhone para receber avisos", texto: "Eles funcionam no iOS 16.4 ou mais novo. Veja em Ajustes > Geral > Atualização de Software." }
         : { titulo: "Este navegador não recebe avisos", texto: "Abra esta página no Chrome, fora da janela anônima." };
     }
-    if (Notification.permission === "denied") return { titulo: "Avisos bloqueados neste aparelho", texto: ONDE_LIBERAR + " Depois, abra esta página de novo." };
+    if (Notification.permission === "denied") return { titulo: "Avisos bloqueados neste aparelho", texto: ONDE_LIBERAR + VOLTE };
     if (!ligado) return { titulo: "Avisos desligados", texto: "Toque em “Ligar avisos” e permita as notificações quando o celular perguntar.", escolher: true, botoes: ["avLigar"] };
     const a = proximos(1)[0], algum = TIPOS.some((t) => ligado[t]);
     return {
@@ -134,7 +138,7 @@
   const marcadas = () => ({ contagem: !el("avContagem") || el("avContagem").checked, compras: !el("avCompras") || el("avCompras").checked });
   const por = (id, texto) => { const n = el(id); if (n.textContent !== texto) n.textContent = texto; };
 
-  function pintar() {
+  function pintarCartao() {
     if (!el("avCartao")) return;
     const s = situacao();
     por("avTitulo", s.titulo);
@@ -157,6 +161,27 @@
       li.append(dia, titulo);
       return li;
     }));
+  }
+
+  function pintarPergunta() {
+    if (!pergunta) return;
+    const s = situacao(), pode = (s.botoes || []).includes("avLigar");
+    const [titulo, texto, andamento, sim, nao] = pergunta.querySelectorAll("h2, p, button");
+    const dizer = (n, t) => { if (n.textContent !== t) n.textContent = t; };
+    dizer(titulo, pode ? "Quer receber os avisos neste aparelho?" : s.titulo);
+    dizer(texto, pode ? "O app lembra as datas de compra e conta os dias até o embarque. Quando o aparelho perguntar, escolha Permitir." : s.texto);
+    dizer(andamento, ocupado || recado);
+    dizer(nao, pode ? "Agora não" : "Fechar");
+    if (sim.hidden === pode) {
+      sim.hidden = !pode;
+      if (!pode) titulo.focus();                             // o leitor de tela lê o resultado
+    }
+    sim.disabled = nao.disabled = !!ocupado;
+  }
+
+  function pintar() {
+    pintarCartao();
+    pintarPergunta();
   }
 
   /* Uma ação por vez: trava os botões, roda e traduz a falha. */
@@ -184,21 +209,25 @@
     recado = A_CAMINHO;
   }
 
+  /* Do toque ao aviso de teste, no cartão e na pergunta. */
+  function ligar() {
+    const escolhas = marcadas();
+    fazer("Esperando a sua permissão…", async () => {
+      // o pedido de permissão precisa sair direto do toque, antes de qualquer espera
+      const resposta = await Notification.requestPermission();
+      if (resposta === "denied") return;                     // a tela explica como liberar
+      if (resposta !== "granted") throw new Falha("permissao");
+      ocupado = "Ligando os avisos…"; pintar();
+      await carregar();
+      await cadastrar(escolhas);
+      await testar();
+    });
+  }
+
   function ligarPagina() {
     if (!el("avCartao")) return;
     el("avLigar").addEventListener("click", () => {
-      if (!TIPOS.some((t) => marcadas()[t])) { recado = RECADOS.escolha; pintar(); return; }
-      const escolhas = marcadas();
-      fazer("Esperando a sua permissão…", async () => {
-        // o pedido de permissão precisa sair direto do toque, antes de qualquer espera
-        const resposta = await Notification.requestPermission();
-        if (resposta === "denied") return;                   // o cartão explica como liberar
-        if (resposta !== "granted") throw new Falha("permissao");
-        por("avRecado", ocupado = "Ligando os avisos…");
-        await carregar();
-        await cadastrar(escolhas);
-        await testar();
-      });
+      if (TIPOS.some((t) => marcadas()[t])) ligar(); else { recado = RECADOS.escolha; pintar(); }
     });
     el("avTestar").addEventListener("click", () => fazer("Mandando o teste…", async () => { await carregar(); await testar(); }));
     el("avDesligar").addEventListener("click", () => fazer("Desligando…", async () => {
@@ -214,15 +243,37 @@
       const escolhas = marcadas();
       fazer("Guardando a escolha…", async () => { await carregar(); await cadastrar(escolhas); recado = "Escolha guardada."; });
     }));
-    if (suporte) {
-      navigator.serviceWorker.addEventListener("message", (ev) => {
-        if (!ev.data || ev.data.jp27 !== "aviso" || ev.data.tag !== "teste") return;
-        recado = "O aviso de teste chegou. Se você não viu a notificação, ela está desligada no aparelho. " + ONDE_ATIVAR;
-        pintar();
-      });
-    }
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) pintar(); });
     if (publicado) carregar().then(pintar, () => {});
+  }
+
+  /* ---------- pergunta na primeira abertura do app ---------- */
+  /* O iPhone só aceita o pedido de permissão que sai de um toque, e quem nega o pedido do sistema não
+     é perguntado de novo. Por isso o app pergunta antes. “Agora não” deixa o convite na página inicial.
+     https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/ */
+  function perguntar() {
+    const respondeu = ler("avisos") || ler("avisos_convite") || ler("avisos_pergunta");
+    if (!instalado || !aceita || respondeu || Notification.permission === "denied" || navigator.onLine === false || el("avCartao")) return;
+    const d = pergunta = document.createElement("dialog");
+    d.className = "av-pergunta";
+    d.setAttribute("aria-labelledby", "avPergunta");
+    d.innerHTML = '<span class="av-sino"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v1.7M6.1 16.2v-5.5a5.9 5.9 0 0 1 11.8 0v5.5l1.7 2H4.4zM10 21.2h4"/></svg></span>' +
+      '<h2 id="avPergunta" tabindex="-1" autofocus></h2><p></p><p role="status"></p>' +
+      '<div><button type="button" class="plink forte"></button><button type="button" class="plink"></button></div>';
+    const [sim, nao] = d.querySelectorAll("button");
+    sim.textContent = "Ligar avisos";
+    sim.addEventListener("click", ligar);
+    nao.addEventListener("click", () => d.close());
+    d.addEventListener("cancel", (ev) => { if (ocupado) ev.preventDefault(); });
+    d.addEventListener("close", () => {
+      // bloqueado no aparelho: quando a pessoa liberar, o app pergunta outra vez
+      if (Notification.permission !== "denied") gravar("avisos_pergunta", "1");
+      if (ligado) document.documentElement.classList.remove("convite-avisos");
+      d.remove();
+      pergunta = null;
+    });
+    document.body.appendChild(d);
+    pintar();
+    d.showModal();
   }
 
   /* ---------- convite na página inicial do app ---------- */
@@ -235,8 +286,17 @@
     });
   }
 
+  if (suporte) {
+    navigator.serviceWorker.addEventListener("message", (ev) => {
+      if (!ev.data || ev.data.jp27 !== "aviso" || ev.data.tag !== "teste") return;
+      recado = "O aviso de teste chegou. Se você não viu a notificação, ela está desligada no aparelho. " + ONDE_ATIVAR;
+      pintar();
+    });
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) pintar(); });
   ligarPagina();
   ligarConvite();
   pintar();
-  if (document.readyState === "complete") conferir(); else addEventListener("load", conferir, { once: true });
+  const abriu = () => { conferir(); setTimeout(perguntar, 700); };
+  if (document.readyState === "complete") abriu(); else addEventListener("load", abriu, { once: true });
 })();

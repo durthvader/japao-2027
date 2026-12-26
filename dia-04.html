@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="app/icones/icone-apple-180.png">
 <meta name="apple-mobile-web-app-title" content="Japão 2027">
 <script defer src="app/app.js?v=c9b9a70b190a"></script>
-<script defer src="app/avisos.js?v=ef211d218924"></script>
+<script defer src="app/avisos.js?v=b6dbb9d4c1d4"></script>
 <script>try{var _th=localStorage.getItem("jp27_theme")||localStorage.getItem("jp27tema")||localStorage.getItem("tema-japao");if(_th)document.documentElement.setAttribute("data-theme",_th);if(localStorage.getItem("jp27_convite")==="0")document.documentElement.classList.add("sem-convite");}catch(e){}</script>
 <title>Chegada a Kyoto: Nishiki, Kiyomizu e Gion</title>
 <style>
@@ -2567,8 +2567,92 @@ html:not(.iphone) .so-iphone {
   }
 }
 
+.av-sino {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--green);
+  color: var(--surface);
+}
+
+.av-sino .ic {
+  width: 28px;
+  height: 28px;
+}
+
+/* pergunta dos avisos, na primeira abertura do app instalado: no celular, presa à borda de baixo */
+.av-pergunta {
+  width: min(440px, 100%);
+  max-width: none;
+  margin: auto auto 0;
+  padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--sans);
+  overscroll-behavior: contain;
+}
+
+.av-pergunta::backdrop {
+  background: rgba(8, 20, 16, 0.55);
+}
+
+.av-pergunta h2 {
+  margin: 16px 0 6px;
+  font-size: 21px;
+  line-height: 1.25;
+  text-wrap: balance;
+  outline: 0;
+}
+
+.av-pergunta p {
+  margin: 0;
+}
+
+.av-pergunta p[role="status"]:not(:empty) {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.av-pergunta div {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.av-pergunta .plink {
+  justify-content: center;
+  min-height: 48px;
+  font-size: 16px;
+}
+
+@media (min-width: 600px) {
+  .av-pergunta {
+    margin: auto;
+    padding: 28px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .av-pergunta[open] {
+    animation: av-pergunta 0.22s ease-out;
+  }
+
+  @keyframes av-pergunta {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+}
+
 @media print {
-  .app-aviso {
+  .app-aviso,
+  .av-pergunta {
     display: none;
   }
 }
