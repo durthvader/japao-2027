@@ -421,7 +421,7 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
 - `extrair.py` — lê a planilha e grava `dados.json`.
 - `gerar_site.py` — junta os templates, `core/` e os dados e escreve as páginas e o `ingressos.ics`.
 - `otimizacao.py` / `otimizacao.json` — o programa de 25/12/2026. `otimizacao.montar()` encadeia extrato, decisões, programa e textos, para o site e a planilha exportada saírem iguais.
-- `ingressos.py` / `ingressos.json` — compras, preços e datas de venda. As datas são escritas no horário do Japão e convertidas para Fortaleza.
+- `ingressos.py` / `ingressos.json` — compras, preços e datas de venda. As datas são escritas no horário do Japão e convertidas para Fortaleza. A lista mostra e soma o preço por adulto (`adulto`); o total da compra (`grupo`) aparece dentro do item.
 - `paginas.py` / `paginas.json` — blocos e textos das páginas gerais.
 - `apresentacao.py` — textos e grafia do site; preserva os dados e o histórico nos arquivos de origem.
 - `checar.js` — valida JavaScript, links internos, navegação unificada, estruturas das páginas, payloads, fotos dos cards e regras de conteúdo após a geração.

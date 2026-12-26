@@ -12,8 +12,8 @@ DTEND:20261228T013000Z
 SUMMARY:Consultar venda: teamLab Planets
 DESCRIPTION:Fim de dezembro\, sem dia informado.\nEscolha 27/03 com entra
  da às 9h. Um pedido aceita até 10 ingressos\, o número de pagantes do
-  grupo.\nGrupo: ¥34.700\, com adulto a ¥3.800.\nhttps://teamlabplanets
- .dmm.com/en/ticket
+  grupo.\nPreço: cerca de ¥3.800 por adulto.\nhttps://teamlabplanets.dm
+ m.com/en/ticket
 URL:https://teamlabplanets.dmm.com/en/ticket
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -34,8 +34,8 @@ DTEND:20261231T033000Z
 SUMMARY:Abre a venda: teamLab Biovortex
 DESCRIPTION:Quinta\, 31/12\, às 0h em Fortaleza\, na virada de 30 para 3
  1 (31/12 às 12h no Japão).\nEscolha 20/03 às 18h. É sábado de feria
- do prolongado\, então deixe cadastro e cartão prontos na véspera.\nGr
- upo: ¥49.400\, no preço máximo.\nhttps://kyoto.tickets.teamlab.art/
+ do prolongado\, então deixe cadastro e cartão prontos na véspera.\nPr
+ eço: até ¥5.600 por adulto.\nhttps://kyoto.tickets.teamlab.art/
 URL:https://kyoto.tickets.teamlab.art/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -56,8 +56,8 @@ DTEND:20261231T153000Z
 SUMMARY:Abre a venda: Tokyo Skytree
 DESCRIPTION:Quinta\, 31/12\, às 12h em Fortaleza (01/01 às 0h no Japão
  ).\nReserve a entrada das 17h\, ou a mais próxima disponível: o sol se
-  põe às 17h57.\nGrupo: ¥17.100\, no preço mínimo\, só o andar de 3
- 50 m.\nhttps://global-official-ticket.tokyo-skytree.jp/en/home
+  põe às 17h57.\nPreço: desde ¥1.800 por adulto.\nhttps://global-offi
+ cial-ticket.tokyo-skytree.jp/en/home
 URL:https://global-official-ticket.tokyo-skytree.jp/en/home
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -80,8 +80,8 @@ DESCRIPTION:Escreva em janeiro para combinar a sessão do grupo.\nEscreva
   para sumoshow.osaka@gmail.com e peça a sessão das 16h de 17/03 para d
  ez pessoas e três bebês de colo. Pergunte o preço dos adolescentes\, 
  a regra para os bebês e onde ficam os carrinhos. Antes de pagar\, compa
- re com os revendedores.\nGrupo: ¥140.000\, dez pessoas a ¥14.000\, no 
- preço de tabela.\nhttps://www.sumoshow.jp/
+ re com os revendedores.\nPreço: ¥14.000 por adulto.\nhttps://www.sumos
+ how.jp/
 URL:https://www.sumoshow.jp/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -103,8 +103,8 @@ SUMMARY:Abre a venda: Tokyo DisneySea
 DESCRIPTION:Domingo\, 24/01\, às 2h em Fortaleza (24/01 às 14h no Japã
  o).\nCompre pelo site ou pelo aplicativo do Tokyo Disney Resort. A venda
   abre dois meses antes\, às 14h do Japão. As bilheterias do parque est
- ão fechadas.\nGrupo: ¥105.200\, 8 adultos e 2 adolescentes.\nhttps://w
- ww.tokyodisneyresort.jp/en/ticket/index.html
+ ão fechadas.\nPreço: ¥10.900 por adulto.\nhttps://www.tokyodisneyreso
+ rt.jp/en/ticket/index.html
 URL:https://www.tokyodisneyresort.jp/en/ticket/index.html
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -211,9 +211,8 @@ DTEND:20270221T153000Z
 SUMMARY:Abre a venda: Ônibus de Mishima a Kawaguchiko
 DESCRIPTION:Domingo\, 21/02\, às 12h em Fortaleza (22/02 às 0h no Japã
  o).\nReserve antes de fechar o Shinkansen: é a saída com menos opçõe
- s do dia\, 11 no total\, e todas com assento marcado.\nGrupo: ¥25.000\,
-  dez lugares\; com assento para os bebês\, ¥28.750.\nhttps://bus.fujik
- yu.co.jp/en/highway/mishima/
+ s do dia\, 11 no total\, e todas com assento marcado.\nPreço: ¥2.500 p
+ or adulto.\nhttps://bus.fujikyu.co.jp/en/highway/mishima/
 URL:https://bus.fujikyu.co.jp/en/highway/mishima/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -234,9 +233,8 @@ DTEND:20270222T153000Z
 SUMMARY:Abre a venda: Ônibus de Kawaguchiko a Shinjuku
 DESCRIPTION:Segunda\, 22/02\, às 12h em Fortaleza (23/02 às 0h no Japã
  o).\nReserve a saída das 15h. Há cerca de 49 partidas no dia\, então 
- dá para mudar sem perder o programa.\nGrupo: ¥20.000\, dez lugares\; c
- om assento para os bebês\, ¥23.000.\nhttps://bus.fujikyu.co.jp/en/high
- way/fujisan/shinjuku-kawaguchiko/
+ dá para mudar sem perder o programa.\nPreço: ¥2.000 por adulto.\nhttp
+ s://bus.fujikyu.co.jp/en/highway/fujisan/shinjuku-kawaguchiko/
 URL:https://bus.fujikyu.co.jp/en/highway/fujisan/shinjuku-kawaguchiko/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -277,8 +275,8 @@ DTEND:20270301T013000Z
 SUMMARY:Abre a venda: Shinkansen de Tóquio a Shin-Osaka
 DESCRIPTION:Domingo\, 28/02\, às 22h em Fortaleza (01/03 às 10h no Jap
  ão).\nReserve o Nozomi por volta das 9h50 pela SmartEX. O assento E\, 
- à direita\, fica de frente para o Fuji.\nGrupo: ¥149.200\, dez assento
- s reservados.\nhttps://smart-ex.jp/en/index.php
+ à direita\, fica de frente para o Fuji.\nPreço: ¥14.920 por adulto.\n
+ https://smart-ex.jp/en/index.php
 URL:https://smart-ex.jp/en/index.php
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -299,8 +297,8 @@ DTEND:20270301T153000Z
 SUMMARY:Abre a venda: Aquário Kaiyukan
 DESCRIPTION:Segunda\, 01/03\, às 12h em Fortaleza (02/03 às 0h no Japã
  o).\nReserve a primeira sessão de 01/04. Se ela começar depois das 10h
- 30\, use 16/03\, a partir das 14h.\nGrupo: ¥31.600\, no preço máximo.
- \nhttps://www.kaiyukan.com/info/ticket/kaiyukan/
+ 30\, use 16/03\, a partir das 14h.\nPreço: até ¥3.500 por adulto.\nht
+ tps://www.kaiyukan.com/info/ticket/kaiyukan/
 URL:https://www.kaiyukan.com/info/ticket/kaiyukan/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -322,9 +320,8 @@ SUMMARY:Abre a venda: Shibuya Sky
 DESCRIPTION:Domingo\, 14/03\, às 12h em Fortaleza (15/03 às 0h no Japã
  o).\nA venda abre duas semanas antes. Peça a entrada das 17h\, ou a mai
  s próxima: o sol se põe às 18h. Divida a compra em dois ou três pedi
- dos.\nGrupo: ¥34.000\, dez ingressos\; os dois adolescentes pagam como 
- adultos.\nhttps://shibuyasky-ticket.triplabo.jp/en/product/prod_agqchhba
- wn64ljait24jy4xvm4
+ dos.\nPreço: ¥3.400 por adulto.\nhttps://shibuyasky-ticket.triplabo.jp
+ /en/product/prod_agqchhbawn64ljait24jy4xvm4
 URL:https://shibuyasky-ticket.triplabo.jp/en/product/prod_agqchhbawn64lja
  it24jy4xvm4
 BEGIN:VALARM

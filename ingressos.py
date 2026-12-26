@@ -43,6 +43,11 @@ def carregar(geo=None):
         if not i.get('abre') and not i.get('ordem'):
             raise SystemExit('ingressos.json: %s sem data de venda' % i['id'])
         i['_quando'] = dt.datetime.fromisoformat(i.get('abre') or i['ordem'])
+        # dez pessoas pagam: o total da compra fica entre 8 e 10 preços de adulto
+        if i.get('grupo') and not 8 * i.get('adulto', 0) <= i['grupo'] <= 10 * i.get('adulto', 0):
+            raise SystemExit('ingressos.json: em %s, o total do grupo não fecha com o preço por adulto' % i['id'])
+        if i.get('cada') and i.get('adulto') and _iene(i['adulto']) not in i['cada']:
+            raise SystemExit("ingressos.json: em %s, 'cada' e 'adulto' trazem preços diferentes" % i['id'])
     if geo:
         # uma parada renomeada ou movida deixaria o aviso de compra solto no dia errado
         for i in cfg['itens'] + cfg['noDia']:
@@ -69,6 +74,11 @@ def _iene(n):
 def _reais(n):
     v = int(round(n * TAXA_IENE / 5.0)) * 5
     return 'R$ ' + '{:,}'.format(v).replace(',', '.')
+
+
+def _preco(item):
+    """Preço por adulto: o texto de 'cada', quando ele varia, ou o valor de 'adulto'."""
+    return item.get('cada') or (_iene(item['adulto']) if item.get('adulto') else '')
 
 
 def quando(item):
@@ -104,14 +114,11 @@ def _linha(item, dias):
     visita = _visita(item)
     dia_link = ('<a href="dia-%02d.html#c-%s">Ver no roteiro de %s</a>' % (n, e(item['parada']), _dm(item['visita']))
                 if n and item.get('parada') else '')
-    grupo = ''
-    if item.get('grupo'):
-        grupo = ('<span class="ing-valor"><b>%s</b><small>≈ %s</small></span>'
-                 % (_iene(item['grupo']), _reais(item['grupo'])))
-    elif item.get('cada'):
-        grupo = '<span class="ing-valor"><b>%s</b><small>por adulto</small></span>' % e(item['cada'])
-    else:
-        grupo = '<span class="ing-valor"></span>'
+    valor = ''
+    if _preco(item):
+        valor = '<b>%s</b><small>por adulto%s</small>' % (
+            e(_preco(item)), ', ≈ ' + _reais(item['adulto']) if item.get('adulto') else '')
+    valor = '<span class="ing-valor">%s</span>' % valor
     data = ' data-aberto' if item.get('aberto') else (
         '' if item.get('abreTexto') else ' data-abre="%s"' % item['_quando'].isoformat())
     icone = 'onibus' if 'nibus' in item['nome'] else ICONE_TIPO[item['tipo']]
@@ -160,7 +167,7 @@ def _linha(item, dias):
         '</li>'
         % (e(item['cidade']), e(item['id']), e(item['id']), data,
            e(q['curto']), '<small>%s</small>' % e(q['hora']) if q['hora'] else '', _icone(icone), e(item['nome']),
-           e(CIDADES[item['cidade']]), e(visita), grupo, ''.join(corpo), e(item['id']),
+           e(CIDADES[item['cidade']]), e(visita), valor, ''.join(corpo), e(item['id']),
            'Reservado' if item['tipo'] == 'mesa' else 'Comprado', e(item['nome'])))
 
 
@@ -203,7 +210,7 @@ def pagina(cfg, dias):
         '<tbody>%s</tbody></table></div>' % ''.join(linhas))
 
     gratis = ''.join('<li><span>%s</span>%s</li>' % (_dm(g['visita']), e(g['nome'])) for g in cfg['gratis'])
-    total = sum(i.get('grupo') or 0 for i in antes)
+    total = sum(i.get('adulto') or 0 for i in antes)
     return {
         'antes': ''.join(partes),
         'opcionais': opc,
@@ -217,9 +224,9 @@ def pagina(cfg, dias):
 
 
 def _grupo(nome, itens, dias):
-    soma = sum(i.get('grupo') or 0 for i in itens)
+    soma = sum(i.get('adulto') or 0 for i in itens)
     return (
-        '<section class="ing-mes"><header><h3>%s</h3><p>%s para o grupo, cerca de %s</p></header>'
+        '<section class="ing-mes"><header><h3>%s</h3><p>%s por adulto, cerca de %s</p></header>'
         '<ol class="ing-lista">%s</ol></section>'
         % (escape(nome), _iene(soma), _reais(soma), ''.join(_linha(i, dias) for i in itens)))
 
@@ -284,8 +291,8 @@ def agenda(cfg):
         q = quando(i)
         texto = '%s\n%s' % (q['longo'][0].upper() + q['longo'][1:] + (' (%s).' % q['japao'] if q['japao'] else '.'),
                             i['comprar'])
-        if i.get('grupo'):
-            texto += '\nGrupo: %s, %s.' % (_iene(i['grupo']), i['grupoNota'])
+        if i.get('adulto'):
+            texto += '\nPreço: %s por adulto.' % _preco(i)
         if i.get('link'):
             texto += '\n' + i['link']
         linhas += ['BEGIN:VEVENT', 'UID:%s@japao-2027' % i['id'], 'DTSTAMP:' + carimbo,

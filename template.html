@@ -404,7 +404,7 @@
 
 .ing-det > .ing-sum {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr) 124px 20px;
+  grid-template-columns: 92px minmax(0, 1fr) 150px 20px;
   gap: 2px 16px;
   align-items: start;
   padding: 13px 134px 13px 16px;
@@ -642,7 +642,8 @@
     grid-column: 2;
     grid-row: 2;
     display: flex;
-    gap: 6px;
+    flex-wrap: wrap;
+    column-gap: 6px;
     text-align: left;
   }
 
@@ -2619,11 +2620,11 @@
 <main id="main" class="pagina">
   <header class="pag-topo">
     <h1>Ingressos e reservas</h1>
-    <p>{{ingNAntesMaiusculo}} compras precisam sair antes da viagem. As datas e os horários abaixo já estão no fuso de Fortaleza. Abra cada linha para ver preço, regras e o que fazer se esgotar.</p>
+    <p>{{ingNAntesMaiusculo}} compras precisam sair antes da viagem. As datas e os horários abaixo já estão no fuso de Fortaleza. Abra cada linha para ver o preço dos adolescentes, as regras e o que fazer se esgotar.</p>
   </header>
 
   <div class="progresso" id="ingProgresso">
-    <p><b id="ingFeitas">0 de {{ingNAntes}} compradas</b> <span id="ingProxima">Total do grupo: {{ingTotal}}, cerca de {{ingTotalReais}}</span></p>
+    <p><b id="ingFeitas">0 de {{ingNAntes}} compradas</b> <span id="ingProxima">Total por adulto: {{ingTotal}}, cerca de {{ingTotalReais}}</span></p>
     <div class="progress-track" id="ingBarra" role="progressbar" aria-label="Compras feitas" aria-valuemin="0" aria-valuemax="{{ingNAntes}}" aria-valuenow="0"><i></i></div>
   </div>
   <div class="acoes">
@@ -2635,7 +2636,7 @@
 
   <section class="sec" id="antes" aria-labelledby="h-antes" style="margin-top:36px">
     <h2 id="h-antes">Comprar antes da viagem</h2>
-    <p class="intro">O total é de {{ingTotal}} para o grupo, cerca de {{ingTotalReais}}. Marque o que for comprado: a página inicial e os dias deixam de avisar.</p>
+    <p class="intro">Os preços são por adulto e somam {{ingTotal}}, cerca de {{ingTotalReais}}. Marque o que for comprado: a página inicial e os dias deixam de avisar.</p>
     {{ingAntes}}
   </section>
 
