@@ -4,8 +4,9 @@
  *
  * Olha o que o gerar_site.py nao tem como ver: se o JavaScript embutido realmente
  * roda, se alguma perna do mapa aponta para uma parada que nao existe, se duas
- * paradas do mesmo dia acabaram com a mesma foto, se algum card de alternativa
- * ficou sem destino, se um link leva a uma parada ou compra que mudou de lugar,
+ * paradas do mesmo dia acabaram com a mesma foto, se algum card ficou sem foto ou
+ * com foto de noite em visita de dia, se algum card de alternativa ficou sem
+ * destino, se um link leva a uma parada ou compra que mudou de lugar,
  * se a lista do que o app guarda no celular bate com os arquivos do disco,
  * se cada compra que ainda vai abrir tem aviso e cada aviso leva a um ponto que existe,
  * e se sobrou bastidor ou nome pessoal dentro do HTML.
@@ -622,6 +623,59 @@ function campoDeDadosQueNaoVeio(html) {
   return achados;
 }
 
+/* Por do sol em minutos do dia, na hora do Japao (formula da NOAA, erro de 1 a 2 minutos). */
+function porDoSol(data, lat, lng) {
+  const [ano, mes, dia] = data.split('-').map(Number);
+  const n = Math.round((Date.UTC(ano, mes - 1, dia) - Date.UTC(ano, 0, 1)) / 864e5);
+  const g = 2 * Math.PI / 365 * n, r = Math.PI / 180;
+  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g)
+    - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g)
+    - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g)
+    - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const arco = Math.acos(Math.cos(90.833 * r) / (Math.cos(lat * r) * Math.cos(decl))
+    - Math.tan(lat * r) * Math.tan(decl)) / r;
+  return 720 - 4 * (lng - arco) - eq + 540;
+}
+
+/* A foto promete o que a pessoa vai ver: visita de manha com foto de noite engana quem le.
+ * A luz vem de fotos/cartoes.json; sem ela, a foto e de dia. Devolve o erro ou ''. */
+const LUZES = ['dia', 'tarde', 'noite', 'interna'];
+function luzErrada(luz, p, data) {
+  if (!LUZES.includes(luz)) return 'luz desconhecida (' + luz + ')';
+  if (luz === 'interna' || !p.hora) return '';
+  const min = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+  const ini = min(p.hora), fim = p.fim ? min(p.fim) : ini, sol = porDoSol(data, p.lat, p.lng);
+  if (luz === 'dia') return ini <= sol - 20 ? '' : 'foto de dia';
+  if (luz === 'noite') return fim >= sol + 30 ? '' : 'foto de noite';
+  return fim >= sol - 75 && ini <= sol + 40 ? '' : 'foto de por do sol';
+}
+
+function verificarFotos(arq, data, geo, fotos) {
+  const relogio = m => Math.floor(m / 60) + 'h' + String(Math.floor(m % 60)).padStart(2, '0');
+  // os mesmos cards que o dia_template.html desenha
+  const cards = geo.paradas.filter(p => (p.tipo !== 'estacao' || p.ai != null)
+    && !((p.id === 'base' || p.id === 'fim') && p.ai == null));
+  for (const p of cards) {
+    const nome = p.id + ' (' + (p.ativ || p.nome) + ')', f = fotos[p.id];
+    if (!f) {
+      aviso(arq, 'card sem foto: ' + nome);
+      continue;
+    }
+    const erro = luzErrada(f.luz || 'dia', p, data);
+    if (erro) {
+      aviso(arq, erro + ' em ' + nome + ', das ' + p.hora + ' as ' + (p.fim || p.hora)
+        + ', com por do sol as ' + relogio(porDoSol(data, p.lat, p.lng)));
+    }
+  }
+  (geo.alternativas || []).forEach((a, i) => {
+    if (!fotos['alt' + i] && !(a.refs || []).some(r => fotos[r])) {
+      aviso(arq, 'alternativa sem foto: ' + a.titulo);
+    }
+  });
+  return cards.length;
+}
+
 for (const arq of paginas) {
   const html = fs.readFileSync(path.join(BASE, arq), 'utf8');
   const htmlLimpo = limparHtmlParaInspecao(html);
@@ -730,6 +784,9 @@ for (const arq of paginas) {
   const dup = arqs.filter((a, i) => arqs.indexOf(a) !== i);
   if (dup.length) aviso(arq, 'foto repetida no mesmo dia: ' + [...new Set(dup)].join(', '));
 
+  // todo card tem foto, e a luz dela combina com a hora da visita
+  const cards = verificarFotos(arq, (constante(html, 'DIA') || {}).data, geo, fotos);
+
   // a saida e o "0"; as paradas de verdade tem que numerar sem buraco
   const reais = geo.paradas.filter(p => p.ai != null && p.tipo !== 'base').length;
 
@@ -737,7 +794,7 @@ for (const arq of paginas) {
     + ' pinos=0..' + String(reais).padEnd(2)
     + ' pernas=' + String(geo.pernas.length).padEnd(3)
     + ' alternativas=' + String((geo.alternativas || []).length).padEnd(2)
-    + ' fotos=' + arqs.length);
+    + ' cards=' + String(cards).padEnd(3) + ' fotos=' + arqs.length);
 }
 
 verificarAgenda();

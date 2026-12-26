@@ -1917,6 +1917,9 @@ function photoTriggerAttrs(f, title, nota) {
   ].join(" ");
 }
 
+/* a parte da foto que o recorte do card precisa mostrar */
+const enquadra = p => p.foco ? ` style="object-position:${esc(p.foco)}"` : "";
+
 function fotoCredito(f) {
   if (!f) return "";
   const autor = f.autor || "Wikimedia Commons";
@@ -1937,7 +1940,7 @@ function foto(p, titulo) {
     <div class="fig-frame" style="background-image:url(${f.lqip})">
       <button type="button" class="photo-trigger" ${photoTriggerAttrs(f, titulo, nota)}>
         <img src="fotos/${esc(f.arq)}" alt="${esc(titulo)}" loading="lazy" decoding="async"
-          width="620" height="465"${p.foco ? ` style="object-position:${esc(p.foco)}"` : ""}>
+          width="620" height="465"${enquadra(p)}>
         ${ZOOM_ICON_SVG}
       </button>
       ${nota ? `<b class="fig-nota">${esc(nota)}</b>` : ""}
@@ -2034,7 +2037,7 @@ function linhaParada(p, i) {
           ${dentro.length ? `<span class="cadeia">${cadeia(dentro)}</span>` : ""}
           ${avisos ? `<span class="stop-flags">${avisos}</span>` : ""}
         </span>
-        ${f ? `<span class="stop-thumb" style="background-image:url(${f.lqip})"><img src="fotos/${esc(f.arq)}" alt="" loading="lazy" decoding="async"${p.foco ? ` style="object-position:${esc(p.foco)}"` : ""}></span>` : ""}
+        ${f ? `<span class="stop-thumb" style="background-image:url(${f.lqip})"><img src="fotos/${esc(f.arq)}" alt="" loading="lazy" decoding="async"${enquadra(p)}></span>` : ""}
       </summary>
       <div class="stop-main${f && texto ? " com-foto" : ""}">
         ${texto ? `<div class="stop-texto">${texto}</div>` : ""}
@@ -2169,10 +2172,11 @@ if (GUIAS[DIA.data]) {
 
 /* ---- alternativas ---- */
 const LBL = { troca: "Troca", corte: "Corte", extra: "Se sobrar tempo", planob: "Plano B", aviso: "Atenção" };
+/* a foto própria ou, na falta dela, a da primeira parada citada, com a legenda e o enquadramento de cada uma */
 function altFoto(x, i) {
-  if (FOTOS["alt" + i]) return FOTOS["alt" + i];
-  for (const r of x.refs || []) if (FOTOS[r]) return FOTOS[r];
-  return null;
+  if (FOTOS["alt" + i]) return [FOTOS["alt" + i], x];
+  const p = GEO.paradas.find(p => FOTOS[p.id] && p.id === (x.refs || []).find(r => FOTOS[r]));
+  return p ? [FOTOS[p.id], p] : [null, x];
 }
 
 const altsList = GEO.alternativas || [];
@@ -2182,14 +2186,15 @@ if (!altsList.length) {
   el("altsTitulo").textContent = `Alternativas (${altsList.length})`;
   el("alts").innerHTML = altsList.map((x, i) => {
     const temMapa = !!(x.ponto || (x.refs && x.refs.length));
-    const f = altFoto(x, i);
+    const [f, dono] = altFoto(x, i);
+    const nota = dono.fotonota || "";
     return `<article class="alt" data-alt="${i}">
       ${f ? `<figure class="alt-fig">
-        <button type="button" class="photo-trigger" ${photoTriggerAttrs(f, x.titulo || "", "")}>
-          <img src="fotos/${esc(f.arq)}" alt="${esc(x.titulo || "")}" loading="lazy" decoding="async">
+        <button type="button" class="photo-trigger" ${photoTriggerAttrs(f, x.titulo || "", nota)}>
+          <img src="fotos/${esc(f.arq)}" alt="${esc(x.titulo || "")}" loading="lazy" decoding="async"${enquadra(dono)}>
           ${ZOOM_ICON_SVG}
         </button>
-        <figcaption class="photo-credit">Foto: ${fotoCredito(f)}</figcaption>
+        <figcaption class="photo-credit">${nota ? `${esc(nota)}. ` : ""}Foto: ${fotoCredito(f)}</figcaption>
       </figure>` : ""}
       <div class="alt-txt">
         <h3>${esc(x.titulo)}</h3>
@@ -2347,7 +2352,7 @@ async function initLeafletMap() {
     const a = at(p);
     const fp = FOTOS[p.id];
     const popImg = fp
-      ? `<button type="button" class="photo-trigger pop-photo-trigger" ${photoTriggerAttrs(fp, nomeDe(p), p.fotonota || "")}><img class="pop-img" src="fotos/${esc(fp.arq)}" alt="${esc(nomeDe(p))}" loading="lazy">${ZOOM_ICON_SVG}</button>` +
+      ? `<button type="button" class="photo-trigger pop-photo-trigger" ${photoTriggerAttrs(fp, nomeDe(p), p.fotonota || "")}><img class="pop-img" src="fotos/${esc(fp.arq)}" alt="${esc(nomeDe(p))}" loading="lazy"${enquadra(p)}>${ZOOM_ICON_SVG}</button>` +
         `<span class="photo-credit">${fotoCredito(fp)}</span>`
       : "";
     const eyebrowParts = [];
@@ -2417,9 +2422,9 @@ async function initLeafletMap() {
         iconAnchor: [13, 13]
       })
     }).addTo(map);
-    const af = altFoto(x, i);
+    const [af, dono] = altFoto(x, i);
     const altPopImg = af
-      ? `<button type="button" class="photo-trigger pop-photo-trigger" ${photoTriggerAttrs(af, x.titulo || x.ponto.nome, "")}><img class="pop-img" src="fotos/${esc(af.arq)}" alt="${esc(x.titulo || x.ponto.nome)}" loading="lazy">${ZOOM_ICON_SVG}</button>` +
+      ? `<button type="button" class="photo-trigger pop-photo-trigger" ${photoTriggerAttrs(af, x.titulo || x.ponto.nome, dono.fotonota || "")}><img class="pop-img" src="fotos/${esc(af.arq)}" alt="${esc(x.titulo || x.ponto.nome)}" loading="lazy"${enquadra(dono)}>${ZOOM_ICON_SVG}</button>` +
         `<span class="photo-credit">${fotoCredito(af)}</span>`
       : "";
     const altDesc = resumoCurtoPopup(x.texto || "");

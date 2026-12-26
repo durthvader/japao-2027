@@ -63,7 +63,7 @@
     "hora": "19:45",
     "fim": "20:45",
     "gmaps": "Tengachaya Station shopping street, Osaka",
-    "foto": "File:Tengachaya - panoramio (3).jpg",
+    "foto": "File:East entrance of Tengachaya Station.jpg",
     "must": [
      "A galeria coberta na saída da estação, que é o comércio do bairro"
     ],
@@ -343,7 +343,7 @@
    },
    {
     "id": "p6",
-    "foto": "Umeda Sky Building",
+    "foto": "File:Umeda sunset from Umeda City.jpg",
     "tipo": "vista",
     "lat": 34.7053,
     "lng": 135.4905,
@@ -638,7 +638,7 @@
      "lat": 34.6693,
      "lng": 135.5019,
      "gmaps": "Tombori River Cruise, Dotonbori",
-     "foto": "File:Dotonbori river cruise.JPG"
+     "foto": "File:ドンキホーテ道頓堀店 - panoramio (2).jpg"
     }
    },
    {
@@ -749,7 +749,7 @@
     "hora": "11:55",
     "fim": "12:55",
     "gmaps": "Shitennoji Temple, Osaka",
-    "foto": "Shitennoji pagoda Osaka",
+    "foto": "File:Shitennoji03s3200.jpg",
     "must": [
      "Pagode de cinco andares com acesso ao topo",
      "Chushin Garan, o pátio central reconstruído no traçado de 593",
@@ -767,7 +767,7 @@
     "hora": "13:10",
     "fim": "14:50",
     "gmaps": "Shinsekai, Osaka",
-    "foto": "Shinsekai Osaka Tsutenkaku street night",
+    "foto": "File:Osaka 20221209141547 (52653637922).jpg",
     "must": [
      "A Tsūtenkaku vista de baixo, com o neon todo em volta",
      "Janjan Yokocho, o beco de 180 m de casas de espeto e shogi",
@@ -1066,7 +1066,8 @@
      "nome": "Abeno Harukas",
      "lat": 34.6457,
      "lng": 135.5136,
-     "gmaps": "Abeno Harukas"
+     "gmaps": "Abeno Harukas",
+     "foto": "File:Osaka Skyline from Abeno Harukas 20260530 115329 UTC+9.jpg"
     }
    }
   ],
@@ -1306,7 +1307,7 @@
     "hora": "16:10",
     "fim": "17:40",
     "gmaps": "Nishiki Market, Kyoto",
-    "foto": "Nishiki Market Kyoto",
+    "foto": "File:20260428 Nishiki Markt 05 Kyoto, Japan anagoria.jpg",
     "must": [
      "Galeria coberta de 400 m com cerca de 130 bancas, muitas da mesma família há gerações",
      "Tako tamago: polvinho recheado com ovo de codorna, no espeto",
@@ -1337,7 +1338,7 @@
     "hora": "18:00",
     "fim": "19:30",
     "gmaps": "Hanamikoji Dori, Gion, Kyoto",
-    "foto": "Hanamikoji Gion Kyoto",
+    "foto": "File:Gion, Kyoto, Japan9.jpg",
     "must": [
      "Hanami-koji: 300 m de casas de chá de madeira entre a Shijo e o Kennin-ji",
      "Canal Shirakawa e ponte Tatsumi, 500 m ao norte, para a visita noturna",
@@ -2252,7 +2253,7 @@
     "hora": "15:00",
     "fim": "16:30",
     "gmaps": "Kiyomizu-dera, Kyoto",
-    "foto": "File:Kiyomizu-dera, Kyoto, November 2016 -01.jpg",
+    "foto": "File:Main Hall, Kiyomizu-dera 02.jpg",
     "must": [
      "A varanda: 13 m acima da encosta, sobre pilares de cipreste encaixados sem um único prego",
      "Mirante do pagode Koyasu para ver a varanda do outro lado do vale, cerca de 5 min adiante no percurso",
@@ -2516,7 +2517,8 @@
      "nome": "Eikan-dō (Zenrin-ji)",
      "lat": 35.01399,
      "lng": 135.795,
-     "gmaps": "Eikando Zenrinji, Kyoto"
+     "gmaps": "Eikando Zenrinji, Kyoto",
+     "foto": "File:Kyoto Eikan-do Zenrin-ji Hojo Teich 01.jpg"
     }
    },
    {
@@ -3696,7 +3698,7 @@
     "hora": "17:05",
     "fim": "18:10",
     "gmaps": "Tokyo Metropolitan Government Building No.1 Observatory",
-    "foto": "Tokyo Metropolitan Government Building Shinjuku",
+    "foto": "File:Sunset @ North Observatory @ Tokyo Metropolitan Government Building @ Nishi Shinjuku (10593809854).jpg",
     "must": [
      "45º andar, 202 m, elevador expresso de menos de um minuto, e não se paga nada",
      "Pôr do sol em 25 de março às 17:57. Subir por volta das 17:05 para acompanhar a mudança de luz.",
@@ -3719,7 +3721,7 @@
     "hora": "18:30",
     "fim": "20:15",
     "gmaps": "Omoide Yokocho, Nishi-Shinjuku",
-    "foto": "File:Shinjuku-West Omoide-Yokocho.jpg",
+    "foto": "File:Omoide Yokocho (53146846607).jpg",
     "must": [
      "Omoide Yokocho: dois becos de 1,5 m de largura com cerca de 60 casinhas de yakitori e motsuyaki, do jeito que Tóquio era nos anos 1950",
      "Kabukicho: fachadas de neon e arcades, com calçadas planas para circular com carrinho",
@@ -4078,7 +4080,7 @@
     "hora": "16:45",
     "fim": "18:45",
     "gmaps": "Tokyo Skytree, Oshiage, Sumida",
-    "foto": "File:Views from Tokyo Skytree at night 20200815.jpg",
+    "foto": "File:Tokyo city view in the sunset light. 夕暮れの東京 (8374444127).jpg",
     "must": [
      "634 m: a torre mais alta do Japão e a segunda estrutura mais alta do mundo. O elevador do Tembo Deck sobe os 350 m em menos de um minuto",
      "Subir por volta das 17:00 é o truque do dia: o sol se põe às 17:58 em 26 de março, e numa subida só vocês veem a cidade com luz, o céu virando e Tóquio inteira acendendo",
@@ -4474,7 +4476,7 @@
     "hora": "12:15",
     "fim": "13:45",
     "gmaps": "Tsukiji Outer Market, Chuo-ku, Tokyo",
-    "foto": "Tsukiji Outer Market street food",
+    "foto": "File:Tsukiji Outer Market.jpg",
     "aprox": false,
     "must": [
      "Tamagoyaki quente no espeto, cerca de ¥150",
@@ -4830,7 +4832,7 @@
     "hora": "14:20",
     "fim": "18:20",
     "gmaps": "Akihabara Electric Town",
-    "foto": "Akihabara Chuo dori street",
+    "foto": "File:Akihabara Main Street open for pedestrians, Chiyoda, Tokyo, 2024 May.jpg",
     "must": [
      "Domingo: cerca de 570 m da Chuo-dori fechados aos carros entre Sotokanda 5-chome e Manseibashi",
      "Calçadão 13:00–17:00 nesta época. De abril a setembro, o fechamento vai até 18:00.",
@@ -5140,7 +5142,7 @@
     "hora": "12:20",
     "fim": "14:00",
     "gmaps": "Omotesando Jingumae Crossing, Harajuku",
-    "foto": "Omotesando avenue Tokyo",
+    "foto": "File:Omotesando Hills 2012.JPG",
     "must": [
      "KIDDY LAND a 250 m avenida acima: cinco andares de brinquedos, com Snoopy, Studio Ghibli, Sanrio e Rilakkuma. Tem elevador.",
      "Observar da calçada a arquitetura da Prada de Herzog & de Meuron, Tod’s de Toyo Ito e Dior de SANAA",
@@ -5182,7 +5184,7 @@
     "hora": "16:10",
     "fim": "17:00",
     "gmaps": "Hachiko Statue, Shibuya",
-    "foto": "Shibuya Crossing crowd",
+    "foto": "File:2024 Tokyo (54104290709).jpg",
     "must": [
      "Estátua de Hachiko junto à estação, como ponto de encontro para as 13 pessoas. O cão esperou o dono por nove anos após a morte dele.",
      "Vista do cruzamento pelo Starbucks do Tsutaya no 1º andar. Chegar antes das 17:00 e conferir lugares junto à janela.",
@@ -5199,7 +5201,7 @@
     "hora": "17:10",
     "fim": "18:40",
     "gmaps": "Shibuya Sky, Shibuya Scramble Square",
-    "foto": "Shibuya Sky observation deck",
+    "foto": "File:Shibuya Scramble Square SHIBUYA SKY (53002466880).jpg",
     "must": [
      "Terraço aberto a 229 m para observar a cidade",
      "Pôr do sol de 29/03 às 18:00. Entrar por volta das 17:10 para acompanhar a mudança de luz.",
@@ -5348,7 +5350,7 @@
      "nome": "Yoyogi Park",
      "lat": 35.67141,
      "lng": 139.69517,
-     "foto": "File:Yoyogi Park exit.jpg"
+     "foto": "File:Cherry blossoms in Yoyogi Park Tokyo 20170403.jpg"
     },
     "texto": "Parque gratuito junto ao Meiji Jingu, do outro lado da ponte, com gramado largo e caminhos planos para as crianças. A quantidade de cerejeiras difere das 1.200 de Ueno. Considerar meia hora entre o santuário e a Takeshita para descansar.",
     "tipo": "extra"

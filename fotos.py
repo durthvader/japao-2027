@@ -9,13 +9,17 @@ Produz, dentro de fotos/:
   <chave>-sm.webp         720px, usada nas miniaturas dos dias e nos cards
   creditos.json           legenda, autor, licenca e o placeholder borrado em base64
   paradas/<data>-<id>.webp  620px, a foto de cada parada dos mapas do dia
-  paradas.json            os mesmos creditos, por parada
+  paradas/<nome>.webp       620px, as fotos do acervo de fotos/cartoes.json
+  paradas.json            os mesmos creditos, por parada ou por nome
 
 As fotos das paradas saem de mapa/pontos.json: toda parada com "foto" e baixada.
 O valor pode ser um termo de busca ("Dotonbori night Osaka") ou um arquivo exato
 ("File:Osaka Dotonbori Ebisu Bridge.jpg"). Com termo o script escolhe o primeiro
 resultado paisagem grande o bastante e IMPRIME o que escolheu — confira e, quando
 alguma vier ruim, troque o termo pelo File: certo e rode de novo.
+
+fotos/cartoes.json e escrito a mao e vale por cima do pontos.json: o "acervo" da nome a
+cada arquivo do Commons e "cartoes" liga cada parada ou alternativa a um desses nomes.
 
 Para trocar por fotos proprias depois da viagem, nao precisa deste script: basta
 gravar os arquivos com os mesmos nomes e atualizar creditos.json na mao.
@@ -48,6 +52,7 @@ ESCOLHA = {
 
 
 PARADAS_JSON = os.path.join(BASE, 'mapa', 'pontos.json')
+CARTOES_JSON = os.path.join(DEST, 'cartoes.json')
 DEST_PAR = os.path.join(DEST, 'paradas')
 
 
@@ -119,15 +124,9 @@ def lqip_de(im):
     return 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 
-def paradas():
-    """Uma foto para cada parada marcada com "foto" em mapa/pontos.json."""
-    if not os.path.exists(PARADAS_JSON):
-        return
-    geo = json.load(io.open(PARADAS_JSON, encoding='utf-8'))
-    alvo = os.path.join(DEST, 'paradas.json')
-    saida = json.load(io.open(alvo, encoding='utf-8')) if os.path.exists(alvo) else {}
-    os.makedirs(DEST_PAR, exist_ok=True)
-    total = 0
+def pedidos():
+    """(chave, termo) de cada foto: as paradas de mapa/pontos.json e o acervo de cartoes.json."""
+    geo = json.load(io.open(PARADAS_JSON, encoding='utf-8')) if os.path.exists(PARADAS_JSON) else {}
     for data, dia in geo.items():
         if not isinstance(dia, dict) or 'paradas' not in dia:
             continue
@@ -143,34 +142,50 @@ def paradas():
             if t:
                 alts.append({'id': 'alt%d' % n, 'foto': t})
         for par in list(dia['paradas']) + alts:
-            termo = par.get('foto')
-            if not termo:
-                continue
-            chave = '%s-%s' % (data, par['id'])
-            nome = 'paradas/%s.webp' % chave
-            feita = saida.get(chave, {})       # o arquivo pode ter o nome de outro dia
-            if feita.get('termo') == termo and os.path.exists(os.path.join(DEST, feita['arq'])):
-                continue                       # ja baixada, e o termo nao mudou
-            if termo.startswith('File:'):
-                m = consultar([termo[5:]], 1400)[termo[5:]]
-                m['titulo'] = termo[5:]
-            else:
-                m = buscar(termo, 1400)
-            if not m:
-                print('  ! sem foto para %s (%s)' % (chave, termo))
-                continue
-            req = urllib.request.Request(m['thumb'], headers=UA)
-            im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=120).read()))
-            im = im.convert('RGB')
-            c = im.copy()
-            c.thumbnail((620, 620), Image.LANCZOS)
-            c.save(os.path.join(DEST, nome), 'WEBP', quality=64, method=6)
-            kb = os.path.getsize(os.path.join(DEST, nome)) // 1024
-            total += kb
-            saida[chave] = {'termo': termo, 'arq': nome, 'titulo': m['titulo'],
-                            'autor': m['autor'], 'lic': m['lic'], 'licurl': m['licurl'],
-                            'pagina': m['pagina'], 'lqip': lqip_de(im)}
-            print('  %-22s %3dKB  %s' % (par['id'], kb, m['titulo']))
+            if par.get('foto'):
+                yield '%s-%s' % (data, par['id']), par['foto']
+    if os.path.exists(CARTOES_JSON):
+        acervo = json.load(io.open(CARTOES_JSON, encoding='utf-8'))['acervo']
+        for nome, f in acervo.items():
+            yield nome, 'File:' + f['arquivo']
+
+
+def paradas():
+    """Baixa a foto de cada parada, alternativa e item do acervo que ainda falta ou mudou."""
+    alvo = os.path.join(DEST, 'paradas.json')
+    saida = json.load(io.open(alvo, encoding='utf-8')) if os.path.exists(alvo) else {}
+    os.makedirs(DEST_PAR, exist_ok=True)
+    total = 0
+    donos = {v['arq']: k for k, v in saida.items()}
+    for chave, termo in pedidos():
+        # Dias que mudaram de data ficaram com o arquivo antigo: 2027-03-16-p2 guarda a foto em
+        # paradas/2027-03-18-p2.webp. A foto nova usa o arquivo que a chave ja tem.
+        feita = saida.get(chave, {})
+        nome = feita.get('arq') or 'paradas/%s.webp' % chave
+        if donos.setdefault(nome, chave) != chave:
+            raise SystemExit('%s ja e a foto de %s; de outro nome a %s' % (nome, donos[nome], chave))
+        if feita.get('termo') == termo and os.path.exists(os.path.join(DEST, nome)):
+            continue                       # ja baixada, e o termo nao mudou
+        if termo.startswith('File:'):
+            m = consultar([termo[5:]], 1400)[termo[5:]]
+            m['titulo'] = termo[5:]
+        else:
+            m = buscar(termo, 1400)
+        if not m:
+            print('  ! sem foto para %s (%s)' % (chave, termo))
+            continue
+        req = urllib.request.Request(m['thumb'], headers=UA)
+        im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=120).read()))
+        im = im.convert('RGB')
+        c = im.copy()
+        c.thumbnail((620, 620), Image.LANCZOS)
+        c.save(os.path.join(DEST, nome), 'WEBP', quality=64, method=6)
+        kb = os.path.getsize(os.path.join(DEST, nome)) // 1024
+        total += kb
+        saida[chave] = {'termo': termo, 'arq': nome, 'titulo': m['titulo'],
+                        'autor': m['autor'], 'lic': m['lic'], 'licurl': m['licurl'],
+                        'pagina': m['pagina'], 'lqip': lqip_de(im)}
+        print('  %-26s %3dKB  %s' % (chave, kb, m['titulo']))
     with io.open(alvo, 'w', encoding='utf-8') as f:
         json.dump(saida, f, ensure_ascii=False, indent=1)
     print('paradas: %d fotos, +%d KB nesta rodada' % (len(saida), total))

@@ -1154,7 +1154,6 @@
      "hora": "17:10",
      "fim": "18:05",
      "gmaps": "Tatsumi Bridge, Gion Shirakawa, Kyoto",
-     "fotoDe": "2027-03-18-shirakawa",
      "must": [
       "Ponte Tatsumi e o santuário ao lado",
       "Shinbashi-dori, a rua de casas de madeira atrás do canal"
@@ -1715,6 +1714,7 @@
     },
     {
      "usa": "2027-03-19/alt2",
+     "titulo": "Torre de Kyoto depois do almoço",
      "texto": "Mirante a 100 m, em frente à estação, aberto até 21h. ¥900 por adulto e ¥700 por adolescente. Cabe depois do almoço, em 40 minutos."
     },
     {
@@ -2317,8 +2317,6 @@
      "hora": "17:45",
      "fim": "18:40",
      "gmaps": "Kodai-ji, Kyoto",
-     "fotoDe": "2027-03-21-kodaiji",
-     "fotonota": "Iluminação de outono",
      "alerta": "Se não houver abertura noturna em 2027, visite o templo antes do parque: de dia, a entrada vai até as 17h.",
      "must": [
       "Jardim de areia e lago com as luzes refletidas",

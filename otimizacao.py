@@ -37,6 +37,7 @@ import copy, io, json, os, re
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ARQ = os.path.join(BASE, 'otimizacao.json')
+CARTOES = os.path.join(BASE, 'fotos', 'cartoes.json')
 TAXA_IENE = 0.033
 # marcadores que a planilha usava dentro do texto; a página já mostra o tipo de cada aviso
 MARCAS = re.compile('[\u26a0\U0001f6d2\U0001f4b4\U0001f4cd\U0001f35c]\ufe0f?\\s*')
@@ -467,6 +468,59 @@ def finalizar(djs, geo, anteriores=()):
                      'Cerca de R$ %s por adulto, entre transporte e ingressos.' % valor)
 
 
+def _cartoes(geo, fotos):
+    """A foto de cada cartão que fotos/cartoes.json descreve, por cima da que veio do mapa.
+
+    Cada foto leva também a luz em que foi feita. O checar.js compara com o horário da
+    parada: foto de noite em visita de manhã é erro."""
+    if not fotos or not os.path.exists(CARTOES):       # a planilha exportada não leva fotos
+        return
+    tab, cfg = json.loads(io.open(CARTOES, encoding='utf-8').read()), carregar() or {'dias': {}}
+    baixadas = {nome: fotos.pop(nome, None) for nome in tab['acervo']}
+    por_arquivo = {}
+    for chave, info in fotos.items():
+        por_arquivo.setdefault(info['arq'], []).append(chave)
+    for arq, luz in tab['luz'].items():
+        if arq not in por_arquivo:
+            raise SystemExit('cartoes.json: a foto %s não é usada em nenhum cartão' % arq)
+        for chave in por_arquivo[arq]:
+            fotos[chave] = dict(fotos[chave], luz=luz)
+    donos = {}
+    for data, g in geo.items():
+        if 'paradas' in g:
+            donos.update(('%s-%s' % (data, p['id']), p) for p in g['paradas'])
+            donos.update(('%s-alt%d' % (data, i), x)
+                         for i, x in enumerate(g.get('alternativas', [])))
+    for arq, foco in tab['foco'].items():
+        if arq not in por_arquivo:
+            raise SystemExit('cartoes.json: a foto %s não é usada em nenhum cartão' % arq)
+        for chave in set(por_arquivo[arq]) & set(donos):
+            donos[chave]['foco'] = foco
+    usadas = set()
+    for data, cartoes in tab['cartoes'].items():
+        if _novo(cfg, data) is False:
+            continue
+        for cid, nome in cartoes.items():
+            g, alt = geo[data], re.match(r'alt(\d+)$', cid)
+            alvo = (g['alternativas'][int(alt.group(1))] if alt
+                    else next((p for p in g['paradas'] if p['id'] == cid), None))
+            if alvo is None:
+                raise SystemExit('cartoes.json: parada inexistente %s/%s' % (data, cid))
+            f = tab['acervo'].get(nome)
+            if f is None:
+                raise SystemExit('cartoes.json: a foto "%s" não está no acervo' % nome)
+            if not baixadas[nome]:
+                raise SystemExit('cartoes.json: falta baixar "%s"; rode fotos.py' % nome)
+            usadas.add(nome)
+            fotos['%s-%s' % (data, cid)] = dict(baixadas[nome], luz=f['luz'])
+            for campo, de in (('foco', 'foco'), ('fotonota', 'nota')):
+                alvo.pop(campo, None)
+                if f.get(de):
+                    alvo[campo] = f[de]
+    for nome in sorted(set(tab['acervo']) - usadas):
+        print('cartoes.json: foto sem uso: %s' % nome)
+
+
 def montar(dados, geo, fotos):
     """O roteiro pronto para publicar, do extrato da planilha à grafia final.
 
@@ -480,5 +534,6 @@ def montar(dados, geo, fotos):
     aplicar(djs, geo, fotos)
     djs, geo = apresentacao.preparar(djs), apresentacao.limpar_textos(geo)
     finalizar(djs, geo, anteriores)
-    djs['dias'] = apresentacao.grafar(djs['dias'])
-    return djs, apresentacao.grafar(geo)
+    djs['dias'], geo = apresentacao.grafar(djs['dias']), apresentacao.grafar(geo)
+    _cartoes(geo, fotos)
+    return djs, geo

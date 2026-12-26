@@ -364,6 +364,23 @@ primeira rodada a busca por "Kuromon Ichiba Market" trouxe uma réplica do merca
 shopping, e "Nakazakicho" trouxe a plataforma do metrô. Quando vier ruim, troque o termo
 pelo `File:` certo e rode de novo.
 
+A foto mostra o lugar na hora da visita: parada da manhã leva foto de dia, jantar leva foto
+de noite, mirante no fim da tarde leva pôr do sol. Todo card tem foto, inclusive os de trem,
+refeição, check-in e alternativa. Esses ficam em `fotos/cartoes.json`, que tem quatro partes:
+
+- `acervo`: um nome para cada arquivo do Commons, com a luz em que foi feito (`dia`, `tarde`,
+  `noite` ou `interna`), o enquadramento (`foco`, como `center 30%`) e uma `nota`, quando a
+  foto é de outro lugar ou de outro ano;
+- `cartoes`: que nome cada parada ou alternativa usa, por data (`alt0` é a primeira
+  alternativa do dia). Vale por cima do `pontos.json`;
+- `luz`: a luz das fotos que vieram do `pontos.json`. Sem registro, a foto conta como de dia;
+- `foco`: o enquadramento dessas mesmas fotos, para o recorte estreito da miniatura e a faixa
+  larga da alternativa não cortarem o assunto.
+
+`node checar.js` calcula o pôr do sol de cada parada e acusa card sem foto, foto de noite em
+visita de dia e foto de dia em visita que começa depois de escurecer. Ao mudar o horário de
+uma parada, rode-o para saber se a foto ainda serve.
+
 As fotos das paradas são carregadas pelo navegador quando a pessoa abre o detalhe da
 parada em `dia-NN.html` ou o marcador no Atlas em `mapa.html`; em `dia-NN.html`, o
 placeholder borrado embutido no HTML aparece até o carregamento.
@@ -402,7 +419,7 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
 - `ingressos.py` / `ingressos.json` — compras, preços e datas de venda. As datas são escritas no horário do Japão e convertidas para Fortaleza.
 - `paginas.py` / `paginas.json` — blocos e textos das páginas gerais.
 - `apresentacao.py` — textos e grafia do site; preserva os dados e o histórico nos arquivos de origem.
-- `checar.js` — valida JavaScript, links internos, navegação unificada, estruturas das páginas, payloads e regras de conteúdo após a geração.
+- `checar.js` — valida JavaScript, links internos, navegação unificada, estruturas das páginas, payloads, fotos dos cards e regras de conteúdo após a geração.
 - `dados.json` — o roteiro extraído da planilha. **Fora do repositório.**
 - `ajustes.py` / `ajustes.json` — a camada de decisões por cima do extrato; o
   `.json` fica **fora do repositório** porque guarda o motivo de cada uma.
@@ -411,6 +428,7 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
   O marcador de revisão evita repetir os ajustes históricos.
 - `fotos.py` — baixa as fotos do Commons e grava `fotos/` + `creditos.json`.
 - `fotos/` — as imagens em WebP, mais os créditos em `creditos.json` e `paradas.json`.
+- `fotos/cartoes.json` — a foto de cada card que o `mapa/pontos.json` não descreve, e a luz de cada uma.
 
 ## Sobre as fotos
 
