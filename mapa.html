@@ -5983,8 +5983,22 @@ html:not(.iphone) .so-iphone {
 }
 
 @media (max-width: 480px) {
+  /* menos título, mais mapa na primeira tela */
+  .pagina-larga {
+    padding-top: 10px;
+  }
+
+  .pagina-larga .pag-topo {
+    margin-bottom: 12px;
+  }
+
   .pagina-larga .pag-topo p {
     display: none;
+  }
+
+  /* altura para os quatro cartões das cidades sem cobrir o caminho */
+  .vg-mapa {
+    height: clamp(452px, 66svh, 760px);
   }
 
   .vg-cidades {
@@ -6013,12 +6027,22 @@ html:not(.iphone) .so-iphone {
     padding-top: 2px;
   }
 
+  /* cartões estreitos: Osaka com uma fileira por estadia e Tóquio em duas */
   .vg-cartao-dias {
-    gap: 3px;
+    display: grid;
+    grid-template-columns: repeat(4, 34px);
   }
 
-  .vg-cartao-dias button {
-    min-width: 32px;
+  .c-osaka .vg-cartao-dias {
+    grid-template-columns: repeat(3, 34px);
+  }
+
+  .c-fuji .vg-cartao-dias {
+    grid-template-columns: repeat(2, 34px);
+  }
+
+  .vg-cartao-dias button.salto {
+    margin-left: 0;
   }
 }
 
@@ -8108,10 +8132,12 @@ function montarViagem() {
     return barra && barra.offsetHeight ? barra.getBoundingClientRect().top : innerHeight;
   }
 
-  /* quanto do pé do mapa está escondido: o desenho fica acima disso */
+  /* quanto do pé do mapa está escondido: o desenho fica acima disso, se a parte à vista for grande o bastante */
   function escondido() {
-    const q = caixa.getBoundingClientRect(), fim = fimDaTela();
-    return q.top >= 0 && fim - q.top >= 320 ? Math.max(0, Math.round(q.bottom - fim)) : 0;
+    const q = caixa.getBoundingClientRect(), aberto = fimDaTela() - q.top;
+    const minimo = cidade || dia ? 240 : q.width < 480 ? 390 : 340;   // na viagem toda, os quatro cartões pedem mais altura
+    const cabe = q.top >= 0 && aberto >= Math.max(minimo, q.height * 0.58);
+    return cabe ? Math.max(0, Math.round(q.height - aberto)) : 0;
   }
 
   function enquadrar(animar) {
@@ -8120,7 +8146,8 @@ function montarViagem() {
     pe = escondido();
     const b = L.latLngBounds(limites().map((p) => [p.lat, p.lng]));
     const z = Math.min(15.5, mapa.getBoundsZoom(b, false, L.point(px * 2, py * 2 + pe)));
-    const meio = mapa.project(b.getSouthWest(), z).add(mapa.project(b.getNorthEast(), z)).divideBy(2).add([0, pe / 2]);
+    const sobe = geral && largura < 480 ? 18 : 0;   // no celular, os cartões maiores ficam embaixo
+    const meio = mapa.project(b.getSouthWest(), z).add(mapa.project(b.getNorthEast(), z)).divideBy(2).add([0, pe / 2 + sobe]);
     vista = {z, canto: meio.subtract(mapa.getSize().divideBy(2))};
     mexeu = false;
     mapa.closePopup();
@@ -8240,16 +8267,34 @@ function montarViagem() {
       const a = v[i - 1] || b, n = Math.ceil(a.distanceTo(b) / 12) || 1;
       for (let j = 1; j <= n; j++) caminho.push([a.x + (b.x - a.x) * j / n, a.y + (b.y - a.y) * j / n]);
     }));
-    cartoes.forEach((k, i) => {
-      const o = pontos[i], larg = k.no.offsetWidth, alt = k.no.offsetHeight;
-      let x = Math.max(8, Math.min(o.x - larg / 2, w - larg - 8)), y = k.c.lado < 0 ? o.y - 18 - alt : o.y + 18, melhor = Infinity;
+    const lugaresDo = (k, o, larg, alt, ocupados) => {
+      let melhor = {custo: 2000, x: Math.max(8, Math.min(o.x - larg / 2, w - larg - 8)), y: k.c.lado < 0 ? o.y - 18 - alt : o.y + 18};
       for (let n = 0; n < 16; n++) [k.c.lado, -k.c.lado].forEach((lado) => [0.5, 22 / larg, 1 - 22 / larg].forEach((parte) => {
-        const cx = Math.max(8, Math.min(o.x - larg * parte, w - larg - 8)), cy = lado < 0 ? o.y - 18 - alt - 14 * n : o.y + 18 + 14 * n;
-        const q = [cx - 6, cy - 6, cx + larg + 6, cy + alt + 6];
-        if (cy < 8 || cy + alt > h - 8 || quadros.concat(fixos).some((r) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]) || pontos.some((p) => p.x > q[0] - 9 && p.x < q[2] + 9 && p.y > q[1] - 9 && p.y < q[3] + 9)) return;
-        const custo = 14 * n + (lado === k.c.lado ? 0 : 30) + (parte === 0.5 ? 0 : 10) + 14 * caminho.filter((p) => p[0] > q[0] && p[0] < q[2] && p[1] > q[1] && p[1] < q[3]).length;
-        if (custo < melhor) { melhor = custo; x = cx; y = cy; }
+        const x = Math.max(8, Math.min(o.x - larg * parte, w - larg - 8)), y = lado < 0 ? o.y - 18 - alt - 14 * n : o.y + 18 + 14 * n;
+        const q = [x - 6, y - 6, x + larg + 6, y + alt + 6];
+        let custo = 14 * n + (lado === k.c.lado ? 0 : 30) + (parte === 0.5 ? 0 : 10);
+        if (custo >= melhor.custo || y < 8 || y + alt > h - 8 || ocupados.some((r) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]) || pontos.some((p) => p.x > q[0] - 9 && p.x < q[2] + 9 && p.y > q[1] - 9 && p.y < q[3] + 9)) return;
+        custo += 14 * caminho.filter((p) => p[0] > q[0] && p[0] < q[2] && p[1] > q[1] && p[1] < q[3]).length;
+        if (custo < melhor.custo) melhor = {custo, x, y};
       }));
+      return melhor;
+    };
+    const medidas = cartoes.map((k) => [k.no.offsetWidth, k.no.offsetHeight]);
+    let arranjo = null;
+    const ordens = (v) => v.length < 2 ? [v] : [].concat(...v.map((x, i) => ordens(v.filter((_, j) => j !== i)).map((r) => [x].concat(r))));
+    if (cartoes.length) ordens(cartoes.map((_, i) => i)).forEach((ordem) => {   // quem escolhe primeiro muda o resultado: vale a melhor ordem
+      const ocupados = fixos.slice(), postos = [];
+      let custo = 0;
+      ordem.forEach((i) => {
+        const [larg, alt] = medidas[i], m = lugaresDo(cartoes[i], pontos[i], larg, alt, ocupados);
+        custo += m.custo;
+        postos[i] = m;
+        ocupados.push([m.x, m.y, m.x + larg, m.y + alt]);
+      });
+      if (!arranjo || custo < arranjo.custo) arranjo = {custo, postos};
+    });
+    cartoes.forEach((k, i) => {
+      const o = pontos[i], [larg, alt] = medidas[i], {x, y} = arranjo.postos[i];
       quadros.push([x, y, x + larg, y + alt]);
       k.no.style.setProperty("--x", (x - o.x).toFixed(1) + "px");
       k.no.style.setProperty("--y", (y - o.y).toFixed(1) + "px");
