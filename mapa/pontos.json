@@ -1656,9 +1656,9 @@
     "foto": "Iwatayama Monkey Park Arashiyama",
     "must": [
      "Macacos-japoneses no topo. Alimentá-los apenas de dentro da casa de tela.",
-     "A vista de Kyoto inteira lá de cima, 160 m acima do rio"
+     "A vista de Kyoto inteira lá de cima, 130 m acima do rio"
     ],
-    "alerta": "Levar canguru para os 20 min de trilha de terra em subida, com ~160 m de desnível. Deixar o carrinho no guarda-volumes da bilheteria. Abre 09:00, última entrada 16:00; chegada prevista às 09:55. ¥800 adulto, cerca de ¥400 de 4 a 15 anos. Evitar olhar os macacos nos olhos e mostrar comida fora da casa de tela."
+    "alerta": "Levar canguru para os 20 min de trilha de terra em subida, com ~120 m de desnível. Deixar o carrinho no guarda-volumes da bilheteria. Abre 09:00, última entrada 16:00; chegada prevista às 09:55. ¥800 adulto, cerca de ¥400 de 4 a 15 anos. Evitar olhar os macacos nos olhos e mostrar comida fora da casa de tela."
    },
    {
     "id": "e3",
@@ -2041,7 +2041,7 @@
    {
     "tipo": "corte",
     "titulo": "Pular o Monkey Park",
-    "texto": "Retirar o Monkey Park evita 20 min de trilha em subida, 160 m de desnível e ¥800 por adulto. As 1h30 liberadas permitem almoçar com mais tempo, antecipar a chegada ao Ryoan-ji ou considerar o trem de Sagano. Antes da sessão do teamLab às 18:00, avaliar se cabe uma passagem pela hospedagem. A troca retira a vista do alto e a visita aos macacos.",
+    "texto": "Retirar o Monkey Park evita 20 min de trilha em subida, 120 m de desnível e ¥800 por adulto. As 1h30 liberadas permitem almoçar com mais tempo, antecipar a chegada ao Ryoan-ji ou considerar o trem de Sagano. Antes da sessão do teamLab às 18:00, avaliar se cabe uma passagem pela hospedagem. A troca retira a vista do alto e a visita aos macacos.",
     "refs": [
      "p3"
     ]
@@ -2125,7 +2125,7 @@
      "Inari-zushi e senbei nas barracas da rua da estação, ¥200–500. Para a chegada às 6h45, levar café da manhã do konbini, pois haverá poucas barracas abertas.",
      "Casa de chá no Yotsutsuji: chá, sorvete e sopa, ¥400–700, com abertura por volta das 9h"
     ],
-    "alerta": "Acesso gratuito, aberto 24h. O sol nasce por volta das 06:00 no equinócio; chegada prevista às 06:45 para evitar o movimento maior depois das 09:00 e das 11h. A volta completa dos 10.000 torii até o Ichinomine exige 233 m de subida e de 2h a 3h de trilha. Para este grupo, planejar o retorno no Yotsutsuji. Com carrinho, permanecer na base, no Romon, no salão principal e no Senbon Torii, com piso plano e pavimentado. Depois do Okusha há degraus; usar canguru ou combinar que alguém espere na base com os carrinhos."
+    "alerta": "Acesso gratuito, aberto 24h. O sol nasce por volta das 06:00 no equinócio; chegada prevista às 06:45 para evitar o movimento maior depois das 09:00 e das 11h. A volta completa dos 10.000 torii até o Ichinomine exige 195 m de subida e de 2h a 3h de trilha. Para este grupo, planejar o retorno no Yotsutsuji. Com carrinho, permanecer na base, no Romon, no salão principal e no Senbon Torii, com piso plano e pavimentado. Depois do Okusha há degraus; usar canguru ou combinar que alguém espere na base com os carrinhos."
    },
    {
     "id": "e3",
@@ -2500,7 +2500,7 @@
    {
     "tipo": "extra",
     "titulo": "Trilha adicional ao topo do Inari-yama",
-    "texto": "Do Yotsutsuji até o Ichinomine, a 233 m acima da entrada, considerar mais 40–50 min de degraus na subida e tempo semelhante na descida. Quem fizer esse trecho deve combinar o reencontro com os demais na base. Sair para a estação às 09:10 para manter os horários do Ginkaku-ji e do Kiyomizu.",
+    "texto": "Do Yotsutsuji até o Ichinomine, a 195 m acima da entrada, considerar mais 40–50 min de degraus na subida e tempo semelhante na descida. Quem fizer esse trecho deve combinar o reencontro com os demais na base. Sair para a estação às 09:10 para manter os horários do Ginkaku-ji e do Kiyomizu.",
     "ponto": {
      "nome": "Ichinomine — o cume, 233 m",
      "lat": 34.967,

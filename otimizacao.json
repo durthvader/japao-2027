@@ -2416,7 +2416,7 @@
     {
      "usa": "2027-03-20/alt4",
      "titulo": "Pular o Monkey Park",
-     "texto": "Evita 20 minutos de trilha em subida, com 160 m de desnível, e ¥800 por adulto. As 1h30 liberadas servem para um almoço sentado ou para o trem de Sagano."
+     "texto": "Evita 20 minutos de trilha em subida, com 120 m de desnível, e ¥800 por adulto. As 1h30 liberadas servem para um almoço sentado ou para o trem de Sagano."
     },
     {
      "usa": "2027-03-20/alt1",
@@ -2474,7 +2474,7 @@
     {
      "usa": "2027-03-21/Fushimi Inari",
      "nome": "Fushimi Inari Taisha ao amanhecer",
-     "obs": "Feriado do equinócio. Saia do hotel às 6h20 para estar nos torii antes das 7h; depois das 9h o trecho das fotos vira fila. Até o mirante Yotsutsuji são cerca de 45 minutos de subida. O circuito completo leva 2 horas, com 233 m de desnível.",
+     "obs": "Feriado do equinócio. Saia do hotel às 6h20 para estar nos torii antes das 7h; depois das 9h o trecho das fotos vira fila. Até o mirante Yotsutsuji são cerca de 45 minutos de subida. O circuito completo leva 2 horas, com 195 m de desnível.",
      "duracao": "1h50"
     },
     {
@@ -2841,7 +2841,7 @@
     {
      "usa": "2027-03-21/alt0",
      "titulo": "Subir ao topo do Inari-yama",
-     "texto": "Do Yotsutsuji ao cume Ichinomine são mais 40 a 50 minutos de degraus, a 233 m acima da entrada. Quem subir pula o Tōfuku-ji e encontra o grupo às 10h25 na estação Tofukuji."
+     "texto": "Do Yotsutsuji ao cume Ichinomine são mais 40 a 50 minutos de degraus. O topo fica a 233 m de altitude, 195 m acima da entrada. Quem subir pula o Tōfuku-ji e encontra o grupo às 10h25 na estação Tofukuji."
     },
     {
      "usa": "2027-03-21/alt1"
@@ -6662,7 +6662,7 @@
    "p3": {
     "obs": "Macacos soltos e a vista de Kyoto no alto do morro. Adulto ¥800; de 4 a 15 anos, cerca de ¥400.",
     "horario": "09:00–16:00 (última entrada)",
-    "terreno": "São 20 minutos de trilha de terra em subida, com 160 m de desnível. O carrinho fica no guarda-volumes da bilheteria.",
+    "terreno": "São 20 minutos de trilha de terra em subida, com 120 m de desnível. O carrinho fica no guarda-volumes da bilheteria.",
     "alerta": "Não encare os macacos nem mostre comida fora da casa de tela.",
     "must": [
      "Alimentar os macacos de dentro da casa de tela",
