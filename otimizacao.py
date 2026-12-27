@@ -10,7 +10,8 @@ acompanham. O resto do arquivo são correções de horário, trajeto e texto e v
 
 Chaves do otimizacao.json:
   pacotes          liga e desliga cada conjunto: osaka (16, 17 e 31/03 e 01/04), kyoto (18 a 21/03)
-  mudancas         o que trocou de dia e por quê, para a planilha do exportar_xlsx.py
+  mudancas         o que trocou de dia e por quê, para a planilha do exportar_xlsx.py;
+                   sem "tipo" é mover, e sem "quando" é dezembro de 2026
   dias             programa completo dos dias reorganizados; sem "pacote", vale sempre
   correcoes        campos de uma atividade que continua no mesmo dia
   correcoesPernas  campos de um trecho do mapa que continua no mesmo dia; num dia

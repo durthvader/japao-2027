@@ -455,6 +455,10 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
   `.json` fica **fora do repositório** porque guarda o motivo de cada uma.
 - `exportar_xlsx.py` — grava o roteiro já ajustado em `Roteiro Japao - FINAL.xlsx`,
   na pasta acima, com o mesmo programa do site. Aceita outro destino como argumento.
+  A aba Roteiro tem uma linha por parada, com refeições, hora de chegada e de saída e o
+  trajeto até ela; as abas Comprar antes e Comprar no dia saem do `ingressos.json`. O
+  script para se a soma de um dia não fechar com o total do site. Rode depois de gerar o
+  site e guarde uma cópia da planilha anterior.
   O marcador de revisão evita repetir os ajustes históricos.
 - `fotos.py` — baixa as fotos do Commons e grava `fotos/` + `creditos.json`.
 - `fotos/` — as imagens em WebP, mais os créditos em `creditos.json` e `paradas.json`.
