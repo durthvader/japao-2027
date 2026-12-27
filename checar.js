@@ -7,6 +7,7 @@
  * paradas do mesmo dia acabaram com a mesma foto, se algum card ficou sem foto ou
  * com foto de noite em visita de dia, se algum card de alternativa ficou sem
  * destino, se um link leva a uma parada ou compra que mudou de lugar,
+ * se o mapa da viagem numera as paradas como as paginas dos dias,
  * se a lista do que o app guarda no celular bate com os arquivos do disco,
  * se cada compra que ainda vai abrir tem aviso e cada aviso leva a um ponto que existe,
  * e se sobrou bastidor ou nome pessoal dentro do HTML.
@@ -214,6 +215,14 @@ function ancorasDe(arq) {
     const geo = constante(html, 'GEO');
     for (const p of (geo && geo.paradas) || []) ids.add('c-' + p.id);
   }
+  if (arq === 'mapa.html') {          // enderecos que o script entende: #toquio, #toquio-26 e #dia-12
+    const mapa = constante(html, 'DADOS');
+    for (const d of (mapa && mapa.dias) || []) ids.add('dia-' + d.n);
+    for (const c of (mapa && mapa.cidades) || []) {
+      ids.add(c.slug);
+      for (const d of mapa.dias) if (d.cidades.includes(c.id)) ids.add(c.slug + '-' + Number(d.data.slice(8)));
+    }
+  }
   return (cacheAncoras[arq] = ids);
 }
 
@@ -231,6 +240,42 @@ function verificarAncoras(arq, html) {
   for (const m of new Set([...html.matchAll(/href="#(i-[\w-]+)"/g)].map(x => x[1]))) {
     if (!html.includes('<symbol id="' + m + '"')) aviso(arq, 'icone inexistente no sprite: ' + m);
   }
+}
+
+/* O mapa da viagem repete os 18 dias. O numero de cada parada, a foto e o endereco do card
+ * precisam ser os mesmos da pagina do dia, porque o balao leva de um para o outro. */
+function verificarMapaDaViagem() {
+  const mapa = constante(fs.readFileSync(path.join(BASE, 'mapa.html'), 'utf8'), 'DADOS');
+  if (!mapa || mapa.__erro) { aviso('mapa.html', 'dados do mapa ausentes ou invalidos'); return; }
+  const SEM_NUMERO = ['base', 'hospedagem', 'evento', 'estacao'];
+  let paradas = 0;
+  if (mapa.dias.length !== 18) aviso('mapa.html', 'o mapa tem ' + mapa.dias.length + ' dias');
+  for (const d of mapa.dias) {
+    const geo = constante(fs.readFileSync(path.join(BASE, d.url), 'utf8'), 'GEO');
+    const numero = {}, doDia = {};
+    let n = 0;
+    for (const p of geo.paradas) {
+      doDia[p.id] = p;
+      if (p.ai != null && !SEM_NUMERO.includes(p.tipo)) numero[p.id] = ++n;
+    }
+    const onde = (id) => 'dia ' + d.n + ', parada ' + id;
+    if (!d.cidades.length) aviso('mapa.html', 'dia ' + d.n + ' sem cidade');
+    if (d.paradas.filter(p => p.n).length !== n) aviso('mapa.html', 'dia ' + d.n + ' com outra quantidade de paradas numeradas');
+    for (const p of d.paradas) {
+      paradas++;
+      if (!doDia[p.id]) aviso('mapa.html', onde(p.id) + ' nao existe na pagina do dia');
+      else if ((p.n || 0) !== (numero[p.id] || 0)) aviso('mapa.html', onde(p.id) + ' tem outro numero na pagina do dia');
+      if (!p.foto && !p.ponta) aviso('mapa.html', onde(p.id) + ' sem foto');
+      if (!p.hora) aviso('mapa.html', onde(p.id) + ' sem hora');
+    }
+    const lugares = new Set(d.paradas.map(p => p.id).concat(d.estacoes.map(s => s[0])));
+    for (const t of d.pernas) if (!lugares.has(t[0]) || !lugares.has(t[1])) aviso('mapa.html', 'dia ' + d.n + ' com trecho solto: ' + t[0] + ' a ' + t[1]);
+    for (const a of d.alternativas) {
+      const x = (geo.alternativas || [])[a.i || 0];
+      if (!x || x.titulo !== a.titulo) aviso('mapa.html', 'dia ' + d.n + ' com alternativa trocada: ' + a.titulo);
+    }
+  }
+  console.log('mapa da viagem   ' + mapa.dias.length + ' dias e ' + paradas + ' paradas iguais aos das paginas dos dias');
 }
 
 /* Um lembrete por venda que ainda vai abrir; quem ja esta a venda fica fora do calendario. */
@@ -529,7 +574,7 @@ function verificarEstruturaAtualizada(arq, htmlLimpo) {
   }
 
   for (const [pagina, id] of [['ingressos.html', 'ingBarra'], ['ingressos.html', 'ingFiltro'], ['seul.html', 'faixas'],
-                              ['mapa.html', 'mapaSlot'], ['mapa.html', 'atlMapa'], ['mapa.html', 'tl'],
+                              ['mapa.html', 'vgCidades'], ['mapa.html', 'vgDias'], ['mapa.html', 'vgMapa'], ['mapa.html', 'vgLista'],
                               ['app.html', 'appCartao'], ['app.html', 'appBarra'], ['app.html', 'instalar']]) {
     if (arq === pagina && !htmlLimpo.includes('id="' + id + '"')) aviso(arq, 'elemento obrigatorio #' + id + ' ausente');
   }
@@ -871,6 +916,7 @@ for (const arq of paginas) {
 }
 
 verificarAgenda();
+verificarMapaDaViagem();
 verificarApp();
 verificarAvisos();
 

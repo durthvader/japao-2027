@@ -223,9 +223,10 @@ def cartoes(ctx):
         itens = ''.join(cartao(ctx, d) for d in ctx.dias if et['inicio'] <= d['data'] <= et['fim'])
         partes.append(
             '<section class="stage-group c-%s" data-etapa="%s" aria-labelledby="etapa-%s">'
-            '<div class="stage-head"><h2 id="etapa-%s">%s</h2><p>%s</p></div>'
+            '<div class="stage-head"><h2 id="etapa-%s">%s</h2><p>%s</p>'
+            '<a class="link-simples" href="mapa.html#%s">Ver no mapa</a></div>'
             '<ol class="day-list">%s</ol></section>'
-            % (et['cidade'], et['id'], et['id'], et['id'], e(et['nome']), e(et['resumo']), itens))
+            % (et['cidade'], et['id'], et['id'], et['id'], e(et['nome']), e(et['resumo']), et['slug'], itens))
     return ''.join(abas), ''.join(partes)
 
 

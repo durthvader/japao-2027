@@ -28,6 +28,7 @@ GEO_F = os.path.join(BASE, 'mapa', 'pontos.json')
 DTPL = os.path.join(BASE, 'dia_template.html')
 SHARED_CSS_F = os.path.join(BASE, 'core', 'shared.css')
 SHARED_JS_F = os.path.join(BASE, 'core', 'shared.js')
+MAPA_CSS_F = os.path.join(BASE, 'core', 'mapa.css')
 ICONES_F = os.path.join(BASE, 'core', 'icones.svg')
 OUT = os.path.join(BASE, 'index.html')
 
@@ -47,6 +48,8 @@ creditos_fotos = json.loads(io.open(os.path.join(BASE, 'fotos', 'creditos.json')
 tpl = io.open(TPL, encoding='utf-8').read()
 shared_css = io.open(SHARED_CSS_F, encoding='utf-8').read() if os.path.exists(SHARED_CSS_F) else ''
 shared_js = io.open(SHARED_JS_F, encoding='utf-8').read() if os.path.exists(SHARED_JS_F) else ''
+# pinos e baloes: so nas paginas que abrem mapa
+mapa_css = io.open(MAPA_CSS_F, encoding='utf-8').read().split('*/\n', 1)[1].rstrip('\n')
 # sprite de icones: vai inteiro no comeco do <body>, e as paginas usam <use href="#i-...">
 icones = re.sub(r'>\s+<', '><', io.open(ICONES_F, encoding='utf-8').read().strip())
 geo_bruto = json.loads(io.open(GEO_F, encoding='utf-8').read()) if os.path.exists(GEO_F) else {}
@@ -59,6 +62,7 @@ djs, geo_bruto = otimizacao.montar(json.loads(dados), geo_bruto, fpar)
 import ingressos
 compras = ingressos.carregar(geo_bruto)
 import paginas
+import viagem
 import aparelho
 import avisos
 
@@ -105,8 +109,8 @@ def montar(pagina, head_extra, body_classe=''):
     """Corta o template em <head> (title + style) e <body> e embrulha no documento."""
     corte = pagina.index('</style>') + len('</style>')
     cabeca, corpo = pagina[:corte].strip(), pagina[corte:].strip()
-    cabeca = cabeca.replace('/* __SHARED_CSS__ */', shared_css).replace('// __SHARED_JS__', shared_js)
-    corpo = corpo.replace('/* __SHARED_CSS__ */', shared_css).replace('// __SHARED_JS__', shared_js)
+    cabeca = cabeca.replace('/* __SHARED_CSS__ */', shared_css).replace('/* __MAPA_CSS__ */', mapa_css)
+    corpo = corpo.replace('// __SHARED_JS__', shared_js)
     corpo = re.sub(r'(US\$|R\$) (?=\d)', '\\1\u00a0', corpo)     # o valor nao quebra de linha
     corpo = corpo.replace('Wi-Fi', 'Wi\u2011Fi')                   # nem a palavra Wi-Fi, no hifen
     b_cls = f' class="{body_classe}"' if body_classe else ''
@@ -141,6 +145,8 @@ CIDADE_NOMES = {
     'fuji': 'Kawaguchiko',
     'tokyo': 'Tóquio',
 }
+# o endereço de cada cidade no mapa da viagem: mapa.html#toquio
+CIDADE_SLUG = {'osaka': 'osaka', 'kyoto': 'kyoto', 'fuji': 'kawaguchiko', 'tokyo': 'toquio'}
 
 ETAPAS_DEF = [
     {'id': 'osaka', 'nome': 'Osaka', 'cidade': 'osaka', 'inicio': '2027-03-15', 'fim': '2027-03-17'},
@@ -212,7 +218,7 @@ def montar_etapas():
         b = montar_hospedagem_base(et)
         ini, fim = h['checkin'], h['checkout']
         de = ini[8:10] if ini[5:7] == fim[5:7] else '%s/%s' % (ini[8:10], ini[5:7])
-        res.append(dict(et, hospedagem=b, resumo='%s a %s/%s, %s no %s' % (
+        res.append(dict(et, slug=CIDADE_SLUG[et['cidade']], hospedagem=b, resumo='%s a %s/%s, %s no %s' % (
             de, fim[8:10], fim[5:7], NOITES[int(h['noites'])], b['nome'])))
     return res
 
@@ -242,7 +248,7 @@ PAGINAS = [
     {
         'id': 'mapa', 'arquivo': 'mapa.html', 'label': 'Mapa da viagem',
         'titulo': 'Mapa da viagem · Japão 2027',
-        'desc': 'Percurso entre as cidades, todas as paradas com filtros e a viagem dia por dia.',
+        'desc': 'A viagem toda, cada cidade e cada dia no mesmo mapa, com as paradas na ordem do programa.',
     },
     {
         'id': 'seul', 'arquivo': 'seul.html', 'label': 'Bate e volta a Seul',
@@ -387,16 +393,6 @@ def render_nav(active_id):
 
 
 mapeados = []
-atlas = []      # todas as paradas dos 18 dias, para o Atlas em mapa.html
-
-
-def cidade_do_ponto(lat, lng):
-    """Onde a parada fica. Num dia de viagem ela pode estar fora da cidade em que o grupo dorme."""
-    if lng > 139.2:
-        return 'tokyo'
-    if lng > 138.3:
-        return 'fuji'
-    return 'kyoto' if lat > 34.9 else 'osaka'
 
 
 def gerar_dias():
@@ -428,33 +424,6 @@ def gerar_dias():
                     % (dia['data'], par['ativ'],
                        ' | '.join(dia['atividades'][k]['nome'] for k in achou)))
             par['ai'] = achou[0]
-
-        # O atlas junta as paradas dos 18 dias num mapa so. Aproveita este laco
-        # porque aqui o 'ativ' ja virou indice e a atividade esta em maos.
-        for par in g['paradas']:
-            if par.get('ai') is None or par.get('tipo') == 'base':
-                continue
-            a = dia['atividades'][par['ai']]
-            chave = '%s-%s' % (dia['data'], par['id'])
-            info_foto = fpar.get(chave, {})
-            tem_foto = bool(info_foto.get('arq'))
-            atlas.append({
-                'nome': a['nome'],
-                'lat': par['lat'], 'lng': par['lng'],
-                'tipo': par.get('tipo') or 'outro',
-                'cidade': cidade_do_ponto(par['lat'], par['lng']),
-                'area': a.get('area') or '',
-                'bebe': a.get('bebe') or '',
-                'hora': par.get('hora') or '',
-                'dia': n,
-                'data': dia['data'],
-                'url': 'dia-%02d.html#c-%s' % (n, par['id']),
-                'foto': ('fotos/' + info_foto['arq']) if tem_foto else '',
-                'autor': info_foto.get('autor', '') if tem_foto else '',
-                'lic': info_foto.get('lic', '') if tem_foto else '',
-                'licurl': info_foto.get('licurl', '') if tem_foto else '',
-                'pagina': info_foto.get('pagina', '') if tem_foto else '',
-            })
 
         # Navegacao dia anterior / proximo dia
         def _step_nav(idx, direcao, completo):
@@ -514,6 +483,8 @@ def gerar_dias():
 
         pag = (dtpl.replace('__TITULO__', g['titulo'])
                    .replace('__CIDADE__', dia['cidade'])
+                   .replace('__CIDADE_NOME__', CIDADE_NOMES[dia['cidade']])
+                   .replace('__CIDADE_SLUG__', CIDADE_SLUG[dia['cidade']])
                    .replace('__NDIA__', str(n))
                    .replace('__TOTAL_DIAS__', str(len(dias_list)))
                    .replace('<!-- __NAV_SIDEBAR__ -->', nav_sidebar)
@@ -541,23 +512,7 @@ gerar_dias()
 blocos, creditos_pagina, checklist = paginas.blocos(
     djs, geo_bruto, fpar, creditos_fotos, montar_etapas(), compras)
 blocos.update(aparelho.blocos())
-
-
-def dia_no_mapa(n, d):
-    """O que a visualização 'Dia por dia' do mapa mostra de cada dia."""
-    g, t = geo[d['data']], d['total']
-    fatos = ['%s km' % paginas.km(t['km']), '%s em trajetos' % paginas.duracao(t['min'])]
-    if t.get('km_pe'):
-        fatos.append('%s km a pé' % paginas.km(t['km_pe']))
-    gasto = (t.get('transp') or 0) + (t.get('ingresso') or 0)
-    if gasto:
-        fatos.append('%s por adulto' % paginas.iene(gasto))
-    return {
-        'cidade': d['cidade'], 'data': d['data'], 'semana': d['semana'], 'titulo': g['titulo'],
-        'url': 'dia-%02d.html' % n, 'fatos': ', '.join(fatos),
-        'paradas': [[paginas.hora(p['hora']), paginas.curto(p['ativ'])] for p in g['paradas']
-                    if p.get('hora') and p.get('ativ') and p['tipo'] != 'estacao'][:7],
-    }
+creditos_pagina['mapa'] = 'O autor e a licença aparecem no balão de cada parada e na página do dia.'
 
 
 def obter_dados_pagina(pid):
@@ -571,8 +526,14 @@ def obter_dados_pagina(pid):
     if pid == 'preparacao':
         return checklist
     if pid == 'mapa':
-        return {'dias': [dia_no_mapa(n, d) for n, d in enumerate(djs['dias'], 1)], 'pontos': atlas}
+        return viagem.dados(djs, geo, fpar, montar_etapas())
     return {}
+
+
+def so_desta(pid, html):
+    """Tira do template os trechos marcados com SO:outra-pagina, como o mapa da viagem."""
+    return re.sub(r'(?:/\*|//) SO:(\w+)(?: \*/)?\n([\s\S]*?)(?:/\*|//) /SO:\1(?: \*/)?\n',
+                  lambda m: m.group(2) if m.group(1) == pid else '', html)
 
 
 usados = {'ingConferido'}
@@ -613,7 +574,7 @@ for pag in PAGINAS:
     cred = creditos_pagina.get(pag['id'], '')
     if cred:
         cred = '<details data-print-ignore="true"><summary>Créditos das fotos</summary><p>%s</p></details>' % cred
-    pag_tpl = (shell.replace('__CONTEUDO__', secoes[pag['id']])
+    pag_tpl = (so_desta(pag['id'], shell).replace('__CONTEUDO__', secoes[pag['id']])
                     .replace('__TITULO__', pag['titulo'])
                     .replace('__CREDITOS__', cred)
                     .replace('__CONFERIDO__', blocos['ingConferido'])
@@ -626,7 +587,7 @@ for pag in PAGINAS:
             f'<meta property="og:title" content="{pag["titulo"]}">\n'
             f'<meta property="og:description" content="{pag["desc"]}">\n'
             f'<meta property="og:locale" content="pt_BR">')
-    # mapa.html tem o Atlas; as demais paginas gerais nao abrem mapa de rua
+    # as demais paginas gerais nao abrem mapa de rua
     if pag['id'] == 'mapa':
         head += '\n' + aparelho.mapas_no_head()
     if pag['id'] == 'inicio':

@@ -1815,130 +1815,290 @@
   text-anchor: middle;
 }
 
-/* ============ MAPA ============ */
+/* SO:mapa */
+/* ============ MAPA DA VIAGEM ============ */
+/* __MAPA_CSS__ */
+
+/* --d1 a --d7: uma cor por dia da cidade. Tóquio tem sete dias, o máximo.
+   As cores se distinguem no fundo claro e no escuro, também para quem confunde
+   vermelho e verde. O número do dia aparece em todo pino. */
+:root {
+  --wrap-wide: 1440px;
+  --d1: #29649e;
+  --d2: #7e3c0f;
+  --d3: #128468;
+  --d4: #831d72;
+  --d5: #7b6d07;
+  --d6: #854dcd;
+  --d7: #e12c3e;
+  --sobre: #fff;
+}
+
+@media screen {
+  :root[data-theme="dark"] {
+    --d1: #5a9acf;
+    --d2: #c87208;
+    --d3: #00a078;
+    --d4: #eb5fcc;
+    --d5: #ad9e2c;
+    --d6: #a57af7;
+    --d7: #eb686c;
+    --sobre: #14231f;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --d1: #5a9acf;
+    --d2: #c87208;
+    --d3: #00a078;
+    --d4: #eb5fcc;
+    --d5: #ad9e2c;
+    --d6: #a57af7;
+    --d7: #eb686c;
+    --sobre: #14231f;
+  }
+}
+
+.d1 { --c: var(--d1); --t: var(--d1); }
+.d2 { --c: var(--d2); --t: var(--d2); }
+.d3 { --c: var(--d3); --t: var(--d3); }
+.d4 { --c: var(--d4); --t: var(--d4); }
+.d5 { --c: var(--d5); --t: var(--d5); }
+.d6 { --c: var(--d6); --t: var(--d6); }
+.d7 { --c: var(--d7); --t: var(--d7); }
+
 .pagina-larga,
 .pagina-larga ~ .rodape {
   max-width: var(--wrap-wide);
 }
 
-.mapa-grid {
-  display: grid;
-  gap: 24px;
+.pagina-larga .pag-topo {
+  margin-bottom: 18px;
 }
 
-.mapa-box {
-  padding: 14px;
+.pagina-larga .pag-topo p {
+  max-width: none;
+}
+
+/* ---- cidade e dia ---- */
+.vg {
+  scroll-margin-top: 12px;
+}
+
+.vg-escolha {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.vg-cidades,
+.vg-dias {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.vg-cid,
+.vg-dia {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--surface);
-}
-
-.mapa-box svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.coast,
-.lago {
-  fill: color-mix(in srgb, var(--ink) 7%, transparent);
-  stroke: color-mix(in srgb, var(--ink) 22%, transparent);
-  stroke-width: 0.7;
-  stroke-linejoin: round;
-}
-
-.lago {
-  fill: var(--surface);
-}
-
-.rota-bg {
-  fill: none;
-  stroke: var(--line-2);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1 6;
-}
-
-.rota-fg {
-  fill: none;
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.est-lbl,
-.est-sub {
-  paint-order: stroke fill;
-  stroke: var(--surface);
-  stroke-width: 2.8px;
-  stroke-linejoin: round;
+  color: var(--ink);
   font-family: var(--sans);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.est-lbl {
-  font-size: 11.5px;
+.vg-cid {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.vg-cid:hover,
+.vg-dia:hover {
+  border-color: var(--green);
+}
+
+.vg-cid[aria-pressed="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--surface);
+}
+
+.vg-dia {
+  position: relative;
+  display: grid;
+  flex: 1 1 0;
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
+  min-width: 29px;
+  max-width: 62px;
+  min-height: 54px;
+  padding: 5px 2px 11px;
+}
+
+.vg-dia small {
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.vg-dia b {
+  font-size: 17px;
   font-weight: 700;
-  fill: var(--ink);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
 
-.est-sub {
-  font-size: 9.5px;
-  fill: var(--muted);
+.vg-dia::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  bottom: 5px;
+  left: 9px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--c);
 }
 
-@media (min-width: 1100px) {
-  .mapa-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 36px;
-    align-items: start;
-  }
-
-  .mapa-grid .mapa-box {
-    position: sticky;
-    top: 24px;
-  }
-
-  .mapa-grid .trechos {
-    margin-top: 0;
-  }
-
-  .mapa-grid .trechos > li:first-child {
-    border-top: 0;
-    padding-top: 2px;
-  }
-
-  .mapa-grid .trechos > li {
-    grid-template-columns: 96px minmax(0, 1fr);
-  }
+.vg-dia.todos {
+  flex: 0 0 56px;
+  padding-bottom: 5px;
 }
 
-.atl-filtros {
+.vg-dia.todos b {
+  font-size: 15px;
+}
+
+.vg-dia.todos::after {
+  content: none;
+}
+
+.vg-dia[aria-pressed="true"] {
+  background: var(--c);
+  border-color: var(--c);
+  color: var(--sobre);
+}
+
+.vg-dia[aria-pressed="true"] small {
+  color: inherit;
+}
+
+.vg-dia.hoje:not([aria-pressed="true"]) {
+  border-color: var(--c);
+  box-shadow: inset 0 0 0 1px var(--c);
+}
+
+.vg-dia.todos[aria-pressed="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--surface);
+}
+
+/* ---- alternativas e filtros ---- */
+.vg-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 22px;
+}
+
+.vg-check,
+.vg-abrir,
+.vg-limpar {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font: 600 15px/1.3 var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.vg-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.vg-abrir {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.vg-abrir::after {
+  content: "+";
+  width: 14px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--muted);
+  text-align: center;
+}
+
+.vg-abrir[aria-expanded="true"]::after {
+  content: "\2212";
+}
+
+.vg-abrir > span:not(:empty) {
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: var(--green);
+  color: var(--surface);
+  font-size: 13px;
+  text-align: center;
+}
+
+.vg-limpar {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vg-check[hidden],
+.vg-limpar[hidden],
+.vg-filtro[hidden] {
+  display: none;
+}
+
+.vg-filtro {
   display: grid;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 8px;
 }
 
-.atl-linha {
+.vg-linha {
   display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
-  gap: 6px 12px;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 4px 12px;
 }
 
-.atl-linha > span:first-child {
+.vg-linha > span {
   padding-top: 11px;
   font-size: 14px;
   color: var(--muted);
 }
 
-.atl-linha > div {
+.vg-linha > div {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.atl-chip {
+.vg-chip {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -1950,393 +2110,817 @@
   color: var(--ink);
   font: 600 14px/1.25 var(--sans);
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.atl-chip:hover {
+.vg-chip:hover {
   border-color: var(--green);
 }
 
-.atl-chip[aria-pressed="true"] {
+.vg-chip[aria-pressed="true"] {
   background: var(--green);
   border-color: var(--green);
   color: var(--surface);
 }
 
-.atl-chip .pt,
-.atl-card .pt {
-  flex: none;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
-
-.atl-chip[aria-pressed="true"] .pt {
-  box-shadow: 0 0 0 2px var(--surface);
-}
-
-.atl-chip .qt {
+.vg-chip span {
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 
-.atl-mapa {
+/* ---- mapa e lista ---- */
+.vg-palco {
   display: grid;
-  place-items: center;
-  height: clamp(380px, 58vh, 640px);
-  height: clamp(380px, 72svh, 860px);
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.vg-quadro,
+.vg-lado {
+  min-width: 0;
+}
+
+.vg-mapa {
+  position: relative;
+  isolation: isolate;   /* as camadas do Leaflet ficam abaixo da barra inferior */
+  height: 460px;
+  height: clamp(380px, 66svh, 760px);
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface-2);
   overflow: hidden;
-  isolation: isolate;   /* as camadas do Leaflet ficam abaixo da barra inferior */
+  container-type: size;
 }
 
-.atl-barra {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 12px 0 6px;
+/* o balão inteiro cabe no mapa, mesmo no celular pequeno */
+.vg .place-popup {
+  max-height: min(460px, 100cqh - 96px);
 }
 
-.atl-conta {
-  font-size: 15px;
-  color: var(--muted);
-}
-
-.atl-conta b {
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.atl-lista {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 0 28px;
-}
-
-.atl-card {
-  display: grid;
-  grid-template-columns: 9px minmax(0, 1fr);
-  gap: 0 11px;
-  padding: 11px 0;
-  border: 0;
-  border-top: 1px solid var(--line);
-  background: none;
-  color: var(--ink);
-  font: 400 14px/1.45 var(--sans);
-  text-align: left;
-  cursor: pointer;
-}
-
-.atl-card .pt {
-  margin-top: 6px;
-}
-
-.atl-card strong {
-  display: block;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.atl-card small {
-  display: block;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.atl-card:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.atl-vazio {
+.vg-vazio {
   max-width: 48ch;
   padding: 24px;
   color: var(--muted);
 }
 
-.atl-pino {
-  border-radius: 50%;
-  border: 2px solid var(--surface);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
-}
-
-.leaflet-container {
-  font-family: var(--sans);
-  background: var(--surface-2);
-}
-
-.leaflet-popup-content-wrapper {
-  background: var(--surface);
-  color: var(--ink);
-  border-radius: 12px;
-}
-
-.leaflet-popup-tip {
-  background: var(--surface);
-}
-
-.leaflet-popup-content {
-  margin: 13px 15px;
-  font-size: 14px;
+.vg .map-legend {
+  gap: 6px 16px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
-.leaflet-popup-content b {
-  display: block;
-  margin-bottom: 3px;
-  font-size: 16px;
+.vg-legenda-ic {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid color-mix(in srgb, var(--c, var(--green)) 60%, var(--line));
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
 }
 
-.leaflet-popup-content a {
-  color: var(--green);
+.vg-legenda-ic .ic {
+  width: 12px;
+  height: 12px;
 }
 
-.atl-pop-photo {
-  margin: 8px 0 4px;
-  border-radius: 8px;
+.vg-legenda-n {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 99px;
+  background: var(--c, var(--green));
+  color: var(--sobre);
+  font-size: 11px;
+  font-weight: 700;
 }
 
-.atl-pop-photo img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 8px;
+.vg-legenda-alt {
+  width: 16px;
+  height: 16px;
+  border: 2px dashed var(--c, var(--green));
+  border-radius: 50%;
 }
 
-.atl-pop-credit {
-  font-size: 12px;
+.vg-traco {
+  width: 26px;
+  border-top: 3px solid var(--c, var(--green));
+  border-radius: 2px;
+}
+
+.vg-traco.pontos {
+  border-top: 4px dotted #6d8a86;
+  border-radius: 0;
+}
+
+.vg-topo {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.vg-topo h2 {
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.vg-topo h2:focus-visible {
+  outline-offset: 4px;
+}
+
+.vg-topo h2 span {
+  margin-left: 6px;
+  color: var(--muted);
+  font: 500 16px/1 var(--f-jp);
+}
+
+.vg-quando,
+.vg-fatos {
+  font-size: 14px;
+  line-height: 1.45;
   color: var(--muted);
 }
 
-.atl-pop-link {
-  display: inline-flex;
+.vg-fatos {
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vg-fatos a {
+  color: var(--green);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vg-barra {
+  display: flex;
   align-items: center;
-  min-height: 40px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.vg-passos {
+  display: flex;
+  gap: 6px;
+}
+
+.vg-passo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.vg-passo:hover:not(:disabled) {
+  border-color: var(--green);
+}
+
+.vg-passo:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.vg-passo .ic {
+  width: 20px;
+  height: 20px;
+}
+
+.vg-lista ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.vg-lista section {
+  padding-top: 14px;
+}
+
+.vg-lista section:first-child {
+  padding-top: 4px;
+}
+
+.vg-lista section + section {
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.vg-lista h3 {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.vg-resumo {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* cabeçalho de um dia dentro da cidade */
+.vg-abre {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 18px;
+  gap: 0 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font: 400 15px/1.35 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.vg-abre > .ic {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+.vg-abre strong {
+  display: block;
   font-weight: 600;
 }
 
-.leaflet-control-attribution {
-  background: var(--surface) !important;
-  color: var(--muted) !important;
-  font-size: 11px !important;
+.vg-abre small {
+  display: block;
+  font-size: 13.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 640px) {
-  /* cada filtro em uma linha que desliza de lado, para o mapa aparecer logo */
-  .atl-filtros {
-    gap: 6px;
+.vg-selo {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--c);
+  color: var(--sobre);
+  line-height: 1.1;
+}
+
+.vg-selo b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.vg-selo i {
+  font-size: 12px;
+  font-style: normal;
+}
+
+/* uma parada */
+.vg-item {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 0 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font: 400 15px/1.35 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.vg-item strong {
+  display: block;
+  font-weight: 600;
+}
+
+.vg-item small {
+  display: block;
+  font-size: 13.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.vg-item img {
+  width: 68px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.vg-item .pin {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  box-shadow: none;
+}
+
+.vg-item .pin.via {
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, var(--line));
+}
+
+.vg-item .pin.alt-pin {
+  border: 2px dashed var(--c);
+  opacity: 1;
+  transform: none;
+}
+
+.vg-item:hover,
+.vg-item.foco,
+.vg-abre:hover {
+  background: var(--surface-2);
+}
+
+.vg-item.sel {
+  background: color-mix(in srgb, var(--c) 14%, var(--surface));
+}
+
+/* no dia, um fio liga as paradas e o trajeto aparece entre elas */
+.vg-percurso .vg-item {
+  position: relative;
+}
+
+.vg-percurso .vg-item::before,
+.vg-percurso .vg-item::after,
+.vg-como::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 22px;
+  width: 2px;
+  background: var(--line);
+}
+
+.vg-percurso .vg-item::before {
+  bottom: 50%;
+}
+
+.vg-percurso .vg-item::after {
+  top: 50%;
+}
+
+.vg-percurso > li:first-child .vg-item::before,
+.vg-percurso > li:last-child .vg-item::after {
+  content: none;
+}
+
+.vg-percurso .vg-item .pin {
+  z-index: 1;
+}
+
+.vg-como {
+  position: relative;
+  padding: 5px 8px 5px 50px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* ---- pinos ---- */
+.vg-marca {
+  pointer-events: none;
+}
+
+.vg-marca > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.vg-pino {
+  margin: 0;
+  padding: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  translate: calc(var(--x, 0px) - 50%) calc(var(--y, 0px) - 50%);
+  transition: translate 0.18s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.vg-pino::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+}
+
+.vg .pin:not(.via):not(.alt-pin) {
+  background: var(--c);
+  color: var(--sobre);
+}
+
+.vg-pino.pin {
+  width: 30px;
+  height: 30px;
+  font-size: 13px;
+}
+
+.vg-pino.pin.m2 {
+  width: 35px;
+  height: 35px;
+  font-size: 14px;
+}
+
+.vg-pino.pin.m3 {
+  width: 41px;
+  height: 41px;
+  font-size: 16px;
+}
+
+.vg-pino.pin.alt-pin {
+  opacity: 1;
+}
+
+.vg-pino:hover,
+.vg-pino.foco {
+  transform: scale(1.14);
+}
+
+.vg-fio {
+  width: var(--l);
+  height: 0;
+  border-top: 1.5px solid var(--ink);
+  opacity: 0.55;
+  transform: rotate(var(--a));
+  transform-origin: 0 0;
+}
+
+.vg-raiz {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--c);
+  translate: -50% -50%;
+}
+
+.vg-estacao {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 2.5px solid #254f73;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: auto;
+  cursor: pointer;
+  translate: -50% -50%;
+}
+
+.vg-estacao::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+}
+
+.vg-mapa path.vg-rota {
+  stroke: var(--c);
+}
+
+.vg-mapa path.vg-borda {
+  stroke: var(--surface);
+}
+
+.vg-dica {
+  position: absolute;
+  z-index: 1200;
+  max-width: 280px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+/* ---- a viagem toda: um cartão por cidade ---- */
+.vg-cartao {
+  width: max-content;
+  padding: 5px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.18);
+  pointer-events: auto;
+  translate: var(--x, 0px) var(--y, 0px);
+}
+
+.vg-cartao-nome {
+  display: block;
+  width: 100%;
+  min-height: 30px;
+  padding: 3px 5px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 700 15px/1.2 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.vg-cartao-nome span {
+  margin-left: 5px;
+  color: var(--muted);
+  font: 500 13px/1 var(--f-jp);
+}
+
+.vg-cartao-nome:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vg-cartao-dias {
+  display: flex;
+  gap: 4px;
+}
+
+.vg-cartao-dias button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--c) 90%, #000);
+  color: #fff;
+  font: 700 14px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+:root[data-theme="dark"] .vg-cartao-dias button {
+  background: var(--c);
+  color: var(--sobre);
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .vg-cartao-dias button {
+    background: var(--c);
+    color: var(--sobre);
+  }
+}
+
+.vg-cartao-dias button:hover {
+  filter: brightness(1.12);
+}
+
+.vg-cartao-dias button.salto {
+  margin-left: 9px;
+}
+
+.vg-cartao-dias button.fora {
+  opacity: 0.3;
+}
+
+.vg-haste {
+  width: 2px;
+  height: var(--l);
+  background: var(--c);
+  translate: -50% var(--y, 0px);
+}
+
+.vg-bola {
+  width: 15px;
+  height: 15px;
+  border: 3px solid var(--c);
+  border-radius: 50%;
+  background: var(--surface);
+  translate: -50% -50%;
+}
+
+/* ---- balão com as paradas de um dia no mesmo bairro ---- */
+.vg-grupo {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+}
+
+.vg-grupo button {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 0 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: 600 14px/1.35 var(--sans);
+  text-align: left;
+  cursor: pointer;
+}
+
+.vg-grupo button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vg-grupo span {
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 1120px) {
+  /* os botões do mapa ficam na linha das cidades, para sobrar altura */
+  .vg-escolha {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .atl-linha {
-    grid-template-columns: 60px minmax(0, 1fr);
-    gap: 0 8px;
+  .vg-opcoes {
+    grid-area: 1 / 2;
   }
 
-  .atl-linha > div {
-    flex-wrap: nowrap;
-    margin-right: calc(-1 * var(--page-gutter, 16px));
-    padding: 2px var(--page-gutter, 16px) 2px 2px;
+  .vg-dias,
+  .vg-filtro {
+    grid-column: 1 / -1;
+  }
+
+  .vg-palco {
+    grid-template-columns: minmax(0, 1.75fr) minmax(330px, 1fr);
+    gap: 18px;
+    margin-top: 12px;
+  }
+
+  .vg-mapa,
+  .vg-lado {
+    height: 640px;
+    height: clamp(520px, 100svh - 200px, 900px);
+  }
+
+  .vg-lado {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .vg-topo {
+    padding: 12px 14px 12px 16px;
+  }
+
+  .vg-topo:not(:has(.vg-barra)) {
+    padding-top: 16px;
+  }
+
+  .vg-lista {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding: 6px 8px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .vg-lista section > h3,
+  .vg-lista section > .vg-resumo {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 1119px) {
+  .vg-dias {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 899px) {
+  .vg-cidades,
+  .vg-dias {
+    margin-inline: calc(-1 * var(--page-gutter));
+    padding: 2px var(--page-gutter);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
   }
 
-  .atl-linha > div::-webkit-scrollbar {
+  .vg-cidades::-webkit-scrollbar,
+  .vg-dias::-webkit-scrollbar {
     display: none;
   }
 
-  .atl-linha .atl-chip {
-    flex: none;
+  /* o mapa ocupa a largura inteira da tela */
+  .vg-mapa {
+    margin-inline: calc(-1 * var(--page-gutter));
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .vg-item,
+  .vg-abre {
+    padding-inline: 0;
+  }
+
+  .vg-percurso .vg-item::before,
+  .vg-percurso .vg-item::after,
+  .vg-como::before {
+    left: 14px;
+  }
+
+  .vg-como {
+    padding-inline: 42px 0;
   }
 }
 
-/* dia por dia no mapa */
-.tl {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
-  overflow: hidden;
+@media (max-width: 699px) {
+  .vg-dia {
+    flex: 1 0 44px;
+  }
 }
 
-.tl-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 18px;
-  border-bottom: 1px solid var(--line);
-  --fundo: color-mix(in srgb, var(--c) 8%, var(--surface-2));
-  background: var(--fundo);
+@media (max-width: 480px) {
+  .pagina-larga .pag-topo p {
+    display: none;
+  }
+
+  .vg-cidades {
+    gap: 4px;
+  }
+
+  .vg-cid {
+    flex: 1 0 auto;
+    padding-inline: clamp(4px, 1.6vw, 8px);
+    font-size: 13.5px;
+  }
+
+  .vg-dia {
+    flex-basis: 39px;
+  }
+
+  .vg-dia.todos {
+    flex-basis: 50px;
+  }
+
+  .vg-linha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vg-linha > span {
+    padding-top: 2px;
+  }
+
+  .vg-cartao-dias {
+    gap: 3px;
+  }
+
+  .vg-cartao-dias button {
+    min-width: 32px;
+  }
 }
 
-.tl-map svg {
-  display: block;
-  width: 100%;
-  height: auto;
+@media (max-width: 380px) {
+  .vg-cid {
+    padding-inline: 4px;
+    font-size: 12.5px;
+  }
+
+  .vg-dia {
+    flex-basis: 36px;
+  }
 }
 
-.tl-map .lago {
-  fill: var(--fundo);
-}
+@media print {
+  .pagina-larga .pag-topo p,
+  .vg-quadro,
+  .vg-escolha,
+  .vg-passos {
+    display: none !important;
+  }
 
-.tl-over {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 12px;
-}
+  .vg-palco,
+  .vg-lado {
+    display: block;
+    height: auto;
+    border: 0;
+    overflow: visible;
+  }
 
-.tl-city {
-  font: 800 clamp(38px, 7vw, 52px)/1 var(--f-jp);
-}
+  .vg-lista {
+    overflow: visible;
+  }
 
-.tl-city small {
-  display: block;
-  margin-top: 8px;
-  color: var(--t);
-  font: 600 15px/1.3 var(--sans);
-}
+  .vg-item,
+  .vg-abre {
+    min-height: 0;
+    break-inside: avoid;
+  }
 
-.tl-daynum {
-  text-align: right;
-  font-size: 15px;
-  line-height: 1.3;
+  .vg-item img {
+    display: none;
+  }
 }
-
-.tl-daynum b {
-  display: block;
-  color: var(--t);
-  font-size: 34px;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-.tl-body {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.tl-dia {
-  padding: 18px 18px 0;
-  min-height: 280px;
-}
-
-.tl-dia h2 {
-  font-size: 19px;
-}
-
-.tl-stats {
-  margin-top: 5px !important;
-  font-size: 15px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.tl-list {
-  list-style: none;
-  margin: 12px 0 0;
-  padding: 0;
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-.tl-list li {
-  display: grid;
-  grid-template-columns: 58px minmax(0, 1fr);
-  gap: 0 12px;
-  padding: 7px 0;
-  border-top: 1px solid var(--line);
-}
-
-.tl-list b {
-  font-variant-numeric: tabular-nums;
-  color: var(--t);
-}
-
-.tl-ctrl {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 13px 18px;
-  border-top: 1px solid var(--line);
-}
-
-.tl-play {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--green);
-  color: var(--surface);
-  cursor: pointer;
-}
-
-.tl-play svg {
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
-}
-
-.tl-play[data-tocando] .p-play,
-.tl-play:not([data-tocando]) .p-pausa {
-  display: none;
-}
-
-.tl-range {
-  flex: 1;
-  min-width: 0;
-  height: 32px;
-  appearance: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-.tl-range::-webkit-slider-runnable-track {
-  height: 6px;
-  border-radius: 99px;
-  background: linear-gradient(90deg, var(--green) var(--pct, 0%), var(--line-2) var(--pct, 0%));
-}
-
-.tl-range::-moz-range-track {
-  height: 6px;
-  border-radius: 99px;
-  background: var(--line-2);
-}
-
-.tl-range::-moz-range-progress {
-  height: 6px;
-  border-radius: 99px;
-  background: var(--green);
-}
-
-.tl-range::-webkit-slider-thumb {
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  margin-top: -8px;
-  border: 3px solid var(--green);
-  border-radius: 50%;
-  background: var(--surface);
-}
-
-.tl-range::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border: 3px solid var(--green);
-  border-radius: 50%;
-  background: var(--surface);
-}
+/* /SO:mapa */
 
 /* celular em pé: os cartões acompanham a margem menor da página */
 @media (max-width: 480px) {
@@ -2359,22 +2943,6 @@
   .voo-espera {
     padding-inline: 12px;
   }
-
-  .mapa-box {
-    padding: 8px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .tl {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(360px, 1fr);
-  }
-
-  .tl-panel {
-    border-right: 1px solid var(--line);
-    border-bottom: 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2396,9 +2964,6 @@
   .hero-foto,
   .hero::before,
   #heroCv,
-  .atl-mapa,
-  .atl-filtros,
-  .tl-ctrl,
   .etapa-foto,
   .day-foto {
     display: none !important;
@@ -2452,10 +3017,6 @@
     break-inside: avoid;
   }
 
-  .mapa-box svg {
-    max-height: 365px;
-  }
-
   .ing-mes > header {
     break-after: avoid;
   }
@@ -2466,7 +3027,7 @@
   .tarefa[hidden],
   .tarefas[hidden],
   .prazos [hidden],
-  [role="tabpanel"][hidden]:not(#panel-atlas):not(#panel-timelapse) {
+  [role="tabpanel"][hidden] {
     display: revert !important;
   }
 
@@ -2582,7 +3143,7 @@
     <h2 id="h-atalhos">Outras páginas</h2>
     <ul class="atalhos">
       <li><a href="logistica.html"><strong>Voos e hospedagens</strong><small>Seis voos, deslocamentos entre bases, plano das malas e reservas.</small></a></li>
-      <li><a href="mapa.html"><strong>Mapa da viagem</strong><small>Percurso entre as cidades e todas as paradas, com filtros.</small></a></li>
+      <li><a href="mapa.html"><strong>Mapa da viagem</strong><small>A viagem toda, uma cidade ou um dia no mesmo mapa.</small></a></li>
       <li><a href="seul.html"><strong>Bate e volta a Seul</strong><small>Um ou dois dias, com voos, custos e o que sai do roteiro.</small></a></li>
       <li><a href="guias.html"><strong>Guias de comida e compras</strong><small>Onde comer e comprar em cada cidade, no dia em que o grupo passa.</small></a></li>
     </ul>
@@ -2811,65 +3372,43 @@
 <main id="main" class="pagina pagina-larga">
   <header class="pag-topo">
     <h1>Mapa da viagem</h1>
-    <p>O caminho entre as cidades, todas as paradas com filtros e a viagem dia por dia.</p>
+    <p>Escolha uma cidade ou um dia.</p>
   </header>
-  <section id="mapa">
-    <div class="mapa-tabs" role="tablist" aria-label="Visualizações do mapa">
-      <button type="button" role="tab" id="tab-rota" aria-selected="true" aria-controls="panel-rota" tabindex="0">Percurso</button>
-      <button type="button" role="tab" id="tab-atlas" aria-selected="false" aria-controls="panel-atlas" tabindex="-1">Todas as paradas</button>
-      <button type="button" role="tab" id="tab-timelapse" aria-selected="false" aria-controls="panel-timelapse" tabindex="-1">Dia por dia</button>
-    </div>
 
-    <div role="tabpanel" id="panel-rota" aria-labelledby="tab-rota">
-      <div class="mapa-grid">
-        <div class="mapa-box" id="mapaSlot"></div>
-        <section aria-labelledby="h-percurso">
-          <h2 id="h-percurso">Seis deslocamentos com mala</h2>
-          {{percurso}}
-          <p style="margin-top:14px"><a class="link-simples" href="logistica.html#trechos">Linhas, compras e plano das malas <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></p>
-        </section>
+  <section class="vg" id="mapa" aria-label="Mapa com as paradas da viagem">
+    <div class="vg-escolha" id="vgEscolha">
+      <div class="vg-cidades" id="vgCidades" role="group" aria-label="Cidade"></div>
+      <div class="vg-dias" id="vgDias" role="group" aria-label="Dia do roteiro"></div>
+      <div class="vg-opcoes">
+        <label class="vg-check" id="vgAltRotulo"><input type="checkbox" id="vgAlt">Mostrar alternativas</label>
+        <button type="button" class="vg-abrir" id="vgFiltro" aria-expanded="false" aria-controls="vgFiltroCorpo">Filtrar paradas<span id="vgFiltroN"></span></button>
+      </div>
+      <div class="vg-filtro" id="vgFiltroCorpo" hidden>
+        <div class="vg-linha"><span id="r-tipo">Tipo</span><div id="vgTipos" role="group" aria-labelledby="r-tipo"></div></div>
+        <div class="vg-linha"><span id="r-carrinho">Carrinho</span><div id="vgCarrinho" role="group" aria-labelledby="r-carrinho"></div></div>
+        <button type="button" class="vg-limpar" id="vgLimpar" hidden>Limpar filtros</button>
       </div>
     </div>
 
-    <div role="tabpanel" id="panel-atlas" aria-labelledby="tab-atlas" hidden>
-      <div class="atl-filtros">
-        <div class="atl-linha"><span id="r-cidade">Cidade</span><div id="atlCidades" role="group" aria-labelledby="r-cidade"></div></div>
-        <div class="atl-linha"><span id="r-tipo">Tipo</span><div id="atlTipos" role="group" aria-labelledby="r-tipo"></div></div>
-        <div class="atl-linha"><span id="r-bebe">Carrinho</span><div id="atlBebe" role="group" aria-labelledby="r-bebe"></div></div>
+    <div class="vg-palco">
+      <div class="vg-quadro">
+        <div class="vg-mapa" id="vgMapa" role="region" aria-label="Mapa"></div>
+        <p class="map-legend" id="vgLegenda"></p>
       </div>
-      <div class="atl-mapa" id="atlMapa"></div>
-      <div class="atl-barra">
-        <span class="atl-conta" id="atlConta" role="status"></span>
-        <button class="atl-chip" id="atlTudo" type="button">Limpar filtros</button>
+      <div class="vg-lado">
+        <header class="vg-topo" id="vgTopo"></header>
+        <div class="vg-lista" id="vgLista"></div>
       </div>
-      <div class="atl-lista" id="atlLista"></div>
     </div>
+    <p class="visually-hidden" id="vgAviso" role="status"></p>
+  </section>
 
-    <div role="tabpanel" id="panel-timelapse" aria-labelledby="tab-timelapse" hidden>
-      <div class="tl" id="tl">
-        <div class="tl-panel">
-          <div class="tl-map" id="tlMap"></div>
-          <div class="tl-over">
-            <div class="tl-city"><span id="tlCity" lang="ja">大阪</span><small id="tlBase">Osaka</small></div>
-            <div class="tl-daynum"><b id="tlNum">1</b><span id="tlDate">15/03</span></div>
-          </div>
-        </div>
-        <div class="tl-body">
-          <div class="tl-dia" aria-live="polite">
-            <h2><a id="tlTitulo" href="dia-01.html"></a></h2>
-            <p class="tl-stats" id="tlStats"></p>
-            <ul class="tl-list" id="tlList"></ul>
-          </div>
-          <div class="tl-ctrl">
-            <button type="button" class="tl-play" id="tlPlay" aria-label="Percorrer os dias">
-              <svg class="p-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
-              <svg class="p-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
-            </button>
-            <input class="tl-range" id="tlRange" type="range" min="0" max="17" value="0" step="1" aria-label="Escolher o dia da viagem">
-          </div>
-        </div>
-      </div>
+  <section class="sec" aria-labelledby="h-percurso">
+    <div class="sec-topo">
+      <h2 id="h-percurso">Seis deslocamentos com mala</h2>
+      <a class="link-simples" href="logistica.html#trechos">Linhas, compras e plano das malas <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
     </div>
+    {{percurso}}
   </section>
 </main>
 <!-- /SECAO:mapa -->
@@ -3051,7 +3590,7 @@
   <section class="sec" aria-labelledby="h-mapa-app">
     <h2 id="h-mapa-app">O mapa sem internet</h2>
     <div class="texto" style="margin-top:8px">
-      <p>Cada dia tem um mapa com as paradas, e <a href="mapa.html#panel-atlas">Todas as paradas</a> reúne os 18 dias. Até 1,5 km de cada parada aparecem todas as ruas. Mais longe, ficam as avenidas e as linhas de trem.</p>
+      <p>Cada dia tem um mapa com as paradas, e o <a href="mapa.html">Mapa da viagem</a> reúne os 18 dias. Até 1,5 km de cada parada aparecem todas as ruas. Mais longe, ficam as avenidas e as linhas de trem.</p>
       <p>Toque na mira para ver onde você está. O GPS do celular funciona sem internet, mas a posição pode falhar no metrô e dentro de prédios.</p>
       <p>Com o mapa bem aproximado, aparecem estes sinais:</p>
     </div>
@@ -3099,14 +3638,7 @@ const todos = (sel, raiz) => [].slice.call((raiz || document).querySelectorAll(s
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const nf = (n, d = 0) => Number(n).toLocaleString("pt-BR", {minimumFractionDigits: d, maximumFractionDigits: d});
 const dm = (iso) => iso.slice(8, 10) + "/" + iso.slice(5, 7);
-const hm = (h) => h ? h.replace(/^0/, "").replace(":", "h").replace(/h00$/, "h") : "";
 const deslizar = REDUZIR ? "auto" : "smooth";
-const CID = {
-  osaka: {kanji: "大阪", nome: "Osaka"},
-  kyoto: {kanji: "京都", nome: "Kyoto"},
-  fuji: {kanji: "富士", nome: "Kawaguchiko"},
-  tokyo: {kanji: "東京", nome: "Tóquio"}
-};
 
 /* ---------- datas ---------- */
 function hojeNoJapao() {
@@ -3514,267 +4046,662 @@ function montarDicas() {
   addEventListener("scroll", esconder, {passive: true});
 }
 
+// SO:mapa
 /* ================================================================
-   MAPA: percurso desenhado em SVG
+   MAPA DA VIAGEM: a viagem toda, uma cidade ou um dia no mesmo mapa
    ================================================================ */
-const VB = {w: 360, h: 250};
-const proj = (lon, lat) => [(lon - 134.8) * 57.89 + 15, 235 - (lat - 33.4) * 76];
-/* litoral e lago Biwa do Natural Earth 1:10m (domínio público), recortados para este quadro */
-const LITORAL = "M-6,65.6l5.8,-3.3l3.1,1l12,-0.5l2.6,1.6l1.2,-1l3.7,1.3l3.5,-3.7l2.4,-0.3l3.2,-2.5l-0.1,-1l8.3,-2.5l3.8,4.6l0.8,3.1l-0.4,1l-1.2,-0.8l-1.1,0.9l-4.1,7l0,1.5l1,0.2l0.1,-1.3l2.3,-2.5l1.4,2.2l-1.8,0.4l-0.1,1.2l3.6,2.2l1.4,-0.9l0.6,1.3l-1,4.6l2,-3l2.9,0.4l0,-1.9l-3,-0.3l-0.8,-2l1.4,-1.3l3.2,-0.6l2.7,-3.2l-0.6,2.4l1.7,1l-0.2,2.8l1,-0.1l0.9,-1.9l0,3.8l1,0.5l2.8,-0.3l4.1,-3.6l1.3,0.7l-1.7,0.9l-1.1,2.7l1.3,0.5l4.6,-0.8l1.4,-1.7l0,-1.5l-1.6,0.8l-1.7,-1.8l2.7,-1.9l3.2,3l2.4,-0.2l-1.8,-3.1l1.3,0.4l1.7,-0.7l-2.5,-4.9l3.2,2l2,-0.6l1,1.3l1.8,-1.6l1.7,-0.1l-0.9,-1.9l0.6,-2.7l-0.3,-0.9l-0.8,0.2l0,-2.2l3.7,-2.8l1.6,4.7l-1.2,1.7l1.2,1.7l1.3,-0.2l0.7,-1.7l1,-7l-1.7,-3.7l-4.4,-4.6l0,-3.8l-2.1,-2.9l0.3,-2l2.2,-1.8l2.5,-6.6l4.4,-6.8l0.9,-1.9l-0.9,-1.6l4.5,-1.4l5.8,-6.3l4.9,-3.3l10.1,-13.7l237.6,0l-2.2,4.9l-0.8,5.5l0.9,5.4l-0.5,1.9l-3,4.2l0.8,9.3l3.9,11.2l8.3,15.5l3.1,5.1l1.2,0.6l-0.1,3.5l-1.9,-2l-6.2,2.4l-0.3,-1.2l-3.2,0.8l-10.3,9.3l-3.5,5.7l-2.1,8.3l1.5,6.1l-1.1,8l-0.9,1.5l-1.7,-0.3l-1.6,3.8l-1.5,-1.2l-0.9,1.1l-1.5,-0.2l-0.9,1.7l-6,-0.8l-1.9,3.5l-6.4,4.2l-2.8,7.8l-3.4,1.3l-2.4,0.1l-1.2,-0.9l0.1,-1.8l-4.1,-2.2l0,-0.9l3.2,0l1.1,-1.1l1.8,0.3l0.7,-0.9l-0.1,-1.1l-1.9,-1.1l0.8,-2.3l-0.7,-5.9l-1.1,-1.7l0.4,-3.1l2.3,-1.9l0.1,-1.7l-1,-3.6l-3.9,-1.9l2.4,-0.8l1.2,-3.6l2.8,0.9l0.9,-1.1l-0.5,-3.4l6.2,-3.8l3.8,-5.3l1,0.2l0.7,-2l-0.9,0l-0.4,-2.8l-5.5,-4.9l-1.9,-0.3l-1.8,0.8l1.1,1.9l-2.4,1.7l-2.7,-1.8l-0.8,1.8l-1,-1.8l-0.8,0l-1,2.7l-1.4,-3.9l-0.4,1.7l2.4,7l-0.6,2l-4.3,3.7l-2.8,-0.3l-1.4,1.1l2.6,1.7l0,2.3l-2.1,-0.7l-0.9,0.7l1.3,1.8l-0.5,6.1l0.5,0.8l0.4,-0.9l0.7,0.5l1,1.8l2.3,0.2l0.7,1.3l-1.1,1.2l0.1,2l-2.3,-0.2l-1.3,1.2l-0.3,1.2l1.4,2.8l-4,0.5l-0.8,-5.1l1.3,-0.8l-4.4,-5.8l-0.3,-1.5l-3.3,0.6l-1.1,-1l-3,-0.4l-10.6,2.5l-2.8,1.7l-2.2,2.1l-0.2,3.9l0.9,3.6l-2.2,-1l-2.5,5.7l-0.1,1.7l1.8,0.2l-1.2,4l3.3,4.2l-0.1,5.4l-2.4,1.1l-2.8,6l-3,3.4l-0.8,3.8l0.5,2.5l-1.2,0.3l-1.9,-1.1l-6.1,4.9l-3.7,-3.9l0.2,-1.8l-1.6,-1.6l-0.2,-2.8l1.8,-1.7l-1.5,-4.7l0.8,-2.5l-0.5,-2.5l2.1,-2.1l-1.6,-5.6l1.4,-3.5l6.2,0.5l0.8,-0.8l-6,-7l-6.2,-1.3l-3.5,1.8l-2.9,0.1l-1.9,1.4l-1.5,3.4l-1.7,1.4l-0.2,2.4l0.7,0.8l0,-1.6l1.4,-0.4l-1,2.8l-8.5,4.8l-2.2,4.7l0.7,2.2l-2.8,4.6l-4.4,4.1l-1.3,5.3l0.4,1.6l2.3,1.4l-0.4,0.6l-10.8,-4.6l-4.6,-0.9l-4.4,0l-5.8,2.1l-6.3,-2.4l-7.9,-0.5l-6.9,0.8l-16.6,5.9l-2.6,-0.3l-4.6,1.1l3.3,-6.5l2.2,3l8.6,-6l1.3,-2.1l0.9,0.3l0.3,2.9l0.4,-2.8l1.8,0l-1.7,-0.8l0.6,-2.8l-2.4,-2.6l-3.3,-0.6l-0.9,1l-0.8,-0.3l-0.3,2.8l-1.1,0.4l0.1,-1.5l-2.9,-0.3l-2,0.9l-0.8,-0.7l-3.2,0.2l-3.5,-3.8l1.2,-6.9l-2.7,5.9l-0.9,5.3l1.2,2.3l1.5,0.8l0.5,3l-6.7,-3.3l-0.7,-2.2l1.2,-5.2l-1.2,-2.6l-0.9,-0.1l-0.3,-6.3l3.3,-6.7l0.3,-3.5l-0.8,-0.3l-1.3,4.1l-0.3,-2.7l-0.8,-0.3l0.6,3.5l-1.6,0.4l-0.8,-1.6l0,1.9l-4.2,-0.3l-3.9,3.3l-0.9,2.7l1.1,0.6l-1,0.8l-0.3,3.1l-6.1,9.4l-0.9,6.5l1.6,2.2l-0.4,2.7l0.7,1l4.7,0.9l6.9,5.9l3.6,2.1l2.2,0l1.8,3.6l1.9,0.3l0,4.4l-1.3,-0.5l-1.1,1l2,1.1l-1.5,2l0.7,4.7l-3.5,1.6l-2.4,-0.5l-1.1,-0.7l0.8,-1.2l3.1,1.4l-0.4,-1.6l0.8,0.5l0.4,-1.6l-0.5,-1l-2.3,0l0,1.6l-2,-1.6l-0.9,0.9l-3.2,0.1l1.2,-2.8l-0.9,-0.2l-3.3,1.5l1,0.4l0,0.9l-3.4,2.5l-0.9,0.1l-1.1,-1.3l-0.8,1.6l-2.2,-1.1l-0.9,2.1l0.5,1.2l-2.5,-0.7l-3.2,2.7l-1.9,0l-2.7,1.5l-2.2,2.3l-0.1,2.1l1.2,1.3l-0.6,1.5l-1.4,0.6l-1.8,-2.1l-2,2.6l1.5,0.8l2.1,3.6l-0.4,3.5l-1.5,0l-0.9,-1.7l-1.6,1.7l1.3,0.7l0.1,1.8l-1,-0.5l-0.7,1.8l-2,0.4l-1.6,1.9l-1.9,0l-2,3.3l-5.1,14.8l-2.6,2.7l1.3,1.8l-4.3,4.9l-4.4,1.8l-1.5,2.5l0.4,2.4l-1,-0.3l-0.7,0.9l0.3,-3.7l-7.4,-1l-11.2,-4.3l-3.3,-3.2l0.3,-1.9l-1,-1.9l-2.8,-2.1l0.9,-1.7l3.5,-0.6l-0.7,-0.9l-4.6,-4l-4.6,-1.2l-0.1,-1.3l-1.9,-1.2l-2.6,-4.7l-2,-1.3l-3.4,1l-0.1,-1.6l1.3,-0.4l-0.6,-1.8l1.8,-1.8l-1.3,-0.4l-0.1,-1.4l4.4,-2.4l0.5,-1.2l-0.5,-1.8l-3.4,-1.4l2,-3.2l-0.3,-2.1l3.7,0.1l0.2,-1.1l-1.4,-2.8l-1,0.1l-1.7,-4.3l-3.4,-1.9l2.6,-3.9l6,-1.8l9.4,-10.8l0.1,-2.6l1,-0.4l1.4,-2.6l-0.7,-7.7l0.6,-2.5l-1.9,0.8l-2.3,-2l-3.1,0.2l0,1.9l-1.9,0.2l0,-1.8l-2,0.8l1.3,3l-1.8,-0.3l-0.4,-1.7l-1.1,0.2l-0.1,1.8l-8,2l-1.6,-1.3l-3.3,-0.1l-1.4,-1.8l-11.1,-7.6l-2.8,-0.7l-8.5,0.2l-1.8,1.1l-1.3,-0.4l-0.3,-1.7l-3.1,3.8zM8.6,202.5l3.6,-0.6l-5.8,3.7l-2,0.3l-0.5,1.3l-1.7,0.1l-0.5,2.1l-1.4,0.3l-0.4,1.2l-5.9,4l0,-41.5l1.8,0.2l1.6,-1.2l3.8,0.2l1.9,-0.8l0.7,-1.5l-0.7,2.9l0.9,-0.2l2.1,-1.8l-1.1,3.9l-1.1,0.3l2,0.4l-2.2,5.2l-0.6,6.1l0.6,2.2l1.1,0.3l0.8,-1l1.5,3.2l1.9,1.3l0.4,3.4l-3.3,4.1l4.1,0.4zM26.7,143.2l1.6,2.2l-2.6,5.6l-4.7,6.6l-0.5,3.5l0.3,1.8l3.4,6l-7.2,3.3l-2,1.9l-4.1,0.8l-0.1,-1.5l-1.5,-0.8l1.3,-2.4l-2.1,0.7l-1.8,-3.4l1.5,-3l2.2,-0.2l4.5,-8.9l3,-2.2l2,-4l3.1,-1.7l2.5,-3.9zM282.3,130.1l1.2,0.6l1.1,2.7l0,3.6l-0.8,1l-4.9,-2l-0.4,-1.3l0.3,-5.9zM286.3,184.8l0.5,-2.4l1.6,-1.5l1.9,-0.1l1.1,1.8l-2.3,3.9l-1.7,0.2zM273.8,159.3l1.8,-1.7l0,1.4l-2,5.9l-0.8,-1.4zM267.9,172l0.3,1.3l-1.8,1.8l-1.2,-0.1l0.8,-3.6zM294.2,198.1l0,2.2l-2.4,-0.5l0.6,-2.5zM303.9,255.1l1.3,0.9l-4.1,0l-0.1,-0.7l1.6,-1.3zM38.5,156.7l2,-1.9l1,1.5l-1.9,1.5zM75,229.2l1.3,0.4l-1.7,1.5l-1.7,-0.9l0.6,-1.1zM-3.6,140.1l-1.2,0.3l0.4,-1.6l0.6,0.5l0.8,-0.9l0.6,1.8l-1.1,0.6zM130.7,122.8l1.4,1.1l-0.5,1.7zM-1.6,138.4l0.8,-1.1l0.6,0.1l-0.3,0.8l0.7,-0.6l-0.1,1.7z";
-const BIWA = "M97.3,84.1l3.3,1.6l-1.5,6.1l-5.2,4.4l-4.9,2.7l-1,2l1,0.4l-0.3,0.8l-4.2,1.3l-1.7,1.2l-0.4,-0.6l-1.1,5.1l-1.5,1.3l0,3.4l-0.6,1.2l-0.6,-0.1l-1.8,-3.3l3.5,-7.3l0.5,-5.1l1.2,-2.4l6.8,-7.8l-1.8,-5l1.6,-5.1l1.4,0.7l1.6,-3.2l0.7,3.3l1,0.4l0.6,-4.7l0.9,0.4l1.1,1.5l0.5,5.2z";
-const PARADAS = [
- {n: "KIX",         s: "15/03 e 01/04", lon: 135.23, lat: 34.43, c: "osaka", dx: 0,   dy: 15,  an: "middle"},
- {n: "Osaka",       s: "3 + 2 noites",  lon: 135.50, lat: 34.69, c: "osaka", dx: -10, dy: 1,   an: "end"},
- {n: "Kyoto",       s: "4 noites",      lon: 135.77, lat: 35.01, c: "kyoto", dx: -9,  dy: -3, an: "end"},
- {n: "Kawaguchiko", s: "1 noite",       lon: 138.76, lat: 35.51, c: "fuji",  dx: -4,  dy: -21, an: "middle"},
- {n: "Tóquio",      s: "7 noites",      lon: 139.77, lat: 35.68, c: "tokyo", dx: 10,  dy: 2,   an: "start"}];
-const MISHIMA = [138.91, 35.13];
-
-function svgMapa(mini) {
-  const p = PARADAS.map((o) => proj(o.lon, o.lat));
-  const mi = proj(MISHIMA[0], MISHIMA[1]);
-  const pernas = [
-    {d: `M${p[0]}L${p[1]}`,       c: "osaka"},
-    {d: `M${p[1]}L${p[2]}`,       c: "kyoto"},
-    {d: `M${p[2]}L${mi}L${p[3]}`, c: "fuji"},
-    {d: `M${p[3]}L${p[4]}`,       c: "tokyo"},
-    {d: `M${p[4]}Q${((p[4][0] + p[1][0]) / 2).toFixed(1)},${(Math.max(p[4][1], p[1][1]) + 48).toFixed(1)} ${p[1]}`, c: "osaka"}];
-  const linhas = pernas.map((L) =>
-    `<path class="rota-bg" d="${L.d}"/><path class="rota-fg rota-anim" d="${L.d}" stroke="var(--c-${L.c})"/>`).join("");
-  const pinos = PARADAS.map((o, i) => {
-    const [X, Y] = p[i], r = mini ? 3.4 : 5;
-    let g = `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${r}" fill="var(--surface)" stroke="var(--c-${o.c})" stroke-width="${mini ? 2 : 2.8}"/>`;
-    if (!mini) g += `<text class="est-lbl" x="${(X + o.dx).toFixed(1)}" y="${(Y + o.dy).toFixed(1)}" text-anchor="${o.an}">${o.n}</text>` +
-                    `<text class="est-sub" x="${(X + o.dx).toFixed(1)}" y="${(Y + o.dy + 10.5).toFixed(1)}" text-anchor="${o.an}">${o.s}</text>`;
-    return g;
-  }).join("");
-  const ponto = mini ? `<circle id="tlPin" r="6" cx="${p[1][0].toFixed(1)}" cy="${p[1][1].toFixed(1)}" fill="#fff" stroke="var(--c-osaka)" stroke-width="3"/>` : "";
-  return `<svg viewBox="0 0 ${VB.w} ${VB.h}" role="img" aria-label="Percurso: aeroporto de Kansai, Osaka, Kyoto, Kawaguchiko, Tóquio e a volta a Osaka">
-    <path class="coast" d="${LITORAL}"/><path class="lago" d="${BIWA}"/>${linhas}${pinos}${ponto}</svg>`;
-}
-
-function montarMapa() {
-  const alvo = el("mapaSlot");
-  alvo.innerHTML = svgMapa(false);
-  if (REDUZIR) return;
-  // o traço percorre a rota uma vez, na ordem da viagem, quando o mapa aparece
-  const linhas = todos(".rota-anim", alvo), comps = linhas.map((l) => l.getTotalLength());
-  const total = comps.reduce((a, b) => a + b, 0);
-  let antes = 0;
-  linhas.forEach((l, i) => {
-    l.animate([{strokeDasharray: comps[i] + " " + comps[i], strokeDashoffset: comps[i]}, {strokeDasharray: comps[i] + " " + comps[i], strokeDashoffset: 0}],
-      {duration: 1500 * comps[i] / total, delay: 200 + 1500 * antes / total, fill: "backwards", easing: "linear"});
-    antes += comps[i];
-  });
-  addEventListener("beforeprint", () => alvo.getAnimations({subtree: true}).forEach((a) => a.finish()));
-}
-
-/* ================================================================
-   MAPA: dia por dia
-   ================================================================ */
-function montarTimelapse() {
-  el("tlMap").innerHTML = svgMapa(true);
-  const dias = DADOS.dias, range = el("tlRange"), play = el("tlPlay"), tl = el("tl");
-  const ultimo = dias.length - 1;
-  range.max = ultimo;
-  let i = 0, rodando = null;
-  const pinPos = {};
-  PARADAS.forEach((o) => { pinPos[o.c] = proj(o.lon, o.lat); });
-
-  function ir(k) {
-    i = k;
-    const d = dias[k];
-    tl.className = "tl c-" + d.cidade;
-    el("tlCity").textContent = CID[d.cidade].kanji;
-    el("tlBase").textContent = CID[d.cidade].nome;
-    el("tlNum").textContent = "Dia " + (k + 1);
-    el("tlDate").textContent = d.semana + ", " + dm(d.data);
-    el("tlTitulo").textContent = d.titulo;
-    el("tlTitulo").href = d.url;
-    el("tlStats").textContent = d.fatos;
-    const pin = el("tlPin"), p = pinPos[d.cidade];
-    pin.setAttribute("cx", p[0].toFixed(1)); pin.setAttribute("cy", p[1].toFixed(1));
-    pin.setAttribute("stroke", `var(--c-${d.cidade})`);
-    pin.style.transition = REDUZIR ? "none" : "cx .5s cubic-bezier(.22,1,.36,1),cy .5s cubic-bezier(.22,1,.36,1)";
-    el("tlList").innerHTML = d.paradas.map((a) => `<li><b>${esc(a[0])}</b><span>${esc(a[1])}</span></li>`).join("");
-    range.value = k;
-    range.setAttribute("aria-valuetext", "Dia " + (k + 1) + ", " + dm(d.data));
-    range.style.setProperty("--pct", (k / Math.max(1, ultimo) * 100) + "%");
-  }
-  function parar() {
-    if (!rodando) return;
-    clearInterval(rodando); rodando = null;
-    play.removeAttribute("data-tocando");
-    play.setAttribute("aria-label", "Percorrer os dias");
-  }
-  range.addEventListener("input", () => { parar(); ir(+range.value); });
-  play.addEventListener("click", () => {
-    if (rodando) { parar(); return; }
-    if (i >= ultimo) ir(0);
-    play.setAttribute("data-tocando", "");
-    play.setAttribute("aria-label", "Pausar");
-    rodando = setInterval(() => { if (i >= ultimo) parar(); else ir(i + 1); }, 1800);
-  });
-  tl.addEventListener("jp27:pause", parar);
-  const hoje = dias.findIndex((d) => d.data === hojeNoJapao());
-  ir(hoje >= 0 ? hoje : 0);
-}
-
-/* ================================================================
-   MAPA: todas as paradas, com filtros
-   ================================================================ */
-function montarAtlas() {
-  const slot = el("atlMapa"), PTS = DADOS.pontos;
-  const CIDADES = Object.keys(CID).map((id) => ({id, rot: CID[id].nome}));
+function montarViagem() {
+  const DIAS = DADOS.dias, ETAPAS = DADOS.etapas;
+  const DESENHO = {osaka: ["大阪", 1], kyoto: ["京都", -1], fuji: ["富士", -1], tokyo: ["東京", 1]};   // cartão abaixo (1) ou acima (-1) da cidade
+  const CIDADES = DADOS.cidades.map((c) => Object.assign(c, {kanji: DESENHO[c.id][0], lado: DESENHO[c.id][1]}));
   const TIPOS = [
-    {id: "ver",      rot: "Templos e vistas", tipos: ["templo", "monumento", "vista", "mirante", "passeio"]},
-    {id: "comer",    rot: "Comida",           tipos: ["comida"]},
-    {id: "comprar",  rot: "Compras",          tipos: ["compras"]},
-    {id: "natureza", rot: "Parques",          tipos: ["parque"]},
-    {id: "museu",    rot: "Museus e parque temático", tipos: ["museu"]},
-    {id: "show",     rot: "Espetáculos",      tipos: ["espetaculo"]},
-    {id: "ir",       rot: "Trajetos e hotéis", tipos: ["evento", "hospedagem", "apoio", "estacao", "outro"]}
+    {id: "ver", rot: "Templos e vistas", tem: ["templo", "monumento", "vista", "mirante", "passeio"]},
+    {id: "comer", rot: "Comida", tem: ["comida"]},
+    {id: "comprar", rot: "Compras", tem: ["compras"]},
+    {id: "natureza", rot: "Parques", tem: ["parque"]},
+    {id: "museu", rot: "Museus e parque temático", tem: ["museu"]},
+    {id: "show", rot: "Espetáculos", tem: ["espetaculo"]}
   ];
-  const BEBE = [
-    {id: "ok",      rot: "Passa",             teste: (b) => b.indexOf("OK") >= 0},
-    {id: "esforco", rot: "Passa com esforço", teste: (b) => b.indexOf("ESFOR") >= 0},
-    {id: "nao",     rot: "Leve o canguru",    teste: (b) => b.indexOf("CANGURU") >= 0 || b.indexOf("NÃO") >= 0}
+  const CARRINHO = [
+    {id: "ok", rot: "Passa", frase: "O carrinho passa.", tem: ["CARRINHO OK"]},
+    {id: "esforco", rot: "Passa com esforço", frase: "O carrinho passa com esforço.", tem: ["CARRINHO C/ ESFORÇO"]},
+    {id: "nao", rot: "Leve o canguru", frase: "Leve o canguru: o carrinho não passa.", tem: ["CANGURU", "CARRINHO NÃO ENTRA"]}
   ];
-  const cor = (p) => `var(--c-${p.cidade})`;
-  PTS.forEach((p) => {
-    const t = TIPOS.find((x) => x.tipos.indexOf(p.tipo) >= 0);
-    const b = BEBE.find((x) => x.teste((p.bebe || "").toUpperCase()));
-    p._t = t ? t.id : "ir";
-    p._b = b ? b.id : "";
-    p._carrinho = !b ? "" : b.id === "nao" ? "sem carrinho" : "carrinho " + b.rot.toLowerCase();
-  });
+  const ALT = {troca: "Troca", corte: "Corte", extra: "Se sobrar tempo", planob: "Plano B", aviso: "Atenção"};
 
-  const sel = {cidade: {}, _t: {}, _b: {}};
-  const ativos = (g) => Object.keys(sel[g]).filter((k) => sel[g][k]);
-  const passa = (p) => Object.keys(sel).every((g) => { const a = ativos(g); return !a.length || a.indexOf(p[g]) >= 0; });
+  const caixa = el("vgMapa"), lista = el("vgLista"), topo = el("vgTopo");
+  const ic = (nome) => `<svg class="ic" aria-hidden="true"><use href="#i-${nome}"/></svg>`;
+  const maiuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  const diaMes = (d) => +d.data.slice(8, 10);
+  const quando = (d) => d.semana + ", " + dm(d.data);
+  const plural = (n, um, varios) => n + " " + (n === 1 ? um : varios);
+  const horario = (p) => p.hora ? p.hora + (p.fim ? " às " + p.fim : "") : "";
+  const iene = (v) => "¥" + nf(v);
+  const LUPA = '<span class="photo-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></span>';
+  const googleMaps = (p) => /^https?:/i.test(p.gm) ? p.gm
+    : `https://www.google.com/maps/search/${encodeURIComponent(p.gm)}/@${p.lat},${p.lng},17z`;
 
-  function filtros(destino, itens, grupo) {
-    itens.forEach((it) => {
-      const n = PTS.filter((p) => p[grupo] === it.id).length;
-      if (!n) return;
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "atl-chip"; b.setAttribute("aria-pressed", "false");
-      b.innerHTML = (grupo === "cidade" ? `<span class="pt" style="background:var(--c-${it.id})"></span>` : "") + esc(it.rot) + ` <span class="qt">${n}</span>`;
-      b.addEventListener("click", () => {
-        sel[grupo][it.id] = !sel[grupo][it.id];
-        b.setAttribute("aria-pressed", sel[grupo][it.id] ? "true" : "false");
-        desenhar();
-      });
-      el(destino).appendChild(b);
+  /* ---------- paradas: cada uma tem uma chave, usada pelo pino e pela linha da lista ---------- */
+  const PONTOS = new Map();
+  DIAS.forEach((d) => {
+    d.lugar = {};
+    d.estacoes.forEach((s) => { d.lugar[s[0]] = {k: d.n + "-" + s[0], d, nome: s[1], lat: s[2], lng: s[3], gm: "Estação " + s[1], ic: "estacao"}; });
+    d.paradas.forEach((p) => {
+      Object.assign(p, {k: d.n + "-" + p.id, d, visita: !!p.n || p.ic === "comida" || p.ic === "pino"});
+      const tipo = TIPOS.find((t) => t.tem.indexOf(p.tipo) >= 0), carrinho = CARRINHO.find((c) => c.tem.indexOf(p.bebe) >= 0);
+      p.filtro = {tipo: tipo ? tipo.id : "", carrinho: carrinho ? carrinho.id : ""};
+      p.carrinho = carrinho ? carrinho.frase : "";
+      d.lugar[p.id] = p;
     });
-  }
-  filtros("atlCidades", CIDADES, "cidade");
-  filtros("atlTipos", TIPOS, "_t");
-  filtros("atlBebe", BEBE, "_b");
+    d.alternativas.forEach((a) => { a.i = a.i || 0; Object.assign(a, {k: d.n + "-alt" + a.i, d, alt: ALT[a.tipo] || "Opção"}); PONTOS.set(a.k, a); });
+    Object.keys(d.lugar).forEach((id) => PONTOS.set(d.lugar[id].k, d.lugar[id]));
+  });
+  ETAPAS.forEach((e, i) => { Object.assign(e.hotel, {k: "h" + i, etapa: e, cidade: e.cidade, ic: "casa"}); PONTOS.set(e.hotel.k, e.hotel); });
+  CIDADES.forEach((c) => {
+    c.dias = DIAS.filter((d) => d.cidades.indexOf(c.id) >= 0);
+    c.hoteis = ETAPAS.filter((e) => e.cidade === c.id).map((e) => e.hotel);
+    // o ponto da cidade fica no meio das paradas dela
+    const v = [].concat(...c.dias.map((d) => d.paradas.filter((p) => p.visita && p.cidade === c.id)));
+    c.lat = v.reduce((s, p) => s + p.lat, 0) / v.length;
+    c.lng = v.reduce((s, p) => s + p.lng, 0) / v.length;
+  });
+  const VISITAS = [].concat(...DIAS.map((d) => d.paradas.filter((p) => p.visita)));
+  const AEROPORTO = DIAS[0].paradas.find((p) => p.ic === "aviao");
 
-  let mapa = null, preparo = null, camada = null, marcas = {}, base = null, limites = [];
+  /* ---------- o que está escolhido ---------- */
+  let cidade = null, dia = null, marcada = null;
+  const filtro = {tipo: {}, carrinho: {}};
+  const ligados = (g) => Object.keys(filtro[g]).filter((k) => filtro[g][k]);
+  const filtrando = () => ligados("tipo").length + ligados("carrinho").length;
+  const passa = (p) => ["tipo", "carrinho"].every((g) => { const a = ligados(g); return !a.length || a.indexOf(p.filtro[g]) >= 0; });
+  const mostrarAlt = () => el("vgAlt").checked && (cidade || dia);
+
+  const cor = (d) => cidade ? "d" + (cidade.dias.indexOf(d) + 1) : "c-" + d.cidade;
+  const visitas = (d) => d.paradas.filter((p) => p.visita && passa(p) && (dia || !cidade || p.cidade === cidade.id));
+  const alternativas = (d) => mostrarAlt() ? d.alternativas.filter((a) => !cidade || a.cidade === cidade.id) : [];
+
+  /* ---------- botões ---------- */
+  el("vgCidades").innerHTML = `<button type="button" class="vg-cid" data-cidade="">Viagem toda</button>` +
+    CIDADES.map((c) => `<button type="button" class="vg-cid" data-cidade="${c.id}">${c.nome}</button>`).join("");
+
+  function desenharDias() {
+    const hoje = hojeNoJapao();
+    el("vgDias").innerHTML = `<button type="button" class="vg-dia todos" data-dia=""><b>Todos</b></button>` +
+      (cidade ? cidade.dias : DIAS).map((d) =>
+        `<button type="button" class="vg-dia ${cor(d)}${d.data === hoje ? " hoje" : ""}" data-dia="${d.n}" aria-label="${maiuscula(quando(d))}${d.data === hoje ? ", hoje" : ""}: ${esc(d.titulo)}"><small>${d.semana.slice(0, 3)}</small><b>${diaMes(d)}</b></button>`).join("");
+  }
+
+  function aVista(fila, botao) {
+    const x = botao.offsetLeft - fila.offsetLeft;
+    if (x < fila.scrollLeft + 24 || x + botao.offsetWidth > fila.scrollLeft + fila.clientWidth - 24)
+      fila.scrollTo({left: x - (fila.clientWidth - botao.offsetWidth) / 2, behavior: deslizar});
+  }
+
+  function apertar() {
+    [["vgCidades", (b) => b.dataset.cidade === (cidade ? cidade.id : "")], ["vgDias", (b) => b.dataset.dia === (dia ? String(dia.n) : "")]].forEach(([id, teste]) =>
+      todos("button", el(id)).forEach((b) => {
+        const on = teste(b);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on) aVista(el(id), b);
+      }));
+  }
+
+  function montarFiltro(destino, itens, grupo) {
+    el(destino).innerHTML = itens.map((it) => {
+      const n = VISITAS.filter((p) => p.filtro[grupo] === it.id).length;
+      return n ? `<button type="button" class="vg-chip" data-grupo="${grupo}" data-id="${it.id}" aria-pressed="false">${it.rot} <span>${n}</span></button>` : "";
+    }).join("");
+  }
+  montarFiltro("vgTipos", TIPOS, "tipo");
+  montarFiltro("vgCarrinho", CARRINHO, "carrinho");
+
+  /* ---------- título e lista ---------- */
+  function periodos(dias) {
+    const partes = [];
+    dias.forEach((d) => {
+      const ult = partes[partes.length - 1];
+      if (ult && ult[1].n === d.n - 1) ult[1] = d; else partes.push([d, d]);
+    });
+    return partes.map(([a, b]) => a === b ? dm(a.data) : (a.data.slice(5, 7) === b.data.slice(5, 7) ? diaMes(a) : dm(a.data)) + " a " + dm(b.data)).join(" e ");
+  }
+
+  function desenharTopo() {
+    const dias = cidade ? cidade.dias : DIAS;
+    if (dia) {
+      const i = dias.indexOf(dia), passo = (d, nome, icone) =>
+        `<button type="button" class="vg-passo" ${d ? `data-dia="${d.n}" aria-label="${nome}: ${quando(d)}"` : `disabled aria-label="${nome}"`}>${ic(icone)}</button>`;
+      topo.innerHTML = `<div class="vg-barra"><p class="vg-quando">${maiuscula(quando(dia))}</p>
+        <div class="vg-passos">${passo(dias[i - 1], "Dia anterior", "seta-e")}${passo(dias[i + 1], "Próximo dia", "seta")}</div></div>
+        <h2 id="vgTitulo" tabindex="-1">${esc(dia.titulo)}</h2>
+        <p class="vg-fatos"><span>${esc(dia.fatos)}.</span> <a href="${dia.url}">Abrir o programa do dia</a></p>`;
+      return;
+    }
+    const total = VISITAS.filter((p) => !cidade || p.cidade === cidade.id).length;
+    const vis = VISITAS.filter((p) => passa(p) && (!cidade || p.cidade === cidade.id)).length;
+    topo.innerHTML = `<h2 id="vgTitulo" tabindex="-1">${cidade ? cidade.nome + `<span lang="ja">${cidade.kanji}</span>` : "A viagem toda"}</h2>
+      <p class="vg-fatos"><span>${filtrando() ? `${vis} de ${total} paradas` : `${total} paradas em ${plural(dias.length, "dia", "dias")}`}, de ${periodos(dias)}</span></p>`;
+  }
+
+  const selo = (p) => p.alt ? `<span class="pin alt-pin">${p.alt.charAt(0)}</span>`
+    : p.n ? `<span class="pin">${p.n}</span>` : `<span class="pin via">${ic(p.ic)}</span>`;
+
+  function linhaParada(p, classe, completa) {
+    const ponta = p.ponta ? (p.ponta === "Saída" ? "Saída do " : p.como ? "Chegada ao " : "Noite no ") : "";
+    const nome = p.etapa ? p.nome : p.alt ? p.titulo : ponta + p.nome;
+    const linha = p.etapa ? p.etapa.noites : p.alt ? p.alt : [horario(p), p.area && p.area !== p.nome ? p.area : ""].filter(Boolean).join(" · ");
+    const foto = completa && p.foto
+      ? `<img src="fotos/${esc(p.foto.arq)}" alt="" loading="lazy" decoding="async"${p.foto.foco ? ` style="object-position:${esc(p.foto.foco)}"` : ""}>` : "";
+    return `<button type="button" class="vg-item ${classe}" data-k="${p.k}">${selo(p)}<span><small>${esc(linha)}</small><strong>${esc(nome)}</strong></span>${foto}</button>`;
+  }
+
+  const cabecalhoDoDia = (d, texto) => `<button type="button" class="vg-abre" data-dia="${d.n}"><span class="vg-selo ${cor(d)}"><b>${diaMes(d)}</b><i>${d.semana.slice(0, 3)}</i></span>
+    <span><strong>${esc(d.titulo)}</strong><small>${esc(texto)}</small></span>${ic("seta")}</button>`;
+
+  function desenharLista() {
+    let h = "";
+    if (dia) {
+      const c = cor(dia), linhas = dia.paradas.filter((p) => filtrando() ? p.visita && passa(p) : true);
+      h = `<section><ol class="vg-percurso">${linhas.map((p) =>
+        `<li>${p.como && !filtrando() ? `<p class="vg-como">${esc(p.como)}</p>` : ""}${linhaParada(p, c, true)}</li>`).join("")}</ol></section>`;
+      if (!linhas.length) h = "";
+      const alt = mostrarAlt() ? dia.alternativas : [];
+      if (alt.length) h += `<section><h3>Alternativas</h3><ol>${alt.map((a) => `<li>${linhaParada(a, c, true)}</li>`).join("")}</ol></section>`;
+    } else if (cidade) {
+      if (!filtrando()) h = `<section><ol>${cidade.hoteis.map((x) => `<li>${linhaParada(x, "c-" + cidade.id)}</li>`).join("")}</ol></section>`;
+      cidade.dias.forEach((d) => {
+        const v = visitas(d).concat(alternativas(d));
+        if (v.length) h += `<section>${cabecalhoDoDia(d, plural(visitas(d).length, "parada", "paradas"))}<ol>${v.map((p) => `<li>${linhaParada(p, cor(d))}</li>`).join("")}</ol></section>`;
+      });
+    } else {
+      ETAPAS.forEach((e) => {
+        const dias = DIAS.filter((d) => d.data >= e.inicio && d.data <= e.fim && (!filtrando() || visitas(d).length));
+        if (dias.length) h += `<section><h3>${esc(e.nome)}</h3><p class="vg-resumo">${esc(e.resumo)}</p><ol>${dias.map((d) =>
+          `<li>${cabecalhoDoDia(d, plural(visitas(d).length, "parada", "paradas") + (d.pe && !filtrando() ? ", " + d.pe + " a pé" : ""))}${filtrando() ? `<ol>${visitas(d).map((p) => `<li>${linhaParada(p, cor(d))}</li>`).join("")}</ol>` : ""}</li>`).join("")}</ol></section>`;
+      });
+    }
+    lista.innerHTML = h || '<p class="vg-vazio">Nenhuma parada combina com esses filtros. Tire um deles.</p>';
+    lista.scrollTop = 0;
+  }
+
+  function desenharLegenda() {
+    const n = dia ? "3" : "26", num = `<b class="vg-legenda-n ${dia ? cor(dia) : "c-tokyo"}" aria-hidden="true">`;
+    const itens = !dia && !cidade ? ["Cada linha é uma viagem entre cidades, na cor do destino."]
+      : dia ? [
+        `${num}${n}</b>Parada, na ordem do programa`,
+        `<i class="vg-legenda-ic" aria-hidden="true">${ic("comida")}</i>Refeição`,
+        `<i class="vg-legenda-ic" aria-hidden="true">${ic("casa")}</i>Hospedagem e transporte`,
+        `<i class="vg-traco ${cor(dia)}" aria-hidden="true"></i>A pé`,
+        `<i class="vg-traco pontos" aria-hidden="true"></i>Trem, metrô ou ônibus`]
+      : ["O número no pino é o dia do mês. Os pinos maiores reúnem paradas vizinhas do mesmo dia."];
+    if (mostrarAlt()) itens.push(`<i class="vg-legenda-alt ${dia ? cor(dia) : "d1"}" aria-hidden="true"></i>Alternativa`);
+    el("vgLegenda").innerHTML = itens.map((x) => `<span>${x}</span>`).join("");
+  }
+
+  /* ---------- balões ---------- */
+  function fotoDoBalao(p, nome) {
+    const f = p.foto;
+    if (!f) return "";
+    const dados = {src: "fotos/" + f.arq, title: nome, autor: f.autor, lic: f.lic, licurl: f.licurl, pagina: f.pagina, nota: f.nota};
+    return `<button type="button" class="photo-trigger pop-photo-trigger" ${Object.keys(dados).map((k) => `data-photo-${k}="${esc(dados[k])}"`).join(" ")} aria-label="Ampliar foto: ${esc(nome)}">
+      <img class="pop-img" src="fotos/${esc(f.arq)}" alt="${esc(nome)}"${f.foco ? ` style="object-position:${esc(f.foco)}"` : ""}>${LUPA}</button>
+      <span class="photo-credit"><a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a> (<a href="${esc(f.licurl)}" target="_blank" rel="noopener">${esc(f.lic)}</a>)</span>`;
+  }
 
   function balao(p) {
-    let h = `<b>${esc(p.nome)}</b>Dia ${p.dia}, ${dm(p.data)}${p.hora ? " às " + hm(p.hora) : ""}`;
-    const extra = [p.area && p.area !== "—" ? esc(p.area) : "", p._carrinho].filter(Boolean).join(", ");
-    if (extra) h += "<br>" + extra;
-    if (p.foto) {
-      h += `<button type="button" class="photo-trigger atl-pop-photo" data-photo-src="${esc(p.foto)}" data-photo-title="${esc(p.nome)}" data-photo-autor="${esc(p.autor)}" data-photo-lic="${esc(p.lic)}" data-photo-licurl="${esc(p.licurl)}" data-photo-pagina="${esc(p.pagina)}" aria-label="Ampliar foto: ${esc(p.nome)}"><img src="${esc(p.foto)}" alt="${esc(p.nome)}" loading="lazy"></button>`;
-      h += `<div class="atl-pop-credit">Foto: <a href="${esc(p.pagina)}" target="_blank" rel="noopener">${esc(p.autor)}</a> (${esc(p.lic)})</div>`;
-    }
-    return h + `<a class="atl-pop-link" href="${esc(p.url)}">Abrir a parada no dia ${p.dia}</a>`;
+    const nome = p.titulo || p.nome;
+    const pontas = p.ponta ? p.d.paradas.filter((x) => x.ponta && x.lat === p.lat).map((x) => x.ponta.toLowerCase() + " às " + x.hora).join(", ") : "";
+    const antes = p.etapa ? p.etapa.noites : [dm(p.d.data), pontas || p.alt || horario(p), p.area].filter(Boolean).join(" · ");
+    const texto = p.etapa ? p.endereco : p.alt ? p.texto
+      : [p.custo ? iene(p.custo) + " por adulto." : "", p.visita ? p.carrinho : ""].filter(Boolean).join(" ");
+    const acao = p.etapa || p.ponta ? '<a class="popup-link" href="logistica.html#hospLista">Ver as hospedagens</a>'
+      : p.ic === "estacao" ? "" : `<a class="popup-link" href="${p.d.url}#${p.alt ? "alt-" + p.i : "c-" + p.id}">${p.alt ? "Ver nas alternativas do dia" : "Ver no programa do dia"}</a>`;
+    return `<div class="place-popup">${fotoDoBalao(p, nome)}<span class="pop-eyebrow">${esc(p.ic === "estacao" ? "Estação" : antes)}</span><h3>${esc(nome)}</h3>
+      ${p.func ? `<strong class="pop-hours">Funcionamento: ${esc(p.func)}</strong>` : ""}${texto ? `<p class="pop-desc">${esc(texto)}</p>` : ""}
+      <div class="popup-actions">${acao}${!dia && p.d ? `<button type="button" class="popup-link" data-dia="${p.d.n}">Ver só este dia</button>` : ""}
+      <a class="popup-link" href="${esc(googleMaps(p))}" target="_blank" rel="noopener">Abrir no Google Maps</a></div></div>`;
   }
 
-  const avisar = (texto) => { slot.innerHTML = `<p class="atl-vazio">${texto}</p>`; };
+  function balaoDoGrupo(pino) {
+    const d = pino.itens[0].d;
+    return `<div class="place-popup"><span class="pop-eyebrow">${esc(maiuscula(quando(d)))}</span><h3>${plural(pino.itens.length, "parada", "paradas")} por aqui</h3>
+      <ol class="vg-grupo">${pino.itens.map((p) => `<li><button type="button" data-k="${p.k}"><span>${esc(p.hora || "")}</span>${esc(p.nome)}</button></li>`).join("")}</ol>
+      ${dia ? "" : `<div class="popup-actions"><button type="button" class="popup-link" data-dia="${d.n}">Ver só este dia</button></div>`}</div>`;
+  }
 
-  /* As bibliotecas e o recorte do mapa chegam quando a aba abre: do aparelho, se já foram guardados. */
+  /* ---------- o mapa ---------- */
+  let mapa = null, base = null, preparo = null, balaoAberto = null, pinos = [], cartoes = [];
+  let camadaRotas = null, camadaPinos = null, vista = null, mexeu = false, linhas = [], pe = 0;
+  const dica = document.createElement("div");
+  dica.className = "vg-dica";
+  dica.hidden = true;
+
+  const avisar = (texto) => { caixa.innerHTML = `<p class="vg-vazio">${texto}</p>`; };
+  const naVista = (p) => mapa.project([p.lat, p.lng], vista.z).subtract(vista.canto);
+  function vistaAtual() {
+    const z = mapa.getZoom();
+    return {z, canto: mapa.project(mapa.getCenter(), z).subtract(mapa.getSize().divideBy(2))};
+  }
+
+  /* As bibliotecas e o recorte do mapa chegam do aparelho, se já foram guardados. */
   async function iniciar() {
     avisar("Abrindo o mapa…");
     let origem = "nada";
     try {
       await window.JP27Shared.carregarMapa();
-      origem = await window.JP27Mapa.origem(PTS.map((p) => [p.lat, p.lng]));
+      origem = await window.JP27Mapa.origem(VISITAS.map((p) => [p.lat, p.lng]));
     } catch (e) { /* sem as bibliotecas, fica o aviso */ }
     if (origem === "nada") {
-      avisar('Os mapas não estão guardados neste aparelho. Conecte-se à internet para abrir. Os filtros e a lista abaixo continuam funcionando. Para levar os mapas, veja <a href="app.html">App no celular</a>.');
+      avisar('Os mapas não estão guardados neste aparelho. Conecte-se à internet para abrir. Os dias, os filtros e a lista continuam funcionando. Para levar os mapas, veja <a href="app.html">App no celular</a>.');
       return;
     }
-    slot.innerHTML = "";
-    mapa = L.map(slot, {scrollWheelZoom: false, minZoom: 5, maxZoom: 18, maxBounds: window.JP27Mapa.LIMITES}).setView([35.2, 137.2], 6);
-    mapa.on("focus", () => mapa.scrollWheelZoom.enable());
-    mapa.on("blur", () => mapa.scrollWheelZoom.disable());
+    caixa.innerHTML = "";
+    mapa = L.map(caixa, {minZoom: 5, maxZoom: 18, zoomSnap: 0.5, wheelPxPerZoomLevel: 90, maxBounds: window.JP27Mapa.LIMITES}).setView([35.2, 137.4], 6);
     base = window.JP27Mapa.base(mapa, window.JP27Shared.getResolvedTheme() === "dark", origem !== "esri");
-    camada = L.layerGroup().addTo(mapa);
-    window.JP27Shared.attachMapEnhancements(mapa, slot);
+    window.JP27Shared.attachMapEnhancements(mapa, caixa);
     window.JP27Shared.onThemeChange((tema) => base.tema(tema === "dark"));
+    mapa.createPane("vg-fios").style.zIndex = "590";
+    camadaRotas = L.layerGroup().addTo(mapa);
+    camadaPinos = L.layerGroup().addTo(mapa);
+    caixa.appendChild(dica);
+    mapa.on("dragstart", () => { mexeu = true; });
+    mapa.on("moveend", () => {
+      if (mapa.getZoom() === vista.z) return;   // arrastar mantém os pinos onde estão
+      mexeu = true;
+      vista = vistaAtual();
+      desenharPinos();
+    });
+    mapa.on("popupclose", () => { balaoAberto = null; marcar(null); });
+    let tamanho = "";
+    new ResizeObserver(() => {
+      const agora = caixa.clientWidth + "x" + caixa.clientHeight, antes = tamanho;
+      tamanho = agora;
+      if (!antes || agora === antes || !caixa.clientWidth) return;
+      mapa.invalidateSize({animate: false, pan: false});
+      if (mexeu) { vista = vistaAtual(); arrumar(); } else enquadrar(false);
+    }).observe(caixa);
+    enquadrar(false);
   }
 
-  function desenhar() {
-    const vis = PTS.filter(passa);
-    limites = vis.map((p) => [p.lat, p.lng]);
-    if (mapa) {
-      camada.clearLayers(); marcas = {};
-      vis.forEach((p) => {
-        const m = L.marker([p.lat, p.lng], {title: p.nome, alt: p.nome, icon: L.divIcon({className: "", iconSize: [14, 14], iconAnchor: [7, 7],
-          html: `<div class="atl-pino" style="width:14px;height:14px;background:${cor(p)}"></div>`})});
-        m.bindPopup(() => balao(p), {minWidth: 220, maxWidth: 280});
-        m.addTo(camada);
-        marcas[p.data + p.nome] = m;
-      });
-      if (limites.length) mapa.fitBounds(limites, {padding: [34, 34], maxZoom: 14});
+  /* pontos que precisam aparecer inteiros na escolha atual */
+  function limites() {
+    if (!cidade && !dia) return CIDADES.concat(AEROPORTO);
+    if (dia) {
+      const daqui = cidade ? dia.paradas.filter((p) => p.cidade === cidade.id && (p.visita || p.ic === "casa")) : [];
+      return (daqui.length > 1 ? daqui : Object.keys(dia.lugar).map((id) => dia.lugar[id])).concat(alternativas(dia));
     }
-    el("atlConta").innerHTML = vis.length === PTS.length ? `<b>${PTS.length}</b> paradas em 18 dias` : `<b>${vis.length}</b> de ${PTS.length} paradas`;
-    const lista = el("atlLista");
-    lista.innerHTML = vis.length ? "" : '<p class="atl-vazio">Nenhuma parada combina com esses filtros. Tire um deles.</p>';
-    vis.slice().sort((a, b) => a.dia - b.dia).forEach((p) => {
-      const c = document.createElement("button");
-      c.type = "button"; c.className = "atl-card";
-      const extra = [p.area && p.area !== "—" ? p.area : "", p._carrinho].filter(Boolean).join(", ");
-      c.innerHTML = `<span class="pt" style="background:${cor(p)}"></span><span><small>${dm(p.data)}${p.hora ? " às " + hm(p.hora) : ""}</small><strong>${esc(p.nome)}</strong><small>${esc(extra)}</small></span>`;
-      c.addEventListener("click", () => {
-        const m = mapa && marcas[p.data + p.nome];
-        if (!m) { location.href = p.url; return; }
-        window.JP27Shared.mostrarNoMapa(mapa, m, 15);
-        slot.scrollIntoView({behavior: deslizar, block: "start"});
+    return cidade.hoteis.concat(...cidade.dias.map((d) => d.paradas.filter((p) => p.visita && p.cidade === cidade.id).concat(alternativas(d))));
+  }
+
+  /* onde termina a parte da tela que se vê: na borda ou na barra do celular */
+  function fimDaTela() {
+    const barra = document.querySelector(".bottom-nav");
+    return barra && barra.offsetHeight ? barra.getBoundingClientRect().top : innerHeight;
+  }
+
+  /* quanto do pé do mapa está escondido: o desenho fica acima disso */
+  function escondido() {
+    const q = caixa.getBoundingClientRect(), fim = fimDaTela();
+    return q.top >= 0 && fim - q.top >= 320 ? Math.max(0, Math.round(q.bottom - fim)) : 0;
+  }
+
+  function enquadrar(animar) {
+    const largura = caixa.clientWidth, geral = !cidade && !dia;
+    const px = Math.min(56, largura * 0.11), py = geral ? 96 : 52;
+    pe = escondido();
+    const b = L.latLngBounds(limites().map((p) => [p.lat, p.lng]));
+    const z = Math.min(15.5, mapa.getBoundsZoom(b, false, L.point(px * 2, py * 2 + pe)));
+    const meio = mapa.project(b.getSouthWest(), z).add(mapa.project(b.getNorthEast(), z)).divideBy(2).add([0, pe / 2]);
+    vista = {z, canto: meio.subtract(mapa.getSize().divideBy(2))};
+    mexeu = false;
+    mapa.closePopup();
+    mapa.stop();
+    desenharRotas();
+    desenharPinos();
+    if (animar && !REDUZIR) mapa.flyTo(mapa.unproject(meio, z), z, {duration: 0.6});
+    else mapa.setView(mapa.unproject(meio, z), z, {animate: false});
+  }
+
+  function desenharRotas() {
+    camadaRotas.clearLayers();
+    linhas = [];
+    const linha = (pts, opcoes) => L.polyline(pts, Object.assign({interactive: false, lineCap: "round", lineJoin: "round"}, opcoes)).addTo(camadaRotas);
+    const pontos = (d, t) => { const a = d.lugar[t[0]], b = d.lugar[t[1]]; return [[a.lat, a.lng]].concat(t[4], [[b.lat, b.lng]]); };
+    if (dia) {
+      if (filtrando()) return;
+      dia.pernas.forEach((t) => linha(pontos(dia, t), t[2] ? {className: "vg-rota " + cor(dia), weight: 3.4, opacity: 0.9}
+        : {color: t[3] || "#6d8a86", weight: 4.6, opacity: 0.95, dashArray: "2 9"}));
+    } else if (cidade) {
+      if (filtrando()) return;
+      cidade.dias.forEach((d) => d.pernas.forEach((t) => linha(pontos(d, t), {className: "vg-rota " + cor(d), weight: 2.2, opacity: 0.5})));
+    } else {
+      // o trem-bala de volta usa o mesmo trilho da ida: a linha dela, mais larga, aparece dos dois lados
+      const viagens = DIAS.filter((d) => d.viagem), volta = viagens.filter((d) => d.pernas.some((t) => t[4].length)).slice(1);
+      volta.concat(viagens.filter((d) => volta.indexOf(d) < 0)).forEach((d) => {
+        const trechos = d.pernas.filter((t) => !t[2]).map((t) => pontos(d, t)), larga = volta.indexOf(d) >= 0 ? 5 : 0;
+        linhas = linhas.concat(trechos);
+        trechos.forEach((p) => linha(p, {className: "vg-borda", weight: 7 + larga, opacity: 0.9}));
+        trechos.forEach((p) => linha(p, {className: "vg-rota c-" + d.cidade, weight: 4 + larga}));
       });
-      lista.appendChild(c);
+    }
+  }
+
+  /* ---------- pinos ---------- */
+  function por(p, html, classe, frente, painel) {
+    const m = L.marker([p.lat, p.lng], {interactive: false, keyboard: false, zIndexOffset: frente || 0, pane: painel || "markerPane",
+      icon: L.divIcon({className: "vg-marca " + (classe || ""), iconSize: [0, 0], html})}).addTo(camadaPinos);
+    return m;
+  }
+
+  function novoPino(p, itens, classe, conteudo, raio, peso, nome, tamanho) {
+    const fio = por(p, "", classe, 0, "vg-fios");
+    const m = por(p, `<button type="button" tabindex="-1" class="pin vg-pino ${tamanho || ""}" data-pino="${pinos.length}" aria-label="${esc(nome)}">${conteudo}</button>`, classe, 1000 - peso * 100);
+    pinos.push({lat: p.lat, lng: p.lng, itens, raio, peso, x: 0, y: 0, marca: m, fio: fio.getElement(), no: m.getElement().firstElementChild});
+  }
+
+  function desenharPinos() {
+    camadaPinos.clearLayers();
+    pinos = []; cartoes = [];
+    if (dia) pinosDoDia(); else if (cidade) pinosDaCidade(); else cartoesDasCidades();
+    arrumar();
+    if (marcada) marcar(marcada);
+  }
+
+  function pinosDoDia() {
+    const c = cor(dia), juntos = new Map();
+    if (!filtrando()) dia.estacoes.forEach((s) => {
+      const p = dia.lugar[s[0]];
+      por(p, `<button type="button" tabindex="-1" class="vg-estacao" data-k="${p.k}" aria-label="Estação ${esc(p.nome)}"></button>`, "", -500);
+    });
+    dia.paradas.forEach((p) => {
+      if (filtrando() ? !(p.visita && passa(p)) : false) return;
+      // a saída e a volta ao hotel ficam em um pino só
+      const chave = p.n ? p.k : [p.ic, p.lat.toFixed(3), p.lng.toFixed(3)].join();
+      if (juntos.has(chave)) juntos.get(chave).push(p); else juntos.set(chave, [p]);
+    });
+    juntos.forEach((itens) => {
+      const p = itens[0];
+      novoPino(p, itens, c, p.n || ic(p.ic), 15, p.n ? 1 : p.ic === "casa" ? 0 : 2, [p.hora, p.nome].filter(Boolean).join(", "), p.n ? "" : "via");
+    });
+    if (mostrarAlt()) dia.alternativas.forEach((a) => novoPino(a, [a], c, a.alt.charAt(0), 15, 3, "Alternativa: " + a.titulo, "alt-pin"));
+  }
+
+  /* na cidade, as paradas vizinhas do mesmo dia dividem um pino com o número do dia */
+  function pinosDaCidade() {
+    cidade.hoteis.forEach((x) => novoPino(x, [x], "c-" + cidade.id, ic("casa"), 15, 0, x.nome, "via"));
+    if (cidade.id === "osaka") novoPino(AEROPORTO, [AEROPORTO], "c-osaka", ic("aviao"), 15, 2, AEROPORTO.nome, "via");
+    cidade.dias.forEach((d) => {
+      const grupos = [];
+      visitas(d).forEach((p) => {
+        const o = naVista(p);
+        const g = grupos.find((g) => g.x - o.x < 36 && o.x - g.x < 36 && g.y - o.y < 36 && o.y - g.y < 36);
+        if (!g) { grupos.push({x: o.x, y: o.y, itens: [p]}); return; }
+        const n = g.itens.push(p);
+        g.x += (o.x - g.x) / n; g.y += (o.y - g.y) / n;
+      });
+      grupos.forEach((g) => {
+        const n = g.itens.length, lat = g.itens.reduce((s, p) => s + p.lat, 0) / n, lng = g.itens.reduce((s, p) => s + p.lng, 0) / n;
+        const t = n > 3 ? ["m3", 20.5] : n > 1 ? ["m2", 17.5] : ["", 15];
+        novoPino({lat, lng}, g.itens, cor(d), diaMes(d), t[1], 1, maiuscula(quando(d)) + ": " + g.itens.map((p) => p.nome).join(", "), t[0]);
+      });
+      alternativas(d).forEach((a) => novoPino(a, [a], cor(d), diaMes(d), 15, 3, "Alternativa em " + dm(d.data) + ": " + a.titulo, "alt-pin"));
     });
   }
 
-  async function mostrar() {
-    if (!mapa) {
-      desenhar();
-      preparo = preparo || iniciar().finally(() => { preparo = null; });
-      await preparo;
-    }
-    desenhar();
-    if (mapa) requestAnimationFrame(() => {
-      mapa.invalidateSize({animate: false});
-      if (limites.length) mapa.fitBounds(limites, {padding: [34, 34], maxZoom: 14});
+  /* na viagem toda, um cartão por cidade com os dias dela */
+  function cartoesDasCidades() {
+    novoPino(AEROPORTO, [AEROPORTO], "c-osaka", ic("aviao"), 15, 0, AEROPORTO.nome, "via");
+    CIDADES.forEach((c) => {
+      const haste = por(c, '<i class="vg-haste"></i>', "c-" + c.id, 0, "vg-fios").getElement().firstElementChild;
+      const no = por(c, `<div class="vg-cartao"><button type="button" tabindex="-1" class="vg-cartao-nome" data-cidade="${c.id}">${c.nome}<span lang="ja">${c.kanji}</span></button>
+        <div class="vg-cartao-dias">${c.dias.map((d, i) => `<button type="button" tabindex="-1" data-cidade="${c.id}" data-dia="${d.n}" class="${i && c.dias[i - 1].n !== d.n - 1 ? "salto" : ""}${filtrando() && !d.paradas.some((p) => p.visita && p.cidade === c.id && passa(p)) ? " fora" : ""}" aria-label="${maiuscula(quando(d))}: ${esc(d.titulo)}">${diaMes(d)}</button>`).join("")}</div></div>`,
+        "c-" + c.id, 1000).getElement().firstElementChild;
+      por(c, '<i class="vg-bola"></i>', "c-" + c.id, 500);
+      cartoes.push({c, no, haste});
     });
   }
 
-  el("atlTudo").addEventListener("click", () => {
-    Object.keys(sel).forEach((g) => { sel[g] = {}; });
-    todos("#panel-atlas .atl-linha .atl-chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
-    desenhar();
-  });
-  addEventListener("online", () => { if (base) base.refazer(); else if (!slot.closest("[hidden]")) mostrar(); });
-  slot.addEventListener("jp27:show", () => { if (!mapa) mostrar(); });
-}
+  /* ---------- lugar de cada cartão e de cada pino na tela ---------- */
+  function arrumar() {
+    const w = caixa.clientWidth, h = caixa.clientHeight - (mexeu ? 0 : pe), fixos = window.JP27Mapa.botoes(caixa);
 
-function montarPaginaMapa() {
-  const ativar = montarAbas(document.querySelector("#mapa [role=tablist]"), (painel) => {
-    if (painel === "panel-atlas") el("atlMapa").dispatchEvent(new CustomEvent("jp27:show"));
-    if (painel !== "panel-timelapse") el("tl").dispatchEvent(new CustomEvent("jp27:pause"));
-  });
-  function abrirDoEndereco() {
-    const m = location.hash.toLowerCase().match(/^#(?:panel-)?(rota|atlas|timelapse)$/);
-    if (m) ativar(el("tab-" + m[1]));
+    // cartões: acima ou abaixo da cidade, no lugar mais próximo que não cobre outro cartão nem esconde o caminho
+    const quadros = [], pontos = cartoes.map((k) => naVista(k.c)), caminho = [];
+    if (cartoes.length) linhas.forEach((l) => l.map(([lat, lng]) => naVista({lat, lng})).forEach((b, i, v) => {
+      const a = v[i - 1] || b, n = Math.ceil(a.distanceTo(b) / 12) || 1;
+      for (let j = 1; j <= n; j++) caminho.push([a.x + (b.x - a.x) * j / n, a.y + (b.y - a.y) * j / n]);
+    }));
+    cartoes.forEach((k, i) => {
+      const o = pontos[i], larg = k.no.offsetWidth, alt = k.no.offsetHeight;
+      let x = Math.max(8, Math.min(o.x - larg / 2, w - larg - 8)), y = k.c.lado < 0 ? o.y - 18 - alt : o.y + 18, melhor = Infinity;
+      for (let n = 0; n < 16; n++) [k.c.lado, -k.c.lado].forEach((lado) => [0.5, 22 / larg, 1 - 22 / larg].forEach((parte) => {
+        const cx = Math.max(8, Math.min(o.x - larg * parte, w - larg - 8)), cy = lado < 0 ? o.y - 18 - alt - 14 * n : o.y + 18 + 14 * n;
+        const q = [cx - 6, cy - 6, cx + larg + 6, cy + alt + 6];
+        if (cy < 8 || cy + alt > h - 8 || quadros.concat(fixos).some((r) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]) || pontos.some((p) => p.x > q[0] - 9 && p.x < q[2] + 9 && p.y > q[1] - 9 && p.y < q[3] + 9)) return;
+        const custo = 14 * n + (lado === k.c.lado ? 0 : 30) + (parte === 0.5 ? 0 : 10) + 14 * caminho.filter((p) => p[0] > q[0] && p[0] < q[2] && p[1] > q[1] && p[1] < q[3]).length;
+        if (custo < melhor) { melhor = custo; x = cx; y = cy; }
+      }));
+      quadros.push([x, y, x + larg, y + alt]);
+      k.no.style.setProperty("--x", (x - o.x).toFixed(1) + "px");
+      k.no.style.setProperty("--y", (y - o.y).toFixed(1) + "px");
+      const cima = y < o.y;
+      k.haste.style.setProperty("--l", Math.max(0, cima ? o.y - y - alt : y - o.y).toFixed(1) + "px");
+      k.haste.style.setProperty("--y", (cima ? y + alt - o.y : 0).toFixed(1) + "px");
+    });
+
+    const onde = pinos.map((p) => naVista(p));
+    const postos = window.JP27Mapa.lugares(pinos.map((p, i) => ({x: onde[i].x, y: onde[i].y, raio: p.raio, peso: p.peso})), w, h, fixos.concat(quadros));
+    pinos.forEach((p, i) => {
+      p.x = postos[i].x - onde[i].x; p.y = postos[i].y - onde[i].y;
+      p.no.style.setProperty("--x", p.x.toFixed(1) + "px");
+      p.no.style.setProperty("--y", p.y.toFixed(1) + "px");
+      const l = Math.hypot(p.x, p.y);
+      p.fio.innerHTML = l < 2 ? "" : `<i class="vg-fio" style="--l:${l.toFixed(1)}px;--a:${Math.atan2(p.y, p.x).toFixed(3)}rad"></i><i class="vg-raiz"></i>`;
+    });
+    if (balaoAberto) ancorar();
   }
-  addEventListener("hashchange", abrirDoEndereco);
-  abrirDoEndereco();
+
+  /* ---------- abrir uma parada ---------- */
+  const pinoDe = (k) => pinos.find((p) => p.itens.some((i) => i.k === k));
+
+  function marcar(k) {
+    marcada = k;
+    pinos.forEach((p) => p.no.classList.toggle("sel", !!k && p.itens.some((i) => i.k === k)));
+    todos(".vg-item", lista).forEach((b) => {
+      const on = !!k && b.dataset.k === k;
+      b.classList.toggle("sel", on);
+      if (on && lista.scrollHeight > lista.clientHeight) {   // no computador, a lista rola sozinha
+        const y = b.getBoundingClientRect().top - lista.getBoundingClientRect().top;
+        if (y < 0 || y + b.offsetHeight > lista.clientHeight) lista.scrollBy({top: y - lista.clientHeight / 3, behavior: deslizar});
+      }
+    });
+  }
+
+  /* o balão aponta para o pino, mesmo quando ele foi afastado do lugar */
+  function ancorar() {
+    const {pop, k, pino} = balaoAberto, p = k ? pinoDe(k) : pino;
+    pop.options.offset = p && p.itens.length === 1 || !k ? [p.x, p.y - p.raio + 3] : [0, -2];
+    pop.update();
+  }
+
+  function abrirBalao(alvo, html, k, pino, parado) {
+    const pop = L.popup({maxWidth: Math.min(310, caixa.clientWidth - 60), minWidth: 210, autoPan: !parado, autoPanPadding: [16, 16], offset: [0, 0]})
+      .setLatLng([alvo.lat, alvo.lng]).setContent(html);
+    mapa.closePopup();
+    balaoAberto = {pop, k, pino};
+    const p = k ? pinoDe(k) : pino;
+    pop.options.offset = p && (p.itens.length === 1 || !k) ? [p.x, p.y - p.raio + 3] : [0, -2];
+    pop.openOn(mapa);
+    marcar(k);
+    return pop;
+  }
+
+  /* da lista: leva o mapa até a parada e deixa o balão inteiro na tela */
+  function irPara(k) {
+    const p = PONTOS.get(k);
+    if (!mapa) { if (p.d) location.href = p.d.url + (p.ponta ? "" : p.alt ? "#alt-" + p.i : "#c-" + p.id); return; }
+    const z = Math.max(mapa.getZoom(), 15);
+    mapa.stop();
+    vista = {z, canto: mapa.project([p.lat, p.lng], z).subtract(mapa.getSize().divideBy(2))};
+    mexeu = true;
+    marcada = k;
+    desenharPinos();
+    const pop = abrirBalao(p, balao(p), k, null, true), alvo = mapa.project([p.lat, p.lng], z);
+    const meio = () => {   // entre o alto do balão e o pé do pino
+      const pino = pinoDe(k), um = pino && pino.itens.length === 1;
+      const alto = pop.options.offset[1] - 20 - pop.getElement().offsetHeight, baixo = um ? pino.y + pino.raio : 8;
+      return alvo.add([um ? pino.x : 0, (alto + baixo) / 2]);
+    };
+    let centro = meio();
+    for (let vez = 0; vez < 3; vez++) {   // com o mapa em outro lugar, o pino pode ser afastado de novo
+      vista = {z, canto: centro.subtract(mapa.getSize().divideBy(2))};
+      arrumar();
+      const novo = meio();
+      if (novo.distanceTo(centro) < 3) break;
+      centro = novo;
+    }
+    mapa.flyTo(mapa.unproject(centro, z), z, {animate: !REDUZIR, duration: 0.5});
+    const q = caixa.getBoundingClientRect();
+    if (q.top < 0 || q.bottom > fimDaTela()) caixa.scrollIntoView({behavior: deslizar, block: "center"});
+  }
+
+  /* ---------- troca de cidade ou de dia ---------- */
+  function endereco() {
+    const h = dia ? (cidade ? cidade.slug + "-" + diaMes(dia) : "dia-" + dia.n) : cidade ? cidade.slug : "";
+    history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : ""));
+  }
+
+  function mostrar(c, d, opcoes) {
+    const o = opcoes || {}, mudouCidade = c !== cidade || o.inicio;
+    cidade = c; dia = d; marcada = null;
+    if (mudouCidade) desenharDias();
+    apertar();
+    el("vgAltRotulo").hidden = !cidade && !dia;
+    refazer(true, !o.inicio);
+    if (!o.inicio) {
+      endereco();
+      el("vgAviso").textContent = (dia ? maiuscula(quando(dia)) + ". " : "") + el("vgTitulo").textContent + ". " + topo.querySelector(".vg-fatos span").textContent;
+    }
+  }
+
+  function refazer(mover, animar) {
+    desenharTopo();
+    desenharLista();
+    desenharLegenda();
+    if (!mapa) return;
+    if (mover) enquadrar(animar);
+    else { mapa.closePopup(); vista = vistaAtual(); desenharRotas(); desenharPinos(); }
+  }
+
+  function escolher(b) {
+    const daLista = lista.contains(b) || caixa.contains(b);
+    const c = "cidade" in b.dataset ? CIDADES.find((x) => x.id === b.dataset.cidade) || null : cidade;
+    let d = "dia" in b.dataset ? DIAS[b.dataset.dia - 1] || null : dia;
+    if (!("dia" in b.dataset) && c && d && c.dias.indexOf(d) < 0) d = null;   // o dia escolhido não passa por esta cidade
+    if (!("dia" in b.dataset) && !c) d = null;
+    const foco = b.contains(document.activeElement);
+    mostrar(c, d);
+    if (!daLista) return;
+    if (foco || !document.activeElement || document.activeElement === document.body) el("vgTitulo").focus({preventScroll: true});
+    if (el("vgEscolha").getBoundingClientRect().top < 0) el("mapa").scrollIntoView({behavior: deslizar, block: "start"});
+  }
+
+  el("mapa").addEventListener("click", (ev) => {
+    if (caixa.contains(ev.target)) return;
+    const b = ev.target.closest("button");
+    if (!b || b.disabled) return;
+    if (b.dataset.k) irPara(b.dataset.k);
+    else if (b.dataset.grupo) {
+      filtro[b.dataset.grupo][b.dataset.id] = !filtro[b.dataset.grupo][b.dataset.id];
+      b.setAttribute("aria-pressed", String(filtro[b.dataset.grupo][b.dataset.id]));
+      aoFiltrar();
+    } else if ("cidade" in b.dataset || "dia" in b.dataset) escolher(b);
+  });
+
+  // na fase de captura, porque o Leaflet segura os cliques feitos dentro do balão
+  caixa.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
+    if (!b || !mapa || b.classList.contains("photo-trigger")) return;
+    const noBalao = !!b.closest(".leaflet-popup");
+    if (!noBalao && mapa.dragging.moved()) return;
+    if (b.dataset.pino) {
+      ev.stopPropagation();
+      const p = pinos[b.dataset.pino], um = p.itens[0];
+      if (p.itens.every((i) => i === um || i.ponta)) abrirBalao(um, balao(um), um.k);
+      else abrirBalao(p, balaoDoGrupo(p), null, p);
+    } else if (b.dataset.k) {
+      ev.stopPropagation();
+      if (noBalao) irPara(b.dataset.k); else abrirBalao(PONTOS.get(b.dataset.k), balao(PONTOS.get(b.dataset.k)), b.dataset.k);
+    } else if ("cidade" in b.dataset || "dia" in b.dataset) {
+      ev.stopPropagation();
+      escolher(b);
+    }
+  }, true);
+
+  /* passar o ponteiro na lista acende o pino, e no pino acende a linha */
+  function acender(ev) {
+    const b = ev.target.closest(".vg-item, .vg-pino");
+    todos(".foco", el("mapa")).forEach((n) => n.classList.remove("foco"));
+    dica.hidden = true;
+    if (!b || ev.type === "pointerleave" || ev.pointerType === "touch") return;
+    const p = b.dataset.k ? pinoDe(b.dataset.k) : pinos[b.dataset.pino];
+    if (!p) return;
+    p.no.classList.add("foco");
+    const um = p.itens[0];
+    dica.textContent = p.itens.length > 1 && !um.ponta ? dm(um.d.data) + ", " + p.itens.length + " paradas" : [cidade && !dia && um.d ? dm(um.d.data) : "", um.hora && !um.ponta ? um.hora : "", um.titulo || um.nome].filter(Boolean).join(" · ");
+    dica.hidden = false;
+    const q = caixa.getBoundingClientRect(), r = p.no.getBoundingClientRect(), x = r.left + r.width / 2 - q.left, y = r.top - q.top - dica.offsetHeight - 7;
+    dica.hidden = r.right < q.left || r.left > q.right || r.bottom < q.top || r.top > q.bottom;
+    dica.style.left = Math.max(6, Math.min(x - dica.offsetWidth / 2, q.width - dica.offsetWidth - 6)) + "px";
+    dica.style.top = (y < 6 ? r.bottom - q.top + 7 : y) + "px";
+    todos(".vg-item", lista).forEach((n) => n.classList.toggle("foco", p.itens.some((i) => i.k === n.dataset.k)));
+  }
+  [lista, caixa].forEach((n) => { n.addEventListener("pointerover", acender); n.addEventListener("pointerleave", acender); });
+
+  function aoFiltrar() {
+    const n = filtrando();
+    el("vgFiltroN").textContent = n || "";
+    el("vgLimpar").hidden = !n;
+    refazer(false);
+    const vis = dia ? visitas(dia).length : VISITAS.filter((p) => passa(p) && (!cidade || p.cidade === cidade.id)).length;
+    el("vgAviso").textContent = plural(vis, "parada", "paradas");
+  }
+  el("vgLimpar").addEventListener("click", () => {
+    filtro.tipo = {}; filtro.carrinho = {};
+    todos(".vg-chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    aoFiltrar();
+    el("vgFiltro").focus({preventScroll: true});
+  });
+  el("vgFiltro").addEventListener("click", () => {
+    const abrir = el("vgFiltroCorpo").hidden;
+    el("vgFiltroCorpo").hidden = !abrir;
+    el("vgFiltro").setAttribute("aria-expanded", String(abrir));
+  });
+  el("vgAlt").addEventListener("change", () => {
+    // o mapa só se mexe quando alguma alternativa ficaria fora dele
+    const quais = [].concat(...(dia ? [dia] : cidade ? cidade.dias : []).map(alternativas));
+    refazer(!!mapa && quais.some((a) => !mapa.getBounds().pad(-0.06).contains([a.lat, a.lng])), true);
+  });
+
+  /* ---------- endereço: mapa.html#toquio, #toquio-26 e #dia-12 ---------- */
+  function doEndereco() {
+    const h = location.hash.slice(1).toLowerCase(), n = h.match(/^dia-0?(\d+)$/);
+    if (n && DIAS[n[1] - 1]) return [null, DIAS[n[1] - 1]];
+    const c = CIDADES.find((x) => h === x.slug || h.indexOf(x.slug + "-") === 0);
+    return c ? [c, c.dias.find((d) => String(diaMes(d)) === h.slice(c.slug.length + 1)) || null] : null;
+  }
+  addEventListener("hashchange", () => { const a = doEndereco(); if (a) mostrar(a[0], a[1]); });
+  addEventListener("online", () => { if (base) base.refazer(); else abrirMapa(); });
+
+  function abrirMapa() {
+    preparo = preparo || iniciar().finally(() => { preparo = null; });
+  }
+
+  const hoje = DIAS.find((d) => d.data === hojeNoJapao());   // durante a viagem, abre no dia de hoje
+  const comeco = doEndereco() || [null, hoje || null];
+  mostrar(comeco[0], comeco[1], {inicio: true});
+  abrirMapa();
 }
+// /SO:mapa
 
 /* ---------- cada página inicia só o que tem ---------- */
 if (el("heroCv")) iniciarPetalas();
@@ -3787,9 +4714,8 @@ if (el("prepAbas")) montarPreparo();
 if (el("appAbas")) montarApp();
 if (el("hospTabs")) montarHospedagens();
 if (el("faixas")) montarDicas();
-if (el("mapaSlot")) montarMapa();
-if (el("atlMapa")) montarAtlas();
-if (el("tl")) montarTimelapse();
-if (el("mapa")) montarPaginaMapa();
+// SO:mapa
+montarViagem();
+// /SO:mapa
 window.JP27Shared.bindThemeToggle();
 </script>

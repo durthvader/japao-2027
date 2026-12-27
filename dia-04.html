@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Mapa do dia 4 da viagem ao Japão: Chegada a Kyoto: Nishiki, samurais e Kiyomizu.">
-<script>window.JP27_MAPAS={"mapas":[{"id":"geral","nome":"Japão inteiro","arquivo":"geral.pmtiles","versao":"952c37f208e3","bytes":3733445,"de":4,"ate":10,"area":[90.0,0.0,180.0,66.5133]},{"id":"osaka","nome":"Osaka e Kansai","arquivo":"osaka.pmtiles","versao":"61ab5e6299fb","bytes":5910520,"de":11,"ate":15,"area":[134.8242,34.1618,135.8789,35.03]},{"id":"kyoto","nome":"Kyoto","arquivo":"kyoto.pmtiles","versao":"ec08482576c2","bytes":6512425,"de":11,"ate":15,"area":[135.3516,34.7416,136.2305,35.3174]},{"id":"fuji","nome":"Kawaguchiko e Mishima","arquivo":"fuji.pmtiles","versao":"9e58f139b046","bytes":2919369,"de":11,"ate":15,"area":[138.3398,34.8859,139.3945,35.8891]},{"id":"tokyo","nome":"Tóquio","arquivo":"tokyo.pmtiles","versao":"d5da40a047f2","bytes":10449503,"de":11,"ate":15,"area":[139.2188,35.3174,140.2734,36.0313]}],"libs":{"app/lib/leaflet.css":"337bfca5cabd","app/lib/leaflet.js":"dc71f8a6880b","app/lib/pmtiles.js":"ca16879182f1","app/lib/protomaps-leaflet.js":"cad322526996","app/mapa.js":"35c905198e49"}};</script>
+<script>window.JP27_MAPAS={"mapas":[{"id":"geral","nome":"Japão inteiro","arquivo":"geral.pmtiles","versao":"952c37f208e3","bytes":3733445,"de":4,"ate":10,"area":[90.0,0.0,180.0,66.5133]},{"id":"osaka","nome":"Osaka e Kansai","arquivo":"osaka.pmtiles","versao":"61ab5e6299fb","bytes":5910520,"de":11,"ate":15,"area":[134.8242,34.1618,135.8789,35.03]},{"id":"kyoto","nome":"Kyoto","arquivo":"kyoto.pmtiles","versao":"ec08482576c2","bytes":6512425,"de":11,"ate":15,"area":[135.3516,34.7416,136.2305,35.3174]},{"id":"fuji","nome":"Kawaguchiko e Mishima","arquivo":"fuji.pmtiles","versao":"9e58f139b046","bytes":2919369,"de":11,"ate":15,"area":[138.3398,34.8859,139.3945,35.8891]},{"id":"tokyo","nome":"Tóquio","arquivo":"tokyo.pmtiles","versao":"d5da40a047f2","bytes":10449503,"de":11,"ate":15,"area":[139.2188,35.3174,140.2734,36.0313]}],"libs":{"app/lib/leaflet.css":"337bfca5cabd","app/lib/leaflet.js":"dc71f8a6880b","app/lib/pmtiles.js":"ca16879182f1","app/lib/protomaps-leaflet.js":"cad322526996","app/mapa.js":"df1110473cde"}};</script>
 <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#172622" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -782,6 +782,10 @@ details[open] > summary::after {
 .stage-head p {
   font-size: 14px;
   color: var(--muted);
+}
+
+.stage-head .link-simples {
+  margin-block: -8px;
 }
 
 .day-list {
@@ -2341,7 +2345,7 @@ dialog.photo-viewer::backdrop {
   box-shadow: 0 0 0 2px rgba(23, 107, 234, 0.3), 0 2px 6px rgba(0, 0, 0, 0.28);
 }
 
-:is(.map-container, .atl-mapa, #day-map):has(.leaflet-popup) :is(.map-location-control, .map-location-status, .leaflet-control-zoom) {
+:is(.map-container, .vg-mapa, #day-map):has(.leaflet-popup) :is(.map-location-control, .map-location-status, .leaflet-control-zoom) {
   visibility: hidden;
 }
 
@@ -3836,7 +3840,7 @@ body {
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, var(--green)) 32%, transparent);
 }
 
-.pin.apoio {
+:root .pin.apoio {
   width: 14px;
   height: 14px;
   background: var(--muted);
@@ -3844,8 +3848,8 @@ body {
   font-size: 0;
 }
 
-.pin.base,
-.pin.via {
+:root .pin.base,
+:root .pin.via {
   background: var(--surface);
   color: var(--t, var(--green));
   border-color: color-mix(in srgb, var(--c, var(--green)) 60%, var(--line));
@@ -3856,7 +3860,7 @@ body {
   height: 15px;
 }
 
-.pin.alt-pin {
+:root .pin.alt-pin {
   background: var(--surface);
   color: var(--t, var(--green));
   border: 2.5px dashed var(--c, var(--green));
@@ -3869,11 +3873,67 @@ body {
   transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.pin.alt-pin:hover,
-.pin.alt-pin.on {
+:root .pin.alt-pin:hover,
+:root .pin.alt-pin.on {
   opacity: 1;
   transform: scale(1.18);
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, var(--green)) 24%, transparent);
+}
+
+/* o pino que sai do lugar para não cobrir outro leva o toque com ele */
+.leaflet-container .leaflet-marker-icon.pin-marca {
+  pointer-events: none;
+  outline: none;
+}
+
+.pin-marca .pin {
+  pointer-events: auto;
+}
+
+.pin-marca:focus-visible .pin {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.leaflet-container path.pin-fio {
+  stroke: var(--ink);
+}
+
+.leaflet-container path.pin-raiz {
+  stroke: var(--surface);
+  fill: var(--c, var(--green));
+}
+
+/* aproximar e afastar, no mesmo estilo do botão de localização */
+.leaflet-container .leaflet-control-zoom {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(16, 32, 27, 0.18);
+  overflow: hidden;
+}
+
+.leaflet-container .leaflet-control-zoom a {
+  width: 40px;
+  height: 40px;
+  background: var(--surface);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  font: 500 22px/38px var(--sans);
+}
+
+.leaflet-container .leaflet-control-zoom a:last-child {
+  border-bottom: 0;
+}
+
+.leaflet-container .leaflet-control-zoom a:hover {
+  background: var(--surface-2);
+  color: var(--green);
+}
+
+.leaflet-container .leaflet-control-zoom a.leaflet-disabled {
+  background: var(--surface);
+  color: var(--muted);
+  opacity: 0.55;
 }
 
 .leaflet-popup-content-wrapper {
@@ -4157,7 +4217,7 @@ body {
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-pe" viewBox="0 0 24 24"><circle cx="13.2" cy="4.1" r="1.7"/><path d="M12.4 8 9.3 9.6 7.9 12.9M12.4 8l-1.2 6.1 3.2 2.9 1.1 4.6M11.2 14.1 9.8 17.8 7 21.4M12.9 9.4l2 2.5 2.8.8"/></symbol><symbol id="i-metro" viewBox="0 0 24 24"><rect x="5.5" y="3" width="13" height="14" rx="3.6"/><path d="M5.5 10.6h13M9 13.8h.01M15 13.8h.01M9 17l-2 4M15 17l2 4M8.2 19h7.6"/></symbol><symbol id="i-trem" viewBox="0 0 24 24"><path d="M3 6h9.2c5.3 0 8.8 3.4 8.8 7.2 0 1.3-.9 2.3-2.2 2.3H3M3 10.8h16.9M8 6v4.8M13 6.1v4.7M3 19.5h18"/></symbol><symbol id="i-shinkansen" viewBox="0 0 24 24"><path d="M2 6.8h7.6c5.8 0 10 2.7 12.1 6.4.6 1.2-.1 2.5-1.5 2.5H2M2 11h10.6c2.1 0 3.8-.5 4.9-1.4M6.2 6.8V11M10.4 6.8V11M2 19.5h20"/></symbol><symbol id="i-onibus" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="14.5" rx="2.4"/><path d="M4.5 11.8h15M8.2 15h.01M15.8 15h.01M7 18v2.4M17 18v2.4M2.4 8v3.2M21.6 8v3.2"/></symbol><symbol id="i-aviao" viewBox="0 0 24 24"><path d="M12 21.2v-2.6M9.3 20.6l2.7-2 2.7 2M10.2 18.9v-4.4L3 16.8V15l7.2-4.4V5.2a1.8 1.8 0 0 1 3.6 0v5.4L21 15v1.8l-7.2-2.3v4.4"/></symbol><symbol id="i-ingresso" viewBox="0 0 24 24"><path d="M3 8.6V7a1.6 1.6 0 0 1 1.6-1.6h14.8A1.6 1.6 0 0 1 21 7v1.6a3.5 3.5 0 0 0 0 6.8V17a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 17v-1.6a3.5 3.5 0 0 0 0-6.8zM14.6 5.4v2M14.6 11v2M14.6 16.6v2"/></symbol><symbol id="i-bebe" viewBox="0 0 24 24"><circle cx="12" cy="12.4" r="8.4"/><path d="M9 11.6h.01M15 11.6h.01M9.4 15.4c1.5 1.3 3.7 1.3 5.2 0M12 4c1.7.7 1.9 2.5.4 3.2"/></symbol><symbol id="i-carrinho" viewBox="0 0 24 24"><path d="M2.8 4.6H5l2.5 8a4.1 4.1 0 0 0 3.9 2.9h3a5.45 5.45 0 0 0 0-10.9H14v5.6H6.3"/><circle cx="8.8" cy="19.2" r="1.6"/><circle cx="16.4" cy="19.2" r="1.6"/></symbol><symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7v5.2l3.3 2"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 9.4v4.2M12 16.7h.01M10.3 4.3 2.9 17.1a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/></symbol><symbol id="i-casa" viewBox="0 0 24 24"><path d="M3.4 11.2 12 4l8.6 7.2M6 9.4V20h12V9.4M10 20v-5.4h4V20"/></symbol><symbol id="i-pino" viewBox="0 0 24 24"><path d="M12 21.4s7-6.2 7-11.5a7 7 0 0 0-14 0c0 5.3 7 11.5 7 11.5z"/><circle cx="12" cy="9.8" r="2.5"/></symbol><symbol id="i-seta" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol><symbol id="i-seta-e" viewBox="0 0 24 24"><path d="M15 5.5 8.5 12l6.5 6.5"/></symbol><symbol id="i-externo" viewBox="0 0 24 24"><path d="M7.5 16.5 17 7M9.5 7H17v7.5"/></symbol><symbol id="i-mala" viewBox="0 0 24 24"><rect x="5" y="7.4" width="14" height="12.4" rx="2"/><path d="M9 7.4V4.6A1.6 1.6 0 0 1 10.6 3h2.8A1.6 1.6 0 0 1 15 4.6v2.8M9.6 11v5.2M14.4 11v5.2M8 19.8V21M16 19.8V21"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19 7.4"/></symbol><symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.3M12 18.9v2.3M2.8 12h2.3M18.9 12h2.3M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></symbol><symbol id="i-sino" viewBox="0 0 24 24"><path d="M12 2.8v1.7M6.1 16.2v-5.5a5.9 5.9 0 0 1 11.8 0v5.5l1.7 2H4.4zM10 21.2h4"/></symbol><symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2"/><path d="M3.4 10h17.2M8 3v4M16 3v4M12 13v4.4M9.8 15.2h4.4"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-pe" viewBox="0 0 24 24"><circle cx="13.2" cy="4.1" r="1.7"/><path d="M12.4 8 9.3 9.6 7.9 12.9M12.4 8l-1.2 6.1 3.2 2.9 1.1 4.6M11.2 14.1 9.8 17.8 7 21.4M12.9 9.4l2 2.5 2.8.8"/></symbol><symbol id="i-metro" viewBox="0 0 24 24"><rect x="5.5" y="3" width="13" height="14" rx="3.6"/><path d="M5.5 10.6h13M9 13.8h.01M15 13.8h.01M9 17l-2 4M15 17l2 4M8.2 19h7.6"/></symbol><symbol id="i-trem" viewBox="0 0 24 24"><path d="M3 6h9.2c5.3 0 8.8 3.4 8.8 7.2 0 1.3-.9 2.3-2.2 2.3H3M3 10.8h16.9M8 6v4.8M13 6.1v4.7M3 19.5h18"/></symbol><symbol id="i-shinkansen" viewBox="0 0 24 24"><path d="M2 6.8h7.6c5.8 0 10 2.7 12.1 6.4.6 1.2-.1 2.5-1.5 2.5H2M2 11h10.6c2.1 0 3.8-.5 4.9-1.4M6.2 6.8V11M10.4 6.8V11M2 19.5h20"/></symbol><symbol id="i-onibus" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="14.5" rx="2.4"/><path d="M4.5 11.8h15M8.2 15h.01M15.8 15h.01M7 18v2.4M17 18v2.4M2.4 8v3.2M21.6 8v3.2"/></symbol><symbol id="i-aviao" viewBox="0 0 24 24"><path d="M12 21.2v-2.6M9.3 20.6l2.7-2 2.7 2M10.2 18.9v-4.4L3 16.8V15l7.2-4.4V5.2a1.8 1.8 0 0 1 3.6 0v5.4L21 15v1.8l-7.2-2.3v4.4"/></symbol><symbol id="i-ingresso" viewBox="0 0 24 24"><path d="M3 8.6V7a1.6 1.6 0 0 1 1.6-1.6h14.8A1.6 1.6 0 0 1 21 7v1.6a3.5 3.5 0 0 0 0 6.8V17a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 17v-1.6a3.5 3.5 0 0 0 0-6.8zM14.6 5.4v2M14.6 11v2M14.6 16.6v2"/></symbol><symbol id="i-bebe" viewBox="0 0 24 24"><circle cx="12" cy="12.4" r="8.4"/><path d="M9 11.6h.01M15 11.6h.01M9.4 15.4c1.5 1.3 3.7 1.3 5.2 0M12 4c1.7.7 1.9 2.5.4 3.2"/></symbol><symbol id="i-carrinho" viewBox="0 0 24 24"><path d="M2.8 4.6H5l2.5 8a4.1 4.1 0 0 0 3.9 2.9h3a5.45 5.45 0 0 0 0-10.9H14v5.6H6.3"/><circle cx="8.8" cy="19.2" r="1.6"/><circle cx="16.4" cy="19.2" r="1.6"/></symbol><symbol id="i-comida" viewBox="0 0 24 24"><path d="M7.2 3v18M4.4 3v4.6a2.8 2.8 0 0 0 5.6 0V3M17 21V3c-2 .6-3.4 3.2-3.4 7 0 2.3 1.2 3.6 3.4 3.6"/></symbol><symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7v5.2l3.3 2"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 9.4v4.2M12 16.7h.01M10.3 4.3 2.9 17.1a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/></symbol><symbol id="i-casa" viewBox="0 0 24 24"><path d="M3.4 11.2 12 4l8.6 7.2M6 9.4V20h12V9.4M10 20v-5.4h4V20"/></symbol><symbol id="i-pino" viewBox="0 0 24 24"><path d="M12 21.4s7-6.2 7-11.5a7 7 0 0 0-14 0c0 5.3 7 11.5 7 11.5z"/><circle cx="12" cy="9.8" r="2.5"/></symbol><symbol id="i-seta" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol><symbol id="i-seta-e" viewBox="0 0 24 24"><path d="M15 5.5 8.5 12l6.5 6.5"/></symbol><symbol id="i-externo" viewBox="0 0 24 24"><path d="M7.5 16.5 17 7M9.5 7H17v7.5"/></symbol><symbol id="i-mala" viewBox="0 0 24 24"><rect x="5" y="7.4" width="14" height="12.4" rx="2"/><path d="M9 7.4V4.6A1.6 1.6 0 0 1 10.6 3h2.8A1.6 1.6 0 0 1 15 4.6v2.8M9.6 11v5.2M14.4 11v5.2M8 19.8V21M16 19.8V21"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19 7.4"/></symbol><symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2.3M12 18.9v2.3M2.8 12h2.3M18.9 12h2.3M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></symbol><symbol id="i-sino" viewBox="0 0 24 24"><path d="M12 2.8v1.7M6.1 16.2v-5.5a5.9 5.9 0 0 1 11.8 0v5.5l1.7 2H4.4zM10 21.2h4"/></symbol><symbol id="i-agenda" viewBox="0 0 24 24"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2"/><path d="M3.4 10h17.2M8 3v4M16 3v4M12 13v4.4M9.8 15.2h4.4"/></symbol></svg>
 <a class="skip-link" href="#dia-roteiro">Ir para o programa do dia</a>
 <aside class="sidebar" aria-label="Navegação principal">
   <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">日</span>Japão 2027</a>
@@ -4203,6 +4263,7 @@ body {
         <p class="altleg" id="altleg" hidden></p>
         <div class="map-toolbar">
           <a class="plink" id="gdia" target="_blank" rel="noopener">Abrir percurso no Google Maps <svg class="ic" aria-hidden="true"><use href="#i-externo"/></svg></a>
+          <a class="plink" href="mapa.html#kyoto">Todos os dias em Kyoto</a>
         </div>
       </div>
     </details>
@@ -6203,6 +6264,8 @@ let mapBase = null;
 let mapPreparo = null;
 let pendingMapTask = null;
 const marcas = {};
+const soltos = [];   // pinos que saem do lugar para não cobrir outro
+let fios = null;
 
 function avisoNoMapa(titulo, texto) {
   mapContainer.innerHTML = `<div class="map-fallback"><strong>${titulo}</strong>${texto ? `<p>${texto}</p>` : ""}</div>`;
@@ -6231,6 +6294,7 @@ async function initLeafletMap() {
     scrollWheelZoom: true,
     wheelPxPerZoomLevel: 90,
     zoomControl: true,
+    zoomSnap: 0.5,
     minZoom: 5,
     maxZoom: 18,
     maxBounds: window.JP27Mapa.LIMITES
@@ -6241,6 +6305,8 @@ async function initLeafletMap() {
 
   const stationPane = map.createPane("route-stations");
   stationPane.style.zIndex = "550";
+  map.createPane("pin-fios").style.zIndex = "590";
+  fios = L.layerGroup().addTo(map);
 
   const cor = getComputedStyle(document.querySelector(".compact-day")).getPropertyValue("--c").trim() || "#204e46";
   let stationCount = 0;
@@ -6288,7 +6354,7 @@ async function initLeafletMap() {
     }
 
     const ico = L.divIcon({
-      className: "",
+      className: apoio ? "" : "pin-marca",
       html: `<div class="pin${apoio ? " apoio" : ""}${p.n || apoio ? "" : " via"}" data-id="${esc(p.id)}">${apoio ? "" : (p.n || ic(iconeParada(p)))}</div>`,
       iconSize: apoio ? [14, 14] : [28, 28],
       iconAnchor: apoio ? [7, 7] : [14, 14]
@@ -6334,6 +6400,7 @@ async function initLeafletMap() {
         const pin = document.querySelector(`.pin[data-id="${p.id}"]`);
         if (pin) pin.classList.add("sel");
       });
+      soltos.push({ m, raio: 14, peso: p.n ? 1 : p.tipo === "base" ? 0 : 2 });
     }
     marcas[p.id] = m;
   });
@@ -6361,7 +6428,7 @@ async function initLeafletMap() {
       interactive: true,
       zIndexOffset: 200,
       icon: L.divIcon({
-        className: "",
+        className: "pin-marca",
         html: `<div class="pin alt-pin">${esc((LBL[x.tipo] || "?")[0])}</div>`,
         iconSize: [26, 26],
         iconAnchor: [13, 13]
@@ -6394,13 +6461,38 @@ async function initLeafletMap() {
       const card = el("alts").querySelector(`.alt[data-alt="${i}"]`);
       if (card) card.classList.add("on");
     });
+    soltos.push({ m: x._m, raio: 13, peso: 3 });
   });
 
+  map.on("zoomend resize", espalharPinos);
   return true;
+}
+
+/* Nenhum pino cobre outro: o que sai do lugar fica ligado a ele por um fio. */
+function espalharPinos() {
+  if (!mapContainer.clientWidth) return;
+  const onde = soltos.map(s => {
+    const p = map.latLngToContainerPoint(s.m.getLatLng());
+    return { x: p.x, y: p.y, raio: s.raio, peso: s.peso };
+  });
+  const postos = window.JP27Mapa.lugares(onde, mapContainer.clientWidth, mapContainer.clientHeight, window.JP27Mapa.botoes(mapContainer));
+  fios.clearLayers();
+  soltos.forEach((s, i) => {
+    const dx = postos[i].x - onde[i].x, dy = postos[i].y - onde[i].y, balao = s.m.getPopup();
+    s.m.getElement().querySelector(".pin").style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`;
+    balao.options.offset = [dx, dy - s.raio + 3];
+    if (balao.isOpen()) balao.update();
+    if (Math.hypot(dx, dy) < 2) return;
+    const traco = { pane: "pin-fios", interactive: false };
+    L.polyline([s.m.getLatLng(), map.containerPointToLatLng([postos[i].x, postos[i].y])],
+      Object.assign({ className: "pin-fio", weight: 1.5, opacity: 0.55 }, traco)).addTo(fios);
+    L.circleMarker(s.m.getLatLng(), Object.assign({ className: "pin-raiz", radius: 3.5, weight: 2, fillOpacity: 1 }, traco)).addTo(fios);
+  });
 }
 
 function fitAllStops() {
   if (!map || !GEO.paradas.length) return;
+  map.once("moveend", espalharPinos);
   map.fitBounds(L.latLngBounds(GEO.paradas.map(p => [p.lat, p.lng])), { padding: [42, 42] });
 }
 
@@ -6476,6 +6568,11 @@ function abrirParada(id, rolar, salto) {
 function abrirDoEndereco() {
   const m = location.hash.match(/^#c-([\w-]+)$/);
   if (m) abrirParada(m[1], true, true);
+  const card = /^#alt-\d+$/.test(location.hash) && el("alts").querySelector(`.alt[data-alt="${location.hash.slice(5)}"]`);
+  if (card) {
+    el("day-alts-disclosure").open = true;
+    card.scrollIntoView({ block: "start" });
+  }
 }
 window.addEventListener("hashchange", abrirDoEndereco);
 abrirDoEndereco();

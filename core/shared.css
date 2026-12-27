@@ -764,6 +764,10 @@ details[open] > summary::after {
   color: var(--muted);
 }
 
+.stage-head .link-simples {
+  margin-block: -8px;
+}
+
 .day-list {
   display: grid;
   gap: 8px;
@@ -2321,7 +2325,7 @@ dialog.photo-viewer::backdrop {
   box-shadow: 0 0 0 2px rgba(23, 107, 234, 0.3), 0 2px 6px rgba(0, 0, 0, 0.28);
 }
 
-:is(.map-container, .atl-mapa, #day-map):has(.leaflet-popup) :is(.map-location-control, .map-location-status, .leaflet-control-zoom) {
+:is(.map-container, .vg-mapa, #day-map):has(.leaflet-popup) :is(.map-location-control, .map-location-status, .leaflet-control-zoom) {
   visibility: hidden;
 }
 

@@ -1015,306 +1015,7 @@ body {
 }
 
 /* ============ MAPA, PINOS E LEGENDA ============ */
-.leaflet-container {
-  font-family: var(--sans);
-  background: var(--surface-2);
-}
-
-.leaflet-control-attribution {
-  background: var(--surface) !important;
-  color: var(--muted) !important;
-  font-size: 10px !important;
-}
-
-.leaflet-control-attribution a {
-  color: var(--ink-2) !important;
-}
-
-.pin {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 99px;
-  background: color-mix(in srgb, var(--c, var(--green)) 90%, #000);
-  color: #fff;
-  font: 700 12px/1 var(--sans);
-  font-variant-numeric: tabular-nums;
-  border: 2.5px solid var(--surface);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-}
-
-:root[data-theme="dark"] .pin { color: #14231f; background: var(--c, var(--green)); }
-
-@media screen and (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .pin { color: #14231f; background: var(--c, var(--green)); }
-}
-
-.pin.sel {
-  transform: scale(1.24);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, var(--green)) 32%, transparent);
-}
-
-.pin.apoio {
-  width: 14px;
-  height: 14px;
-  background: var(--muted);
-  border-width: 2px;
-  font-size: 0;
-}
-
-.pin.base,
-.pin.via {
-  background: var(--surface);
-  color: var(--t, var(--green));
-  border-color: color-mix(in srgb, var(--c, var(--green)) 60%, var(--line));
-}
-
-.pin .ic {
-  width: 15px;
-  height: 15px;
-}
-
-.pin.alt-pin {
-  background: var(--surface);
-  color: var(--t, var(--green));
-  border: 2.5px dashed var(--c, var(--green));
-  width: 26px;
-  height: 26px;
-  font-size: 11px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  opacity: 0.78;
-  cursor: pointer;
-  transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.pin.alt-pin:hover,
-.pin.alt-pin.on {
-  opacity: 1;
-  transform: scale(1.18);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, var(--green)) 24%, transparent);
-}
-
-.leaflet-popup-content-wrapper {
-  background: var(--surface);
-  color: var(--ink);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-  border: 1px solid var(--line);
-}
-
-.leaflet-popup-tip {
-  background: var(--surface);
-}
-
-.leaflet-popup-content {
-  margin: 13px 14px;
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.leaflet-popup-content b {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 3px;
-}
-
-.leaflet-popup-content u {
-  display: block;
-  text-decoration: none;
-  font-family: var(--f-mono);
-  font-size: 11px;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-.leaflet-popup-content a {
-  display: inline-block;
-  margin-top: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--green);
-}
-
-.place-popup {
-  max-height: min(360px, 50vh);
-  max-height: min(460px, 56svh);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding-right: 4px;
-}
-
-.place-popup .photo-credit {
-  display: block;
-  font-size: 11px;
-  line-height: 1.4;
-  color: var(--muted);
-  margin: 4px 0 8px;
-}
-
-.place-popup .photo-credit a {
-  display: inline;
-  margin: 0;
-  font-size: inherit;
-  font-weight: 500;
-  color: var(--green);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.place-popup .pop-eyebrow {
-  display: block;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 6px 0 4px;
-}
-
-.place-popup h3 {
-  font-size: 17px;
-  font-weight: 650;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin: 0 0 6px;
-}
-
-.place-popup .pop-hours {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--ink);
-  margin: 6px 0;
-}
-
-.place-popup .pop-desc {
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--muted);
-  margin: 6px 0 8px;
-}
-
-.place-popup .pop-approx {
-  display: block;
-  font-style: italic;
-  font-size: 11px;
-  color: var(--muted);
-  margin: 4px 0;
-}
-
-.place-popup .popup-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-top: 8px;
-  padding-top: 4px;
-  border-top: 1px solid var(--line);
-}
-
-.place-popup .popup-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 4px 0;
-  margin: 0;
-  border: 0;
-  background: transparent;
-  color: var(--green);
-  font: 600 13px/1.3 var(--sans);
-  text-decoration: none;
-  cursor: pointer;
-  text-align: left;
-}
-
-.place-popup .popup-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.pop-photo-trigger {
-  border-radius: 8px;
-  margin-bottom: 4px;
-}
-
-.pop-img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 7px;
-}
-
-.pop-photo-trigger .pop-img {
-  margin-bottom: 0;
-}
-
-.map-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  font-size: 12px;
-  color: var(--muted);
-  margin: 10px 0 0;
-}
-
-.map-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.map-legend span[hidden] {
-  display: none;
-}
-
-.legend-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--c, var(--green));
-  display: inline-block;
-}
-
-.legend-dot.alternative {
-  background: var(--surface);
-  border: 2px dashed var(--c, var(--green));
-}
-
-.legend-dot.lodging {
-  background: var(--ink-2);
-}
-
-.altleg {
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--muted);
-  margin: 8px 0 0;
-}
-
-.altleg b {
-  display: inline-block;
-  min-width: 16px;
-  height: 16px;
-  line-height: 13px;
-  text-align: center;
-  border: 1.5px dashed var(--c, var(--green));
-  border-radius: 50%;
-  color: var(--t, var(--green));
-  font-size: 10px;
-  margin-right: 3px;
-}
-
-.map-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-top: 10px;
-}
+/* __MAPA_CSS__ */
 
 @keyframes pisca {
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c, var(--green)) 40%, transparent); }
@@ -1405,6 +1106,7 @@ body {
         <p class="altleg" id="altleg" hidden></p>
         <div class="map-toolbar">
           <a class="plink" id="gdia" target="_blank" rel="noopener">Abrir percurso no Google Maps <svg class="ic" aria-hidden="true"><use href="#i-externo"/></svg></a>
+          <a class="plink" href="mapa.html#__CIDADE_SLUG__">Todos os dias em __CIDADE_NOME__</a>
         </div>
       </div>
     </details>
@@ -2262,6 +1964,8 @@ let mapBase = null;
 let mapPreparo = null;
 let pendingMapTask = null;
 const marcas = {};
+const soltos = [];   // pinos que saem do lugar para não cobrir outro
+let fios = null;
 
 function avisoNoMapa(titulo, texto) {
   mapContainer.innerHTML = `<div class="map-fallback"><strong>${titulo}</strong>${texto ? `<p>${texto}</p>` : ""}</div>`;
@@ -2290,6 +1994,7 @@ async function initLeafletMap() {
     scrollWheelZoom: true,
     wheelPxPerZoomLevel: 90,
     zoomControl: true,
+    zoomSnap: 0.5,
     minZoom: 5,
     maxZoom: 18,
     maxBounds: window.JP27Mapa.LIMITES
@@ -2300,6 +2005,8 @@ async function initLeafletMap() {
 
   const stationPane = map.createPane("route-stations");
   stationPane.style.zIndex = "550";
+  map.createPane("pin-fios").style.zIndex = "590";
+  fios = L.layerGroup().addTo(map);
 
   const cor = getComputedStyle(document.querySelector(".compact-day")).getPropertyValue("--c").trim() || "#204e46";
   let stationCount = 0;
@@ -2347,7 +2054,7 @@ async function initLeafletMap() {
     }
 
     const ico = L.divIcon({
-      className: "",
+      className: apoio ? "" : "pin-marca",
       html: `<div class="pin${apoio ? " apoio" : ""}${p.n || apoio ? "" : " via"}" data-id="${esc(p.id)}">${apoio ? "" : (p.n || ic(iconeParada(p)))}</div>`,
       iconSize: apoio ? [14, 14] : [28, 28],
       iconAnchor: apoio ? [7, 7] : [14, 14]
@@ -2393,6 +2100,7 @@ async function initLeafletMap() {
         const pin = document.querySelector(`.pin[data-id="${p.id}"]`);
         if (pin) pin.classList.add("sel");
       });
+      soltos.push({ m, raio: 14, peso: p.n ? 1 : p.tipo === "base" ? 0 : 2 });
     }
     marcas[p.id] = m;
   });
@@ -2420,7 +2128,7 @@ async function initLeafletMap() {
       interactive: true,
       zIndexOffset: 200,
       icon: L.divIcon({
-        className: "",
+        className: "pin-marca",
         html: `<div class="pin alt-pin">${esc((LBL[x.tipo] || "?")[0])}</div>`,
         iconSize: [26, 26],
         iconAnchor: [13, 13]
@@ -2453,13 +2161,38 @@ async function initLeafletMap() {
       const card = el("alts").querySelector(`.alt[data-alt="${i}"]`);
       if (card) card.classList.add("on");
     });
+    soltos.push({ m: x._m, raio: 13, peso: 3 });
   });
 
+  map.on("zoomend resize", espalharPinos);
   return true;
+}
+
+/* Nenhum pino cobre outro: o que sai do lugar fica ligado a ele por um fio. */
+function espalharPinos() {
+  if (!mapContainer.clientWidth) return;
+  const onde = soltos.map(s => {
+    const p = map.latLngToContainerPoint(s.m.getLatLng());
+    return { x: p.x, y: p.y, raio: s.raio, peso: s.peso };
+  });
+  const postos = window.JP27Mapa.lugares(onde, mapContainer.clientWidth, mapContainer.clientHeight, window.JP27Mapa.botoes(mapContainer));
+  fios.clearLayers();
+  soltos.forEach((s, i) => {
+    const dx = postos[i].x - onde[i].x, dy = postos[i].y - onde[i].y, balao = s.m.getPopup();
+    s.m.getElement().querySelector(".pin").style.translate = `${dx.toFixed(1)}px ${dy.toFixed(1)}px`;
+    balao.options.offset = [dx, dy - s.raio + 3];
+    if (balao.isOpen()) balao.update();
+    if (Math.hypot(dx, dy) < 2) return;
+    const traco = { pane: "pin-fios", interactive: false };
+    L.polyline([s.m.getLatLng(), map.containerPointToLatLng([postos[i].x, postos[i].y])],
+      Object.assign({ className: "pin-fio", weight: 1.5, opacity: 0.55 }, traco)).addTo(fios);
+    L.circleMarker(s.m.getLatLng(), Object.assign({ className: "pin-raiz", radius: 3.5, weight: 2, fillOpacity: 1 }, traco)).addTo(fios);
+  });
 }
 
 function fitAllStops() {
   if (!map || !GEO.paradas.length) return;
+  map.once("moveend", espalharPinos);
   map.fitBounds(L.latLngBounds(GEO.paradas.map(p => [p.lat, p.lng])), { padding: [42, 42] });
 }
 
@@ -2535,6 +2268,11 @@ function abrirParada(id, rolar, salto) {
 function abrirDoEndereco() {
   const m = location.hash.match(/^#c-([\w-]+)$/);
   if (m) abrirParada(m[1], true, true);
+  const card = /^#alt-\d+$/.test(location.hash) && el("alts").querySelector(`.alt[data-alt="${location.hash.slice(5)}"]`);
+  if (card) {
+    el("day-alts-disclosure").open = true;
+    card.scrollIntoView({ block: "start" });
+  }
 }
 window.addEventListener("hashchange", abrirDoEndereco);
 abrirDoEndereco();

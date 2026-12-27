@@ -45,6 +45,22 @@
     } catch (e) { return null; }
   }
 
+  /* A rede do celular falha por instantes: tenta mais duas vezes antes de deixar um pedaço em branco. */
+  async function baixar(endereco, opcoes) {
+    for (let vez = 1; ; vez++) {
+      try {
+        return await fetch(endereco, opcoes);
+      } catch (e) {
+        if (vez === 3 || navigator.onLine === false || !(e instanceof TypeError)) throw e;
+        await new Promise((seguir) => setTimeout(seguir, 250 * vez));
+      }
+    }
+  }
+
+  /* No Windows, o Chrome e o Edge às vezes devolvem bytes trocados dos pedaços que guardaram,
+     e o bloco fica em branco. Neles, cada pedaço vem sempre da rede. */
+  const SEM_CACHE = /Windows/.test(navigator.userAgent) && /Chrome|Chromium|Edg|OPR|Brave/.test(navigator.userAgent);
+
   /* Fonte de bytes para o PMTiles: o arquivo guardado, ou pedaços pela internet. */
   function fonte(m) {
     let blob = null;
@@ -54,8 +70,8 @@
       getBytes: async (inicio, tamanho, sinal) => {
         await preparo;
         if (!blob) {
-          const r = await fetch(PASTA + m.arquivo + "?v=" + (m.versao || ""), {
-            signal: sinal, headers: { Range: `bytes=${inicio}-${inicio + tamanho - 1}` }
+          const r = await baixar(PASTA + m.arquivo + "?v=" + (m.versao || ""), {
+            signal: sinal, cache: SEM_CACHE ? "no-store" : "default", headers: { Range: `bytes=${inicio}-${inicio + tamanho - 1}` }
           });
           if (r.status === 206) return { data: await r.arrayBuffer() };
           if (!r.ok) throw new Error("mapa " + m.arquivo + ": " + r.status);
@@ -378,5 +394,47 @@
     }
   }
 
-  root.JP27Mapa = { base, origem, LIMITES };
+  /* ---------- pinos: nenhum cobre o outro ---------- */
+
+  /* os botões, a régua e o crédito do mapa, em pixels contados do canto da caixa */
+  function botoes(caixa) {
+    const q = caixa.getBoundingClientRect();
+    return [...caixa.querySelectorAll(".leaflet-control-zoom, .map-location-control, .map-distance-scale, .leaflet-control-attribution")]
+      .map((n) => n.getBoundingClientRect()).filter((r) => r.width)
+      .map((r) => [r.left - q.left, r.top - q.top, r.right - q.left, r.bottom - q.top]);
+  }
+
+  /* Recebe onde cada pino cairia na tela ({x, y, raio, peso}) e devolve onde ele fica: no lugar,
+     se couber, ou ao lado, o mais perto possível. O menor peso escolhe primeiro. */
+  function lugares(pinos, largura, altura, ocupados) {
+    const FOLGA = 7, BORDA = 6, postos = [];
+    const longe = (x, y, r, q) => Math.hypot(Math.max(q[0], Math.min(x, q[2])) - x, Math.max(q[1], Math.min(y, q[3])) - y) >= r;
+    const livre = (x, y, r) => x - r >= BORDA && y - r >= BORDA && x + r <= largura - BORDA && y + r <= altura - BORDA &&
+      postos.every((p) => Math.hypot(p.x - x, p.y - y) >= p.raio + r + FOLGA) && ocupados.every((q) => longe(x, y, r + 4, q));
+    const saida = [];
+    pinos.map((p, i) => i).sort((a, b) => pinos[a].peso - pinos[b].peso || a - b).forEach((i) => {
+      const { x, y, raio } = pinos[i];
+      let achou = null;
+      if (x < -20 || y < -20 || x > largura + 20 || y > altura + 20 || livre(x, y, raio)) achou = { x, y };
+      if (!achou) {
+        // sai para o lado oposto ao dos vizinhos, para os fios não se cruzarem
+        const perto = pinos.filter((v) => Math.hypot(v.x - x, v.y - y) < 70);
+        const mx = perto.reduce((s, v) => s + v.x, 0) / perto.length, my = perto.reduce((s, v) => s + v.y, 0) / perto.length;
+        const rumo = Math.hypot(x - mx, y - my) < 2 ? -Math.PI / 2 : Math.atan2(y - my, x - mx);
+        for (let r = 26; r <= 240 && !achou; r += 12) {
+          const n = Math.max(8, Math.round(2 * Math.PI * r / 22));
+          for (let j = 0; j < n && !achou; j++) {
+            const a = rumo + (j % 2 ? 1 : -1) * Math.ceil(j / 2) * 2 * Math.PI / n;
+            const nx = x + r * Math.cos(a), ny = y + r * Math.sin(a);
+            if (livre(nx, ny, raio)) achou = { x: nx, y: ny };
+          }
+        }
+      }
+      saida[i] = achou || { x, y };
+      postos.push({ x: saida[i].x, y: saida[i].y, raio });
+    });
+    return saida;
+  }
+
+  root.JP27Mapa = { base, origem, botoes, lugares, LIMITES };
 })(window);

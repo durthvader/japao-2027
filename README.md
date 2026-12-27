@@ -123,7 +123,7 @@ custos, deslocamentos e alternativas abrem sem ela.
 | Páginas diárias | `dia-01.html`–`dia-18.html` | Horários, deslocamentos, mapa, compras do dia, alternativas, custos e fotos ampliáveis |
 | Ingressos | `ingressos.html` | O que comprar antes, com data de venda em Fortaleza, preço, link e plano B; o que pagar no dia; o que é grátis |
 | Voos e hospedagens | `logistica.html` | Voos via Doha, chegada e saída em Kansai, deslocamentos com mala, envio de bagagem e estadias |
-| Mapa da viagem | `mapa.html` | Percurso entre bases, todas as paradas em Leaflet com filtros e a viagem dia por dia |
+| Mapa da viagem | `mapa.html` | A viagem toda, uma cidade ou um dia no mesmo mapa, com a lista das paradas ao lado, filtros e alternativas. Endereços diretos: `#toquio`, `#toquio-26` e `#dia-12` |
 | Bate e volta a Seul | `seul.html` | Um ou dois dias: voos, horas úteis, programa, custo, documentos e o que sai do roteiro |
 | Comida e compras | `guias.html` | Onde comer e comprar em cada cidade, no dia em que o grupo passa, e regras do tax-free |
 | Preparar a viagem | `preparacao.html` | Checklist com progresso e exportação JSON, tarefas por prazo e lista de bagagem |
@@ -412,7 +412,7 @@ visita de dia e foto de dia em visita que começa depois de escurecer. Ao mudar 
 uma parada, rode-o para saber se a foto ainda serve.
 
 As fotos das paradas são carregadas pelo navegador quando a pessoa abre o detalhe da
-parada em `dia-NN.html` ou o marcador no Atlas em `mapa.html`; em `dia-NN.html`, o
+parada em `dia-NN.html` ou o balão de um pino em `mapa.html`; em `dia-NN.html`, o
 placeholder borrado embutido no HTML aparece até o carregamento.
 
 ### Mapear um dia novo
@@ -429,15 +429,16 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
 
 - `index.html`, `roteiro.html`, `ingressos.html`, `logistica.html`, `mapa.html`, `seul.html`, `guias.html`, `preparacao.html`, `app.html`, `ingressos.ics`, `app/avisos.json` e `app/arquivos.json` — gerados. **Não edite à mão.**
 - `dia-01.html`–`dia-18.html` — páginas diárias geradas. **Não edite à mão.**
-- `template.html` — HTML, CSS e JS das 9 páginas gerais. Cada `{{bloco}}` é preenchido pelo `paginas.py`.
+- `template.html` — HTML, CSS e JS das 9 páginas gerais. Cada `{{bloco}}` é preenchido pelo `paginas.py`. O trecho entre `SO:mapa` e `/SO:mapa` vai só para `mapa.html`.
 - `dia_template.html` — HTML, CSS e JS base das páginas diárias.
 - `core/shared.css` e `core/shared.js` — estilos, tema claro/escuro e menu móvel embutidos em todas as páginas pelo gerador.
+- `core/mapa.css` — pinos, balões e legenda, só nas páginas com mapa: entra onde o template tem `/* __MAPA_CSS__ */`.
 - `core/icones.svg` — os ícones de traço, embutidos no começo de cada página.
 - `sw.js` — guarda o site no aparelho e responde quando falta internet.
 - `manifest.webmanifest` — nome, ícones e atalhos do app instalado.
 - `app/app.js` — instalação, andamento do download e avisos do app. Todas as páginas o carregam.
 - `app/avisos.js` — a pergunta da primeira abertura e o cartão que liga, testa e desliga as notificações. Também roda em todas as páginas, para acertar o endereço de entrega quando o navegador o troca.
-- `app/mapa.js` — desenha os mapas, com as cores do site. `app/lib/` traz o Leaflet, o leitor de PMTiles e as licenças.
+- `app/mapa.js` — desenha os mapas, com as cores do site, e afasta os pinos que cobririam outro. `app/lib/` traz o Leaflet, o leitor de PMTiles e as licenças.
 - `app/icones/` — os ícones do app. `app/mapas/` — os recortes que o `mapas.py` grava.
 - `aparelho.py` — monta a lista do que o app guarda, com o tamanho e a soma de cada arquivo.
 - `avisos.py` — monta a agenda das notificações a partir das datas de venda e do embarque.
@@ -453,6 +454,8 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
 - `dados.json` — o roteiro extraído da planilha. **Fora do repositório.**
 - `ajustes.py` / `ajustes.json` — a camada de decisões por cima do extrato; o
   `.json` fica **fora do repositório** porque guarda o motivo de cada uma.
+- `viagem.py` — os dados de `mapa.html`: cidades, dias, paradas com o mesmo número da página do dia e trechos.
+- `trajetos.py` — a frase de como se chega a cada parada, usada pelo mapa e pela planilha.
 - `exportar_xlsx.py` — grava o roteiro já ajustado em `Roteiro Japao - FINAL.xlsx`,
   na pasta acima, com o mesmo programa do site. Aceita outro destino como argumento.
   A aba Roteiro tem uma linha por parada, com refeições, hora de chegada e de saída e o
@@ -468,7 +471,7 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
 
 `index.html` exibe a foto de abertura na capa e uma foto por etapa. Os cartões de
 `roteiro.html` e as paradas de `dia-NN.html` trazem miniaturas; a foto inteira aparece ao
-abrir a parada ou o marcador em `mapa.html`.
+abrir a parada ou o balão do pino em `mapa.html`.
 
 As imagens vêm do **Wikimedia Commons**, com licença que permite redistribuição, e ficam
 reduzidas e recomprimidas em WebP dentro de `fotos/`:
@@ -483,8 +486,6 @@ reduzidas e recomprimidas em WebP dentro de `fotos/`:
 
 Os créditos completos, com link para a página de origem e para a licença, ficam no rodapé
 das páginas com foto e dentro do detalhe de cada parada — CC BY-SA exige atribuição.
-
-O contorno do litoral em `mapa.html` vem do Natural Earth 1:10m, em domínio público.
 
 Para trocar a foto de abertura ou as fotos das paradas depois da viagem: atualize os
 arquivos em `fotos/` seguindo o padrão `hero-lg.webp` / `hero-sm.webp` (ou

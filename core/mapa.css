@@ -1,0 +1,358 @@
+/* Pinos, balões e legenda dos mapas: entra nas páginas dos dias e no mapa da viagem,
+   onde o template pedir __MAPA_CSS__. */
+.leaflet-container {
+  font-family: var(--sans);
+  background: var(--surface-2);
+}
+
+.leaflet-control-attribution {
+  background: var(--surface) !important;
+  color: var(--muted) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--ink-2) !important;
+}
+
+.pin {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--c, var(--green)) 90%, #000);
+  color: #fff;
+  font: 700 12px/1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  border: 2.5px solid var(--surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="dark"] .pin { color: #14231f; background: var(--c, var(--green)); }
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pin { color: #14231f; background: var(--c, var(--green)); }
+}
+
+.pin.sel {
+  transform: scale(1.24);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, var(--green)) 32%, transparent);
+}
+
+:root .pin.apoio {
+  width: 14px;
+  height: 14px;
+  background: var(--muted);
+  border-width: 2px;
+  font-size: 0;
+}
+
+:root .pin.base,
+:root .pin.via {
+  background: var(--surface);
+  color: var(--t, var(--green));
+  border-color: color-mix(in srgb, var(--c, var(--green)) 60%, var(--line));
+}
+
+.pin .ic {
+  width: 15px;
+  height: 15px;
+}
+
+:root .pin.alt-pin {
+  background: var(--surface);
+  color: var(--t, var(--green));
+  border: 2.5px dashed var(--c, var(--green));
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  opacity: 0.78;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+:root .pin.alt-pin:hover,
+:root .pin.alt-pin.on {
+  opacity: 1;
+  transform: scale(1.18);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, var(--green)) 24%, transparent);
+}
+
+/* o pino que sai do lugar para não cobrir outro leva o toque com ele */
+.leaflet-container .leaflet-marker-icon.pin-marca {
+  pointer-events: none;
+  outline: none;
+}
+
+.pin-marca .pin {
+  pointer-events: auto;
+}
+
+.pin-marca:focus-visible .pin {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+.leaflet-container path.pin-fio {
+  stroke: var(--ink);
+}
+
+.leaflet-container path.pin-raiz {
+  stroke: var(--surface);
+  fill: var(--c, var(--green));
+}
+
+/* aproximar e afastar, no mesmo estilo do botão de localização */
+.leaflet-container .leaflet-control-zoom {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(16, 32, 27, 0.18);
+  overflow: hidden;
+}
+
+.leaflet-container .leaflet-control-zoom a {
+  width: 40px;
+  height: 40px;
+  background: var(--surface);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  font: 500 22px/38px var(--sans);
+}
+
+.leaflet-container .leaflet-control-zoom a:last-child {
+  border-bottom: 0;
+}
+
+.leaflet-container .leaflet-control-zoom a:hover {
+  background: var(--surface-2);
+  color: var(--green);
+}
+
+.leaflet-container .leaflet-control-zoom a.leaflet-disabled {
+  background: var(--surface);
+  color: var(--muted);
+  opacity: 0.55;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+
+.leaflet-popup-tip {
+  background: var(--surface);
+}
+
+.leaflet-popup-content {
+  margin: 13px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.leaflet-popup-content b {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.leaflet-popup-content u {
+  display: block;
+  text-decoration: none;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.leaflet-popup-content a {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.place-popup {
+  max-height: min(360px, 50vh);
+  max-height: min(460px, 56svh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+}
+
+.place-popup .photo-credit {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 4px 0 8px;
+}
+
+.place-popup .photo-credit a {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.place-popup .pop-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 6px 0 4px;
+}
+
+.place-popup h3 {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.place-popup .pop-hours {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 6px 0;
+}
+
+.place-popup .pop-desc {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 6px 0 8px;
+}
+
+.place-popup .pop-approx {
+  display: block;
+  font-style: italic;
+  font-size: 11px;
+  color: var(--muted);
+  margin: 4px 0;
+}
+
+.place-popup .popup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+.place-popup .popup-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font: 600 13px/1.3 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.place-popup .popup-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pop-photo-trigger {
+  border-radius: 8px;
+  margin-bottom: 4px;
+}
+
+.pop-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 7px;
+}
+
+.pop-photo-trigger .pop-img {
+  margin-bottom: 0;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+.map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-legend span[hidden] {
+  display: none;
+}
+
+.legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--c, var(--green));
+  display: inline-block;
+}
+
+.legend-dot.alternative {
+  background: var(--surface);
+  border: 2px dashed var(--c, var(--green));
+}
+
+.legend-dot.lodging {
+  background: var(--ink-2);
+}
+
+.altleg {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+.altleg b {
+  display: inline-block;
+  min-width: 16px;
+  height: 16px;
+  line-height: 13px;
+  text-align: center;
+  border: 1.5px dashed var(--c, var(--green));
+  border-radius: 50%;
+  color: var(--t, var(--green));
+  font-size: 10px;
+  margin-right: 3px;
+}
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}

@@ -8,6 +8,7 @@
 <symbol id="i-ingresso" viewBox="0 0 24 24"><path d="M3 8.6V7a1.6 1.6 0 0 1 1.6-1.6h14.8A1.6 1.6 0 0 1 21 7v1.6a3.5 3.5 0 0 0 0 6.8V17a1.6 1.6 0 0 1-1.6 1.6H4.6A1.6 1.6 0 0 1 3 17v-1.6a3.5 3.5 0 0 0 0-6.8zM14.6 5.4v2M14.6 11v2M14.6 16.6v2"/></symbol>
 <symbol id="i-bebe" viewBox="0 0 24 24"><circle cx="12" cy="12.4" r="8.4"/><path d="M9 11.6h.01M15 11.6h.01M9.4 15.4c1.5 1.3 3.7 1.3 5.2 0M12 4c1.7.7 1.9 2.5.4 3.2"/></symbol>
 <symbol id="i-carrinho" viewBox="0 0 24 24"><path d="M2.8 4.6H5l2.5 8a4.1 4.1 0 0 0 3.9 2.9h3a5.45 5.45 0 0 0 0-10.9H14v5.6H6.3"/><circle cx="8.8" cy="19.2" r="1.6"/><circle cx="16.4" cy="19.2" r="1.6"/></symbol>
+<symbol id="i-comida" viewBox="0 0 24 24"><path d="M7.2 3v18M4.4 3v4.6a2.8 2.8 0 0 0 5.6 0V3M17 21V3c-2 .6-3.4 3.2-3.4 7 0 2.3 1.2 3.6 3.4 3.6"/></symbol>
 <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7v5.2l3.3 2"/></symbol>
 <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 9.4v4.2M12 16.7h.01M10.3 4.3 2.9 17.1a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/></symbol>
 <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3.4 11.2 12 4l8.6 7.2M6 9.4V20h12V9.4M10 20v-5.4h4V20"/></symbol>
