@@ -25,37 +25,49 @@ cinco etapas, o que falta resolver e o custo por adulto. Em `logistica.html` (�
 hospedagens”), as “Reservas canceladas” ficam recolhidas, para conferir cobranças e
 reembolsos. As planilhas mantêm sua formatação.
 
-## Programa de 25/12/2026
+## Programa de 27/12/2026
 
-18/03 e 01/04, antes livres, têm programa. Voos, hospedagens e cidades de cada noite não
-mudaram. O torneio de sumô de 17/03 deu lugar a uma sessão no Kaminari Ichimon, em que o
-visitante veste o mawashi e luta com ex-profissionais. Os outros passeios continuam no
-roteiro. Seis visitas trocaram de dia, em dois pacotes que se desligam em separado:
+Voos, hospedagens e cidades de cada noite são os mesmos de outubro de 2026. Em 25/12/2026,
+18/03 e 01/04, antes livres, ganharam programa, e o torneio de sumô de 17/03 deu lugar a uma
+sessão no Kaminari Ichimon, em que o visitante veste o mawashi e luta com ex-profissionais.
+Em 27/12/2026, as visitas ficaram com o tempo que pedem, os horários vagos receberam atrações
+do caminho e o estúdio do Harry Potter entrou em 25/03. 15/03 e 24/03 continuam iguais.
+
+Sete visitas trocaram de dia, em dois pacotes que se desligam em separado:
 
 | Pacote | Visita | Saiu de | Foi para |
 |---|---|---|---|
 | `osaka` | Kaiyukan e almoço no Tempozan | 16/03 | 01/04 |
 | `osaka` | Castelo de Osaka | 17/03 | 31/03 |
+| `osaka` | Lojas de Shinsaibashi, antes em 30 e 31/03 | 31/03 | 30/03 |
 | `kyoto` | Nishiki Market | 19/03 | 18/03 |
 | `kyoto` | Kiyomizu-dera, Sannenzaka e Ninenzaka | 21/03 | 18/03 |
 | `kyoto` | Castelo Nijō | 20/03 | 19/03 |
 | `kyoto` | Canal Shirakawa | 19/03 | 18/03 |
 
-Entraram visitas nas horas que estavam vagas entre as atrações:
+Entraram visitas nas horas que estavam vagas entre as atrações. Os dias sem pacote valem
+sempre:
 
 | Pacote | Dia | Visitas novas |
 |---|---|---|
-| `osaka` | 16/03 | Parque Umekita e jantar no Takimi-koji; Dotonbori passa para o almoço |
-| `osaka` | 17/03 | Jardim Keitakuen, gramado Tenshiba e sumô no Kaminari Ichimon |
-| `kyoto` | 19/03 | Kennin-ji e as galerias Teramachi e Shinkyogoku |
-| `kyoto` | 20/03 | Ninna-ji e jantar no Aeon Mall Kyoto |
-| `kyoto` | 21/03 | Heian Jingu, portão Sanmon do Chion-in, parque Maruyama e Kōdai-ji |
+| `osaka` | 16/03 | LUCUA SOUTH, parque Umekita e jantar no Takimi-koji; Dotonbori passa para o almoço |
+| `osaka` | 17/03 | Jardim Keitakuen, gramado Tenshiba, terraço do Abeno Harukas e sumô no Kaminari Ichimon; o Shinsekai passa para o jantar |
+| `kyoto` | 18/03 | Samurai Ninja Museum, opcional |
+| `kyoto` | 19/03 | Kennin-ji, parque Maruyama e Kōdai-ji iluminado |
+| `kyoto` | 20/03 | Ninna-ji e jantar no Ginza Lion |
+| `kyoto` | 21/03 | Tōfuku-ji, Heian Jingu, portão Sanmon do Chion-in e as galerias Teramachi e Shinkyogoku |
+| — | 25/03 | Estúdio do Harry Potter; o Shinjuku Gyoen fica com a manhã |
+| — | 27/03 | Tokyo Character Street e terraço do KITTE |
+| — | 29/03 | Jardim interno do Meiji Jingu, no lugar do Yoyogi Park |
+| — | 30/03 | Amerikamura |
+| `osaka` | 31/03 | Jardim Nishinomaru e Namba Parks |
 
 O motivo de cada troca está em `mudancas`, no `otimizacao.json`. Para voltar um pacote ao
 programa anterior, troque-o para `false` em `pacotes`, no mesmo arquivo, e gere o site. Os
 dias e os mapas acompanham, e as compras voltam pelos campos `anterior` do `ingressos.json`
 e do `paginas.json`. Os textos corridos do `paginas.json` que citam esses dias, como os de
-`seul.html`, precisam de revisão à mão.
+`seul.html`, precisam de revisão à mão. O programa anterior tem horas vagas e cards sem foto
+no horário certo, e o `checar.js` aponta cada um.
 
 O bate e volta a Seul é uma alternativa em página própria e não entra nos dias nem nos
 totais. O caminho de cada formato fica em `seul.rotas`, no `paginas.json`. A decisão tem
@@ -131,7 +143,7 @@ custos, deslocamentos e alternativas abrem sem ela.
 
 O site se instala como app pelo Safari do iPhone e pelo Chrome do Android. `app.html` ensina
 os passos e mostra o andamento do download. Quem instala recebe as páginas, as fotos e os
-mapas (37 MB) na primeira vez que abre o app com internet; quem só visita o site guarda as
+mapas (43 MB) na primeira vez que abre o app com internet; quem só visita o site guarda as
 páginas. O financeiro, as rotas do Google Maps e os sites de ingresso pedem internet.
 
 O `sw.js` baixa o que está em `app/arquivos.json`, confere a soma de cada arquivo e entrega a
@@ -160,13 +172,14 @@ vem antes da do sistema.
 | Contagem | Às 9h, quando faltam 70, 60, 50, 40, 30, 20 e 10 dias para 13/03/2027 |
 
 O `avisos.py` monta a agenda em `app/avisos.json` com as datas do `ingressos.json` e o embarque do
-`remarcacao.json`. Três campos opcionais de cada ingresso ajustam o aviso:
+`remarcacao.json`. Quatro campos opcionais de cada ingresso ajustam o aviso:
 
 | Campo | Uso |
 |---|---|
 | `avisar` | Nome curto da compra; nas datas aproximadas, o título inteiro |
 | `avisarTexto` | Substitui o campo `comprar` no texto do aviso |
 | `avisarAntes` | Acrescenta um aviso em outra data. O Shibuya Sky usa: a venda abre com o grupo no avião |
+| `aberto` | O ingresso já está à venda. Ele só avisa na data de `avisarAntes`, se houver |
 
 Quem envia é um serviço separado, na Cloudflare, que lê a agenda no site publicado. Uma data
 corrigida aqui vale para os avisos depois do push. O serviço guarda o endereço de entrega criado
@@ -283,6 +296,17 @@ embutido, os links internos e as âncoras, a navegação unificada, os payloads 
 uma compra ou um guia aponta para uma parada que não existe. O financeiro tem sua própria interface na pasta
 `financeiro/` e recebe os dados pela API privada.
 
+O `checar.js` também segue o relógio de cada dia e aponta:
+
+- visita com mais de 2h30;
+- mais de 25 minutos vagos entre duas paradas, já descontado o trajeto;
+- trajeto que não cabe no intervalo;
+- duração do card diferente do horário;
+- dia sem almoço ou sem jantar.
+
+As exceções ficam na lista `RITMO`, no mesmo arquivo, com o motivo de cada uma. A DisneySea, o
+estúdio do Harry Potter e Akihabara estão nela.
+
 ## Regerar depois de mexer na planilha
 
 O site é gerado a partir de `Roteiro Japão.xlsx`, que fica **fora deste repositório**
@@ -304,9 +328,10 @@ publicado pelo GitHub Pages.
 ### Mudar o roteiro sem mexer na planilha
 
 `dados.json` é o extrato do `.xlsx` e **não se edita à mão**. A planilha consolidada
-contém o programa de 06/10/2026, e o `otimizacao.json` aplica por cima o de 25/12/2026.
+contém o programa de 06/10/2026, e o `otimizacao.json` aplica por cima o de 27/12/2026.
 O formato está descrito no começo do `otimizacao.py`: dias inteiros em `dias`, ajustes
-pontuais em `correcoes`, textos finais em `textos`. Uma correção que não encontra o
+pontuais em `correcoes`, textos finais em `textos` e, em `destinos`, o nome de cada parada
+dentro das instruções de trajeto, com o artigo (“Caminhe até o Shitennoji”). Uma correção que não encontra o
 original interrompe a geração, para nenhuma mudança se perder em silêncio. Mudanças no
 programa entram nesse arquivo.
 
@@ -420,11 +445,11 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
 - `mapa/pontos.json` — coordenadas, horários, trechos e curadoria de cada dia mapeado.
 - `extrair.py` — lê a planilha e grava `dados.json`.
 - `gerar_site.py` — junta os templates, `core/` e os dados e escreve as páginas e o `ingressos.ics`.
-- `otimizacao.py` / `otimizacao.json` — o programa de 25/12/2026. `otimizacao.montar()` encadeia extrato, decisões, programa e textos, para o site e a planilha exportada saírem iguais.
+- `otimizacao.py` / `otimizacao.json` — o programa de 27/12/2026. `otimizacao.montar()` encadeia extrato, decisões, programa e textos, para o site e a planilha exportada saírem iguais.
 - `ingressos.py` / `ingressos.json` — compras, preços e datas de venda. As datas são escritas no horário do Japão e convertidas para Fortaleza. A lista mostra e soma o preço por adulto (`adulto`); o total da compra (`grupo`) aparece dentro do item.
 - `paginas.py` / `paginas.json` — blocos e textos das páginas gerais.
 - `apresentacao.py` — textos e grafia do site; preserva os dados e o histórico nos arquivos de origem.
-- `checar.js` — valida JavaScript, links internos, navegação unificada, estruturas das páginas, payloads, fotos dos cards e regras de conteúdo após a geração.
+- `checar.js` — valida JavaScript, links internos, navegação unificada, estruturas das páginas, payloads, fotos dos cards, ritmo dos dias e regras de conteúdo após a geração.
 - `dados.json` — o roteiro extraído da planilha. **Fora do repositório.**
 - `ajustes.py` / `ajustes.json` — a camada de decisões por cima do extrato; o
   `.json` fica **fora do repositório** porque guarda o motivo de cada uma.

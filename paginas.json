@@ -31,16 +31,16 @@
    "anterior": {"pacote": "kyoto", "ate": "p2"}
   },
   {
-   "data": "2027-03-22", "de": "base", "ate": "e3",
+   "data": "2027-03-22", "de": "base", "ate": "p4",
    "nome": "Laon Inn → La Vista, em Kawaguchiko",
-   "sai": "06:45", "chega": "13:20",
-   "texto": "Shinkansen das 8h15 até Mishima e ônibus das 11h20 até o lago, os dois com reserva.",
+   "sai": "06:45", "chega": "14:55",
+   "texto": "Shinkansen das 7h51 até Mishima e ônibus das 10h20 até Kawaguchiko, os dois com reserva. O almoço e o Oishi Park ficam no caminho do hotel.",
    "compras": ["shinkansen-fuji", "onibus-fuji"]
   },
   {
-   "data": "2027-03-23", "de": "p3", "ate": "fim",
+   "data": "2027-03-23", "de": "p3", "ate": "ck",
    "nome": "Kawaguchiko → Hotel Oojima, em Tóquio",
-   "sai": "15:00", "chega": "17:45",
+   "sai": "14:30", "chega": "17:05",
    "texto": "Ônibus expresso até o terminal Busta Shinjuku e metrô direto até Ojima.",
    "compras": ["onibus-toquio"]
   },
@@ -54,7 +54,7 @@
   {
    "data": "2027-04-01", "de": "mg", "ate": "kx",
    "nome": "GRAND PIA 2 → Aeroporto de Kansai",
-   "sai": "13:40", "chega": "15:06",
+   "sai": "13:40", "chega": "14:59",
    "texto": "JR direto de Bentencho, às 14h01. Embarque nos carros 1 a 4: a composição se divide, e só essa parte vai ao aeroporto.",
    "anterior": {"pacote": "osaka", "de": "p1", "ate": "p2"}
   }
@@ -83,7 +83,7 @@
   {
    "etapa": "fuji",
    "fatos": [
-    ["Chegada", "22/03. As malas ficam no hotel às 13h20; o check-in vai das 15h às 19h."],
+    ["Chegada", "22/03, às 14h55, depois do almoço e do Oishi Park. O check-in vai das 15h às 19h."],
     ["Saída", "23/03, com traslado gratuito até a estação"],
     ["Refeições", "Jantar e café da manhã na diária"]
    ],
@@ -92,7 +92,7 @@
   {
    "etapa": "tokyo",
    "fatos": [
-    ["Chegada", "23/03, por volta das 17h45. As instruções de entrada estão na reserva do Airbnb."],
+    ["Chegada", "23/03, por volta das 17h05. As instruções de entrada estão na reserva do Airbnb."],
     ["Saída", "30/03 às 8h30"],
     ["Estação", "Ojima (Toei Shinjuku), a 200 m pela saída A4, com elevador"]
    ],
@@ -113,7 +113,7 @@
  "malas": [
   ["15/03", "Do aeroporto a Tengachaya", "Com o grupo, no trem. Os vagões das pontas costumam ir mais vazios."],
   ["18/03", "De Osaka a Kyoto", "Com o grupo. O Laon guarda tudo desde as 10h25."],
-  ["21/03", "De Kyoto a Tóquio", "As malas grandes ficam na recepção do Laon à noite, e a Yamato entrega em Ojima na noite de 23/03. Cada pessoa segue para o Fuji com uma mochila, porque o ônibus de Mishima aceita um volume por passageiro."],
+  ["21/03", "De Kyoto a Tóquio", "As malas grandes ficam na recepção do Laon à noite, e a Yamato entrega em Ojima na noite de 23/03, das 19h às 21h. Cada pessoa segue para o Fuji com uma mochila, porque o ônibus de Mishima aceita um volume por passageiro."],
   ["Até 29/03", "De Tóquio ao aeroporto", "A Yamato leva de Ojima para o Terminal 1 do KIX, com pelo menos dois dias de antecedência. O balcão entrega em 01/04. Bentencho fica só com a bagagem de duas noites."]
  ],
 
@@ -202,7 +202,7 @@
      {
       "id": "prep-app", "legado": [],
       "nome": "Instalar o app e baixar os mapas",
-      "texto": "Instale o roteiro no celular de quem vai consultar os dias na viagem. Abra uma vez no Wi-Fi e espere aparecer “Tudo guardado”. São cerca de 40 MB.",
+      "texto": "Instale o roteiro no celular de quem vai consultar os dias na viagem. Abra uma vez no Wi-Fi e espere aparecer “Tudo guardado”. São cerca de 43 MB.",
       "link": "app.html", "linkTexto": "Como instalar"
      },
      {
@@ -218,7 +218,7 @@
      {
       "id": "prep-envio-kyoto", "legado": ["prep-compras-29"],
       "nome": "21/03: despachar as malas grandes de Kyoto",
-      "texto": "Combine a coleta da Yamato com a recepção do Laon no check-in, em 18/03. O grupo volta ao hotel às 20h45 e sai às 6h45 do dia seguinte. A entrega em Ojima é na noite de 23/03. Separe uma mochila por pessoa para o Fuji.",
+      "texto": "Combine a coleta da Yamato com a recepção do Laon no check-in, em 18/03. O grupo volta ao hotel às 19h30 e sai às 6h45 do dia seguinte. Peça a entrega em Ojima em 23/03, na faixa das 19h às 21h. Separe uma mochila por pessoa para o Fuji.",
       "link": "logistica.html#malas", "linkTexto": "Plano das malas"
      },
      {
@@ -258,7 +258,7 @@
     "itens": [
      {"id": "mala-camadas", "legado": ["prep-mala-8"], "nome": "Roupa em camadas", "texto": "As manhãs ficam entre 5 e 7 °C, e as tardes chegam a 14 ou 17 °C. Leve camiseta térmica, malha leve e um casaco que corte o vento."},
      {"id": "mala-tenis", "legado": ["prep-mala-9"], "nome": "Tênis amaciado e um par reserva", "texto": "O roteiro soma {kmPe} km a pé entre as paradas, {kmPeDia} km por dia em média e {kmPePico} km em {diaPico}, fora o que se anda dentro de parques e templos."},
-     {"id": "mala-facil", "legado": ["prep-mala-10", "prep-mala-11"], "nome": "Calçado fácil de tirar e meias sem furos", "texto": "Nijō, Sanjūsangen-dō, o ryokan e os restaurantes de tatame pedem para tirar os sapatos. Duas ou três meias térmicas ajudam no piso frio."},
+     {"id": "mala-facil", "legado": ["prep-mala-10", "prep-mala-11"], "nome": "Calçado fácil de tirar e meias sem furos", "texto": "Nijō, Sanjūsangen-dō, Tōfuku-ji e os restaurantes de tatame pedem para tirar os sapatos. Duas ou três meias térmicas ajudam no piso frio."},
      {"id": "mala-frio", "legado": ["prep-mala-12"], "nome": "Gorro, cachecol e luvas", "texto": "Kawaguchiko chega perto de 0 °C à noite e ao amanhecer, em 22 e 23/03."},
      {"id": "mala-lavar", "legado": ["prep-mala-13"], "nome": "Roupa que seca rápido", "texto": "Com uma lavagem a cada quatro ou cinco dias, a mala fica menor. Confira quais hospedagens têm máquina."}
     ]
@@ -310,7 +310,7 @@
 
   "emCasa": [
    ["Secador de cabelo", "A rede japonesa é de 100 V. Confira nas hospedagens; hotéis e Airbnbs costumam ter."],
-   ["Pijama grosso e chinelo", "O ryokan de Kawaguchiko empresta yukata e chinelo."],
+   ["Pijama grosso e chinelo", "O hotel de Kawaguchiko empresta yukata e chinelo."],
    ["Roupa de banho para o onsen", "Entra-se sem roupa, em alas separadas."],
    ["Frascos grandes", "Xampu e pasta de dente se compram em qualquer drogaria."]
   ]
@@ -319,43 +319,57 @@
  "comer": [
   {"cidade": "osaka", "visita": "2027-03-16", "parada": "p1", "nome": "Kuromon Ichiba", "texto": "Mercado coberto de 580 m em Nipponbashi. Ostra grelhada, wagyu na brasa, sashimi e melão para o café da manhã."},
   {"cidade": "osaka", "visita": "2027-03-16", "parada": "tk", "nome": "Takimi-koji", "texto": "Rua cenográfica dos anos 1920 no subsolo do Umeda Sky, com okonomiyaki, kushikatsu e tonkatsu.", "anterior": {"pacote": "osaka", "retirar": true}},
-  {"cidade": "osaka", "visita": "2027-03-17", "parada": "p3", "nome": "Shinsekai", "texto": "Kushikatsu aos pés da torre Tsūtenkaku, por ¥130 a ¥250 o espeto. Os restaurantes abrem por volta das 11h."},
-  {"cidade": "osaka", "visita": "2027-03-17", "parada": "p5", "nome": "Dotonbori e Hozenji Yokocho", "texto": "Takoyaki, okonomiyaki e ramen à beira do canal. O grupo também almoça ali em 16/03 e janta em 30/03. Das 19h às 21h a ponte Ebisubashi fica cheia."},
+  {"cidade": "osaka", "visita": "2027-03-17", "parada": "p3", "nome": "Shinsekai", "texto": "Kushikatsu aos pés da torre Tsūtenkaku, por ¥130 a ¥250 o espeto. É o jantar de 17/03, com os letreiros acesos.", "anterior": {"pacote": "osaka", "texto": "Kushikatsu aos pés da torre Tsūtenkaku, por ¥130 a ¥250 o espeto. Os restaurantes abrem por volta das 11h."}},
+  {"cidade": "osaka", "visita": "2027-03-30", "parada": "p5", "nome": "Dotonbori e Hozenji Yokocho", "texto": "Takoyaki, okonomiyaki e ramen à beira do canal, no almoço de 16/03 e no jantar de 30/03. Das 19h às 21h a ponte Ebisubashi fica cheia."},
   {"cidade": "osaka", "visita": "2027-03-31", "parada": "p2", "nome": "Tenjinbashi-suji", "texto": "Galeria de bairro com 2,6 km, cafés antigos e preços mais baixos que os de Dotonbori."},
+  {"cidade": "osaka", "visita": "2027-03-31", "parada": "jd", "nome": "Namba Parks", "texto": "Jantar de despedida no 6º ou no 7º andar, no mesmo prédio das últimas compras. Há salas reservadas e cadeirão.", "compra": "mesa-despedida", "anterior": {"pacote": "osaka", "retirar": true}},
   {"cidade": "osaka", "visita": "2027-04-01", "parada": "tp", "nome": "Naniwa Kuishinbo Yokocho", "texto": "Praça de alimentação com cenário dos anos 1960, ao lado do aquário. Acomoda 13 pessoas sem reserva.", "anterior": {"pacote": "osaka", "visita": "2027-03-16", "parada": "p4"}},
   {"cidade": "kyoto", "visita": "2027-03-18", "parada": "nk", "nome": "Nishiki Market", "texto": "Cerca de 130 bancas em 400 m: tako tamago, croquetes, yuba e mochi. Come-se em pé, na frente da banca.", "anterior": {"pacote": "kyoto", "visita": "2027-03-19", "parada": "p6"}},
   {"cidade": "kyoto", "visita": "2027-03-19", "parada": "al", "nome": "Estação de Kyoto", "texto": "Oito casas de ramen no 10º andar e refeições prontas no subsolo da Isetan. Depois das 12h há fila.", "anterior": {"pacote": "kyoto", "parada": "e5"}},
-  {"cidade": "kyoto", "visita": "2027-03-20", "parada": "jt", "nome": "Aeon Mall Kyoto", "texto": "Praça de alimentação com área para crianças, a 8 minutos a pé da Estação de Kyoto. Fecha às 21h.", "anterior": {"pacote": "kyoto", "retirar": true}},
-  {"cidade": "kyoto", "visita": "2027-03-21", "parada": "e9", "nome": "Pontocho", "texto": "Beco de 2 m de largura à beira do Kamo, também em 19/03. Para 13 pessoas, reserve.", "compra": "mesa-pontocho"},
-  {"cidade": "fuji", "visita": "2027-03-22", "parada": "p5", "nome": "Jantar no ryokan", "texto": "Bufê japonês e ocidental, com hōtō, o macarrão da região. Escolha a sessão no check-in."},
+  {"cidade": "kyoto", "visita": "2027-03-19", "parada": "e9", "nome": "Pontocho", "texto": "Beco de 2 m de largura à beira do Kamo, com casas que têm salas reservadas. Para 13 pessoas, reserve.", "compra": "mesa-pontocho", "anterior": {"pacote": "kyoto", "visita": "2027-03-21"}},
+  {"cidade": "kyoto", "visita": "2027-03-20", "parada": "jt", "nome": "Ginza Lion, no Avanti", "texto": "Cervejaria em frente à saída Hachijo da Estação de Kyoto, com cadeirão e mesas para mais de 20 pessoas. Sem reserva, use o 4º andar do Aeon Mall, ao lado.", "anterior": {"pacote": "kyoto", "retirar": true}},
+  {"cidade": "kyoto", "visita": "2027-03-21", "parada": "al", "nome": "Omen, no Caminho dos Filósofos", "texto": "Udon em uma casa de 77 lugares, a poucos minutos do Ginkaku-ji. Ligue antes para sentar o grupo.", "anterior": {"pacote": "kyoto", "retirar": true}},
+  {"cidade": "fuji", "visita": "2027-03-22", "parada": "al", "nome": "Hoto Fudo", "texto": "Hōtō, o macarrão grosso da região com abóbora e missô, por ¥1.380 a panela. Fica em frente à estação de Kawaguchiko."},
+  {"cidade": "fuji", "visita": "2027-03-22", "parada": "jt", "nome": "Jantar no La Vista", "texto": "Jantar ocidental de oito pratos, servido à mesa. Escolha a sessão das 17h30 no check-in."},
+  {"cidade": "tokyo", "visita": "2027-03-25", "parada": "al", "nome": "Saguão do estúdio do Harry Potter", "texto": "Hambúrguer, massa, pizza e salada antes da entrada. No meio do percurso, o Backlot Café serve cerveja amanteigada sem álcool."},
   {"cidade": "tokyo", "visita": "2027-03-25", "parada": "p4", "nome": "Omoide Yokocho", "texto": "Dois becos com cerca de 60 casinhas de yakitori, de cinco ou seis lugares. Passe para ver e jante por perto."},
-  {"cidade": "tokyo", "visita": "2027-03-26", "parada": "p2", "nome": "Hoppy-dori", "texto": "Duas quadras de izakayas com mesas na calçada, em Asakusa. Chegue ao meio-dia para juntar mesas."},
-  {"cidade": "tokyo", "visita": "2027-03-26", "parada": "p6", "nome": "Solamachi", "texto": "Restaurantes nos andares 6 e 7, na base da Skytree, com elevador, cadeirão e fraldário."},
-  {"cidade": "tokyo", "visita": "2027-03-27", "parada": "p3", "nome": "Mercado externo do Tsukiji", "texto": "Cerca de 400 bancas. O melhor movimento vai das 9h às 14h."},
-  {"cidade": "tokyo", "visita": "2027-03-28", "parada": "p3", "nome": "Ameyoko", "texto": "Kebab, gyoza e frutos do mar sob os trilhos, entre Ueno e Okachimachi. Leve dinheiro vivo."}
+  {"cidade": "tokyo", "visita": "2027-03-25", "parada": "jt", "nome": "Mo-Mo-Paradise, em Shinjuku", "texto": "Shabu-shabu à vontade, com 136 lugares, cadeirão e trocador. Reserve para 13.", "compra": "mesas-toquio"},
+  {"cidade": "tokyo", "visita": "2027-03-26", "parada": "p2", "nome": "Hoppy-dori", "texto": "Duas quadras de izakayas com mesas na calçada, em Asakusa. Chegue às 11h30 para juntar mesas."},
+  {"cidade": "tokyo", "visita": "2027-03-26", "parada": "p6", "nome": "Solamachi", "texto": "Restaurantes nos andares 6 e 7, na base da Skytree, com elevador, cadeirão e fraldário. Às 18h30 a espera passa de 20 minutos: reserve."},
+  {"cidade": "tokyo", "visita": "2027-03-27", "parada": "p3", "nome": "Mercado externo do Tsukiji", "texto": "Cerca de 400 bancas. Depois das 13h parte delas começa a recolher."},
+  {"cidade": "tokyo", "visita": "2027-03-27", "parada": "jt", "nome": "KITTE, na Estação de Tóquio", "texto": "Restaurantes no 5º e no 6º andar, em frente à fachada da estação: porco empanado, pizza e comida japonesa. Sábado à noite, reserve."},
+  {"cidade": "tokyo", "visita": "2027-03-28", "parada": "p3", "nome": "Ameyoko", "texto": "Kebab, gyoza e frutos do mar sob os trilhos, entre Ueno e Okachimachi. Leve dinheiro vivo."},
+  {"cidade": "tokyo", "visita": "2027-03-29", "parada": "al", "nome": "Sakura-tei, em Harajuku", "texto": "Okonomiyaki feito na chapa da mesa, em uma casa de 210 lugares. O rodízio do almoço custa ¥2.200."}
  ],
 
  "compras": [
   {"cidade": "osaka", "visita": "2027-03-16", "parada": "p7", "nome": "Nakazakicho", "texto": "Brechós, cerâmica e papelaria de autor em casas de madeira. Cada loja define a própria folga."},
+  {"cidade": "osaka", "visita": "2027-03-16", "parada": "lc", "nome": "LUCUA SOUTH, em Umeda", "texto": "Nintendo OSAKA e Pokémon Center no 13º andar, Star Wars Store no 12º. Fica colada à estação Osaka.", "anterior": {"pacote": "osaka", "retirar": true}},
+  {"cidade": "osaka", "visita": "2027-03-30", "parada": "p4", "nome": "Shinsaibashi-suji", "texto": "Galeria coberta de 600 m com drogarias, Uniqlo e GU, ao lado da Daimaru e do Parco. As lojas abrem das 11h às 21h."},
+  {"cidade": "osaka", "visita": "2027-03-30", "parada": "am", "nome": "Amerikamura", "texto": "Brechós, discos e moda de rua em volta da praça Triangle Park. O shopping Big Step abre das 11h às 20h."},
   {"cidade": "osaka", "visita": "2027-03-31", "parada": "p4", "nome": "Den Den Town", "texto": "Eletrônicos, games e figuras, das 11h às 20h. As lojas são apertadas: os carrinhos ficam na porta, em turnos."},
-  {"cidade": "osaka", "visita": "2027-03-31", "parada": "p3", "nome": "Shinsaibashi-suji", "texto": "Galeria coberta de 600 m com drogarias, Uniqlo, GU e Daimaru, também em 30/03."},
+  {"cidade": "osaka", "visita": "2027-03-31", "parada": "np", "nome": "Namba Parks", "texto": "Shopping com jardim suspenso, Toys\"R\"Us, Babies\"R\"Us e Tower Records. As lojas abrem das 11h às 21h.", "anterior": {"pacote": "osaka", "retirar": true}},
   {"cidade": "kyoto", "visita": "2027-03-18", "parada": "nk", "nome": "Aritsugu, no Nishiki", "texto": "Facas com gravação do nome. Conte com fila e leve na mala despachada.", "anterior": {"pacote": "kyoto", "visita": "2027-03-19", "parada": "p6"}},
   {"cidade": "kyoto", "visita": "2027-03-18", "parada": "sn", "nome": "Sannenzaka e Ninenzaka", "texto": "Cerâmica, incenso, tenugui e yatsuhashi. A maioria das lojas fecha às 18h.", "anterior": {"pacote": "kyoto", "visita": "2027-03-21", "parada": "p6"}},
-  {"cidade": "kyoto", "visita": "2027-03-19", "parada": "tm", "nome": "Teramachi e Shinkyogoku", "texto": "Galerias cobertas e paralelas entre a Shijo e a Sanjo: lembranças, roupas, farmácias, papelaria e chá. Muitas lojas fecham às 19h.", "anterior": {"pacote": "kyoto", "retirar": true}},
+  {"cidade": "kyoto", "visita": "2027-03-21", "parada": "tm", "nome": "Teramachi e Shinkyogoku", "texto": "Galerias cobertas e paralelas entre a Shijo e a Sanjo: lembranças, roupas, farmácias, papelaria e chá. Muitas lojas fecham às 19h.", "anterior": {"pacote": "kyoto", "retirar": true}},
+  {"cidade": "tokyo", "visita": "2027-03-25", "parada": "hp", "nome": "Loja do estúdio do Harry Potter", "texto": "Fica no fim do percurso. Reserve meia hora."},
+  {"cidade": "tokyo", "visita": "2027-03-25", "parada": "jt", "nome": "Onitsuka Tiger, em Shinjuku", "texto": "A loja principal da marca fica a 140 m do jantar e fecha às 20h. Há outras no Solamachi, em 26/03, e no Parco de Shinsaibashi, em 30/03."},
   {"cidade": "tokyo", "visita": "2027-03-26", "parada": "p1", "nome": "Nakamise e Asakusa", "texto": "Leques, meias tabi e doces a caminho do Sensoji."},
   {"cidade": "tokyo", "visita": "2027-03-26", "parada": "p3", "nome": "Kappabashi", "texto": "Cerca de 170 lojas de facas, panelas e réplicas de comida. Entre na loja de facas até as 16h, para dar tempo de gravar."},
+  {"cidade": "tokyo", "visita": "2027-03-26", "parada": "so", "nome": "Solamachi", "texto": "Pokémon Center no 4º andar, Onitsuka Tiger no 3º e loja do Studio Ghibli. Tudo fecha às 21h."},
   {"cidade": "tokyo", "visita": "2027-03-27", "parada": "p5", "nome": "Ginza", "texto": "Itoya, com doze andares de papelaria, Uniqlo e Muji. Aos sábados a avenida fecha aos carros até as 17h."},
+  {"cidade": "tokyo", "visita": "2027-03-27", "parada": "cs", "nome": "Tokyo Character Street", "texto": "Cerca de 30 lojas de personagens no subsolo da Estação de Tóquio: Pokémon, Jump, LEGO, Sanrio e Chiikawa. Das 10h às 20h30."},
   {"cidade": "tokyo", "visita": "2027-03-28", "parada": "p4", "nome": "Akihabara", "texto": "Eletrônicos, games e colecionáveis. A página do dia traz as lojas com o horário de cada uma."},
   {"cidade": "tokyo", "visita": "2027-03-29", "parada": "p3", "nome": "Kiddy Land, em Omotesando", "texto": "Cinco andares de brinquedos, com Snoopy, Ghibli, Sanrio e Rilakkuma."},
   {"cidade": "tokyo", "visita": "2027-03-29", "parada": "p4", "nome": "Shibuya Parco, 6º andar", "texto": "Nintendo TOKYO, Pokémon Center e Jump Shop, abertos desde as 10h. Retire a senha do andar ao chegar."}
  ],
 
  "chuva": [
-  {"cidade": "osaka", "nome": "Chuva em Osaka", "texto": "Troque a ordem e fique sob cobertura: Kuromon, Kaiyukan, Umeda Sky pelo elevador interno, Senba Center Building e a galeria de Shinsaibashi."},
-  {"cidade": "kyoto", "nome": "Chuva em Kyoto", "texto": "Nishiki, Sanjūsangen-dō, o palácio Ninomaru do Nijō e a Estação de Kyoto são cobertos. Com o bambuzal molhado, comece pelo Tenryū-ji."},
+  {"cidade": "osaka", "nome": "Chuva em Osaka", "texto": "Troque a ordem e fique sob cobertura: Kuromon, Kaiyukan, LUCUA SOUTH, Namba Parks e a galeria de Shinsaibashi."},
+  {"cidade": "kyoto", "nome": "Chuva em Kyoto", "texto": "Nishiki, Sanjūsangen-dō, o palácio Ninomaru do Nijō, a Estação de Kyoto e as galerias Teramachi e Shinkyogoku são cobertos. Com o bambuzal molhado, comece pelo Tenryū-ji."},
   {"cidade": "kyoto", "nome": "Ônibus lotado no feriado, de 20 a 22/03", "texto": "Prefira Keihan, Hankyu e metrô. Ao cotar van ou táxi, informe 13 pessoas, a idade das crianças, os carrinhos e as malas."},
   {"cidade": "fuji", "nome": "Fuji encoberto", "texto": "Mantenha o Oishi Park pela margem do lago, o onsen e o jantar. Compre o teleférico só com céu limpo; sem ele, dá para antecipar o ônibus para Tóquio."},
-  {"cidade": "tokyo", "nome": "Chuva em Tóquio", "texto": "teamLab Planets, Museu Nacional, Solamachi e as lojas de Akihabara são cobertos. A vista da Skytree e do Shibuya Sky depende das nuvens."},
+  {"cidade": "tokyo", "nome": "Chuva em Tóquio", "texto": "O estúdio do Harry Potter, o teamLab Planets, o Museu Nacional, o Solamachi e as lojas de Akihabara são cobertos. A vista da Skytree e do Shibuya Sky depende das nuvens."},
   {"cidade": "tokyo", "nome": "Shibuya Sky esgotado", "texto": "O observatório do Governo Metropolitano, no 45º andar, em Shinjuku, é gratuito e abre até as 22h."}
  ],
 
@@ -373,7 +387,7 @@
    ["Chegada a Bentencho", "22h25", "22h25, ou perto da 1h, de táxi, com o último voo"],
    ["Voos", "De Tóquio (Haneda) a Seul (Gimpo) e de Seul a Osaka (Kansai)", "De Osaka (Kansai) a Seul (Gimpo), ida e volta no mesmo dia"],
    ["Passagens por adulto", "¥19.100 de Tóquio a Seul e US$ 105 a 114 de Seul a Osaka. O grupo deixa de pagar ¥14.920 pelo trem de Tóquio a Osaka", "US$ 210 a 226, ida e volta. A Peach anuncia trechos a partir de ¥5.280, mais taxas"],
-   ["Sai do roteiro", "O trem para Osaka e a noite em Dotonbori, em 30/03; o castelo e o jantar, em 31/03", "O castelo e o jantar de 31/03, só para quem viaja"],
+   ["Sai do roteiro", "O trem para Osaka, as lojas de Shinsaibashi e a noite em Dotonbori, em 30/03; o castelo, Namba Parks e o jantar, em 31/03", "O castelo, Namba Parks e o jantar de 31/03, só para quem viaja"],
    ["Já pago e sem uso", "A noite de 30/03 no GRAND PIA 2", "Nada"],
    ["Com os bebês", "Dá certo: um voo por dia e uma noite inteira de sono", "Evite: são quase 17 horas fora, com dois voos"]
   ],
@@ -482,7 +496,7 @@
   "mudancas": [
    [
     "Em dois dias",
-    ["Em 30/03 o grupo voa de Tóquio a Seul, em vez de pegar o trem para Osaka. Shinsaibashi e o jantar em Dotonbori saem desse dia; Dotonbori continua em 16 e 17/03.", "Na noite de 31/03 o voo de Seul pousa em Osaka, no mesmo aeroporto da volta para casa. Ninguém volta a Tóquio.", "Em 31/03 saem o Castelo de Osaka, a Tenjinbashi-suji e o jantar de despedida. O castelo cabe na manhã de 17/03, ainda sem as cerejeiras abertas.", "O GRAND PIA 2 fica pago e vazio na noite de 30/03. Avise o anfitrião de que o grupo chega em 31/03, depois das 22h.", "Entre o pouso em Kansai e o voo para Doha há 22 horas. Se a volta atrasar, ainda resta a manhã de 01/04."]
+    ["Em 30/03 o grupo voa de Tóquio a Seul, em vez de pegar o trem para Osaka. Shinsaibashi, a Amerikamura e o jantar em Dotonbori saem desse dia. Dotonbori continua no almoço de 16/03 e cabe também no jantar de 17/03.", "Na noite de 31/03 o voo de Seul pousa em Osaka, no mesmo aeroporto da volta para casa. Ninguém volta a Tóquio.", "Em 31/03 saem o Castelo de Osaka, a Tenjinbashi-suji, Den Den Town e o jantar de despedida. O castelo cabe na manhã de 17/03, ainda sem as cerejeiras abertas.", "O GRAND PIA 2 fica pago e vazio na noite de 30/03. Avise o anfitrião de que o grupo chega em 31/03, depois das 22h.", "Entre o pouso em Kansai e o voo para Doha há 22 horas. Se a volta atrasar, ainda resta a manhã de 01/04."]
    ],
    [
     "Em um dia",
@@ -506,7 +520,7 @@
   ],
   "descartadas": [
    ["18 e 19/03", "O grupo troca de Osaka para Kyoto em 18/03. A viagem tiraria o Kiyomizu, o Castelo Nijō e a primeira noite em Gion."],
-   ["25 e 26/03", "Caem no Shinjuku Gyoen com as cerejeiras abertas e no ingresso da Skytree, comprado com data e hora."],
+   ["25 e 26/03", "Caem no Shinjuku Gyoen com as cerejeiras abertas e nos ingressos do estúdio do Harry Potter e da Skytree, comprados com data e hora."],
    ["Um dia, saindo de Tóquio", "A passagem direta custa cerca de ¥62.000 e sobram menos de 5 horas na cidade."],
    ["Madrugada saindo de Haneda", "Sai entre 1h30 e 2h10 e volta perto da meia-noite. Rende 13 horas na cidade, com duas noites mal dormidas."]
   ],

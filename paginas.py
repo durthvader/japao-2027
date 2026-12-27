@@ -190,7 +190,7 @@ def custos(ctx):
     comida = 6000 * len(ctx.dias)
     linhas = [
         ('Transporte no Japão', 'Trens-bala com assento reservado, metrô e ônibus', transporte),
-        ('Ingressos', 'Os onze comprados antes e os pagos no dia', entradas),
+        ('Ingressos', 'Os oito comprados antes e os pagos no dia', entradas),
         ('Alimentação', '¥6.000 por dia, em %d dias' % len(ctx.dias), comida),
     ]
     corpo = ''.join(

@@ -23,6 +23,7 @@ Chaves do otimizacao.json:
                    alerta, must, comidas e compras, para a parada. null apaga o campo. Numa
                    parada sem atividade, como um jantar, obs é o texto que a página mostra
   textosPernas     instrução de um trecho ("de>para"). null apaga
+  destinos         nome da parada dentro de uma instrução ("Caminhe até o Shitennoji"), com artigo
   textosAlternativas  título, texto, tipo ou refs de uma alternativa, pela posição. null retira
   voos, voosNotas  observação de cada voo e notas de conexão
   notasFora        notas gerais que ganharam página própria
@@ -335,6 +336,14 @@ def _textos(djs, geo, cfg):
                 g.pop('desc', None)
                 if texto:
                     g['desc'] = texto
+    for data, nomes in cfg.get('destinos', {}).items():
+        if _novo(cfg, data) is False:
+            continue
+        for pid, nome in nomes.items():
+            p = next((x for x in geo[data]['paradas'] if x['id'] == pid), None)
+            if p is None:
+                raise SystemExit('otimizacao.json: destino para parada inexistente %s/%s' % (data, pid))
+            p['destino'] = nome
 
 
 def _alternativas(geo, cfg):

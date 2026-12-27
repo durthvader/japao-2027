@@ -7,6 +7,7 @@ aviso. Uma data corrigida no ingressos.json muda o aviso depois da publicação.
 
 Compras: às 9h do dia em que a venda abre e 30 minutos antes. Se ela abre antes das 10h, o
 primeiro aviso sai às 20h da véspera. Data aproximada tem só o das 9h.
+O que já está à venda só avisa na data de 'avisarAntes', se houver.
 Contagem: às 9h, de 10 em 10 dias até o embarque.
 """
 import datetime as dt
@@ -89,6 +90,8 @@ def _compra(i, chegada, volta):
         a = i['avisarAntes']
         q = dt.datetime.fromisoformat(a['quando'])
         saida.append(novo('-antes', q, _fim_do_dia(q), a['titulo'], a['texto']))
+    if i.get('aberto'):
+        return saida
     if i.get('abreTexto'):
         return saida + [novo('-dia', manha, _fim_do_dia(manha), nome, _texto(i))]
     if d.hour <= MANHA:
@@ -111,9 +114,7 @@ def montar(cfg):
     chegada, volta = (dt.date.fromisoformat(viagem[k]) for k in ('inicioJapao', 'fimJapao'))
     lista = _contagem(embarque)
     for i in cfg['itens']:
-        if i.get('aberto'):
-            continue
-        if i.get('abreTexto') and not i.get('avisar'):
+        if i.get('abreTexto') and not i.get('avisar') and not i.get('aberto'):
             raise SystemExit("ingressos.json: %s tem data aproximada e precisa de 'avisar', o título do aviso" % i['nome'])
         lista += _compra(i, chegada, volta)
     lista.sort(key=lambda a: (dt.datetime.fromisoformat(a['quando']), a['id']))

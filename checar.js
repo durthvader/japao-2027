@@ -676,6 +676,77 @@ function verificarFotos(arq, data, geo, fotos) {
   return cards.length;
 }
 
+/* O ritmo do dia. Um bloco maior que a visita, uma hora sem programa, um trajeto que nao cabe
+ * entre duas paradas ou um dia sem refeicao: o mapa e os cartoes continuam certos, e so quem
+ * segue o relogio percebe. O que foge da regra de proposito esta em RITMO, com o motivo. */
+const VISITA_MAX = 150, VAZIO_MAX = 25, FOLGA_DURACAO = 25;
+const RITMO = {
+  '2027-03-24/p3': 'Fantasy Springs, dia inteiro no parque',
+  '2027-03-24/p2': 'a duracao do cartao e a do dia inteiro no parque',
+  '2027-03-24/pt': 'demais areas da DisneySea, dia inteiro no parque',
+  '2027-03-24/p4': 'a duracao do cartao inclui o metro',
+  '2027-03-24/fim': 'saida do parque com a multidao',
+  '2027-03-25/hp': 'percurso do estudio, de 3 a 4 horas, mais a loja',
+  '2027-03-28/p4': 'Akihabara, quatro horas pedidas pelo grupo',
+  '2027-03-18/p2': 'o trecho de trem ja esta dentro do bloco',
+  '2027-03-20/p7': 'margem para a hora marcada do teamLab',
+  '2027-03-22/p1': 'cafe da manha comprado na estacao antes do Shinkansen',
+  '2027-03-30/p2': 'ekiben e embarque na Estacao de Toquio',
+  '2027-04-01/kk': 'o aquario abre as 10h',
+  '2027-04-01/fim': 'alfandega, check-in e embarque do voo',
+  '2027-03-15/almoco': 'o grupo pousa as 16h25',
+  '2027-04-01/jantar': 'servido a bordo',
+};
+
+function verificarRitmo(arq, data, geo, atividades) {
+  const minutos = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+  const relogio = m => Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0');
+  const nome = p => p.id + ' (' + (p.ativ || p.nome) + ')';
+  const livre = p => (data + '/' + (p.id || p)) in RITMO;
+  const paradas = Object.fromEntries(geo.paradas.map(p => [p.id, p]));
+  const horas = geo.paradas.filter(p => /^\d\d:\d\d$/.test(p.hora || ''));
+
+  for (const p of horas) {
+    if (!p.fim) continue;
+    const dura = minutos(p.fim) - minutos(p.hora);
+    if (dura <= 0) aviso(arq, 'termina antes de comecar: ' + nome(p));
+    if (!p.sai && dura > VISITA_MAX && !livre(p)) aviso(arq, 'visita de ' + relogio(dura) + ' em ' + nome(p));
+    // a duracao escrita no cartao tem que ser a do bloco
+    const texto = ((atividades.find(a => a.nome === p.ativ) || {}).duracao || '').match(/^(?:(\d+)h(\d\d)?|(\d+) min)/);
+    if (texto && !livre(p)) {
+      const dita = texto[3] ? +texto[3] : texto[1] * 60 + +(texto[2] || 0);
+      if (Math.abs(dita - dura) > FOLGA_DURACAO) aviso(arq, 'bloco de ' + relogio(dura) + ' com duracao de ' + relogio(dita) + ' em ' + nome(p));
+    }
+  }
+
+  // o relogio anda com as pernas; dentro de um trem ou onibus com bloco proprio, o tempo e o do bloco
+  let pronto = null, trajeto = 0, embarcado = null;
+  const chegar = p => {
+    if (!/^\d\d:\d\d$/.test(p.hora || '') || p.tipo === 'estacao') return;
+    if (pronto != null) {
+      const sobra = minutos(p.hora) - pronto - trajeto;
+      if (sobra < -3) aviso(arq, 'faltam ' + -sobra + ' min para o trajeto ate ' + nome(p));
+      if (sobra > VAZIO_MAX && !livre(p)) aviso(arq, sobra + ' min vazios antes de ' + nome(p));
+    }
+    pronto = minutos(p.fim || p.hora);
+    trajeto = 0;
+  };
+  if (geo.paradas.length) chegar(geo.paradas[0]);
+  for (const g of geo.pernas) {
+    const de = paradas[g.de], para = paradas[g.para];
+    if (!de || !para) continue;
+    if (de.sai) embarcado = de.sai;
+    if (!embarcado) trajeto += g.min || 0;
+    if (g.para === embarcado) embarcado = null;
+    if (!embarcado) chegar(para);
+  }
+
+  const come = (a, b) => horas.some(p => (p.tipo === 'comida' || (p.comidas || []).length || /almo[cç]o|jantar/i.test(p.ativ || p.nome || ''))
+    && minutos(p.hora) < b && minutos(p.fim || p.hora) > a);
+  if (!come(11 * 60, 14 * 60 + 30) && !livre('almoco')) aviso(arq, 'dia sem almoco');
+  if (!come(17 * 60 + 30, 21 * 60) && !livre('jantar')) aviso(arq, 'dia sem jantar');
+}
+
 for (const arq of paginas) {
   const html = fs.readFileSync(path.join(BASE, arq), 'utf8');
   const htmlLimpo = limparHtmlParaInspecao(html);
@@ -785,7 +856,9 @@ for (const arq of paginas) {
   if (dup.length) aviso(arq, 'foto repetida no mesmo dia: ' + [...new Set(dup)].join(', '));
 
   // todo card tem foto, e a luz dela combina com a hora da visita
-  const cards = verificarFotos(arq, (constante(html, 'DIA') || {}).data, geo, fotos);
+  const dia = constante(html, 'DIA') || {};
+  const cards = verificarFotos(arq, dia.data, geo, fotos);
+  verificarRitmo(arq, dia.data, geo, dia.atividades || []);
 
   // a saida e o "0"; as paradas de verdade tem que numerar sem buraco
   const reais = geo.paradas.filter(p => p.ai != null && p.tipo !== 'base').length;

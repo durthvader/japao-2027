@@ -35,8 +35,8 @@
    "id": "kyoto",
    "nome": "Kyoto",
    "arquivo": "kyoto.pmtiles",
-   "versao": "f320599bf6ce",
-   "bytes": 6495187,
+   "versao": "ec08482576c2",
+   "bytes": 6512425,
    "de": 11,
    "ate": 15,
    "area": [
@@ -50,8 +50,8 @@
    "id": "fuji",
    "nome": "Kawaguchiko e Mishima",
    "arquivo": "fuji.pmtiles",
-   "versao": "8774e3d5a3aa",
-   "bytes": 2558203,
+   "versao": "9e58f139b046",
+   "bytes": 2919369,
    "de": 11,
    "ate": 15,
    "area": [
@@ -65,12 +65,12 @@
    "id": "tokyo",
    "nome": "Tóquio",
    "arquivo": "tokyo.pmtiles",
-   "versao": "2ce8a0a50cd7",
-   "bytes": 8173471,
+   "versao": "d5da40a047f2",
+   "bytes": 10449503,
    "de": 11,
    "ate": 15,
    "area": [
-    139.3945,
+    139.2188,
     35.3174,
     140.2734,
     36.0313

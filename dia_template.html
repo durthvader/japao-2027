@@ -1780,6 +1780,10 @@ const estacaoCurta = (p) => nomeEstacaoLimpo(p).replace(/\s*\([^)]*\)/g, "").rep
 /* nome do lugar dentro de uma frase: "Almoço no Nishiki Market" vira "o Nishiki Market" */
 function lugar(p) {
   if (!p) return "a próxima parada";
+  if (p.destino) {
+    const [, art, resto] = p.destino.match(/^((?:os?|as?) )?(.+)$/);
+    return (art || "") + `<strong>${esc(resto)}</strong>`;
+  }
   if (ehEstacao(p)) return `a estação <strong>${esc(estacaoCurta(p))}</strong>`;
   if (p.id === "fim" && p.ai == null) return `o <strong>${esc(nomeDe(p))}</strong>`;
   const nome = nomeDe(p).replace(/\s*\([^)]*\)/g, "").replace(/\s+e\s+(volta|check-in|jantar|compras|malas)\b.*$/i, "");
@@ -1864,7 +1868,7 @@ function etapas(legs) {
     } else {
       const a = ehEstacao(de) ? `<strong>${esc(estacaoCurta(de))}</strong>${codigo(de, "ini")}` : "";
       const b = ehEstacao(para) ? `<strong>${esc(estacaoCurta(para))}</strong>${codigo(para, "fim")}` : "";
-      frase = esc(linhaCurta(g)) + (a && b ? `, de ${a} a ${b}` : b ? ` até ${b}` : a ? `, embarque em ${a}` : ` até ${lugar(para)}`);
+      frase = esc(linhaCurta(g)) + (a && b ? `, de ${a} a ${b}` : b ? ` até ${b}` : a ? (para && para.destino ? `, de ${a} até ${lugar(para)}` : `, embarque em ${a}`) : ` até ${lugar(para)}`);
     }
     const num = [g.min == null ? "" : minTxt(g.min), m === "pe" ? (g.km ? distTxt(g.km) : "") : (g.custo ? iene(g.custo) : "")].filter(Boolean).join(", ");
     const desc = String(g.desc || g.nota || "").trim();
@@ -1885,7 +1889,7 @@ function linhaTrajeto(seg, idx) {
   const legs = comTrecho(seg.entre);
   if (!legs.length) return "";
   const yen = somaYen(legs);
-  const soma = [legs.length > 1 ? minTxt(somaMin(legs)) : "", yen ? iene(yen) : ""].filter(Boolean).join(", ");
+  const soma = [legs.length > 1 && legs.some(g => modoDe(g) !== "pe") ? minTxt(somaMin(legs)) : "", yen ? iene(yen) : ""].filter(Boolean).join(", ");
   const trilho = legs.map(g => modoDe(g) === "pe"
     ? `<i class="pe" style="flex-grow:${g.min || 1}"></i>`
     : `<i style="flex-grow:${g.min || 1};--linha:${esc(g.cor || "var(--c)")}"></i>`).join("");
@@ -1956,7 +1960,7 @@ const COMPLEMENTOS = {
     <p>Kaminarimon, Nakamise, Hōzōmon e salão principal, nessa ordem. As ruas paralelas Denpōin-dōri e Shin-Nakamise têm menos gente e servem melhor aos carrinhos. A ${maps("Don Quijote Asakusa Tokyo", "Don Quijote de Asakusa")} fica a poucos passos e reúne lembranças, doces e farmácia.</p>`,
   "2027-04-01:fim": `<h4>No aeroporto, nesta ordem</h4>
     <ol class="passos">
-      <li><time>15h06</time><span>Chegada do trem ao KIX.</span></li>
+      <li><time>14h59</time><span>Chegada do trem ao KIX.</span></li>
       <li><time>15h15</time><span>Quiosque da alfândega para confirmar as compras tax-free, com os produtos à mão. Depois do despacho não há como mostrá-los.</span></li>
       <li><time>15h45</time><span>Balcão da Qatar: malas, carrinhos e cartões de embarque.</span></li>
       <li><time>17h30</time><span>Segurança e imigração.</span></li>

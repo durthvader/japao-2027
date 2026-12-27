@@ -118,7 +118,7 @@ def aba_mudancas(wb):
         ws.append([n, tipo, dia, alvo, op.get('motivo', '')])
     cfg = otimizacao.carregar()
     for m in cfg['mudancas']:
-        if cfg['pacotes'][m['pacote']]:
+        if cfg['pacotes'].get(m.get('pacote'), True):
             ws.append([ws.max_row, 'mover', m['dia'], m['nome'], m['motivo']])
     for linha in ws.iter_rows(min_row=2, max_col=5):
         for c in linha:
