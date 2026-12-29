@@ -28,9 +28,9 @@ reembolsos. As planilhas mantêm sua formatação.
 ## Programa de 29/12/2026
 
 O grupo fica em Tengachaya na primeira passagem por Osaka e em Bentencho na volta.
-Em 16/03, o aquário ocupa a tarde. Em 17/03, o sumô é opcional. O comparativo de
-`guias.html#sumo` inclui uma calculadora para os ingressos comuns e os de primeira fila.
-Também dá para assistir ao sumô em Ginza, em Tóquio, no dia 27/03.
+Em 16/03, o grupo visita o aquário. Em 17/03, os 13 assistem ao Osaka Sumo Shinsekai
+às 18h. O botão do Kaminari Ichimon troca a sessão pela das 16h e antecipa o jantar.
+O comparativo em `guias.html#sumo` estima o preço das duas casas para a família.
 
 Cada dia tem um botão **Escolher passeios**. Ativar uma opção muda o programa
 de toda a família, os horários, os trechos e os pinos dos mapas. Uma escolha
@@ -86,7 +86,7 @@ sempre:
 | Pacote | Dia | Visitas novas |
 |---|---|---|
 | `osaka` | 16/03 | Kizu opcional, almoço no Kuromon, Kaiyukan às 12h15, LUCUA SOUTH e Umeda Sky. O Tempozan fica como apoio |
-| `osaka` | 17/03 | Sumiyoshi Taisha, Shitennoji, Tenshiba e sumô opcional antes de Shinsekai |
+| `osaka` | 17/03 | Sumiyoshi Taisha, Shitennoji, Tenshiba, Janjan Yokocho e Osaka Sumo Shinsekai |
 | `kyoto` | 18/03 | Samurai Ninja Museum, opcional |
 | `kyoto` | 19/03 | Kennin-ji, parque Maruyama e Kōdai-ji iluminado |
 | `kyoto` | 20/03 | Ninna-ji e jantar no Ginza Lion |

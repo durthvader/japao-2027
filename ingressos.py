@@ -43,11 +43,14 @@ def carregar(geo=None, universal=False):
         if not i.get('abre') and not i.get('ordem'):
             raise SystemExit('ingressos.json: %s sem data de venda' % i['id'])
         i['_quando'] = dt.datetime.fromisoformat(i.get('abre') or i['ordem'])
-        # dez pessoas pagam: o total da compra fica entre 8 e 10 preços de adulto
-        if i.get('grupo') and not 8 * i.get('adulto', 0) <= i['grupo'] <= 10 * i.get('adulto', 0):
-            raise SystemExit('ingressos.json: em %s, o total do grupo não fecha com o preço por adulto' % i['id'])
-        if i.get('cada') and i.get('adulto') and _iene(i['adulto']) not in i['cada']:
-            raise SystemExit("ingressos.json: em %s, 'cada' e 'adulto' trazem preços diferentes" % i['id'])
+        # O valor de oito adultos e dois adolescentes pode incluir uma tarifa extra pelos bebês.
+        for tarifa in [i, i.get('alternativa', {})]:
+            adulto = tarifa.get('adulto', 0)
+            grupo = tarifa.get('grupo', 0) - tarifa.get('bebes', 0)
+            if tarifa.get('grupo') and not 8 * adulto <= grupo <= 10 * adulto:
+                raise SystemExit('ingressos.json: confira o total do grupo em ' + tarifa['id'])
+            if tarifa.get('cada') and adulto and _iene(adulto) not in tarifa['cada']:
+                raise SystemExit("ingressos.json: em %s, 'cada' e 'adulto' trazem preços diferentes" % tarifa['id'])
     if geo:
         # uma parada renomeada ou movida deixaria o aviso de compra solto no dia errado
         for i in cfg['itens'] + cfg['noDia']:
@@ -152,6 +155,8 @@ def _linha(item, dias):
     if item.get('link'):
         links.append('<a class="plink" href="%s" target="_blank" rel="noopener">Abrir %s %s</a>'
                      % (e(item['link']), e(item['linkTexto']), _icone('externo')))
+    if item.get('alternativa'):
+        links.append('<a class="plink" href="guias.html#sumo">Calcular o preço para os 13</a>')
     if dia_link:
         links.append(dia_link.replace('<a ', '<a class="plink" '))
     corpo.append('<p class="plinks">%s</p>' % ''.join(links))
@@ -211,6 +216,14 @@ def pagina(cfg, dias):
 
     gratis = ''.join('<li><span>%s</span>%s</li>' % (_dm(g['visita']), e(g['nome'])) for g in cfg['gratis'])
     total = sum(i.get('adulto') or 0 for i in antes)
+    for item in abertos:
+        if not item.get('alternativa'):
+            continue
+        outra = dict(item, **item['alternativa'])
+        delta = outra['adulto'] - item['adulto']
+        mes = sum(i.get('adulto') or 0 for i in abertos) + delta
+        partes.append('<template data-ing-troca="%s" data-total="%s" data-reais="%s" data-mes="%s por adulto, cerca de %s">%s</template>'
+                      % (e(item['id']), _iene(total + delta), _reais(total + delta), _iene(mes), _reais(mes), _linha(outra, dias)))
     return {
         'antes': ''.join(partes),
         'opcionais': opc,
@@ -244,6 +257,8 @@ def por_parada(cfg, data):
             'quando': q['longo'] if not q['japao'] else q['longo'] + ' (' + q['japao'] + ')',
             'curto': (q['curto'] + (' às ' + q['hora'] if q['hora'] else '')),
             'prazo': i.get('prazoDia') or '',
+            **({'alternativa': {k: i['alternativa'][k] for k in ('id', 'nome', 'hora', 'abreTexto', 'link', 'adulto')}}
+               if i.get('alternativa') else {}),
         })
     return saida
 

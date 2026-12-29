@@ -38,10 +38,6 @@ def opcoes(n, universal):
                  texto='Sigam direto do Tsukiji para as lojas de Ginza. Ganhem dez minutos de compras.'),
             dict(id='hamarikyu', nome='Jardim Hamarikyu', grupo='ginza', alt=3,
                  texto='Troquem a Character Street pelo jardim. Saiam de Ginza às 15h e reservem 50 minutos para caminhar do jardim até o KITTE.'),
-            dict(id='sumo-show', nome='Show de sumô às 15h30', grupo='ginza', alt=4,
-                 texto='Troquem a Character Street e parte das compras pelo Tokyo Sumo Festival. Reservem a sessão de 90 minutos em Ginza.'),
-            dict(id='sumo-treino', nome='Treino de sumô às 16h', grupo='ginza', alt=4,
-                 texto='Troquem a Character Street por uma hora de treino no ringue em Ginza. Confirmem os lugares para as crianças.'),
         ],
         14: [
             dict(id='yodobashi', nome='Tarde coberta na Yodobashi-Akiba', alt=0,
@@ -300,24 +296,6 @@ def _ginza(ativas, r):
             r.pe('hama', 'mk', 2.6, 50, 'Voltem pelo lado de Ginza e Yurakucho até a praça Marunouchi.'),
         ])
         tarde = 'Visitem o jardim das 15h25 às 16h40 e voltem a pé ao KITTE. Reservem 50 minutos para a volta.'
-    elif {'sumo-show', 'sumo-treino'} & ativas:
-        treino = 'sumo-treino' in ativas
-        destino = 'treino de sumô' if treino else 'show de sumô'
-        fim = '15:30' if treino else '15:00'
-        sessao = '16:00' if treino else '15:30'
-        detalhe = ('O treino dura uma hora. Confirmem a participação dos menores e os lugares para os bebês antes de reservar. O valor de referência é o preço de tabela do plano D.'
-                   if treino else 'Vejam os combates e tirem fotos com os lutadores. O plano D inclui a entrada. A oferta online de ¥6.000 por adulto depende da sessão. O preço de tabela é ¥8.000.')
-        sumo = r.visita('ginzasumo', 4, destino.capitalize() + ' no Tokyo Sumo Festival', sessao, '17:00',
-                        tipo='espetaculo', area='Ginza', ingresso=8000 if treino else 6000,
-                        horario='Reservem a sessão das 16h.' if treino else 'Reservem a sessão das 15h30.',
-                        terreno='O espaço fica no subsolo B1 do Ginza Inz 1. Confirmem onde deixar os carrinhos.',
-                        obs=detalhe + ' Crianças de até 3 anos entram de graça no colo.')
-        sumo['links'] = [['Tokyo Sumo Festival', 'https://japan-sumo.jp/']]
-        r.trecho('p5', 'mk', [sumo], [
-            r.pe('p5', 'ginzasumo', 0.55, 12, 'Caminhem até o Ginza Inz 1. Reservem tempo para a entrada do grupo.'),
-            r.pe('ginzasumo', 'mk', 1, 20, 'Sigam a pé pela região de Yurakucho até a praça Marunouchi.'),
-        ])
-        tarde = 'Saiam das lojas às ' + ('15h30 para o treino' if treino else '15h para o show') + '. Às 17h, caminhem até a Estação de Tóquio.'
     r.hora('p5', inicio, fim)
     r.a('p5')['obs'] = 'A Chuo-dori de Ginza costuma fechar aos carros até as 17h de sábado. Escolham as lojas prioritárias logo na chegada. Se chover, a avenida pode continuar aberta aos carros.'
     r.g.update(titulo='teamLab, Tsukiji, Ginza e ' + destino,

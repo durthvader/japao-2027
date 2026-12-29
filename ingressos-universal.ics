@@ -75,29 +75,6 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:sumo@japao-2027
-DTSTAMP:20261229T000000Z
-DTSTART:20270104T010000Z
-DTEND:20270104T013000Z
-SUMMARY:Consultar venda: Sumô no Kaminari Ichimon
-DESCRIPTION:Em janeiro\, confirmem se há lugar para 13 pessoas\, incluin
- do os três bebês.\nAntes de reservar\, comparem as opções de 17/03 n
- a seção de sumô dos Guias. Escrevam para sumoshow.osaka@gmail.com par
- a confirmar a sessão\, as tarifas dos menores e onde guardar os carrinh
- os.\nhttps://www.sumoshow.jp/
-URL:https://www.sumoshow.jp/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Consultar venda: Sumô no Kaminari Ichimon
-TRIGGER:-P1D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Consultar venda: Sumô no Kaminari Ichimon
-TRIGGER:-PT30M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:disneysea@japao-2027
 DTSTAMP:20261229T000000Z
 DTSTART:20270124T050000Z
@@ -139,29 +116,6 @@ END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Consultar venda: Nijō iluminado\, noite de abertura
-TRIGGER:-PT30M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:sumo-torneio@japao-2027
-DTSTAMP:20261229T000000Z
-DTSTART:20270205T210000Z
-DTEND:20270205T213000Z
-SUMMARY:Consultar venda: Grande Torneio de Sumô em vez do Kaminari
-DESCRIPTION:Venda geral em 06/02/2027 no Japão. Em Fortaleza\, confira o
-  horário em 05/02\, pois a venda pode começar à noite.\nEscolham Osak
- a em 17/03\, quarto dia do torneio. Confiram o limite por pedido e combi
- nem antes se aceitam sentar separados.\nPreço: ¥6.000 em 2026 por adul
- to.\nhttps://sumo.pia.jp/en/sumo03.jsp
-URL:https://sumo.pia.jp/en/sumo03.jsp
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Consultar venda: Grande Torneio de Sumô em vez do Kaminari
-TRIGGER:-P1D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Consultar venda: Grande Torneio de Sumô em vez do Kaminari
 TRIGGER:-PT30M
 END:VALARM
 END:VEVENT

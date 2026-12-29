@@ -40,8 +40,8 @@
    "pacote": "osaka",
    "dia": "17/03",
    "tipo": "trocar",
-   "nome": "Sumô opcional em Imamiya",
-   "motivo": "Quem quer lutar pode comprar o desafio. Quem prefere assistir pode escolher o torneio na EDION Arena. Os demais seguem a pé para Shinsekai."
+   "nome": "Sumô em Shinsekai às 18h",
+   "motivo": "Os 13 assistem juntos ao show e os interessados podem se oferecer para lutar. Da galeria Janjan Yokocho até o show e o jantar, dá para ir a pé."
   },
   {
    "pacote": "osaka",
@@ -81,8 +81,8 @@
    "pacote": "osaka",
    "dia": "17/03",
    "tipo": "trocar",
-   "nome": "Jantar no Shinsekai, no lugar de Dotonbori",
-   "motivo": "O bairro fica a uma estação da arena de sumô e acende ao anoitecer. O almoço passou para Tennoji, no caminho do jardim."
+   "nome": "Jantar em Shinsekai",
+   "motivo": "Depois do show, caminhem até a Yokozuna para comer kushikatsu perto da torre Tsūtenkaku."
   },
   {
    "pacote": "kyoto",
@@ -734,8 +734,8 @@
   },
   "2027-03-17": {
    "pacote": "osaka",
-   "titulo": "Sumiyoshi Taisha, Shitennoji e jantar em Shinsekai",
-   "resumo": "Comecem no santuário Sumiyoshi Taisha. Depois do almoço no Tennoji MIO, visitem o Shitennoji e passeiem pelo Tenshiba. De lá, sigam a pé até Shinsekai para conhecer a galeria Janjan Yokocho antes do jantar das 18h.",
+   "titulo": "Sumiyoshi Taisha, Shitennoji e sumô em Shinsekai",
+   "resumo": "Visitem o Sumiyoshi Taisha de manhã e o Shitennoji depois do almoço. Do gramado do Tenshiba, caminhem até a galeria Janjan Yokocho. Cheguem ao Osaka Sumo Shinsekai às 17h40 para o show das 18h. Depois, jantem perto da torre Tsūtenkaku às 19h15.",
    "centro": [
     34.637,
     135.505
@@ -764,7 +764,7 @@
      "nome": "Tenshiba",
      "area": "Tennoji",
      "horario": "07:00–22:00",
-     "duracao": "40 min",
+     "duracao": "1h10",
      "bebe": "CARRINHO OK",
      "terreno": "Caminhos largos e planos contornam o gramado. O parque tem banheiro com trocador e sala de amamentação.",
      "ingresso": 0,
@@ -772,19 +772,30 @@
     },
     {
      "periodo": "Tarde",
-     "nome": "Sumô no Kaminari Ichimon (opcional)",
-     "area": "Imamiya",
-     "horario": "chegada às 15:40 para a sessão das 16:00",
-     "duracao": "1h50 com a chegada",
-     "bebe": "—",
-     "terreno": "Ao reservar, perguntem onde deixar os três carrinhos.",
-     "ingresso": null,
-     "obs": "Ex-lutadores profissionais mostram os rituais do sumô e fazem uma luta. Para desafiar um deles, escolham o ingresso de primeira fila que garante a participação. Vocês vestem o mawashi sobre a roupa. A casa anuncia o ingresso por US$ 88. Há ofertas a partir de US$ 46 com o desafio incluído. Somem o ingresso à parte ao calcular os gastos do dia."
+     "nome": "Janjan Yokocho",
+     "area": "Shinsekai",
+     "horario": "O horário varia de loja para loja.",
+     "duracao": "1h25",
+     "bebe": "CARRINHO C/ ESFORÇO",
+     "terreno": "A galeria é estreita. Sigam em fila nos trechos mais cheios.",
+     "ingresso": 0,
+     "obs": "Entrem na galeria coberta pelo lado do zoológico. Espiem os salões de shogi, o xadrez japonês, e os balcões de espetinhos. Nas ruas ao redor, procurem os letreiros em forma de polvo e os fliperamas."
+    },
+    {
+     "periodo": "Noite",
+     "nome": "Osaka Sumo Shinsekai",
+     "area": "Shinsekai",
+     "horario": "Cheguem até 17h45. O show vai das 18h às 19h.",
+     "duracao": "1h20 com a entrada",
+     "bebe": "CARRINHO OK",
+     "terreno": "A casa guarda os carrinhos. Bebês de até 2 anos entram de graça com um adulto.",
+     "ingresso": 6000,
+     "obs": "Antes das lutas, reparem em como os lutadores se posicionam para o primeiro choque. O apresentador explica os golpes em inglês e chama voluntários da plateia para vestir um macacão de sumô e entrar no ringue. O ingresso inclui um lanche e uma bebida."
     },
     {
      "usa": "2027-03-17/Shinsekai",
      "periodo": "Noite",
-     "duracao": "1h45",
+     "duracao": "1h30",
      "horario": "casas de kushikatsu até 22:00; a Yokozuna, 24 horas"
     }
    ],
@@ -863,64 +874,56 @@
      "lat": 34.6486,
      "lng": 135.5108,
      "hora": "14:25",
-     "fim": "15:05",
+     "fim": "15:35",
      "gmaps": "Tenshiba, Tennoji Park",
      "fotoDe": "2027-03-17-tenshiba"
     },
     {
-     "id": "j1",
-     "nome": "Imamiya (JR)",
-     "tipo": "estacao",
-     "lat": 34.654,
-     "lng": 135.493,
-     "gmaps": "Imamiya Station, Osaka"
+     "id": "jan",
+     "ativ": "Janjan Yokocho",
+     "tipo": "passeio",
+     "lat": 34.6499,
+     "lng": 135.5059,
+     "gmaps": "Janjan Yokocho, Osaka",
+     "hora": "15:55",
+     "fim": "17:20"
     },
     {
      "id": "sm",
-     "ativ": "Sumô no Kaminari Ichimon",
+     "ativ": "Osaka Sumo Shinsekai",
      "tipo": "espetaculo",
-     "lat": 34.652159,
-     "lng": 135.493387,
-     "hora": "15:40",
-     "fim": "17:30",
-     "gmaps": "Osaka Sumo Show Kaminari Ichimon",
-     "galeria": "https://lp.sumoshow.jp/en.html#gallery",
-     "alerta": "Confirmem lugares para 13, a idade mínima e o espaço para carrinhos antes de reservar.",
+     "lat": 34.6502905,
+     "lng": 135.5032688,
+     "gmaps": "Osaka Sumo Shinsekai, 3-3-26 Ebisunishi, Naniwa-ku, Osaka",
+     "hora": "17:40",
+     "fim": "19:00",
+     "galeria": "https://www.osaka-sumo-shinsekai.com/#experience",
+     "alerta": "Para tentar lutar, avisem a equipe na entrada. A casa escolhe os participantes e não garante cinco vagas no ringue.",
      "must": [
-      "Demonstração de técnica por ex-lutadores",
-      "Desafio no dohyō para quem tiver vaga",
-      "Foto com os lutadores"
+      "Gravuras japonesas na galeria Anime Ukiyo-e, incluída no ingresso",
+      "Foto do grupo com os lutadores"
+     ],
+     "links": [
+      [
+       "Ingressos das 18h",
+       "https://e.japanticket.com/shops/7890/products/17112/"
+      ]
      ]
     },
     {
-     "id": "ji",
-     "nome": "Imamiya (JR)",
-     "tipo": "estacao",
-     "lat": 34.654,
-     "lng": 135.493,
-     "gmaps": "Imamiya Station, Osaka"
-    },
-    {
-     "id": "js",
-     "nome": "Shin-Imamiya (JR)",
-     "tipo": "estacao",
-     "lat": 34.6499,
-     "lng": 135.503,
-     "gmaps": "Shin-Imamiya Station, Osaka"
-    },
-    {
      "usa": "2027-03-17/p3",
-     "hora": "18:00",
-     "fim": "19:45",
+     "ativ": "o bairro que parou em 1912",
+     "hora": "19:15",
+     "fim": "20:45",
      "must": [
-      "Tsūtenkaku acesa, no fim da rua de letreiros",
-      "Janjan Yokocho, galeria coberta de 180 m, no caminho do metrô"
+      "Torre Tsūtenkaku iluminada entre os letreiros de Shinsekai"
      ],
      "comidas": [
       "Kushikatsu, espetos empanados e fritos",
       "A unidade Tsūtenkaku da Yokozuna abre 24 horas e tem mesas para grupos.",
       "A matriz da Daruma tem 13 lugares. A cozinha funciona até as 22h."
-     ]
+     ],
+     "gmaps": "Yokozuna Tsutenkaku, Shinsekai, Osaka"
     },
     {
      "id": "dm",
@@ -940,7 +943,7 @@
     },
     {
      "usa": "2027-03-17/fim",
-     "hora": "20:10",
+     "hora": "21:10",
      "nome": "Airbnb Tengachaya"
     }
    ],
@@ -1030,61 +1033,30 @@
     },
     {
      "de": "tb",
-     "para": "jt",
+     "para": "jan",
      "modo": "pe",
-     "km": 0.5,
-     "min": 10,
+     "km": 0.9,
+     "min": 20,
      "custo": 0,
-     "desc": "Voltem à estação JR Tennoji para seguir até Imamiya."
+     "desc": "Passem pelo zoológico e sigam em direção a Shinsekai."
     },
     {
-     "de": "jt",
-     "para": "j1",
-     "modo": "trem",
-     "km": 2.2,
-     "min": 4,
-     "custo": 150,
-     "linha": "JR Loop",
-     "cor": "#F15A22",
-     "desc": "Peguem o trem local da linha circular em direção a Shin-Imamiya. Imamiya é a segunda parada.",
-     "unico": true
-    },
-    {
-     "de": "j1",
+     "de": "jan",
      "para": "sm",
      "modo": "pe",
-     "km": 0.3,
-     "min": 4,
+     "km": 0.45,
+     "min": 12,
      "custo": 0,
-     "desc": "Passem sob os trilhos e sigam para o sul."
+     "desc": "Sigam para oeste, em direção à estação Shin-Imamiya. A entrada do Osaka Sumo Shinsekai fica em Ebisunishi, 3-3-26."
     },
     {
      "de": "sm",
-     "para": "ji",
-     "modo": "pe",
-     "km": 0.3,
-     "min": 4,
-     "custo": 0
-    },
-    {
-     "de": "ji",
-     "para": "js",
-     "modo": "trem",
-     "km": 1.2,
-     "min": 2,
-     "custo": 150,
-     "linha": "JR Loop",
-     "cor": "#F15A22",
-     "desc": "Uma estação, sentido Tennoji."
-    },
-    {
-     "de": "js",
      "para": "p3",
      "modo": "pe",
-     "km": 0.7,
-     "min": 11,
+     "km": 0.55,
+     "min": 13,
      "custo": 0,
-     "desc": "Usem a saída leste e sigam para o norte em direção à torre Tsūtenkaku."
+     "desc": "Caminhem em direção à torre Tsūtenkaku até a Yokozuna."
     },
     {
      "de": "p3",
@@ -1118,11 +1090,13 @@
    "alternativas": [
     {
      "tipo": "troca",
-     "titulo": "Sumô no Kaminari Ichimon",
+     "titulo": "Trocar o show de Shinsekai pelo Kaminari Ichimon",
      "refs": [
+      "tb",
+      "jan",
       "sm"
      ],
-     "texto": "Após o Tenshiba, sigam de trem a Imamiya para a demonstração das 16h. Confirmem a entrada dos bebês antes de reservar.",
+     "texto": "Saiam do Tenshiba às 15h05 e peguem o trem para Imamiya. No Kaminari, a sessão vai das 16h às 17h30. A oferta de primeira fila garante o desafio para até quatro pessoas, com a faixa de sumô sobre a roupa. O jantar passa para as 18h. Na volta, atravessem a Janjan Yokocho a caminho do metrô.",
      "galeria": "https://lp.sumoshow.jp/en.html#gallery",
      "links": [
       [
@@ -1135,22 +1109,6 @@
       "lng": 135.493387,
       "gmaps": "Osaka Sumo Show Kaminari Ichimon",
       "nome": "Kaminari Ichimon"
-     }
-    },
-    {
-     "tipo": "troca",
-     "titulo": "Só assistir ao torneio profissional",
-     "refs": [
-      "p2",
-      "tb",
-      "sm"
-     ],
-     "texto": "O quarto dia do torneio de março acontece na EDION Arena. Após o almoço, peguem a Midosuji até Namba para assistir às lutas das 14h30 às 18h. A venda começa em 06/02. O jantar passa para as 18h45.",
-     "ponto": {
-      "nome": "EDION Arena Osaka",
-      "lat": 34.66165,
-      "lng": 135.49885,
-      "gmaps": "EDION Arena Osaka"
      }
     },
     {
@@ -5796,23 +5754,6 @@
       "cs"
      ],
      "texto": "O jardim de 1654 fica a 1,2 km de Ginza. Visitem a casa de chá na ilha e observem como a maré muda o nível do lago. O terreno plano facilita o passeio com carrinhos. A entrada custa ¥300, inclusive para os adolescentes. Entrem até as 16h30. O jardim fecha às 17h."
-    },
-    {
-     "tipo": "troca",
-     "titulo": "Sumô em Ginza, se o grupo preferir Tóquio",
-     "refs": [
-      "p5",
-      "cs"
-     ],
-     "texto": "O Tokyo Sumo Festival fica no subsolo B1 do Ginza Inz 1. Escolham o show das 15h30 ou o treino das 16h. Saiam das lojas meia hora antes da sessão e deixem a Character Street para outra visita. Os dois programas terminam às 17h. Caminhem até a praça Marunouchi para ver a Estação de Tóquio antes do jantar no KITTE às 18h25.",
-     "fotoDe": "2027-03-17-sumo",
-     "fotonota": "Treino de sumô em Tóquio",
-     "ponto": {
-      "nome": "Tokyo Sumo Festival",
-      "lat": 35.6744,
-      "lng": 139.765,
-      "gmaps": "Tokyo Sumo Festival, Ginza Inz 1, Tokyo"
-     }
     }
    ]
   },
@@ -7751,10 +7692,11 @@
   "2027-03-17": {
    "p2": "o Shitennoji",
    "tb": "o gramado Tenshiba",
-   "sm": "a arena do Kaminari Ichimon",
+   "sm": "o Osaka Sumo Shinsekai",
    "p3": "o Shinsekai",
    "su": "o Sumiyoshi Taisha",
-   "al": "o Tennoji MIO"
+   "al": "o Tennoji MIO",
+   "jan": "a galeria Janjan Yokocho"
   },
   "2027-03-18": {
    "p2": "a estação Tengachaya",
@@ -8135,7 +8077,7 @@
     "osaka"
    ],
    "titulo": "Osaka em duas estadias",
-   "texto": "Em 16/03, almocem no Kuromon e visitem o aquário antes de seguir para Umeda. Em 17/03, comecem pelo Sumiyoshi Taisha e escolham se querem incluir o sumô à tarde. Na volta a Osaka, façam compras em Shinsaibashi em 30/03 e visitem o castelo em 31/03. O Museu da Moradia abre às 10h no dia do voo.",
+   "texto": "Em 16/03, almocem no Kuromon e visitem o aquário antes de seguir para Umeda. Em 17/03, comecem pelo Sumiyoshi Taisha e assistam ao sumô em Shinsekai às 18h. Na volta a Osaka, façam compras em Shinsaibashi em 30/03 e visitem o castelo em 31/03. O Museu da Moradia abre às 10h no dia do voo.",
    "universal": {
     "texto": "Em 16/03, visitem o Kuromon e o aquário antes de seguir para Umeda. Em 17/03, comecem no Sumiyoshi Taisha. Na volta a Osaka, visitem o castelo, façam compras em Shinsaibashi e jantem em Dotonbori em 30/03. Reservem 31/03 para a Universal. O Museu da Moradia abre às 10h no dia do voo."
    }

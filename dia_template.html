@@ -1309,8 +1309,8 @@ const comprado = (c) => !!marcadas["compra-" + c.id];
   if (faltam.length) frases.push(`Comprar antes: ${lista(faltam.map(c => `${elo(c)} (${esc(c.prazo || (c.aberto ? "venda aberta" : "venda em " + c.curto.toLowerCase()))})`))}.`);
   if (prontas.length) frases.push(`Comprado: ${lista(prontas.map(elo))}.`);
   if (vale.length) frases.push(`Vale reservar: ${lista(vale.map(elo))}.`);
-  if (["2027-03-17", "2027-03-27"].includes(DIA.data)) {
-    frases.push('<a href="guias.html#sumo">Compare os preços e as opções de sumô em Osaka e Tóquio</a>.');
+  if (DIA.data === "2027-03-17") {
+    frases.push('<a href="guias.html#sumo">Calculem quanto custa o sumô para os 13 e vejam como participar</a>.');
   }
   const lucua = GEO.paradas.find(p => p.id === "lc" && p.ativ?.includes("LUCUA SOUTH"));
   if (lucua) {

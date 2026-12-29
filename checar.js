@@ -214,6 +214,7 @@ function ancorasDe(arq) {
   if (/^dia-/.test(arq)) {
     const geo = constante(html, 'GEO');
     for (const p of (geo && geo.paradas) || []) ids.add('c-' + p.id);
+    (geo?.alternativas || []).forEach((_, i) => ids.add('alt-' + i));
   }
   if (arq === 'mapa.html') {          // enderecos que o script entende: #toquio, #toquio-26 e #dia-12
     const mapa = constante(html, 'DADOS');
@@ -859,6 +860,15 @@ function verificarEscolhas(arq, html, dia) {
         if (santuario < 0 || santuario >= paradas.findIndex(x => x.id === 'p1')) {
           aviso(onde, 'o grupo visita o Namba Yasaka antes do Kuromon');
         }
+      }
+      if (dia.data === '2027-03-17') {
+        const outro = id.split('.').includes('kaminari');
+        const sm = paradas.filter(x => /\bsum[oô](?:\s|$)/i.test(x.ativ));
+        const compra = ler(p.c).sm || [];
+        if (sm.length !== 1 || sm[0].id !== 'sm' || !sm[0].ativ.includes(outro ? 'Kaminari' : 'Osaka Sumo Shinsekai') ||
+            compra.length !== 1 || !compra[0].antes || compra[0].nome !== sm[0].ativ || compra[0].hora !== (outro ? '16:00' : '18:00') ||
+            paradas.find(x => x.id === 'p3')?.hora !== (outro ? '18:00' : '19:15') || paradas.some(x => x.id === 'jan') === outro)
+          aviso(onde, 'confira o sumô, a compra e o jantar em Shinsekai');
       }
       const ids = new Set(paradas.map(x => x.id));
       const exibidas = mapa.paradas.map(i => m.banco[i]);

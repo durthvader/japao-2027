@@ -16,10 +16,8 @@ def opcoes(n, universal):
     return [
         dict(id='hankai', nome='Ir de bonde até Tennoji',
              texto='O bonde Hankai para em frente ao Sumiyoshi Taisha. Dobrem os carrinhos antes de embarcar. A plataforma é estreita e há um degrau na entrada. Contem com ¥240 por pessoa.'),
-        dict(id='kaminari', nome='Incluir o sumô no Kaminari Ichimon', grupo='sumo', alt=0,
-             texto='Em vez de passear por Shinsekai à tarde, assistam à demonstração das 16h em Imamiya. Confirmem se há lugar para os 13 e se os bebês podem entrar.'),
-        dict(id='edion', nome='Assistir ao torneio na EDION Arena Osaka', grupo='sumo', alt=1,
-             texto='Depois do almoço, sigam direto para a arena. As lutas vão até as 18h. Nesse dia, pulem o Shitennoji e o Tenshiba e cheguem a Shinsekai para jantar às 18h45.'),
+        dict(id='kaminari', nome='Trocar o show de Shinsekai pelo Kaminari Ichimon', alt=0,
+             texto='Saiam do Tenshiba às 15h05. A sessão das 16h em Imamiya inclui lutas de ex-profissionais. A GetYourGuide oferece quatro lugares na primeira fila com luta garantida. Para uma quinta luta, consultem a casa. Jantem às 18h e passem pela Janjan Yokocho a caminho do metrô.'),
     ]
 
 
@@ -99,7 +97,7 @@ def tennoji(ids, r):
     r.p('su')['alerta'] = r.p('su')['alerta'].split(' Quem')[0]
     r.a('p3')['terreno'] = 'As ruas são planas. Na Yokozuna, peçam uma mesa para 13 com espaço para os carrinhos.'
     if 'hankai' in ids:
-        # A estação JR Tennoji também é usada após o parque.
+        # O desembarque do bonde fica ao lado da estação JR Tennoji.
         jr = r.p('jt')
         bonde = [r.estacao('ht','Sumiyoshitorii-mae',34.613,135.4907),
                  r.estacao('he','Tennoji-ekimae',34.6465,135.5128)]
@@ -108,36 +106,35 @@ def tennoji(ids, r):
                   r.pe('he','jt',0.23,6),r.pe('jt','al',0.14,4)])
     else:
         next(l for l in r.g['pernas'] if l['de']=='su')['desc'] = 'Voltem à estação Sumiyoshitaisha para pegar a Nankai.'
-    compras = r.d['compras'].pop('sm')
-    if 'edion' in ids:
-        r.hora('al','11:30','13:25')
-        arena = r.visita('ed',1,'Torneio de sumô na EDION Arena Osaka','14:30','18:00',tipo='espetaculo',area='Namba',
-                  obs='No quarto dia do torneio de março, assistam às lutas das divisões profissionais. A venda começa em 06/02 no Japão. O preço varia conforme o setor. Antes de comprar, confirmem as regras para os três bebês.',
-                  terreno='Perguntem onde deixar os carrinhos.',ingresso=None)
-        r.trecho('al','p3',[r.estacao('te','Tennoji (Midosuji)',34.647,135.514),
-            r.estacao('na','Namba (Midosuji)',34.665,135.5004),arena,r.estacao('nv','Namba (Midosuji)',34.6648,135.5)],
-            [r.pe('al','te',0.3,8),r.trem('te','na',3.6,9,240,'Midosuji'),
-             r.pe('na','ed',0.64,24,'Esses 24 minutos incluem a fila da entrada. Deixem os ingressos à mão.'),
-             r.pe('ed','nv',0.64,14),r.trem('nv','dm',2.2,7,190,'Midosuji'),r.pe('dm','p3',0.6,12)])
-        r.hora('p3','18:45','20:15')
-        r.hora('fim','20:40')
-        r.d['compras']['ed'] = [x for x in compras if x['id']=='sumo-torneio']
-        r.a('p3')['obs']='Jantem na Yokozuna, perto da torre Tsūtenkaku. Peçam os espetos de kushikatsu aos poucos para provar vários recheios.'
-        r.g.update(titulo='Sumiyoshi Taisha, torneio de sumô e Shinsekai',
-                   resumo='Visitem o santuário, almocem no Tennoji MIO e sigam para a EDION Arena em Namba. Depois das lutas, jantem em Shinsekai às 18h45.')
+    if 'kaminari' not in ids:
         return
-    if 'kaminari' in ids:
-        r.d['compras']['sm'] = [x for x in compras if x['id']=='sumo']
-        r.p('sm')['alerta'] = 'Antes de reservar, confirmem o tipo de ingresso, a idade mínima e o espaço para os carrinhos.'
-        next(l for l in r.g['pernas'] if l['de']=='tb')['desc']='Voltem à estação JR Tennoji para seguir até Imamiya.'
-        r.g.update(titulo='Sumiyoshi, Shitennoji, sumô no Kaminari e Shinsekai',
-                   resumo='Visitem o Sumiyoshi Taisha de manhã e o Shitennoji depois do almoço. Do Tenshiba, voltem à estação Tennoji e peguem o trem da JR para a apresentação das 16h em Imamiya. Às 18h, jantem em Shinsekai.')
-    else:
-        r.hora('tb','14:25','15:35')
-        passeio = r.visita('jan',None,'Janjan Yokocho e ruas de Shinsekai','15:55','17:45',area='Shinsekai',
-                        ponto=dict(lat=34.6499,lng=135.5059,gmaps='Janjan Yokocho, Osaka'),foto='tsutenkaku-dia',
-                        obs='Entrem na galeria Janjan Yokocho, perto do zoológico. A caminho da torre Tsūtenkaku, há lanchonetes e fliperamas.',
-                        terreno='A galeria é estreita. Caminhem em fila nos trechos de maior movimento.')
-        r.trecho('tb','p3',[passeio],[r.pe('tb','jan',0.9,20,'Atravessem o parque em direção a Shinsekai.'),
-                                      r.pe('jan','p3',0.45,10)])
-        r.g['titulo'] = 'Sumiyoshi Taisha, Shitennoji e Shinsekai'
+    r.hora('tb','14:25','15:05')
+    r.hora('p3','18:00','19:45')
+    r.hora('fim','20:10')
+    sm = r.p('sm')
+    local = r.g['alternativas'][0]
+    convite = r.d['compras']['sm'][0]
+    convite.update(convite.pop('alternativa'))
+    convite['quando'] = convite.pop('abreTexto')
+    a = r.a('sm')
+    a.update(nome=convite['nome'], area='Imamiya', periodo='Tarde', duracao='1h50 com a entrada',
+             horario='Cheguem às 15h40 para a sessão das 16h às 17h30.', ingresso=convite['adulto'],
+             obs='Ex-lutadores mostram as técnicas do sumô. Para enfrentar um deles, vocês vestem o mawashi, a faixa de sumô, sobre camiseta e shorts. A oferta de primeira fila da GetYourGuide garante o desafio para até quatro pessoas. A quinta luta depende de confirmação da casa.',
+             terreno='A bilheteria cobra ¥500 por bebê de até 2 anos. Perguntem onde guardar os três carrinhos.', bebe='—')
+    sm.update({k: local['ponto'][k] for k in ('lat','lng','gmaps')}, ativ=a['nome'], destino='o Kaminari Ichimon',
+              galeria=local['galeria'], hora='15:40', fim='17:30',
+              links=[['Ingressos das 16h',convite['link']]],
+              alerta='O valor de ¥13.000 por adulto é o da bilheteria. Antes de comprar, confirmem quantas lutas o ingresso escolhido inclui.',
+              must=['Rituais e demonstração dos golpes','Desafio com um ex-lutador para os participantes confirmados','Foto com os lutadores'])
+    r.trecho('tb','p3',[
+        r.estacao('jv','Tennoji (JR)',34.6476,135.51375),
+        r.estacao('j1','Imamiya (JR)',34.654,135.493), sm,
+        r.estacao('ji','Imamiya (JR)',34.654,135.493),
+        r.estacao('js','Shin-Imamiya (JR)',34.6499,135.503)],[
+        r.pe('tb','jv',0.5,10,'Voltem à estação JR Tennoji para seguir até Imamiya.'),
+        r.trem('jv','j1',2.2,4,150,'JR Loop','Peguem o trem local sentido Shin-Imamiya. Imamiya é a segunda parada.'),
+        r.pe('j1','sm',0.3,6,'Passem sob os trilhos e sigam para o sul.'),
+        r.pe('sm','ji',0.3,6),r.trem('ji','js',1.2,2,150,'JR Loop','Desçam na primeira estação, sentido Tennoji.'),
+        r.pe('js','p3',0.7,12,'Usem a saída leste e sigam em direção à torre Tsūtenkaku.')])
+    r.g.update(titulo='Sumiyoshi Taisha, Shitennoji e sumô no Kaminari Ichimon',
+               resumo='Visitem o Sumiyoshi Taisha de manhã e o Shitennoji depois do almoço. Do Tenshiba, voltem à estação Tennoji para pegar o trem até Imamiya. O sumô começa às 16h. Jantem em Shinsekai às 18h e passem pela Janjan Yokocho na volta para o metrô.')

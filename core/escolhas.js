@@ -57,6 +57,37 @@ window.JP27Escolhas = function (catalogo, parque, dados, geo, fotos) {
     return {c, ativos, plano: c.planos[ativos.join(".")], lista: indices => indices.map(i => c.banco[i])};
   }
   if (!geo) {
+    // As duas bilheterias vendem sessões diferentes. Cada uma tem sua própria marca de compra.
+    const kaminari = salvas["3"]?.includes("kaminari");
+    const atual = kaminari ? "sumo" : "sumo-shinsekai";
+    if (kaminari) {
+      const guia = document.getElementById("sumo-escolha");
+      if (guia) guia.innerHTML = 'O grupo vai ao Kaminari Ichimon às 16h. Para voltar ao Osaka Sumo Shinsekai às 18h, desativem a troca nas <a href="dia-03.html#alt-0">alternativas de 17/03</a>.';
+      const modelo = document.querySelector('template[data-ing-troca="sumo-shinsekai"]');
+      if (modelo) {
+        const linha = document.getElementById(modelo.dataset.ingTroca);
+        linha.closest(".ing-mes").querySelector("header p").textContent = modelo.dataset.mes;
+        linha.replaceWith(modelo.content.cloneNode(true));
+        document.querySelector("[data-ing-total]").textContent = modelo.dataset.total;
+        document.querySelector("[data-ing-reais]").textContent = modelo.dataset.reais;
+      }
+      const prazo = document.querySelector('#listaPrazos [data-id="sumo-shinsekai"]');
+      if (prazo) {
+        prazo.dataset.id = atual;
+        prazo.querySelector("a").href = "ingressos.html#" + atual;
+        prazo.querySelector("strong").textContent = "Sumô no Kaminari Ichimon";
+        prazo.querySelector(".prazo-nome small").textContent = "Osaka, 17/03 às 16h";
+      }
+      const aviso = document.querySelector('.day-compra [data-item="sumo-shinsekai"]');
+      if (aviso) {
+        aviso.dataset.item = atual;
+        aviso.textContent = "sumô no Kaminari Ichimon";
+      }
+    }
+    if (document.getElementById(atual)?.classList.contains("ing-item") &&
+        ["#sumo", "#sumo-shinsekai", "#sumo-torneio"].includes(location.hash)) {
+      history.replaceState(history.state, "", "#" + atual);
+    }
     if (Array.isArray(dados.dias)) {
       for (const [i, dia] of dados.dias.entries()) {
         const e = selecionar(chaveDia(dia.n || (i + 1)));
@@ -177,7 +208,7 @@ window.JP27Escolhas = function (catalogo, parque, dados, geo, fotos) {
       programa.focus({preventScroll: true});
       programa.scrollIntoView({block: "start", behavior: "instant"});
     };
-    // Uma casa pode oferecer dois programas no mesmo endereço, como em Ginza.
+    // Duas opções podem usar o mesmo cartão de lugar.
     const modelos = new Map();
     for (const o of opcoes) {
       const indice = o.alt?.[0];

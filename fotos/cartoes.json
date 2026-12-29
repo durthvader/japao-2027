@@ -93,6 +93,7 @@
   "lucua-south": {"arquivo": "大阪駅中央南口.jpg", "luz": "dia", "foco": "center 80%"},
   "dotonbori-dia": {"arquivo": "Dotonbori Osaka Japan01-r.jpg", "luz": "dia", "nota": "Rua dos restaurantes em Dotonbori, perto da ponte Ebisubashi"},
   "edion-osaka": {"arquivo": "EDION ARENA OSAKA (1).jpg", "luz": "dia", "foco": "center 50%"},
+  "janjan-yokocho": {"arquivo": "Janjan-Yokocho Shopping Street 20190203.jpg", "luz": "interna", "foco": "center 45%"},
   "nakazakicho": {"arquivo": "RZ Planet Plus One.jpg", "luz": "dia", "foco": "center 67%"},
   "tenjinbashi": {"arquivo": "Tenjinbashisuji shopping street - panoramio (49).jpg", "luz": "interna", "foco": "center 36%", "nota": "Entrada do trecho 5 da galeria, vista do trecho 6"},
   "kix-terminal1": {"arquivo": "KIX T1 Departure.jpg", "luz": "interna", "foco": "center 60%", "nota": "Balcões de embarque internacional do Terminal 1 de Kansai"},
@@ -104,7 +105,7 @@
  "cartoes": {
   "2027-03-15": {"p1": "kix-plataforma", "alt0": "rapit", "alt1": "kix-pista-noite"},
   "2027-03-16": {"alt0": "kizu", "lc": "lucua-south", "p2": "namba-leao", "alt1": "nakazakicho"},
-  "2027-03-17": {"su": "sumiyoshi", "al": "tennoji-mio", "p3": "shinsekai-noite", "alt1": "edion-osaka"},
+  "2027-03-17": {"su": "sumiyoshi", "al": "tennoji-mio", "jan": "janjan-yokocho", "p3": "shinsekai-noite"},
   "2027-03-18": {"p1": "tengachaya-manha", "p2": "keihan", "lg": "nawate-dori", "p3": "ponte-yamato", "jt": "kawaramachi-noite", "sk": "ponte-tatsumi", "alt0": "nishiki-conservas", "sj": "samurai-museu"},
   "2027-03-19": {"al": "estacao-kyoto", "e9": "pontocho-sexta", "alt0": "nijo-noite", "alt1": "nishi-honganji-karamon", "kd": "kodaiji-noite", "p7": "hanamikoji-dia", "alt4": "kodaiji-dia", "alt5": "otani-sobyo"},
   "2027-03-20": {"e3": "arashiyama-rua", "jt": "ginza-lion", "alt5": "adashino"},
@@ -124,7 +125,6 @@
  "luz": {
   "paradas/2027-03-16-p2.webp": "noite",
   "paradas/2027-03-16-takimi.webp": "interna",
-  "paradas/2027-03-17-sumo.webp": "interna",
   "paradas/2027-03-18-p3.webp": "interna",
   "paradas/2027-03-18-p6.webp": "tarde",
   "paradas/2027-03-19-p7.webp": "tarde",

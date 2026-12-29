@@ -190,7 +190,7 @@ def custos(ctx):
     comida = 6000 * len(ctx.dias)
     linhas = [
         ('Transporte no Japão', 'Trens-bala com assento reservado, metrô e ônibus', transporte),
-        ('Ingressos', 'Os oito comprados antes e os pagos no dia', entradas),
+        ('Ingressos', 'Compras antecipadas e entradas pagas no dia', entradas),
         ('Alimentação', '¥6.000 por dia, em %d dias' % len(ctx.dias), comida),
     ]
     corpo = ''.join(
@@ -631,4 +631,5 @@ def blocos(djs, geo, fpar, cred, etapas, compras, universal=False):
     extenso = EXTENSO[int(b['ingNAntes'])]
     b['ingNAntesExtenso'], b['ingNAntesMaiusculo'] = extenso, extenso.capitalize()
     chaves = ids + ['compra-' + i['id'] for i in compras['itens']]
+    chaves += ['compra-' + i['alternativa']['id'] for i in compras['itens'] if i.get('alternativa')]
     return b, cred_pagina, {'chaves': chaves, 'legado': legado}

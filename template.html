@@ -1843,6 +1843,7 @@
   background: var(--bg);
 }
 .sumo-preco output {
+  white-space: pre-line;
   display: block;
   padding: 12px;
   background: var(--green-soft);
@@ -3259,7 +3260,7 @@
 
   <section class="sec" id="antes" aria-labelledby="h-antes" style="margin-top:36px">
     <h2 id="h-antes">Comprar antes da viagem</h2>
-    <p class="intro">Os preços são por adulto e somam {{ingTotal}}, cerca de {{ingTotalReais}}. Marque o que for comprado: a página inicial e os dias deixam de avisar.</p>
+    <p class="intro">Os preços somam <span data-ing-total>{{ingTotal}}</span> por adulto, cerca de <span data-ing-reais>{{ingTotalReais}}</span>. Marquem cada compra para retirar os avisos da página inicial e do roteiro.</p>
     {{ingAntes}}
   </section>
 
@@ -3480,7 +3481,7 @@
 <main id="main" class="pagina">
   <header class="pag-topo">
     <h1>Comida, compras e sumô</h1>
-    <p>Confira onde comer e comprar em cada dia da viagem. Para escolher o sumô, <a href="#sumo">compare as sessões de Osaka e Tóquio</a>.</p>
+    <p>Confira onde comer e comprar em cada dia da viagem. <a href="#sumo">Vejam os ingressos de sumô de 17/03</a> e calculem o preço para o grupo.</p>
   </header>
 
   <section id="comer" aria-labelledby="h-comer">
@@ -3526,33 +3527,39 @@
   </section>
 
   <section class="sec" id="sumo" aria-labelledby="h-sumo">
-    <h2 id="h-sumo">Sumô em Osaka e Tóquio</h2>
-    <p class="intro">A tarde de <a href="dia-03.html">17/03 em Osaka</a> dá mais liberdade. Quem quer lutar pode tentar a sessão das 16h no Kaminari. Quem prefere ver uma competição pode ir ao Grande Torneio. Quem ficar de fora passeia por Shinsekai e encontra o grupo para jantar.</p>
-    <div class="texto">
-      <p><strong>O que se veste?</strong> No Kaminari, o visitante usa o <i>mawashi</i>, a faixa de sumô, por cima de camiseta e shorts. No Shinsekai e no Hirakuza, veste uma fantasia que imita o corpo do lutador. As casas não especificam se o traje é inflável ou de espuma.</p>
-      <p><strong>Antes de pagar</strong>, confiram quem tem vaga no ringue e quem só vai assistir. Os preços abaixo são referências de 29/12/2026. As contas para dez pagantes consideram oito adultos e dois adolescentes. Confirmem os descontos por idade e as vagas para os três bebês na data escolhida.</p>
-    </div>
-
-    <h3 style="margin:26px 0 10px">Osaka em 17/03</h3>
+    <h2 id="h-sumo">Sumô em Osaka em 17/03</h2>
+    <p class="intro" id="sumo-escolha">Os 13 vão juntos ao Osaka Sumo Shinsekai às 18h. Para trocar pelo Kaminari às 16h, abram as <a href="dia-03.html#alt-0">alternativas de 17/03</a>.</p>
     <dl class="pares">
+      <div>
+        <dt>Osaka Sumo Shinsekai<br>18h às 19h</dt>
+        <dd>
+          <p>Da Janjan Yokocho, dá para ir a pé ao <a href="https://www.osaka-sumo-shinsekai.com/#experience" target="_blank" rel="noopener">show</a>. Cheguem às 17h40. O apresentador chama voluntários para vestir um macacão de sumô e enfrentar um lutador. A casa escolhe os participantes e não garante lugar para os cinco. Depois da foto, caminhem até a Yokozuna para jantar às 19h15.</p>
+          <p style="margin-top:8px">Na <a href="https://e.japanticket.com/shops/7890/products/17112/" target="_blank" rel="noopener">bilheteria de 17/03</a>, a oferta de meia tarifa saiu por ¥6.000 a partir de 14 anos e ¥3.000 de 3 a 13. O ingresso inclui bebida e lanche. Os três bebês entram de graça e a casa guarda os carrinhos.</p>
+        </dd>
+      </div>
       <div>
         <dt>Kaminari Ichimon<br>16h às 17h30</dt>
         <dd>
-          <p>Ex-lutadores demonstram os golpes a três minutos a pé da estação JR Imamiya. A <a href="https://lp.sumoshow.jp/en.html" target="_blank" rel="noopener">casa</a> anuncia US$ 88 por pessoa. Na GetYourGuide, o <a href="https://www.getyourguide.com/osaka-l1204/osaka-authentic-sumo-experience-challenge-on-sacred-ring-t1283952/" target="_blank" rel="noopener">ingresso comum</a> aparece em promoção desde US$ 17, com condições para lutar. A <a href="https://www.getyourguide.com/osaka-l1204/osaka-sumo-wrestling-show-with-first-row-seats-photos-t1490542/" target="_blank" rel="noopener">primeira fila com luta garantida</a> aparece desde US$ 46, para até quatro pessoas.</p>
-          <p style="margin-top:8px">Antes de combinar ingressos, perguntem ao <a href="https://www.sumoshow.jp/book-now" target="_blank" rel="noopener">Kaminari</a> se as duas ofertas valem na mesma sessão, quanto pagam os menores e onde guardar os carrinhos.</p>
-          <div class="sumo-preco" role="group" aria-labelledby="sumo-conta">
-            <strong id="sumo-conta">Quanto fica para o grupo?</strong>
-            <div class="sumo-valores">
-              <label>Com luta garantida<select id="sumo-luta"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
-              <label>Ingresso comum<select id="sumo-plateia"></select></label>
-              <label>Primeira fila (US$)<input id="sumo-premium" type="number" inputmode="decimal" min="0" step="0.01" value="46"></label>
-              <label>Comum (US$)<input id="sumo-comum" type="number" inputmode="decimal" min="0" step="0.01" value="17"></label>
-            </div>
-            <output id="sumo-total" for="sumo-luta sumo-plateia sumo-premium sumo-comum" aria-live="polite"></output>
-            <small>Ajustem os preços por pessoa ao consultar a data. A simulação usa os menores valores anunciados, sem contar os bebês, taxas ou câmbio. Se todos forem lutar, deixem a quantidade de ingressos comuns em zero.</small>
-          </div>
+          <p>Em Imamiya, ex-lutadores mostram os rituais e os golpes. No desafio, vocês usam o <i>mawashi</i>, a faixa de sumô, sobre camiseta e shorts. Com essa troca, saiam do Tenshiba às 15h05, jantem às 18h e atravessem a Janjan Yokocho na volta para o metrô.</p>
+          <p style="margin-top:8px">Na GetYourGuide, a <a href="https://www.getyourguide.com/pt-br/osaka-l1204/osaka-sumo-wrestling-show-with-first-row-seats-photos-t1490542/?date_from=2027-03-17" target="_blank" rel="noopener">primeira fila</a> inclui a luta e tinha quatro vagas. Com o <a href="https://www.getyourguide.com/osaka-l1204/osaka-authentic-sumo-experience-challenge-on-sacred-ring-t1283952/?date_from=2027-03-17" target="_blank" rel="noopener">ingresso comum</a>, a participação depende da equipe. Os bebês de até 2 anos entram de graça nessa oferta. Pela <a href="https://e.japanticket.com/shops/7784/products/16816/" target="_blank" rel="noopener">bilheteria direta</a>, dez ingressos de ¥13.000 e três de ¥500 somam ¥131.500. É a tarifa que aparece no roteiro ao ativar o Kaminari.</p>
+          <p style="margin-top:8px">Antes de combinar os ingressos, <a href="mailto:sumoshow.osaka@gmail.com?subject=Osaka%20sumo%20on%2017%20March%202027%20at%204%20pm&amp;body=Hello%2C%20we%20are%208%20adults%2C%202%20teenagers%20and%203%20babies%20aged%200-2.%20Can%20we%20combine%204%20front-row%20tickets%20with%206%20standard%20tickets%20and%203%20infants%20on%20GetYourGuide%20for%20the%20same%204%20pm%20show%3F%20Can%20you%20guarantee%20a%20fifth%20challenge%2C%20and%20at%20what%20total%20price%3F%20Can%20you%20store%203%20strollers%3F%20Thank%20you%21">perguntem ao Kaminari</a> se a casa aceita as duas reservas na mesma sessão, quanto custaria garantir uma quinta luta e onde guardar os carrinhos.</p>
         </dd>
       </div>
+    </dl>
+    <div class="sumo-preco" role="group" aria-labelledby="sumo-conta">
+      <strong id="sumo-conta">Quanto custa para os 13?</strong>
+      <div class="sumo-valores">
+        <label>Quantos querem lutar?<select id="sumo-luta"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+        <label>Quantos adolescentes terão 13 anos em 17/03?<select id="sumo-idade"><option>0</option><option>1</option><option>2</option></select></label>
+        <label>Kaminari, primeira fila (R$)<input id="sumo-premium" type="number" inputmode="decimal" min="0" step="0.01" value="540.89"></label>
+        <label>Kaminari, comum (R$)<input id="sumo-comum" type="number" inputmode="decimal" min="0" step="0.01" value="199.66"></label>
+      </div>
+      <output id="sumo-total" for="sumo-luta sumo-idade sumo-premium sumo-comum" aria-live="polite"></output>
+      <small>Simulações de 29/12/2026 para as sessões de 17/03/2027, com oito adultos, dois adolescentes e três bebês de até 2 anos. No Shinsekai, a quantidade de voluntários não muda o preço. No Kaminari, a conta usa duas ofertas da GetYourGuide. Confiram os preços e as vagas antes de pagar.</small>
+    </div>
+
+    <h3 style="margin:26px 0 10px">Outras casas e o torneio profissional</h3>
+    <dl class="pares">
       <div>
         <dt>Grande Torneio<br>14h30 às 18h</dt>
         <dd>
@@ -3569,25 +3576,17 @@
         <dd>São 90 minutos perto da saída 4 de Hanazonocho. A equipe <a href="https://sumowrestlingshow.jp/faq/" target="_blank" rel="noopener">seleciona voluntários</a> para o desafio. A partir de ¥9.600 por pessoa de 13 anos ou mais, ou ¥96.000 para dez. De 2 a 12 anos, ¥8.000. Até 1 ano, grátis no colo.</dd>
       </div>
       <div>
-        <dt>Osaka Sumo Shinsekai<br>18h às 19h</dt>
-        <dd>O <a href="https://www.osaka-sumo-shinsekai.com/" target="_blank" rel="noopener">show no bairro do jantar</a> inclui bebida e foto. O apresentador chama voluntários. Cheguem até 17h45 e jantem depois. A casa guarda carrinhos e recebe bebês de até 2 anos de graça. A tarifa é ¥12.000 a partir de 14 anos e ¥6.000 de 3 a 13. Se a promoção de 50% valer em março, o grupo paga de ¥54.000 a ¥60.000, conforme as idades.</dd>
-      </div>
-      <div>
         <dt>Hirakuza<br>17h às 19h</dt>
         <dd>O <a href="https://hirakuza.net/osaka/calendar/202703/" target="_blank" rel="noopener">Namba Parks tem sessões em 17 e 31/03</a>. No dia 31, o show pode substituir o jantar de despedida. O <a href="https://hirakuza.net/osaka/shows/" target="_blank" rel="noopener">ingresso comum</a> inclui bentô ou lanche, bebida e sorteio. Com a taxa, custa ¥13.200 a partir de 13 anos e ¥9.700 de 3 a 12. Até 2 anos, grátis no colo. A casa guarda carrinhos. O <a href="https://hirakuza.net/osaka/faq/" target="_blank" rel="noopener">camarote Premium BL</a> dá uma vaga garantida para lutar por camarote, mesmo com quatro ocupantes.</dd>
       </div>
     </dl>
 
-    <h3 style="margin:26px 0 10px">Se o grupo preferir Tóquio</h3>
-    <p class="intro">Em <a href="dia-13.html">27/03</a>, escolham uma das sessões do Tokyo Sumo Festival, em Ginza, no lugar da última parte das compras e da Tokyo Character Street. As duas terminam às 17h. Crianças de 0 a 3 anos assistem de graça no colo.</p>
+    <h3 style="margin:26px 0 10px">Quanto custaria o sumô em Tóquio?</h3>
+    <p class="intro">Para ir ao sumô em Tóquio no <a href="dia-13.html">dia 27</a>, vocês perderiam a visita à Tokyo Character Street e pelo menos uma hora nas lojas de Ginza. O <a href="https://japan-sumo.jp/" target="_blank" rel="noopener">Tokyo Sumo Festival</a> anuncia ¥8.000 por pessoa de 13 anos ou mais, ou ¥80.000 para dez. Crianças de até 3 anos assistem de graça no colo.</p>
     <dl class="pares">
       <div>
-        <dt>Show em Ginza<br>15h30 às 17h</dt>
-        <dd>O <a href="https://japan-sumo.jp/official-tickets/en.html" target="_blank" rel="noopener">plano D</a>, sem comida ou bebida, sai em promoção por ¥6.000 a partir de 13 anos e ¥4.500 de 4 a 12. O desafio usa traje acolchoado. A casa publica informações diferentes sobre o número de participantes. Confirmem a vaga antes de comprar.</dd>
-      </div>
-      <div>
-        <dt>Treino em Ginza<br>16h às 17h</dt>
-        <dd>Crianças a partir de 4 anos já podem praticar os movimentos. Segundo a <a href="https://www.klook.com/en-PH/activity/165080-tokyo-sumo-show-and-mikoshi-experience/" target="_blank" rel="noopener">Klook</a>, a equipe escolhe até dez pessoas para vestir o <i>mawashi</i> e enfrentar um ex-lutador. O <a href="https://japan-sumo.jp/" target="_blank" rel="noopener">treino sem refeição</a> custa ¥8.000 a partir de 13 anos e ¥6.000 de 4 a 12.</dd>
+        <dt>Tokyo Sumo Festival<br>Ginza</dt>
+        <dd>O show das 15h30 tem desafio de macacão. No <a href="https://www.getyourguide.com/tokyo-l193/tokyo-ginza-sumo-show-live-performance-photo-experience-t1340716/" target="_blank" rel="noopener">treino das 16h</a>, os voluntários praticam os movimentos. Se houver muitos interessados em enfrentar o lutador com o <i>mawashi</i>, a equipe pode sortear os participantes. As duas sessões terminam às 17h.</dd>
       </div>
       <div>
         <dt>Museu de Sumô<br>Entrada gratuita</dt>
@@ -3779,27 +3778,33 @@ const deslizar = REDUZIR ? "auto" : "smooth";
 
 // SO:guias
 {
-  const luta = el("sumo-luta"), comum = el("sumo-plateia");
+  const luta = el("sumo-luta"), idade = el("sumo-idade");
   const precoLuta = el("sumo-premium"), precoComum = el("sumo-comum");
   const total = el("sumo-total");
   function calcularSumo() {
-    const qtd = Number(luta.value);
-    const plateia = Math.min(comum.options.length ? Number(comum.value) : 8, 10 - qtd);
-    if (comum.options.length !== 11 - qtd) {
-      comum.replaceChildren(...Array.from({length: 11 - qtd}, (_, i) => new Option(i, i)));
-      comum.value = String(plateia);
-    }
-    if ((qtd && (!precoLuta.value || !precoLuta.validity.valid)) ||
-        (plateia && (!precoComum.value || !precoComum.validity.valid))) {
-      total.textContent = "Confira os preços dos ingressos selecionados.";
+    const voluntarios = Number(luta.value);
+    const primeira = Math.min(voluntarios, 4);
+    const comuns = 10 - primeira;
+    if ((primeira && (!precoLuta.value || !precoLuta.validity.valid)) ||
+        !precoComum.value || !precoComum.validity.valid) {
+      total.textContent = "Confiram os valores dos ingressos do Kaminari.";
       return;
     }
-    const valor = qtd * Number(precoLuta.value) + plateia * Number(precoComum.value);
-    const pessoas = qtd + plateia;
-    total.textContent = "US$ " + nf(valor, 2) + " para " + pessoas +
-      (pessoas === 1 ? " pessoa" : " pessoas") + " · " + qtd + (qtd === 1 ? " desafio garantido" : " desafios garantidos");
+    const ienes = 60000 - 3000 * Number(idade.value);
+    const reais = ienes * 0.033;
+    const outro = (primeira * Math.round(Number(precoLuta.value) * 100) +
+      comuns * Math.round(Number(precoComum.value) * 100)) / 100;
+    const diferenca = outro - reais;
+    const linhas = [
+      "Shinsekai · ¥" + nf(ienes) + " (cerca de R$ " + nf(reais, 2) + ").",
+      "Kaminari · R$ " + nf(outro, 2) + " com " + (primeira ? primeira + " na primeira fila e " : "") + comuns + " comuns."
+    ];
+    if (Math.abs(diferenca) >= 0.005) linhas.push("O Kaminari custa cerca de R$ " + nf(Math.abs(diferenca), 2) + (diferenca > 0 ? " a mais." : " a menos."));
+    if (voluntarios === 5) linhas.push("A primeira fila cobre quatro lutas. A quinta depende de confirmação.");
+    else if (primeira) linhas.push("A primeira fila inclui " + primeira + (primeira === 1 ? " luta." : " lutas.") + " Confirmem se dá para combinar as duas ofertas.");
+    total.textContent = linhas.join("\n");
   }
-  [luta, comum, precoLuta, precoComum].forEach(c => c.addEventListener("input", calcularSumo));
+  [luta, idade, precoLuta, precoComum].forEach(c => c.addEventListener("input", calcularSumo));
   calcularSumo();
 }
 // /SO:guias
