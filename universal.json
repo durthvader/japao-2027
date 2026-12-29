@@ -10,13 +10,13 @@
   "atividades": [
    {
     "usa": "2027-03-30/Check-out + Ojima",
-    "terreno": "Se enviarem as malas grandes ao aeroporto até 29/03, vocês podem levar só as mochilas e os carrinhos no trem.",
+    "terreno": "—",
     "obs": "Peguem a linha Toei Shinjuku até Ogawamachi. Percorram a passagem interna de 250 m até Awajicho e sigam pela Marunouchi até a estação de Tóquio. O trajeto leva cerca de 33 minutos. A Marunouchi para perto das catracas do Shinkansen. Reservem tempo para atravessar a estação com as malas.",
     "horario": null
    },
    {
     "usa": "2027-03-30/SHINKANSEN",
-    "terreno": "Mala grande exige o assento com espaço de bagagem, reservado antes. Nos trens N700S, o trocador de fraldas fica no vagão 11.",
+    "terreno": "Se levarem malas grandes no trem, reservem assentos com espaço para bagagem.",
     "de": "Estação de Tóquio",
     "como": "Shinkansen Nozomi, assento reservado",
     "duracao": "2h30",
@@ -30,7 +30,7 @@
     "bebe": "CARRINHO OK",
     "como": "JR até Osaka e Loop Line até Bentencho",
     "obs": "Troquem de trem na estação Osaka e desçam em Bentencho. São 21 minutos de trem e mais 600 m a pé até o prédio. O guia do anfitrião está em Voos e hospedagens.",
-    "terreno": "Pergunte ao anfitrião se há elevador e como entrar com três carrinhos.",
+    "terreno": "Confirmem com o anfitrião se o prédio tem elevador.",
     "nome": "Malas no GRAND PIA 2"
    },
    {
@@ -40,7 +40,7 @@
     "horario": "09:00–17:00",
     "duracao": "35 min",
     "bebe": "CARRINHO OK",
-    "terreno": "Gramado aberto e plano.",
+    "terreno": "—",
     "ingresso": 300,
     "obs": "No lado oeste da muralha, o jardim tem 300 cerejeiras e vista para a torre. A entrada custa ¥300 por adulto. Durante a florada de 2026, o preço subiu para ¥350. Até 15 anos, a entrada é gratuita."
    },
@@ -50,7 +50,7 @@
     "horario": "parque com acesso livre",
     "duracao": "55 min",
     "obs": "Depois do jardim, atravessem a ponte até a praça da torre e sigam pelo portão Sakura. Vejam o castelo por fora. Saiam às 16h05 pelo lado de Morinomiya para chegar a Shinsaibashi às 17h.",
-    "terreno": "Caminhos largos e rampas com algumas subidas. Sigam o percurso acessível para os carrinhos.",
+    "terreno": "O percurso acessível inclui rampas e algumas subidas.",
     "ingresso": 0,
     "periodo": "Tarde"
    },
@@ -62,14 +62,14 @@
     "duracao": "1h30",
     "periodo": "Tarde",
     "horario": "lojas da galeria 11:00–21:00; Daimaru e Parco 10:00–20:00",
-    "terreno": "Galeria coberta e plana, boa com carrinho e com chuva."
+    "terreno": "—"
    },
    {
     "usa": "2027-03-30/Dotonbori",
     "obs": "Reservem mesa para 13 perto do canal às 18h45. Depois do jantar, caminhem pela margem iluminada se sobrar tempo. Amanhã o grupo sai cedo para o parque.",
     "duracao": "1h30",
     "horario": "restaurantes até tarde; Ramen Kinryu 24 horas",
-    "terreno": "Siga pela Tonbori River Walk, plana e larga junto ao canal, com rampas nas pontes.",
+    "terreno": "Usem as rampas junto às pontes para descer à Tonbori River Walk, na margem do canal.",
     "nome": "Jantar de despedida em Dotonbori"
    }
   ],
@@ -254,7 +254,7 @@
     "km": 0.25,
     "min": 4,
     "custo": 0,
-    "desc": "Com malas e carrinhos ao mesmo tempo."
+    "desc": "Usem o elevador da saída A4 da estação Ojima."
    },
    {
     "de": "p1",
@@ -491,8 +491,8 @@
     "horario": "horário flexível",
     "duracao": "1h10",
     "bebe": "CARRINHO OK",
-    "terreno": "Localizem no mapa do app o Family Service mais próximo para trocar e alimentar os bebês.",
-    "obs": "Almocem perto da atração que acabaram de visitar. Peçam mesas próximas para os 13 e confirmem se dá para entrar com os carrinhos."
+    "terreno": "—",
+    "obs": "Almocem perto da atração que acabaram de visitar. Peçam mesas próximas para os 13."
    },
    {
     "periodo": "Tarde",
@@ -513,7 +513,7 @@
     "horario": "até a saída do parque",
     "duracao": "2h",
     "bebe": "CARRINHO OK",
-    "terreno": "Percorram a vila com os carrinhos e perguntem à equipe onde deixá-los antes de entrar nas atrações.",
+    "terreno": "Antes de entrar nas atrações, perguntem à equipe onde deixar os carrinhos.",
     "obs": "Passeiem por Hogsmeade e vejam o castelo de Hogwarts. Se o aplicativo oferecer a Nintendo só no fim da tarde, antecipem a visita a Harry Potter para a manhã."
    },
    {
@@ -524,7 +524,7 @@
     "horario": "depois de sair do parque",
     "duracao": "1h20",
     "bebe": "CARRINHO OK",
-    "terreno": "Há elevadores. Confirmem o acesso para carrinhos antes de entrar no restaurante.",
+    "terreno": "—",
     "obs": "Escolham um restaurante no caminho até a estação e jantem antes de voltar a Bentencho. Amanhã o grupo faz check-out."
    }
   ],

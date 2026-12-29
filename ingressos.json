@@ -322,7 +322,7 @@
       "comprar": "Para entrar às 12h15 em 16/03, saiam do Kuromon às 11h15. Se escolherem almoçar às 11h30, reservem a entrada das 13h30 e saiam do mercado até as 12h20.",
       "semVaga": "Em 16/03, tentem entrar às 13h30 e ativem o almoço das 11h30 no roteiro. Se esgotar, consultem 30/03 às 14h15 e revejam o passeio da tarde antes de comprar. A venda para essa data começa em 28/02 no Japão.",
       "universal": {"semVaga": "Tente uma entrada às 12h30 em 16/03. Se o dia esgotar, reserve 30/03 às 14h15, no lugar do castelo e do jardim Nishinomaru. A venda para essa data começa em 28/02 no Japão."},
-      "regras": ["Deixem as malas grandes na hospedagem. Para circular com os bebês, prefiram o canguru ou usem carrinhos de até 85 cm de largura.", "Comprem pelo link do próprio aquário. Confiram se todos os ingressos têm a mesma hora de entrada."],
+      "regras": ["Deixem as malas grandes na hospedagem. O aquário aceita carrinhos de até 85 cm de largura, com trava nas rodas e cinto.", "Comprem pelo link do próprio aquário. Confiram se todos os ingressos têm a mesma hora de entrada."],
       "link": "https://www.kaiyukan.com/info/ticket/kaiyukan/",
       "linkTexto": "Aquário Kaiyukan",
       "legado": "prep-compras-20",
@@ -353,7 +353,7 @@
       "avisarTexto": "Peça a entrada das 17h, ou a mais próxima: o sol se põe às 18h. Divida a compra em dois ou três pedidos.",
       "avisarAntes": {"quando": "2027-03-12T09:00:00-03:00", "titulo": "Combine hoje quem compra o Shibuya Sky", "texto": "A venda abre no domingo, 14/03, às 12h, com o grupo no voo para Doha. Escolha alguém no Brasil ou quem tiver internet a bordo."},
       "semVaga": "O mirante do Governo Metropolitano, em Shinjuku, é gratuito e abre até 22h. Quando a internet esgota, o balcão também não vende.",
-      "regras": ["Cancelamento gratuito até a véspera, sempre do pedido inteiro.", "A entrada confere os passaportes de quem comprou no site para estrangeiros.", "Deixem os carrinhos da família fora do terraço e guardem as bolsas e os chapéus nos armários. Levem os cangurus para os bebês."],
+      "regras": ["Cancelamento gratuito até a véspera, sempre do pedido inteiro.", "A entrada confere os passaportes de quem comprou no site para estrangeiros.", "Deixem os carrinhos da família fora do terraço e guardem as bolsas e os chapéus nos armários."],
       "link": "https://shibuyasky-ticket.triplabo.jp/en/product/prod_agqchhbawn64ljait24jy4xvm4",
       "linkTexto": "Shibuya Sky",
       "legado": "prep-compras-17"

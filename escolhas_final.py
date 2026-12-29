@@ -30,7 +30,7 @@ def opcoes(n, universal):
                  texto='O Gozabune das 10h substitui a visita ao jardim. Antes de comprar os bilhetes, confiram se há lugar para os 13 no mesmo barco.'),
             dict(id='chuva', nome='Museu da torre e galerias cobertas', alt=3, grupo='castelo',
                  conflitos=['dotonbori', 'umeda', 'museu', 'shinsaibashi'],
-                 texto='Com chuva, pulem o jardim e Den Den Town. Há escadas na torre e os carrinhos ficam na entrada.'),
+                 texto='Com chuva, pulem o jardim e Den Den Town. Na torre, a descida é por escada.'),
             dict(id='dotonbori', nome='Almoçar em Dotonbori', alt=7, conflitos=['museu', 'umeda', 'chuva'],
                  texto='Saiam do castelo e almocem perto da ponte Ebisubashi das 12h35 às 13h35. Depois, sigam a pé para as lojas.'),
             dict(id='shinsaibashi', nome='Mais compras em Shinsaibashi', alt=1, grupo='tarde', conflitos=['chuva'],
@@ -52,7 +52,6 @@ def opcoes(n, universal):
 
 def aplicar(n, ativas, r, universal):
     if n == 1:
-        r.a('p1')['terreno'] = 'Usem os elevadores para chegar à plataforma. No trem, mantenham as portas livres ao acomodar as malas e os carrinhos.'
         if 'rapit' in ativas:
             r.g['resumo'] = 'O voo de Doha pousa às 16h25. Depois da imigração, peguem as malas e comprem os bilhetes do Rapi:t até Tengachaya. Deixem a bagagem no apartamento e jantem perto da estação.'
             r.p('e1')['hora'] = '18:36'
@@ -133,8 +132,6 @@ def _volta(ativas, r, universal):
 
 def _castelo(ativas, r):
     g = r.g
-    r.a('p4').update(obs='Na Suruga-ya, procurem os jogos usados, consoles e figuras de coleção que faltaram em Akihabara. Saiam às 15h40 para seguir até o Namba Parks.',
-                     terreno='Algumas lojas têm escadas estreitas. Com os carrinhos, prefiram as lojas térreas ou com elevador.')
     r.p('mo').pop('alerta', None)
     r.p('cs')['alerta'] = 'Vejam o castelo por fora e saiam da praça da torre até as 11h30 para almoçar.'
     manha = 'Comecem pelo jardim Nishinomaru e sigam até a praça da torre.'
@@ -150,12 +147,12 @@ def _castelo(ativas, r):
         r.a('cs')['obs'] = 'Vejam a fachada da torre e as pedras do portão Sakura. Reservem tempo para sair a pé do parque.'
         manha = 'Cheguem à bilheteria às 9h30 para o Gozabune das 10h. Depois, vejam o castelo por fora.'
     if 'chuva' in ativas:
-        manha = 'Entrem no museu da torre até as 9h40. Os carrinhos ficam na portaria.'
+        manha = 'Entrem no museu da torre até as 9h40.'
         r.trecho('c0', 'cs', [], [r.pe('c0', 'cs', 1.9, 35, 'Sigam pelo portão Otemon e pelo portão Sakura até a torre.')])
         r.hora('cs', '09:40', '11:30')
         r.a('cs').update(nome='Museu da torre do Castelo de Osaka', ingresso=1200, horario='9h–18h',
                          bebe='CARRINHO C/ ESFORÇO', obs='Vejam as peças e os painéis sobre a história do castelo. O caminho da torre até Morinomiya fica a céu aberto.')
-        r.p('cs')['alerta'] = 'Levem os cangurus. Se a fila estiver longa ou as escadas forem um problema, sigam para o shopping de Morinomiya.'
+        r.p('cs')['alerta'] = 'Se a fila estiver longa ou preferirem evitar as escadas, sigam para o shopping de Morinomiya.'
         r.p('np').pop('must', None)
         r.a('np')['obs'] = 'Usem os elevadores para visitar as lojas de brinquedos no 1º andar e a Tower Records no 4º. O jantar é no mesmo prédio.'
     if 'museu' in ativas:
@@ -165,7 +162,7 @@ def _castelo(ativas, r):
     elif 'umeda' in ativas:
         sky = r.visita('sky', 5, 'Umeda Sky Building', '14:10', '15:35', tipo='vista', area='Umeda',
                        ingresso=2000, horario='9h30–22h30', bebe='CARRINHO C/ ESFORÇO',
-                       terreno='Levem os cangurus e perguntem à equipe como subir com os carrinhos.',
+                       terreno='Subam de elevador até o 35º andar. Dali, o percurso segue pela escada rolante suspensa.',
                        obs='A 173 m de altura, dá para ver o rio Yodo e os prédios de Osaka. Para pagar a tarifa de grupo, reservem antes. Saiam às 15h35 para chegar ao jantar sem pressa.')
         r.trecho('mo', 'np', [r.estacao('mor', 'Morinomiya (JR)', 34.6814, 135.534),
                                r.estacao('osa', 'Osaka (JR)', 34.7025, 135.4959), sky,
@@ -233,8 +230,6 @@ def _museu(r):
 
 def _parque(ativas, r):
     r.g['alternativas'][1].update(titulo='Antes de sair do parque', texto='Confiram o trem de volta por Nishikujo e deixem tempo para arrumar as malas antes de dormir. O voo é amanhã.')
-    r.a('lu')['obs'] = 'Almocem perto da atração que acabaram de visitar. Peçam mesas próximas para os 13 e confirmem se dá para entrar com os carrinhos.'
-    r.a('hp')['terreno'] = 'Percorram a vila com os carrinhos e perguntem à equipe onde deixá-los antes de entrar nas atrações.'
     r.a('nt')['obs'] = 'Escolham um restaurante no caminho até a estação e jantem antes de voltar a Bentencho. Amanhã vocês entregam o apartamento.'
     r.p('ni')['alerta'] = 'Cadastrem os ingressos no aplicativo e solicitem o mesmo horário para o grupo. O Studio Pass sozinho não garante acesso à área.'
     if 'nintendo-tarde' in ativas:
@@ -266,9 +261,9 @@ def _voo(ativas, r, universal):
         r.p('kx')['hora'] = '11:33'
         r.trecho('p2', 'kx', [], [r.trem('p2', 'kx', 51.8, 62, 1180, 'JR Kansai Airport Rapid', 'Direto para o KIX, carros 1 a 4.')])
         almoco = r.visita('kix', None, 'Almoço no Terminal 1', '11:50', '13:10', tipo='comida', area='KIX',
-                          obs='Almocem na área pública do terminal. Se enviaram malas ao aeroporto, retirem tudo antes de passar pela alfândega. Confiram quando abre o balcão da companhia e aproveitem a espera para cuidar dos bebês.',
+                          obs='Almocem na área pública do terminal. Se enviaram malas ao aeroporto, retirem tudo antes de passar pela alfândega. Confiram quando abre o balcão da companhia.',
                           ponto=dict(lat=34.43433, lng=135.2442, gmaps='Kansai International Airport Terminal 1'),
-                          foto='alt2', bebe='CARRINHO OK', terreno='Usem os elevadores entre os pisos do terminal.')
+                          foto='alt2', bebe='CARRINHO OK')
         r.a('kix')['periodo'] = 'Almoço'
         r.trecho('kx', 'fim', [almoco], [r.pe('kx', 'kix', 0.4, 8), r.pe('kix', 'fim', 0.2, 5, 'Sigam ao embarque internacional.')])
         return

@@ -938,6 +938,11 @@ for (const arq of paginas) {
     if (html.includes(termo)) aviso(arq, 'texto que nao devia estar publicado: ' + termo);
   }
   const htmlSemBase64 = html.replace(/data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+/gi, '');
+  // Inclui o programa padrão, as alternativas e o plano com a Universal.
+  if (/^(?:dia-\d\d|mapa)\.html$/.test(arq)) {
+    const antigo = htmlSemBase64.match(/"bebe"\s*:|vgCarrinho|cangurus?|carrinho (?:ok|com esforço|c\/ esforço)|fraldários?|trocador(?:es)?|trocar (?:os bebês|fraldas)/i);
+    if (antigo) aviso(arq, 'Revise a orientação sobre bebês em “' + antigo[0] + '”.');
+  }
   for (const item of SAZONAL_PROIBIDO) {
     if (item.re.test(htmlSemBase64)) {
       aviso(arq, 'referencia sazonal/indevida encontrada no HTML: ' + item.rotulo);

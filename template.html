@@ -3449,7 +3449,6 @@
       </div>
       <div class="vg-filtro" id="vgFiltroCorpo" hidden>
         <div class="vg-linha"><span id="r-tipo">Tipo</span><div id="vgTipos" role="group" aria-labelledby="r-tipo"></div></div>
-        <div class="vg-linha"><span id="r-carrinho">Carrinho</span><div id="vgCarrinho" role="group" aria-labelledby="r-carrinho"></div></div>
         <button type="button" class="vg-limpar" id="vgLimpar" hidden>Limpar filtros</button>
       </div>
     </div>
@@ -4231,11 +4230,6 @@ function montarViagem() {
     {id: "museu", rot: "Museus e parque temático", tem: ["museu"]},
     {id: "show", rot: "Espetáculos", tem: ["espetaculo"]}
   ];
-  const CARRINHO = [
-    {id: "ok", rot: "Passa", frase: "O carrinho passa.", tem: ["CARRINHO OK"]},
-    {id: "esforco", rot: "Passa com esforço", frase: "O carrinho passa com esforço.", tem: ["CARRINHO C/ ESFORÇO"]},
-    {id: "nao", rot: "Leve o canguru", frase: "Leve o canguru: o carrinho não passa.", tem: ["CANGURU", "CARRINHO NÃO ENTRA"]}
-  ];
   const ALT = {troca: "Troca", corte: "Corte", extra: "Se sobrar tempo", planob: "Plano B", aviso: "Atenção"};
 
   const caixa = el("vgMapa"), lista = el("vgLista"), topo = el("vgTopo");
@@ -4257,9 +4251,8 @@ function montarViagem() {
     d.estacoes.forEach((s) => { d.lugar[s[0]] = {k: d.n + "-" + s[0], d, nome: s[1], lat: s[2], lng: s[3], gm: "Estação " + s[1], ic: "estacao"}; });
     d.paradas.forEach((p) => {
       Object.assign(p, {k: d.n + "-" + p.id, d, visita: !!p.n});
-      const tipo = TIPOS.find((t) => t.tem.indexOf(p.tipo) >= 0), carrinho = CARRINHO.find((c) => c.tem.indexOf(p.bebe) >= 0);
-      p.filtro = {tipo: tipo ? tipo.id : "", carrinho: carrinho ? carrinho.id : ""};
-      p.carrinho = carrinho ? carrinho.frase : "";
+      const tipo = TIPOS.find((t) => t.tem.includes(p.tipo));
+      p.filtro = tipo ? tipo.id : "";
       d.lugar[p.id] = p;
     });
     d.alternativas.forEach((a) => { a.i = a.i || 0; Object.assign(a, {k: d.n + "-alt" + a.i, d, alt: ALT[a.tipo] || "Opção"}); PONTOS.set(a.k, a); });
@@ -4279,10 +4272,9 @@ function montarViagem() {
 
   /* ---------- o que está escolhido ---------- */
   let cidade = null, dia = null, marcada = null;
-  const filtro = {tipo: {}, carrinho: {}};
-  const ligados = (g) => Object.keys(filtro[g]).filter((k) => filtro[g][k]);
-  const filtrando = () => ligados("tipo").length + ligados("carrinho").length;
-  const passa = (p) => ["tipo", "carrinho"].every((g) => { const a = ligados(g); return !a.length || a.indexOf(p.filtro[g]) >= 0; });
+  const tiposAtivos = new Set();
+  const filtrando = () => tiposAtivos.size;
+  const passa = (p) => !filtrando() || tiposAtivos.has(p.filtro);
   const mostrarAlt = () => el("vgAlt").checked && (cidade || dia);
 
   const cor = (d) => cidade ? "d" + (cidade.dias.indexOf(d) + 1) : "c-" + d.cidade;
@@ -4315,14 +4307,10 @@ function montarViagem() {
       }));
   }
 
-  function montarFiltro(destino, itens, grupo) {
-    el(destino).innerHTML = itens.map((it) => {
-      const n = VISITAS.filter((p) => p.filtro[grupo] === it.id).length;
-      return n ? `<button type="button" class="vg-chip" data-grupo="${grupo}" data-id="${it.id}" aria-pressed="false">${it.rot} <span>${n}</span></button>` : "";
-    }).join("");
-  }
-  montarFiltro("vgTipos", TIPOS, "tipo");
-  montarFiltro("vgCarrinho", CARRINHO, "carrinho");
+  el("vgTipos").innerHTML = TIPOS.map((it) => {
+    const n = VISITAS.filter((p) => p.filtro === it.id).length;
+    return n ? `<button type="button" class="vg-chip" data-tipo="${it.id}" aria-pressed="false">${it.rot} <span>${n}</span></button>` : "";
+  }).join("");
 
   /* ---------- título e lista ---------- */
   function periodos(dias) {
@@ -4420,7 +4408,7 @@ function montarViagem() {
     const pontas = p.ponta ? p.d.paradas.filter((x) => x.ponta && x.lat === p.lat).map((x) => x.ponta.toLowerCase() + " às " + x.hora).join(", ") : "";
     const antes = p.etapa ? p.etapa.noites : [dm(p.d.data), pontas || p.alt || horario(p), p.area].filter(Boolean).join(" · ");
     const texto = p.etapa ? p.endereco : p.alt ? p.texto
-      : [p.custo ? iene(p.custo) + " por adulto." : "", p.visita ? p.carrinho : ""].filter(Boolean).join(" ");
+      : p.custo ? iene(p.custo) + " por adulto." : "";
     const acao = p.etapa || p.ponta ? '<a class="popup-link" href="logistica.html#hospLista">Ver as hospedagens</a>'
       : p.ic === "estacao" ? "" : `<a class="popup-link" href="${p.d.url}#${p.alt ? "alt-" + p.i : "c-" + p.id}">${p.alt ? "Ver nas alternativas do dia" : "Ver no programa do dia"}</a>`;
     return `<div class="place-popup">${fotoDoBalao(p, nome)}<span class="pop-eyebrow">${esc(p.ic === "estacao" ? "Estação" : antes)}</span><h3>${esc(nome)}</h3>
@@ -4799,9 +4787,11 @@ function montarViagem() {
     const b = ev.target.closest("button");
     if (!b || b.disabled) return;
     if (b.dataset.k) irPara(b.dataset.k);
-    else if (b.dataset.grupo) {
-      filtro[b.dataset.grupo][b.dataset.id] = !filtro[b.dataset.grupo][b.dataset.id];
-      b.setAttribute("aria-pressed", String(filtro[b.dataset.grupo][b.dataset.id]));
+    else if (b.dataset.tipo) {
+      const tipo = b.dataset.tipo;
+      if (tiposAtivos.has(tipo)) tiposAtivos.delete(tipo);
+      else tiposAtivos.add(tipo);
+      b.setAttribute("aria-pressed", String(tiposAtivos.has(tipo)));
       aoFiltrar();
     } else if ("cidade" in b.dataset || "dia" in b.dataset) escolher(b);
   });
@@ -4855,7 +4845,7 @@ function montarViagem() {
     el("vgAviso").textContent = plural(vis, "parada", "paradas");
   }
   el("vgLimpar").addEventListener("click", () => {
-    filtro.tipo = {}; filtro.carrinho = {};
+    tiposAtivos.clear();
     todos(".vg-chip").forEach((b) => b.setAttribute("aria-pressed", "false"));
     aoFiltrar();
     el("vgFiltro").focus({preventScroll: true});

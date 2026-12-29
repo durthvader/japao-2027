@@ -53,7 +53,7 @@ def aquario(ids, r):
         r.p('p1')['alerta'] = 'Saiam pela ponta norte do Kuromon até as 12h20.'
         next(l for l in r.g['pernas'] if l['de']=='p1')['desc'] = 'Sigam para a estação Nippombashi pela saída norte da galeria.'
         entrada = next(l for l in r.g['pernas'] if l['para']=='kk')
-        entrada.update(min=17, desc='Sigam pela saída 1. Contem com mais cinco minutos para os elevadores e a fila de entrada com os carrinhos.')
+        entrada.update(min=17, desc='Sigam pela saída 1. Contem com mais cinco minutos para os elevadores e a fila de entrada.')
         r.hora('kk','13:30','16:00')
         r.a('kk')['horario'] = 'entrada prevista às 13h30'
         r.p('kk')['alerta'] = r.p('kk')['alerta'].replace('12h15','13h30')
@@ -77,7 +77,7 @@ def aquario(ids, r):
         nak = r.visita('naka',1,'Cafés e brechós de Nakazakicho','17:05' if tarde else '15:50',
                        '18:05' if tarde or not subir else '16:50', area='Nakazakicho',
                        obs='Entre as casas de madeira, procurem os brechós e as lojas de cerâmica. Se quiserem provar os doces de um dos cafés, perguntem se há lugar para os 13.',
-                       terreno='Algumas lojas têm degraus e pouco espaço para os carrinhos.')
+                       terreno='Algumas lojas têm degraus e pouco espaço para circular.')
         r.trecho('e7',destino,[nak],[r.pe('e7','naka',1.15,23,'Sigam para o leste e passem ao lado da estação Hankyu.'),
                                     r.pe('naka',destino,1.85,35,'Voltem pelo Grand Front e sigam pelo parque Umekita.')])
         base['alerta'] = 'Levem água e um lanche para a saída do aquário.'
@@ -95,7 +95,6 @@ def aquario(ids, r):
 
 def tennoji(ids, r):
     r.p('su')['alerta'] = r.p('su')['alerta'].split(' Quem')[0]
-    r.a('p3')['terreno'] = 'As ruas são planas. Na Yokozuna, peçam uma mesa para 13 com espaço para os carrinhos.'
     if 'hankai' in ids:
         # O desembarque do bonde fica ao lado da estação JR Tennoji.
         jr = r.p('jt')

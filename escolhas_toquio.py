@@ -5,7 +5,7 @@ def opcoes(n, universal):
     return {
         10: [
             dict(id='mermaid', nome='Mermaid Lagoon', alt=0,
-                 texto='Das 12h15 às 13h45, dá para almoçar na Sebastian’s Calypso Kitchen e conhecer as atrações cobertas. Há trocador e sala de amamentação.'),
+                 texto='Das 12h15 às 13h45, dá para almoçar na Sebastian’s Calypso Kitchen e conhecer as atrações cobertas.'),
             dict(id='hatchobori', nome='Ir ao parque por Hatchobori', alt=3,
                  texto='Façam uma troca a menos na ida. O caminho inclui cinco minutos a pé pela rua e uma descida ao 4º subsolo.'),
             dict(id='voltar-cedo', nome='Voltar às 19h30', alt=2,
@@ -45,7 +45,7 @@ def opcoes(n, universal):
             dict(id='ciencias', nome='Museu Nacional de Ciências', alt=2,
                  texto='Troquem o Museu Nacional de Tóquio pela exposição de dinossauros e história natural, também em Ueno.'),
             dict(id='sem-ameyoko', nome='Pular a Ameyoko', alt=3,
-                 texto='Peguem a JR de Ueno a Akihabara e almocem nos restaurantes da Yodobashi, com elevador para os carrinhos.'),
+                 texto='Peguem a JR de Ueno a Akihabara e almocem nos restaurantes do 8º andar da Yodobashi.'),
             dict(id='wagyu', nome='Jantar de wagyu em Ueno', alt=1,
                  texto='Reservem o rodízio das 18h30. Voltem de trem a Ueno depois das compras e contem chegar ao hotel por volta das 21h.'),
         ],
@@ -95,7 +95,7 @@ def _disney(ativas, r):
         lagoa = r.visita('ml', 0, 'Mermaid Lagoon', '12:15', '13:45',
                          tipo='parque', area='DisneySea', bebe='CARRINHO OK',
                          horario='Confiram os horários no aplicativo.',
-                         terreno='A área coberta e climatizada tem sala de amamentação e trocador.',
+                         terreno='A área é coberta e climatizada.',
                          obs='Na Jumpin’ Jellyfish, as conchas sobem e descem. A criança precisa conseguir se manter sentada sozinha durante o passeio. Para a Blowfish Balloon Race e a Whirlpool, confiram com a equipe as regras para os bebês antes de entrar na fila.')
         r.p('p3')['comidas'] = ['O aplicativo mostra os horários de retirada do almoço.']
         lagoa['comidas'] = ['Na Sebastian’s Calypso Kitchen, vocês podem pedir o almoço pelo aplicativo da Disney e retirar a refeição no balcão.']
@@ -154,7 +154,7 @@ def _shinjuku(ativas, r):
         r.hora('hp', '10:00', '14:00')
         r.hora('p1', '14:50', '16:30')
         r.hora('p3', '17:05', '18:20')
-        r.p('base')['alerta'] = 'Saiam às 8h30, ainda no horário de pico do metrô. Levem água e a comida dos bebês.'
+        r.p('base')['alerta'] = 'Saiam às 8h30, ainda no horário de pico do metrô.'
         r.a('hp').update(periodo='Manhã', horario='Entrada às 10h. Visita de quatro horas, com almoço.')
         r.p('hp').update(alerta='Reservem a sessão das 10h. Façam as compras até as 14h. Quem sai do estúdio não pode voltar.',
                          comidas=['Almocem no Backlot Café, na metade do percurso. A cerveja amanteigada é sem álcool.',
@@ -226,7 +226,7 @@ def _asakusa(ativas, r):
     if 'kaminarimon' in ativas:
         vista = r.visita('terra', 0, 'Terraço do centro de turismo de Asakusa', '09:10', '09:30',
                          area='Asakusa', horario='9h–20h', bebe='CARRINHO OK',
-                         terreno='Elevador até o 8º andar. O prédio tem fraldário.',
+                         terreno='Subam de elevador até o 8º andar.',
                          obs='Vejam do alto o caminho da Nakamise até o templo. A Skytree fica do outro lado do rio.')
         anterior = 'cedo' if cedo else 'e4'
         r.trecho(anterior, 'p1', [vista], [
@@ -250,7 +250,7 @@ def _asakusa(ativas, r):
     if 'aquario-sumida' in ativas:
         aq = r.visita('aq', 1, 'Aquário de Sumida', '16:35', '18:05',
                       area='Solamachi', ingresso=2700, horario='10h–20h nos dias úteis',
-                      bebe='CARRINHO OK', terreno='Há elevadores e fraldário.',
+                      bebe='CARRINHO OK',
                       obs='Visitem os tanques das águas-vivas e dos pinguins. Crianças de até 2 anos entram de graça. Confirmem os preços e o horário de março antes da compra.')
         r.trecho('so', 'p6', [aq], [
             r.pe('so', 'aq', 0.3, 10, 'Sigam para o 5º andar do lado oeste do Solamachi.'),
@@ -289,7 +289,7 @@ def _ginza(ativas, r):
         destino = 'Hamarikyu'
         jardim = r.visita('hama', 3, 'Jardim Hamarikyu', '15:25', '16:40',
                           tipo='parque', area='Shiodome', ingresso=300, horario='9h–17h. Última entrada às 16h30.',
-                          bebe='CARRINHO OK', terreno='Caminhos de terra e cascalho. Usem o portão Otemon para entrar e sair.',
+                          bebe='CARRINHO OK', terreno='Usem o portão Otemon para entrar e sair.',
                           obs='Sigam até a lagoa de água salgada e a casa de chá na ilha. A maré da baía muda o nível da água.')
         r.trecho('p5', 'mk', [jardim], [
             r.pe('p5', 'hama', 1.3, 25, 'Sigam para o portão Otemon, perto do mercado Tsukiji.'),
@@ -312,7 +312,6 @@ def _ueno(ativas, r):
     if ciencias:
         ciencia = r.visita('ciencia', 2, museu, '09:45', '11:30', tipo='museu',
                             area='Ueno', ingresso=630, horario='9h–17h', bebe='CARRINHO OK',
-                            terreno='Usem os elevadores para circular entre os andares.',
                             obs='Procurem a baleia-azul na entrada e os esqueletos de dinossauros na Galeria Global. O ingresso cobre as exposições permanentes.')
         r.trecho('p1', 'p3', [ciencia], [
             r.pe('p1', 'ciencia', 0.4, 8), r.pe('ciencia', 'p3', 0.95, 18, 'Desçam pelo parque em direção à estação de Ueno.'),
@@ -348,7 +347,7 @@ def _ueno(ativas, r):
         r.f['p4'] = r.f['alt0']
         r.a('p4').update(nome='Almoço e compras na Yodobashi-Akiba' if almoco else 'Tarde na Yodobashi-Akiba',
                          periodo='Tarde', bebe='CARRINHO OK', horario='Confiram os horários das lojas no guia do dia.',
-                         terreno='A loja tem elevadores grandes, corredores largos e fraldário.',
+                         terreno='A loja tem elevadores grandes e corredores largos.',
                          obs=('Antes das compras, subam ao 8º andar. Confiram se o restaurante acomoda 13 pessoas antes de entrar na fila. ' if almoco else '')
                          + 'Se chover, os carros podem continuar circulando na Chuo-dori. Aproveitem a tarde para conhecer os nove andares da Yodobashi ao lado da estação.')
         r.a('p5')['nome'] = 'Despacho das caixas e conferência das compras'
@@ -389,7 +388,7 @@ def _shibuya(ativas, r):
         gramado = r.visita('yoyogi', 3, 'Yoyogi Park', '10:00', '10:20',
                            tipo='parque', area='Harajuku', horario='Aberto o dia inteiro', bebe='CARRINHO OK',
                            terreno='A entrada de Harajuku fica no caminho de volta à estação.',
-                           obs='Nas alamedas junto ao gramado, vocês podem passear com os carrinhos e fotografar as cerejeiras.')
+                           obs='Caminhem pelas alamedas junto ao gramado para fotografar as cerejeiras.')
         r.trecho('p1', 'p2', [gramado], [
             r.pe('p1', 'yoyogi', 1.45, 25, 'Voltem pelo caminho sul e sigam para a entrada do parque.'),
             r.pe('yoyogi', 'p2', 1, 18, 'Voltem pela estação Harajuku até a entrada da Takeshita-dori.'),
@@ -398,7 +397,7 @@ def _shibuya(ativas, r):
     elif sem_jardim:
         r.trecho('p1', 'p2', [], [r.pe('p1', 'p2', 1.35, 25, 'Voltem pelo bosque em direção à estação de Harajuku.')])
         r.hora('p1', '09:00', '10:05')
-        r.a('p1')['obs'] = 'Visitem o pátio e os portões do santuário. Aproveitem a meia hora extra no bosque para caminhar devagar com os carrinhos.'
+        r.a('p1')['obs'] = 'Visitem o pátio e os portões do santuário. Aproveitem a meia hora extra para caminhar pelo bosque.'
     if sem_rua:
         if sem_jardim:
             r.hora('base', '08:20')

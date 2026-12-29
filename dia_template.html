@@ -1764,7 +1764,7 @@ function linksVisita(item) {
 const maps = (q, txt) => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${esc(txt)}</a>`;
 const COMPLEMENTOS = {
   "2027-03-26:p1": `<h4>Percurso e compras</h4>
-    <p>Kaminarimon, Nakamise, Hōzōmon e salão principal, nessa ordem. As ruas paralelas Denpōin-dōri e Shin-Nakamise têm menos gente e servem melhor aos carrinhos. A ${maps("Don Quijote Asakusa Tokyo", "Don Quijote de Asakusa")} fica a poucos passos e reúne lembranças, doces e farmácia.</p>`,
+    <p>Kaminarimon, Nakamise, Hōzōmon e salão principal, nessa ordem. Para evitar a multidão, sigam pelas ruas paralelas Denpōin-dōri e Shin-Nakamise. A ${maps("Don Quijote Asakusa Tokyo", "Don Quijote de Asakusa")} fica a poucos passos e reúne lembranças, doces e farmácia.</p>`,
   "2027-04-01:fim": `<h4>No aeroporto, nesta ordem</h4>
     <ol class="passos">
       <li><time>14h59</time><span>Chegada do trem ao KIX.</span></li>
@@ -1784,10 +1784,6 @@ function avisosCurtos(p, a) {
     if (comprado(c)) add("is-ok", "check", "Comprado");
     else add("is-compra", "ingresso", ROTULO_COMPRA[c.tipo] || "Reserva");
   });
-  const bebe = a ? a.bebe : "";
-  if (bebe === "CANGURU") add("", "bebe", "Só com canguru");
-  else if (bebe === "CARRINHO NÃO ENTRA") add("", "bebe", "Carrinho não entra");
-  else if (bebe === "CARRINHO C/ ESFORÇO") add("", "carrinho", "Carrinho com esforço");
   /* a última entrada só importa quando o grupo chega a menos de duas horas dela */
   const ult = a && String(a.horario || "").match(/últ(?:ima|\.)?\s*(?:entrada)?\s*(\d{1,2}h(?:\d{2})?)/i);
   const chega = parseHoraMin(p.hora);
@@ -1817,7 +1813,7 @@ function linhaParada(p, i) {
   const fatos = [];
   if (a && a.horario && a.horario !== "—") fatos.push(["Horário", `<p>${esc(a.horario)}</p>`]);
   if (a && a.ingresso > 0) fatos.push(["Ingresso", `<p>${iene(a.ingresso)} por adulto</p>`]);
-  if (a && a.terreno && a.terreno !== "—") fatos.push(["Carrinho", paragrafos(a.terreno)]);
+  if (a && a.terreno && a.terreno !== "—") fatos.push(["Acesso", paragrafos(a.terreno)]);
   if (p.endereco) fatos.push(["Endereço", `<p>${esc(p.endereco)}</p>`]);
 
   const caixas = (compras[p.id] || []).map(c => {

@@ -74,7 +74,8 @@ import avisos
 # O payload vai inteiro para dentro do HTML, entao o que nao e para o grupo ler nao
 # pode nem chegar la: 'motivo' e a justificativa de cada decisao e 'ajuste'/'ajustes'
 # sao o historico de edicao. Ficam no ajustes.json, aqui no disco.
-BASTIDOR = ('motivo', 'ajuste', 'ajustes')
+# A classificação antiga de carrinho e canguru fica apenas no extrato.
+BASTIDOR = ('motivo', 'ajuste', 'ajustes', 'bebe')
 
 
 def podar(o):

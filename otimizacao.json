@@ -189,17 +189,17 @@
     {
      "usa": "2027-03-15/CHEGADA",
      "obs": "A previsão é sair da alfândega por volta das 18h15. Se a imigração ou a entrega das malas e dos carrinhos demorar, peguem o próximo trem.",
-     "terreno": "Há elevadores até a estação. Em Guarulhos, perguntem à equipe da Qatar se vão receber os carrinhos na porta do avião ou na esteira."
+     "terreno": "Antes de embarcar em Guarulhos, confirmem com a Qatar se vão receber os carrinhos na porta do avião ou na esteira em Osaka."
     },
     {
      "usa": "2027-03-15/KIX → Tengachaya",
      "obs": "O Airport Express vai direto a Tengachaya em 46 minutos e custa ¥970 por pessoa, sem reserva. O Rapi:t leva 35 minutos e custa ¥700 a mais, com assento marcado e espaço para malas. Em janeiro de 2027, os horários são 18h36 para o Rapi:t e 18h44 para o Airport Express. O último trem sai às 23h55. Confiram os horários de março na estação.",
-     "terreno": "Usem os elevadores até a plataforma e deixem as portas do trem livres ao acomodar as malas e os carrinhos."
+     "terreno": "Usem os elevadores até a plataforma."
     },
     {
      "usa": "2027-03-15/Jantar rápido",
      "obs": "Jantem na galeria perto da estação. Entre 20h45 e 21h, passem no 7-Eleven da Nankai Tengachaya para comprar o que falta para o café da manhã.",
-     "terreno": "Caminhada curta e plana pelo bairro."
+     "terreno": "—"
     }
    ],
    "paradas": [
@@ -348,7 +348,7 @@
      "horario": "Star Wars e Nintendo das 10:00 às 20:00",
      "duracao": "1h30",
      "bebe": "CARRINHO OK",
-     "terreno": "Perguntem à equipe qual elevador usar com os três carrinhos.",
+     "terreno": "—",
      "obs": "Comecem no 12º andar pela Star Wars Store. A loja tem quatro ambientes inspirados nos filmes e uma bancada para personalizar bolsas. A Nintendo OSAKA fica no 13º. O Pokémon Center deve reabrir em março no 12º andar. Confiram a data antes de ir. Se ainda estiver fechado, dá para visitar as lojas de Tóquio em 26 e 29/03."
     },
     {
@@ -401,7 +401,7 @@
      "hora": "09:55",
      "links": [
       [
-       "Onde comer e trocar o bebê",
+       "Mesas do Information Center",
        "https://kuromon.com/en/information-center/"
       ],
       [
@@ -750,7 +750,7 @@
      "horario": "visita pela manhã",
      "duracao": "1h15",
      "bebe": "CARRINHO OK",
-     "terreno": "A ponte Sorihashi tem degraus íngremes. Com os carrinhos, usem a passagem ao lado do canal. Há trechos de cascalho.",
+     "terreno": "Para evitar os degraus íngremes da ponte Sorihashi, usem a passagem ao lado do canal.",
      "obs": "Viajantes e marinheiros costumavam pedir proteção no Sumiyoshi Taisha. Reparem nos telhados retos dos quatro santuários e fotografem a ponte vermelha de perfil. No Goshogozen, procurem as pedrinhas com os símbolos de “cinco”, “grande” e “força”."
     },
     {
@@ -766,7 +766,7 @@
      "horario": "07:00–22:00",
      "duracao": "1h10",
      "bebe": "CARRINHO OK",
-     "terreno": "Caminhos largos e planos contornam o gramado. O parque tem banheiro com trocador e sala de amamentação.",
+     "terreno": "—",
      "ingresso": 0,
      "obs": "Na entrada do Parque Tennoji, as famílias se espalham pelo gramado do Tenshiba para fazer piquenique. Dá para tomar um café vendo o movimento do parque ou caminhar em volta do gramado com vista para o Abeno Harukas."
     },
@@ -1180,7 +1180,7 @@
      "horario": "visita guiada a cada 15 min",
      "duracao": "1h",
      "bebe": "—",
-     "terreno": "O site não informa a regra para carrinhos: pergunte na reserva.",
+     "terreno": "Ao reservar, perguntem se o museu aceita carrinhos.",
      "ingresso": 2970,
      "obs": "O guia mostra as armaduras e espadas em uma visita de 30 minutos em inglês. Depois dá para vestir uma armadura e lançar shuriken. O ingresso pela internet custa a partir de ¥2.970 para adultos e adolescentes. Crianças até 2 anos entram de graça. Se preferirem fazer compras, escolham as galerias no lugar do museu antes de comprar os ingressos."
     },
@@ -1203,7 +1203,7 @@
      "horario": "check-in 15h–23h",
      "duracao": "30 min",
      "obs": "Quatro quartos, de 18 a 22/03. A taxa de hospedagem de Kyoto é de ¥200 ou ¥400 por pessoa e por noite, conforme a diária; pergunte se já está na reserva.",
-     "terreno": "Confira a entrada do hotel com três carrinhos."
+     "terreno": "—"
     },
     {
      "periodo": "Tarde",
@@ -1212,7 +1212,7 @@
      "horario": "aberto 24 horas",
      "duracao": "40 min",
      "bebe": "CARRINHO OK",
-     "terreno": "Pedra irregular nas ruas do canal.",
+     "terreno": "—",
      "ingresso": 0,
      "obs": "Casas de chá de madeira ao longo de um canal estreito, a 500 m do hotel, com a ponte Tatsumi no meio. O sol se põe por volta das 18h05."
     },
@@ -1223,7 +1223,7 @@
      "horario": "até 20:00",
      "duracao": "1h30",
      "bebe": "CARRINHO OK",
-     "terreno": "Lojas de departamento com elevador, fraldário e piso plano.",
+     "terreno": "—",
      "obs": "Os subsolos da Takashimaya e da Daimaru vendem refeições prontas até por volta das 20h, com desconto na última hora. É a saída mais simples para 13 pessoas depois do dia de mudança."
     }
    ],
@@ -1283,7 +1283,7 @@
      "id": "nk",
      "hora": "11:00",
      "fim": "12:15",
-     "alerta": "O corredor tem 3,5 m de largura e dois carrinhos lado a lado travam a passagem: leve os bebês no canguru ou entre em fila. Parte das bancas fecha às quartas e aos domingos."
+     "alerta": "O corredor tem 3,5 m de largura. Sigam em fila nos trechos mais cheios. Parte das bancas fecha às quartas e aos domingos."
     },
     {
      "id": "sj",
@@ -1329,7 +1329,7 @@
      "id": "sn",
      "hora": "15:30",
      "fim": "16:30",
-     "alerta": "Os degraus de pedra são irregulares. Levem os bebês no canguru e dobrem os carrinhos. Para evitar as escadas, sigam pela Kodai-ji-dori até a Nene-no-michi."
+     "alerta": "Para evitar os degraus irregulares de pedra, sigam pela Kodai-ji-dori até a Nene-no-michi."
     },
     {
      "usa": "2027-03-18/p3",
@@ -1510,7 +1510,7 @@
     {
      "tipo": "planob",
      "titulo": "Se chover",
-     "texto": "Se os degraus de Sannenzaka estiverem molhados, visitem a coleção do Museu Nacional de Kyoto das 14h15 às 16h. O museu tem elevador e fraldário. O ingresso custa ¥700 por adulto.",
+     "texto": "Se os degraus de Sannenzaka estiverem molhados, visitem a coleção do Museu Nacional de Kyoto das 14h15 às 16h. O museu tem elevador. O ingresso custa ¥700 por adulto.",
      "fotoDe": "2027-03-19-alt3",
      "ponto": {
       "nome": "Museu Nacional de Kyoto",
@@ -1579,7 +1579,7 @@
      "horario": "aberto 24 horas",
      "duracao": "25 min",
      "bebe": "CARRINHO OK",
-     "terreno": "Caminhos planos. A Nene-no-michi, que leva ao Kōdai-ji, não tem degraus.",
+     "terreno": "A Nene-no-michi leva ao Kōdai-ji sem degraus.",
      "ingresso": 0,
      "obs": "Parque atrás do santuário Yasaka, com um lago e a cerejeira-chorona mais fotografada de Kyoto no centro. A previsão marca a abertura das flores na cidade para 24/03: hoje a árvore deve estar em botão."
     },
@@ -1972,7 +1972,7 @@
     {
      "tipo": "planob",
      "titulo": "Se chover",
-     "texto": "Visitem os salões cobertos do Ninomaru, do Sanjūsangen-dō e do Kennin-ji. Para evitar os pátios dos Honganji, vão ao Museu Nacional de Kyoto, a 200 m do Sanjūsangen-dō. Há elevador e fraldário. No fim da tarde, as galerias cobertas Teramachi e Shinkyogoku ficam a 15 minutos a pé do Kennin-ji.",
+     "texto": "Visitem os salões cobertos do Ninomaru, do Sanjūsangen-dō e do Kennin-ji. Para evitar os pátios dos Honganji, vão ao Museu Nacional de Kyoto, a 200 m do Sanjūsangen-dō. O museu tem elevador. No fim da tarde, as galerias cobertas Teramachi e Shinkyogoku ficam a 15 minutos a pé do Kennin-ji.",
      "fotoDe": "2027-03-19-alt3",
      "ponto": {
       "nome": "Museu Nacional de Kyoto",
@@ -2038,7 +2038,7 @@
     },
     {
      "usa": "2027-03-20/Kinkaku-ji",
-     "terreno": "Percurso de mão única em cascalho compactado, plano e largo. Rodas pequenas podem trepidar.",
+     "terreno": "—",
      "obs": "Pavilhão coberto de folhas de ouro à beira de um lago. O percurso é de mão única e não permite voltar. Hoje começa o fim de semana prolongado de 20 a 22/03: espere fila na entrada."
     },
     {
@@ -2072,7 +2072,7 @@
     {
      "usa": "2027-03-20/p1",
      "hora": "07:35",
-     "alerta": "Aberto 24 horas, sem ingresso. O piso é plano e pavimentado, mas estreito: entre com os carrinhos em fila."
+     "alerta": "Aberto 24 horas, sem ingresso. Nos trechos estreitos, sigam em fila."
     },
     {
      "usa": "2027-03-20/p2"
@@ -2123,7 +2123,7 @@
     },
     {
      "usa": "2027-03-20/p5",
-     "alerta": "09:00–17:00, ¥500 por adulto e ¥300 por criança até 15 anos. Combine um ponto de encontro antes de entrar. O carrinho circula pelo cascalho compactado.",
+     "alerta": "09:00–17:00, ¥500 por adulto e ¥300 por criança até 15 anos. Combinem um ponto de encontro antes de entrar.",
      "hora": "14:55",
      "fim": "15:50"
     },
@@ -2153,7 +2153,7 @@
     },
     {
      "usa": "2027-03-20/p7",
-     "alerta": "O ingresso tem hora marcada e não há reentrada. As salas são escuras: bebê no canguru do começo ao fim. A sala das bolhas molha, e o Athletics Forest só aceita tênis.",
+     "alerta": "O ingresso tem hora marcada e não há reentrada. As salas são escuras. A sala das bolhas molha e o Athletics Forest só aceita tênis.",
      "hora": "17:00",
      "fim": "19:05"
     },
@@ -2406,7 +2406,7 @@
     },
     {
      "usa": "2027-03-20/alt2",
-     "texto": "Troquem o Monkey Park pela casa e pelo jardim de um ator do cinema mudo. A entrada de cerca de ¥1.000 inclui matchá com doce. Reservem 45 minutos. O jardim abre das 9h às 17h. Levem o canguru para o caminho de pedras e degraus."
+     "texto": "Troquem o Monkey Park pela casa e pelo jardim de um ator do cinema mudo. A entrada de cerca de ¥1.000 inclui matchá com doce. Reservem 45 minutos. O jardim abre das 9h às 17h. Há degraus no caminho."
     },
     {
      "tipo": "troca",
@@ -2494,7 +2494,7 @@
      "horario": "06:00–18:00",
      "duracao": "30 min",
      "bebe": "CARRINHO OK",
-     "terreno": "Pátio plano de cascalho, onde as rodas pequenas trepidam.",
+     "terreno": "—",
      "ingresso": 0,
      "obs": "Santuário de 1895 que reproduz, em escala menor, o palácio da antiga capital. O pátio é gratuito; o jardim, com entrada à parte, custa ¥600."
     },
@@ -2516,7 +2516,7 @@
      "horario": "lojas a partir das 10:00; muitas fecham às 19:00",
      "duracao": "1h25",
      "bebe": "CARRINHO OK",
-     "terreno": "Galerias cobertas e planas.",
+     "terreno": "—",
      "obs": "Duas galerias paralelas entre a Shijo e a Sanjo. A Shinkyogoku tem lembranças, roupas e farmácias; a Teramachi, papelaria, chá e livros antigos. Ficam a 10 minutos a pé do hotel, e as malas grandes são despachadas à noite para Ojima: guarde nelas o que comprar."
     }
    ],
@@ -2538,7 +2538,7 @@
      "usa": "2027-03-21/p1",
      "hora": "06:55",
      "fim": "08:45",
-     "alerta": "Aberto 24 horas, sem ingresso. A base e o Senbon Torii são planos; depois do santuário Okusha começam os degraus e o carrinho não segue. Os expressos da Keihan não param em Fushimi-Inari: use o trem local."
+     "alerta": "Aberto 24 horas, sem ingresso. Os degraus começam depois do santuário Okusha. Peguem o trem local da Keihan. O expresso passa direto por Fushimi-Inari."
     },
     {
      "id": "tf",
@@ -2840,7 +2840,7 @@
     },
     {
      "usa": "2027-03-21/alt4",
-     "texto": "Se chover em Fushimi Inari, voltem do Okusha antes dos degraus. Em Okazaki, o Museu de Arte Kyocera tem elevador e trocador. Confiram as exposições de 21/03 e os ingressos antes de mudar o percurso."
+     "texto": "Se chover em Fushimi Inari, voltem do Okusha antes dos degraus. Em Okazaki, o Museu de Arte Kyocera tem elevador. Confiram as exposições de 21/03 e os ingressos antes de mudar o percurso."
     },
     {
      "tipo": "corte",
@@ -3190,11 +3190,11 @@
    "atividades": [
     {
      "usa": "2027-03-30/Check-out + Ojima",
-     "terreno": "Dia de malas e carrinhos ao mesmo tempo. Despachar as malas grandes de Ojima direto para o KIX, até 29/03, deixa só mochilas no Shinkansen e resolve a guarda em 01/04."
+     "terreno": "Para retirar as malas grandes no aeroporto em 01/04, enviem as malas de Ojima ao KIX até 29/03."
     },
     {
      "usa": "2027-03-30/SHINKANSEN",
-     "terreno": "Se alguma mala grande for no trem, reservem o assento com espaço de bagagem. O trocador de fraldas fica no vagão 11 dos trens N700S.",
+     "terreno": "Se levarem malas grandes no trem, reservem assentos com espaço para bagagem.",
      "de": "Estação de Tóquio",
      "como": "Shinkansen Nozomi, assento reservado",
      "duracao": "2h30"
@@ -3206,7 +3206,7 @@
      "bebe": "CARRINHO OK",
      "como": "JR até Osaka e Loop Line até Bentencho",
      "obs": "Uma troca, na estação Osaka, e 21 minutos de trem. O prédio fica a 600 m da estação Bentencho, em 3-chōme-1-5 Ichioka Motomachi, Minato-ku, Osaka 552-0002. O código de acesso chega por mensagem em 28/03. Guia do anfitrião: https://osaka.pleasure.jp/Pia%20Genc.pdf",
-     "terreno": "Pergunte ao anfitrião se há elevador e como entrar com três carrinhos.",
+     "terreno": "Confirmem com o anfitrião se o prédio tem elevador.",
      "nome": "Malas no GRAND PIA 2"
     },
     {
@@ -3224,7 +3224,7 @@
      "horario": "lojas 11:00–20:00",
      "duracao": "55 min",
      "bebe": "CARRINHO OK",
-     "terreno": "Ruas planas e estreitas, com pouco carro. O Big Step tem elevador.",
+     "terreno": "—",
      "ingresso": 0,
      "obs": "A oeste da galeria, as lojas de discos, os brechós e as lojas de moda de rua ficam perto da praça Triangle Park. No shopping Big Step, procurem o fliperama no subsolo, o brechó Kinji no 2º andar e as máquinas de pinball no 3º."
     },
@@ -3371,7 +3371,7 @@
      "km": 0.25,
      "min": 4,
      "custo": 0,
-     "desc": "Com malas e carrinhos ao mesmo tempo."
+     "desc": "Usem o elevador da saída A4 da estação Ojima."
     },
     {
      "de": "p1",
@@ -3561,7 +3561,7 @@
      "horario": "09:00–17:00",
      "duracao": "40 min",
      "bebe": "CARRINHO OK",
-     "terreno": "Gramado aberto e plano.",
+     "terreno": "—",
      "ingresso": 300,
      "obs": "No lado oeste da muralha, o jardim tem 300 cerejeiras e vista para a torre. A entrada custa ¥300 por adulto. Durante a florada de 2026, o preço subiu para ¥350. Até 15 anos, a entrada é gratuita."
     },
@@ -3571,7 +3571,7 @@
      "horario": "parque com acesso livre",
      "duracao": "1h20",
      "obs": "Caminhe até a praça da torre e veja o fosso, as muralhas e o portão Sakuramon. O museu dentro da torre cobra ingresso separado.",
-     "terreno": "Parque asfaltado, com subida leve. O elevador vai até o 5º andar e a descida é por escada. A equipe guarda os carrinhos na entrada, sem custo.",
+     "terreno": "A equipe guarda os carrinhos de graça na entrada da torre. O elevador sobe até o 5º andar. A descida é por escada.",
      "ingresso": 0
     },
     {
@@ -3582,7 +3582,7 @@
      "horario": "almoço às 12:00",
      "duracao": "1h15",
      "bebe": "CARRINHO OK",
-     "terreno": "Há elevadores e sala de amamentação.",
+     "terreno": "—",
      "obs": "A praça de alimentação Q’s Kitchen fica no 2º andar do shopping. Procurem mesas próximas para os 13 antes de fazer os pedidos. Há mesas infantis."
     },
     {
@@ -3599,7 +3599,7 @@
      "horario": "lojas 11:00–21:00; jardim 10:00–24:00",
      "duracao": "1h55",
      "bebe": "CARRINHO OK",
-     "terreno": "Elevador em todos os andares, trocador no 2º e duas salas de amamentação no 5º.",
+     "terreno": "—",
      "ingresso": 0,
      "obs": "Procurem as lojas de brinquedos no 1º andar, a Tower Records no 4º e os jogos no 6º. Antes do jantar, dá para subir de elevador ao Parks Garden e caminhar entre as árvores nos terraços do shopping."
     }
@@ -4275,7 +4275,7 @@
      "bebe": "CARRINHO OK",
      "terreno": "A hospedagem fica a 200 m da saída A4, com elevador.",
      "ingresso": null,
-     "obs": "Hora de abrir as mochilas e trocar os bebês antes do jantar. As malas grandes, despachadas de Kyoto, chegam à noite: peça à Yamato a faixa das 19h às 21h."
+     "obs": "Peçam à Yamato que entregue as malas de Kyoto entre 19h e 21h."
     }
    ],
    "paradas": [
@@ -4582,7 +4582,7 @@
      "horario": "Entrada às 13h. Visita de 3 a 4 horas",
      "duracao": "3h45, com a loja",
      "bebe": "CARRINHO OK",
-     "terreno": "O percurso é coberto, plano e acessível com carrinho. Há trocadores nos banheiros e duas salas de amamentação.",
+     "terreno": "—",
      "ingresso": 7300,
      "obs": "No antigo parque Toshimaen, o Warner Bros. Studio Tour Tokyo reúne cenários em tamanho real, figurinos e efeitos dos oito filmes de Harry Potter. Adultos pagam ¥7.300 e adolescentes de 12 a 17 anos, ¥6.000. Até 3 anos, a entrada é gratuita com ingresso próprio. O percurso tem sentido único. Reservem meia hora para o café na metade do caminho. A loja fica no fim."
     },
@@ -4605,7 +4605,7 @@
      "horario": "letreiros acesos ao anoitecer",
      "duracao": "10 min",
      "bebe": "CARRINHO OK",
-     "terreno": "Calçadas planas e cheias.",
+     "terreno": "—",
      "ingresso": 0,
      "obs": "A cabeça do Godzilla fica no terraço do prédio da Toho e se vê da rua, iluminada à noite."
     }
@@ -4747,7 +4747,7 @@
      "hora": "19:25",
      "fim": "20:30",
      "gmaps": "Mo-Mo-Paradise Shinjuku East",
-     "texto": "Reservem o shabu-shabu à vontade para 13 no Mo-Mo-Paradise da saída leste pelo telefone 050-1807-6990. A casa tem 136 lugares, cadeirão, berço e trocador. Vocês podem entrar com os carrinhos. Na filial vizinha, o jantar custa a partir de ¥4.950 e é grátis até os 3 anos. Se os bebês precisarem jantar cedo, o Zauo fica a 350 m da torre, abre às 17h e oferece menu infantil. O telefone é 03-3343-6622.",
+     "texto": "Reservem o shabu-shabu à vontade para 13 no Mo-Mo-Paradise da saída leste pelo telefone 050-1807-6990. A casa tem 136 lugares, cadeirão e berço. Na filial vizinha, o jantar custa a partir de ¥4.950 e é grátis até os 3 anos. Se os bebês precisarem jantar cedo, o Zauo fica a 350 m da torre, abre às 17h e oferece menu infantil. O telefone é 03-3343-6622.",
      "compras": [
       "A Onitsuka Tiger fica a 140 m do restaurante e fecha às 20h. Para experimentar os calçados com calma, visitem a filial do Solamachi em 26/03"
      ]
@@ -5028,7 +5028,7 @@
      "horario": "10:00–21:00",
      "duracao": "35 min",
      "bebe": "CARRINHO OK",
-     "terreno": "Shopping na base da torre, com elevador, fraldário e salas de amamentação.",
+     "terreno": "—",
      "ingresso": 0,
      "obs": "A Onitsuka Tiger fica no 3º andar e o Pokémon Center Skytree Town, no 4º. As lojas fecham às 21h, então vocês podem voltar depois do jantar."
     },
@@ -5320,7 +5320,7 @@
     {
      "usa": "2027-03-26/alt0",
      "titulo": "Mirante gratuito em frente ao Kaminarimon",
-     "texto": "Subam de elevador ao 8º andar do centro de turismo e reservem 20 minutos para ver a Nakamise, o Sensoji e a Skytree do terraço. O centro abre das 9h às 20h e tem banheiro, fraldário, wi-fi e café."
+     "texto": "Subam de elevador ao 8º andar do centro de turismo e reservem 20 minutos para ver a Nakamise, o Sensoji e a Skytree do terraço. O centro abre das 9h às 20h e tem banheiro, wi-fi e café."
     },
     {
      "usa": "2027-03-26/alt1",
@@ -5328,11 +5328,11 @@
      "refs": [
       "p5"
      ],
-     "texto": "Visitem os pinguins e as águas-vivas das 16h35 às 18h05, no 5º e no 6º andar do Solamachi. Há elevador e fraldário. O horário habitual em dias úteis é das 10h às 20h. A entrada custa ¥2.700 por adulto e ¥900 dos 3 anos até o início do ensino fundamental. Até 2 anos, a entrada é gratuita."
+     "texto": "Visitem os pinguins e as águas-vivas das 16h35 às 18h05, no 5º e no 6º andar do Solamachi. Há elevador entre os andares. O horário habitual em dias úteis é das 10h às 20h. A entrada custa ¥2.700 por adulto e ¥900 dos 3 anos até o início do ensino fundamental. Até 2 anos, a entrada é gratuita."
     },
     {
      "usa": "2027-03-26/alt2",
-     "texto": "A passarela envidraçada vai de 445 a 451 m e tem acesso para carrinhos. O ingresso combinado custa cerca de ¥1.200 a mais por pessoa. Se preferirem decidir depois de ver o céu, comprem o acesso no andar de 350 m."
+     "texto": "A passarela envidraçada vai de 445 a 451 m de altura. O ingresso combinado custa cerca de ¥1.200 a mais por pessoa. Se preferirem decidir depois de ver o céu, comprem o acesso no andar de 350 m."
     },
     {
      "usa": "2027-03-26/alt3",
@@ -5353,7 +5353,7 @@
      "refs": [
       "p1"
      ],
-     "texto": "Para fotografar o Kaminarimon e a Nakamise com menos gente, peguem o trem das 7h03 ou das 7h10 em Ojima e cheguem por volta das 7h30. As lojas abrem perto das 9h30. Entre 7h40 e 8h40, o metrô fica muito cheio e é difícil embarcar com os carrinhos.",
+     "texto": "Para fotografar o Kaminarimon e a Nakamise com menos gente, peguem o trem das 7h03 ou das 7h10 em Ojima e cheguem por volta das 7h30. As lojas abrem perto das 9h30. Entre 7h40 e 8h40, o metrô costuma lotar.",
      "fotoDe": "2027-03-26-p2"
     }
    ]
@@ -5403,7 +5403,7 @@
      "horario": "10:00–20:30",
      "duracao": "45 min",
      "bebe": "CARRINHO OK",
-     "terreno": "Corredor coberto no subsolo, com sala de amamentação e fraldário.",
+     "terreno": "—",
      "ingresso": 0,
      "obs": "Do lado de Yaesu, no subsolo da estação, procurem as lojas de Pokémon, Jump, Tomica, LEGO, Sanrio e Chiikawa. Há cerca de 30 lojas de personagens nesse corredor."
     },
@@ -5414,7 +5414,7 @@
      "horario": "terraço 11:00–22:00",
      "duracao": "35 min",
      "bebe": "CARRINHO OK",
-     "terreno": "Praça plana e elevador até o terraço.",
+     "terreno": "O elevador do KITTE vai até o terraço no 6º andar.",
      "ingresso": 0,
      "obs": "Da praça, vejam a fachada de tijolos de 1914. Depois, subam ao jardim gratuito do 6º andar do KITTE, antigo prédio dos Correios, para ver a estação do alto. O sol se põe às 17h58 e as luzes da fachada se acendem."
     }
@@ -5755,7 +5755,7 @@
      "refs": [
       "cs"
      ],
-     "texto": "O jardim de 1654 fica a 1,2 km de Ginza. Visitem a casa de chá na ilha e observem como a maré muda o nível do lago. O terreno plano facilita o passeio com carrinhos. A entrada custa ¥300, inclusive para os adolescentes. Entrem até as 16h30. O jardim fecha às 17h."
+     "texto": "O jardim de 1654 fica a 1,2 km de Ginza. Visitem a casa de chá na ilha e observem como a maré muda o nível do lago. A entrada custa ¥300, inclusive para os adolescentes. Entrem até as 16h30. O jardim fecha às 17h."
     }
    ]
   },
@@ -6010,7 +6010,7 @@
     {
      "usa": "2027-03-28/alt0",
      "titulo": "Se chover",
-     "texto": "Se chover, os carros continuam circulando na Chuo-dori. Fiquem mais tempo no museu e passem a tarde na Yodobashi-Akiba, ao lado da estação. A loja tem nove andares, elevador e fraldário."
+     "texto": "Se chover, os carros continuam circulando na Chuo-dori. Fiquem mais tempo no museu e passem a tarde na Yodobashi-Akiba, ao lado da estação. A loja tem nove andares e elevador."
     },
     {
      "tipo": "troca",
@@ -6028,7 +6028,7 @@
     },
     {
      "usa": "2027-03-28/alt2",
-     "texto": "Visitem a exposição permanente das 9h45 às 11h30. Procurem a baleia-azul na entrada e os esqueletos de dinossauros na Galeria Global. A entrada custa ¥630 por adulto. O museu tem elevador e fraldário.",
+     "texto": "Visitem a exposição permanente das 9h45 às 11h30. Procurem a baleia-azul na entrada e os esqueletos de dinossauros na Galeria Global. A entrada custa ¥630 por adulto. O museu tem elevador.",
      "titulo": "Museu Nacional de Ciências no lugar do Museu Nacional de Tóquio"
     },
     {
@@ -6037,7 +6037,7 @@
      "refs": [
       "p3"
      ],
-     "texto": "Para evitar as passagens estreitas com os três carrinhos, peguem a JR de Ueno a Akihabara. A viagem leva quatro minutos. Almocem no 8º andar da Yodobashi."
+     "texto": "Para evitar os corredores estreitos da Ameyoko, peguem a JR de Ueno a Akihabara. A viagem leva quatro minutos. Almocem no 8º andar da Yodobashi."
     },
     {
      "usa": "2027-03-28/alt4",
@@ -6067,7 +6067,7 @@
      "horario": "09:00–16:30",
      "duracao": "35 min",
      "bebe": "CARRINHO C/ ESFORÇO",
-     "terreno": "As trilhas de terra são estreitas. Levem os cangurus para o jardim.",
+     "terreno": "—",
      "ingresso": 500,
      "obs": "Na volta do santuário, entrem pelo portão do jardim do imperador Meiji. Visitem o lago, a casa de chá e o poço Kiyomasa. No fim de março costumam florescer magnólias e azaleias. As íris florescem em junho."
     },
@@ -6166,7 +6166,7 @@
      "hora": "11:15",
      "fim": "12:25",
      "gmaps": "Sakura-tei, Harajuku",
-     "texto": "Reservem a mesa para 13 às 11h15 e avisem dos bebês. Peçam o okonomiyaki à la carte para fazer na chapa da mesa. O rodízio leva 90 minutos e o grupo terá 70 minutos para almoçar. A casa tem trocador. Telefone +81 3 3479 0039."
+     "texto": "Reservem a mesa para 13 às 11h15 e avisem dos bebês. Peçam o okonomiyaki à la carte para fazer na chapa da mesa. O rodízio leva 90 minutos e o grupo terá 70 minutos para almoçar. Telefone +81 3 3479 0039."
     },
     {
      "usa": "2027-03-29/p3",
@@ -6275,7 +6275,7 @@
      "km": 1.1,
      "min": 16,
      "custo": 0,
-     "desc": "Depois do torii, caminhem 1 km pelo bosque. No trecho de cascalho, usem as lajes das bordas para os carrinhos."
+     "desc": "Depois do torii, caminhem 1 km pelo bosque. Para evitar o cascalho, sigam pelas faixas de pedra nas laterais."
     },
     {
      "de": "p1",
@@ -6409,7 +6409,7 @@
      "refs": [
       "p2"
      ],
-     "texto": "Se a Takeshita-dori estiver cheia, o caminho pela Meiji-dori facilita a passagem com os carrinhos. Mantenham a reserva da Sakura-tei às 11h15."
+     "texto": "Se a Takeshita-dori estiver cheia, sigam pela Meiji-dori até o Sakura-tei. Mantenham a reserva das 11h15."
     },
     {
      "usa": "2027-03-29/alt3",
@@ -6417,7 +6417,7 @@
      "refs": [
       "gy"
      ],
-     "texto": "No Yoyogi Park, aproveitem o gramado e as cerejeiras das 10h às 10h20. Usem a entrada de Harajuku. Os carrinhos circulam bem pelas alamedas e a entrada é gratuita."
+     "texto": "No Yoyogi Park, aproveitem o gramado e as cerejeiras das 10h às 10h20. Usem a entrada de Harajuku. A entrada é gratuita."
     },
     {
      "usa": "2027-03-29/alt4",
@@ -6431,7 +6431,7 @@
     {
      "tipo": "extra",
      "titulo": "Cerejeiras de Nakameguro, só para adultos",
-     "texto": "Ao longo do canal há cerca de 800 cerejeiras. Em 2026, as lanternas ficaram acesas até as 20h. Saiam do Shibuya Sky às 18h40 e jantem depois do passeio. A viagem de Shibuya pela Tokyu leva quatro minutos e custa ¥140. Na florada, o caminho fica cheio demais para passar com os carrinhos.",
+     "texto": "Ao longo do canal há cerca de 800 cerejeiras. Na florada, o caminho costuma ficar lotado. Em 2026, as lanternas ficaram acesas até as 20h. Saiam do Shibuya Sky às 18h40 e jantem depois do passeio. A viagem de Shibuya pela Tokyu leva quatro minutos e custa ¥140.",
      "ponto": {
       "nome": "Rio Meguro, em Nakameguro",
       "lat": 35.6442,
@@ -6515,7 +6515,7 @@
    "base": {
     "obs": "A previsão é sair da alfândega por volta das 18h15. Se a imigração ou a entrega das malas e dos carrinhos demorar, peguem o próximo trem.",
     "horario": null,
-    "terreno": "Há elevadores até a estação. Em Guarulhos, perguntem à equipe da Qatar se vão receber os carrinhos na porta do avião ou na esteira.",
+    "terreno": "Antes de embarcar em Guarulhos, confirmem com a Qatar se vão receber os carrinhos na porta do avião ou na esteira em Osaka.",
     "alerta": "Antes de sair do Brasil, preencham o Visit Japan Web e salvem o QR code no celular. Em Osaka, ativem o eSIM enquanto esperam as malas.",
     "must": null
    },
@@ -6541,7 +6541,7 @@
    "p1": {
     "obs": "Passeiem pelas bancas das 9h55 às 10h25. Para almoçar às 10h30, peçam com antecedência uma mesa para 13 no Kuromon Sanpei. Avisem que há três bebês. O restaurante oferece cinco cadeirões por ordem de chegada. Se comprarem porções nas bancas, usem as mesas gratuitas do Information Center, na rua do polvo.",
     "horario": "09:00–18:00; muitas bancas fecham às 17:00",
-    "terreno": "O corredor é coberto e plano. Há um trocador no banheiro feminino do Information Center.",
+    "terreno": "—",
     "alerta": "Saiam do mercado pelo lado norte até as 11h15. Assim dá tempo de chegar ao aquário sem pressa.",
     "must": null,
     "comidas": [
@@ -6552,14 +6552,14 @@
    },
    "p2": {
     "obs": "Reparem na boca aberta do leão gigante que forma o palco do santuário. Segundo a tradição, ela engole a má sorte.",
-    "terreno": "O pátio é pequeno e plano. Dá para entrar com os carrinhos.",
+    "terreno": "—",
     "alerta": null,
     "must": null
    },
    "p6": {
     "obs": "O terraço circular liga as duas torres a 173 m de altura. Para ver o pôr do sol por volta das 18h05, entrem na fila assim que chegarem. A entrada custa ¥2.000 por adulto e ¥500 para crianças de 4 anos até o fim do primário. Os 8 adultos e os 2 adolescentes completam o mínimo de dez pagantes para pedir a tarifa de grupo de ¥1.800. Reservem antes.",
     "horario": "09:30–22:30 (última entrada 22:00)",
-    "terreno": "Subam de elevador até o 35º andar. Antes da escada rolante suspensa, dobrem os carrinhos e levem os bebês nos cangurus.",
+    "terreno": "Subam de elevador até o 35º andar. Dali, o percurso segue pela escada rolante suspensa.",
     "alerta": null,
     "must": [
      "Jardim Flutuante, o anel aberto a 173 m",
@@ -6572,7 +6572,7 @@
    "kk": {
     "obs": "Desçam em espiral do túnel Aqua Gate até o tanque do Pacífico. Acompanhem o tubarão-baleia pelas janelas de cada andar para vê-lo de vários ângulos. O ingresso varia conforme a data. Para o orçamento, estimamos ¥3.500 por adulto.",
     "terreno": "O aquário permite carrinhos de até 85 cm de largura, com cinto e trava nas rodas. Perguntem à equipe quais elevadores usar. Se preferirem, deixem os carrinhos à esquerda da bilheteria.",
-    "alerta": "A partir de 14/02, no horário do Japão, procurem ingressos para 16/03 às 12h15. Levem um lanche para a saída. Se precisarem, há uma praça de alimentação no Tempozan Marketplace, ao lado. A sala para bebês fica no 3º andar.",
+    "alerta": "A partir de 14/02, no horário do Japão, procurem ingressos para 16/03 às 12h15. Levem um lanche para a saída. Há uma praça de alimentação no Tempozan Marketplace, ao lado.",
     "must": [
      "Tubarão-baleia do tanque central",
      "Túnel Aqua Gate"
@@ -6585,7 +6585,7 @@
   "2027-03-17": {
    "p2": {
     "obs": "Segundo a tradição, o príncipe Shōtoku fundou o Shitennoji em 593. Do portão sul, reparem no alinhamento do pagode com o salão principal. A entrada no pátio externo é livre. Paguem ¥500 para conhecer a área central do templo e deixem o jardim para outra ocasião.",
-    "terreno": "O pátio é amplo e plano, com piso de terra batida. Há escadas no pagode. Tirem os sapatos antes de entrar nos prédios.",
+    "terreno": "O pagode tem escadas. Tirem os sapatos antes de entrar nos prédios.",
     "alerta": null,
     "horario": "08:30–16:00",
     "must": [
@@ -6594,8 +6594,8 @@
     ]
    },
    "p3": {
-    "obs": "Procurem a torre Tsūtenkaku entre os letreiros acesos. Na Yokozuna, peçam os espetos de kushikatsu aos poucos para provar vários recheios.",
-    "terreno": "As ruas são planas. Peçam uma mesa para 13 na Yokozuna.",
+    "obs": "Procurem a torre Tsūtenkaku entre os letreiros acesos. Na Yokozuna, peçam uma mesa para 13 e façam os pedidos de kushikatsu aos poucos para provar vários recheios.",
+    "terreno": null,
     "alerta": null
    },
    "base": {
@@ -6606,7 +6606,7 @@
    "nk": {
     "obs": "A galeria tem 400 m e cerca de 130 bancas. Muitas pertencem à mesma família há gerações. Percorram o mercado de leste a oeste e comam em pé em frente a cada banca. Para almoçar sentados, procurem um restaurante nas galerias Teramachi e Shinkyogoku, na ponta leste.",
     "horario": "9h às 18h. Algumas bancas fecham às quartas e aos domingos.",
-    "terreno": "O corredor tem 3,5 m de largura e há clientes comendo dos dois lados. Levem os bebês no canguru ou mantenham os carrinhos em fila.",
+    "terreno": "O corredor tem 3,5 m de largura e há clientes comendo dos dois lados. Sigam em fila nos trechos mais cheios.",
     "alerta": null,
     "must": [
      "Tako tamago, polvinho recheado com ovo de codorna",
@@ -6621,7 +6621,7 @@
    },
    "kz": {
     "obs": "A varanda de 13 m se apoia na encosta sem um único prego. Do templo ao hotel, o caminho é de descida. Adultos pagam ¥500 e crianças, ¥200.",
-    "terreno": "Da parada de ônibus ao portão são cerca de 700 m de subida com calçada estreita. Usem o canguru nesse trecho.",
+    "terreno": "Da parada de ônibus ao portão são cerca de 700 m de subida com calçada estreita.",
     "alerta": "O percurso tem mão única. Combinem um ponto de encontro na saída antes de entrar.",
     "must": [
      "Varanda do templo vista do pagode Koyasu, cinco minutos adiante",
@@ -6633,7 +6633,7 @@
     ]
    },
    "sn": {
-    "terreno": "Os degraus de pedra são irregulares. Levem os bebês no canguru e dobrem os carrinhos. Para evitar as escadas, sigam pela Kodai-ji-dori até a Nene-no-michi.",
+    "terreno": "Para evitar os degraus irregulares de pedra, sigam pela Kodai-ji-dori até a Nene-no-michi.",
     "alerta": null,
     "must": [
      "Casas de madeira de dois andares entre Sannenzaka e Ninenzaka",
@@ -6660,7 +6660,7 @@
    },
    "p3": {
     "horario": "das 15:00 às 23:00",
-    "terreno": "Confiram com a recepção por onde entrar com os três carrinhos.",
+    "terreno": "—",
     "obs": "A reserva inclui quatro quartos de 18 a 22/03. A taxa de hospedagem de Kyoto é de ¥200 ou ¥400 por pessoa e por noite, conforme a diária. Perguntem se a reserva já inclui a taxa."
    },
    "sj": {
@@ -6669,7 +6669,7 @@
     "alerta": "Antes de comprar os ingressos pela internet, escolham entre o museu e as galerias de compras. As crianças precisam de um adulto para entrar."
    },
    "sk": {
-    "terreno": "As ruas ao longo do canal têm calçamento de pedra irregular.",
+    "terreno": "—",
     "obs": "A 500 m do hotel, as casas de chá de madeira acompanham o canal estreito até a ponte Tatsumi. O sol se põe por volta das 18h05."
    },
    "jt": {
@@ -6679,7 +6679,7 @@
   "2027-03-19": {
    "nj": {
     "obs": "O Castelo Nijō foi a residência dos xoguns Tokugawa em Kyoto. Em 1867, o último deles devolveu o poder ao imperador. Visitem primeiro o Palácio Ninomaru e depois o jardim e as muralhas. Com o palácio, a entrada custa ¥1.300 por adulto, ¥400 dos 13 aos 18 anos e ¥300 até os 12.",
-    "terreno": "Deixem o carrinho na entrada do Palácio Ninomaru e tirem os sapatos para percorrer os 800 m de corredores de madeira. Do lado de fora, o caminho é plano, de cascalho. Há fraldário perto do portão leste.",
+    "terreno": "Deixem o carrinho na entrada do Palácio Ninomaru e tirem os sapatos para percorrer os 800 m de corredores de madeira.",
     "alerta": null,
     "must": [
      "Piso-rouxinol, cujas tábuas cantam a cada passo e denunciavam quem chegasse à noite",
@@ -6691,7 +6691,7 @@
     ]
    },
    "p3": {
-    "terreno": "Pátio plano de cascalho fino e rampa de madeira na entrada dos salões.",
+    "terreno": "Há uma rampa de madeira na entrada dos salões.",
     "alerta": "Levem meias grossas. É preciso tirar os sapatos nos salões e o piso é frio em março.",
     "must": [
      "Goei-dō, de 1636, e Amida-dō, de 1760, ligados por uma passarela de madeira",
@@ -6703,7 +6703,7 @@
    "p4": {
     "obs": "No salão de madeira de 120 m, cada uma das 1.001 estátuas de Kannon tem um rosto diferente. O templo proíbe fotos dentro do salão.",
     "horario": "09:00–16:00 até 31/03 (última entrada 15:30)",
-    "terreno": "Deixem o carrinho na entrada e tirem os sapatos. O corredor é plano e coberto.",
+    "terreno": "Deixem o carrinho na entrada e tirem os sapatos.",
     "alerta": null,
     "must": [
      "As Kannon douradas em fila",
@@ -6713,7 +6713,7 @@
    "p7": {
     "obs": "Percorram os 300 m da rua das casas de chá de madeira, do Kennin-ji até a Shijo. As lanternas acendem por volta das 18h.",
     "horario": "aberto 24 horas",
-    "terreno": "As rodas dos carrinhos trepidam no calçamento irregular de pedra.",
+    "terreno": "—",
     "alerta": "Nas vielas privadas da Hanami-koji, as placas proíbem fotos e indicam multa de ¥10.000. Deem passagem às gueixas e evitem segui-las. Para usar o banheiro, procurem as lojas da Shijo.",
     "must": null
    },
@@ -6736,7 +6736,7 @@
    },
    "e9": {
     "obs": "Os restaurantes ocupam os dois lados de Pontocho, um beco de 500 m junto ao rio Kamo. Para voltar ao hotel, caminhem 500 m pela ponte Shijo-Ohashi.",
-    "alerta": "Reservem uma sala ou mesas próximas para as 13 pessoas. O beco tem 2 m de largura. Levem os bebês no canguru e dobrem os carrinhos na entrada.",
+    "alerta": "Reservem uma sala ou mesas próximas para as 13 pessoas. O beco tem 2 m de largura.",
     "comidas": [
      "Yakitori, izakaya e kaiseki simples, ¥800–2.500 o prato",
      "Taxa de mesa (otōshi) de ¥300–500 por pessoa em muitas casas"
@@ -6763,7 +6763,7 @@
   "2027-03-20": {
    "p1": {
     "horario": "aberto 24 horas",
-    "terreno": "O caminho é plano e pavimentado. Nos trechos estreitos, sigam com os carrinhos em fila.",
+    "terreno": "Nos trechos estreitos, sigam em fila.",
     "alerta": null,
     "must": [
      "Corredor entre o Nonomiya e a subida do Ōkōchi Sansō",
@@ -6775,7 +6775,7 @@
    "p2": {
     "obs": "O jardim Sōgenchi, Patrimônio da Humanidade, conserva o traçado que Musō Kokushi desenhou em 1339. Da varanda, vejam as montanhas de Arashiyama atrás do lago. A entrada do jardim custa ¥500 e a dos pavilhões, mais ¥300.",
     "horario": "08:30–17:00 (última entrada 16:50)",
-    "terreno": "O caminho de terra batida em volta do lago é plano. Tirem os sapatos ao entrar nos pavilhões.",
+    "terreno": "Tirem os sapatos ao entrar nos pavilhões.",
     "alerta": null,
     "must": [
      "Jardim visto da varanda",
@@ -6797,7 +6797,7 @@
    },
    "p4": {
     "obs": "Do deque, tentem localizar as 15 pedras do jardim de cascalho. Uma delas fica escondida pelo ângulo de visão. O ingresso inclui o jardim de musgo e o lago Kyōyōchi. Adultos pagam ¥600 e crianças, cerca de ¥300.",
-    "terreno": "Deixem o carrinho na entrada. O caminho é de cascalho. Para entrar no salão, subam os degraus e tirem os sapatos.",
+    "terreno": "Deixem o carrinho na entrada. Para entrar no salão, subam os degraus e tirem os sapatos.",
     "alerta": null,
     "must": [
      "Bacia de pedra tsukubai, com quatro caracteres sobre se contentar com o que se tem"
@@ -6805,7 +6805,7 @@
    },
    "p5": {
     "obs": "O pavilhão coberto de folhas de ouro fica à beira do lago. Sigam o sentido indicado e guardem o ingresso, um talismã de papel. Adultos pagam ¥500. Até os 15 anos, a entrada custa ¥300.",
-    "terreno": "Cascalho compactado, plano e largo.",
+    "terreno": "—",
     "alerta": "No fim de semana prolongado, pode haver fila na entrada. Combinem um ponto de encontro antes de entrar.",
     "must": [
      "Pavilhão refletido no lago Kyōko-chi, logo depois da bilheteria",
@@ -6819,7 +6819,7 @@
    "p7": {
     "obs": "Explorem cerca de 50 obras pelos quatro andares e 10.000 m² do museu. Reservem duas horas para a visita em percurso livre. Depois de sair, o ingresso perde a validade. Para o roteiro das 17h, comprem a entrada das 17h às 17h30. O orçamento considera o preço máximo de ¥5.600 por adulto.",
     "horario": "9h às 21h. Última entrada às 19h30. Fecha na primeira e na terceira terça-feira do mês.",
-    "terreno": "Usem o canguru nas salas escuras e guardem os carrinhos no depósito gratuito. Há banheiros na entrada e no andar intermediário.",
+    "terreno": "Guardem os carrinhos no depósito gratuito. Há banheiros na entrada e no andar intermediário.",
     "alerta": "A espuma da sala das bolhas pode molhar a roupa. A loja da entrada vende ponchos por ¥300. Para entrar no Athletics Forest, usem tênis.",
     "must": [
      "Massless Amorphous Sculpture, a escultura de espuma suspensa que se desfaz com a passagem",
@@ -6843,7 +6843,7 @@
     ]
    },
    "nn": {
-    "terreno": "O terreno é amplo e plano. Para entrar no palácio, deixem o carrinho na entrada e tirem os sapatos.",
+    "terreno": "Deixem o carrinho na entrada do palácio e tirem os sapatos.",
     "obs": "Príncipes dirigiram o templo de 888 até o século XIX. A visita ao terreno e ao pagode é gratuita antes do festival das cerejeiras, que começou em 27/03 em 2026. O palácio e o jardim custam ¥800. Até os 18 anos, a entrada é gratuita."
    },
    "jt": {
@@ -6853,7 +6853,7 @@
   "2027-03-21": {
    "p1": {
     "horario": "aberto 24 horas",
-    "terreno": "A base e o Senbon Torii são planos. Usem os cangurus nos degraus depois do santuário Okusha.",
+    "terreno": "Os degraus começam depois do santuário Okusha.",
     "alerta": "Peguem o trem local da Keihan. O expresso passa direto por Fushimi-Inari.",
     "must": [
      "Túnel da direita na entrada do Senbon Torii",
@@ -6884,7 +6884,7 @@
    },
    "p3": {
     "horario": "Aberto 24 horas. Lojas a partir das 10h.",
-    "terreno": "O caminho pavimentado tem sombra e desce suavemente por 2 km. Os três carrinhos podem seguir por ele.",
+    "terreno": null,
     "must": [
      "Cerejeiras debruçadas sobre o canal até a ponte Nyakuōji",
      "Gatos que moram nas casas de chá",
@@ -6893,12 +6893,12 @@
     "comidas": [
      "Sorvete de matchá, ¥400–600, e café, ¥500–700"
     ],
-    "obs": "Acompanhem o canal do Ginkaku-ji até o Nanzen-ji. Em Kyoto, a previsão é de que as primeiras cerejeiras floresçam em 24/03. Neste domingo, é possível que a maioria das árvores ainda esteja em botão.",
+    "obs": "Sigam por 2 km à sombra das árvores ao longo do canal, do Ginkaku-ji até o Nanzen-ji. Em Kyoto, a previsão é de que as primeiras cerejeiras floresçam em 24/03. Neste domingo, é possível que a maioria das árvores ainda esteja em botão.",
     "alerta": "No feriado, o movimento costuma aumentar entre 11h e 15h. Se houver fila para fotos, sigam pela rua paralela."
    },
    "p4": {
     "obs": "A visita ao terreno e ao aqueduto é gratuita. Para subir ao portão Sanmon ou visitar o jardim Hōjō, paguem ¥600 por atração. O orçamento inclui uma entrada.",
-    "terreno": "Os carrinhos trepidam no cascalho. O Sanmon tem uma escada íngreme e escura. Tirem os sapatos ao entrar no Hōjō. Com os carrinhos, prefiram a área externa.",
+    "terreno": "O Sanmon tem uma escada íngreme e escura. Tirem os sapatos ao entrar no Hōjō.",
     "alerta": null,
     "must": [
      "Suirokaku, aqueduto de tijolo de 1888, ainda em uso, visto do chão",
@@ -6909,7 +6909,7 @@
     ]
    },
    "tf": {
-    "terreno": "O terreno é amplo e plano. Para entrar nos salões, deixem o carrinho na entrada e tirem os sapatos.",
+    "terreno": "Para entrar nos salões, deixem o carrinho na entrada e tirem os sapatos.",
     "obs": "O templo zen de 1236 fica no caminho entre Fushimi Inari e a estação seguinte. O ingresso inclui os quatro jardins do Hōjō, de 1939, e a Tsūtenkyō, ponte coberta sobre um vale de bordos. Adultos pagam ¥1.000 e visitantes até 15 anos, ¥500."
    },
    "al": {
@@ -6947,15 +6947,15 @@
     "terreno": "O bagageiro acomoda um volume por passageiro. Dobrem os carrinhos e reservem os 13 lugares. Se o ônibus lotar, a empresa pode recusar o embarque de bebês sem assento.",
     "alerta": "Há 23 minutos entre a chegada do trem e a saída do ônibus. A caminhada da plataforma ao ponto leva seis minutos. Se perderem a conexão, consultem a empresa sobre lugares para os 13 no ônibus das 11h20.",
     "must": [
-     "Troquem as fraldas na estação antes da viagem de 1h30 sem paradas",
+     "O ônibus segue por 1h30 sem paradas",
      "Confiram o número do ônibus no bilhete, que vale só para aquela saída"
     ]
    },
    "p3": {
     "obs": "Da margem norte do lago dá para ver o Fuji do outro lado da água. Em março, os canteiros costumam estar sem flores. As tulipas e a canola florescem no fim de abril. Peguem a linha vermelha para o parque. A verde vai para o lago Saiko.",
     "horario": "aberto 24 horas",
-    "terreno": "O parque é plano e tem calçada larga. Levem as mochilas durante o passeio.",
-    "alerta": "À tarde, as nuvens podem cobrir o cume. Para o vento frio de março, levem gorro, luvas e manta para os carrinhos.",
+    "terreno": null,
+    "alerta": "À tarde, as nuvens podem cobrir o cume. Para o vento frio de março, levem gorro, luvas e manta nas mochilas.",
     "must": [
      "Foto do Fuji sobre o lago",
      "Passarela plana de 350 m à beira da água",
@@ -6995,7 +6995,7 @@
    "p1": {
     "obs": "O teleférico chega a 1.075 m de altitude em três minutos. Do alto, vejam o Fuji à frente e o lago logo abaixo. A operadora recomenda a visita pela manhã. Ida e volta custam ¥1.200 por adulto e ¥600 por criança.",
     "horario": "08:30–17:00 (última descida 17:20)",
-    "terreno": "A estação junto ao lago tem 64 degraus e a de cima tem 19. Como o acesso é por escada, usem os cangurus. Deixem os carrinhos com as mochilas na Estação Kawaguchiko ou peçam a dois adultos que os carreguem dobrados.",
+    "terreno": "A estação junto ao lago tem 64 degraus e a de cima tem 19. Vocês podem deixar os carrinhos com as mochilas na Estação Kawaguchiko.",
     "alerta": "Com vento forte, raios ou granizo, a operadora pode suspender as viagens. Confiram o funcionamento antes de sair da estação.",
     "must": [
      "Lago Kawaguchi e Fuji vistos do Monte Tenjo",
@@ -7009,7 +7009,7 @@
    "p2": {
     "obs": "No santuário Arakura Fuji Sengen, o pagode de cinco andares tem o Fuji ao fundo. As cerejeiras costumam florescer em meados de abril. Em março, esperem ver o pagode e a montanha ainda sem a florada.",
     "horario": "Aberto 24 horas. Santuário das 9h às 16h.",
-    "terreno": "São 398 degraus, sem elevador. A rampa lateral é íngreme, leva de 15 a 20 minutos e também termina em degraus. Levem os bebês no canguru.",
+    "terreno": "São 398 degraus, sem elevador. A rampa lateral é íngreme, leva de 15 a 20 minutos e também termina em degraus.",
     "alerta": "Decidam antes de sair do hotel. Entre o trem, a caminhada e a volta, reservem duas horas e meia para a visita. Usem o banheiro da estação Shimoyoshida antes de subir.",
     "must": [
      "Deque de madeira acima do pagode, onde se faz a foto clássica"
@@ -7039,7 +7039,8 @@
     ]
    },
    "ck": {
-    "obs": "Abram as mochilas e troquem os bebês antes do jantar. Peçam à Yamato que entregue as malas de Kyoto entre 19h e 21h."
+    "obs": "Peçam à Yamato que entregue as malas de Kyoto entre 19h e 21h.",
+    "terreno": null
    },
    "jt": {
     "obs": "O Saizeriya serve comida italiana a 170 m da estação. Cheguem às 18h e peçam três mesas juntas. O supermercado Aeon fica a 60 m. Comprem água e o café da manhã da DisneySea, pois amanhã o grupo sai às 6h40."
@@ -7050,22 +7051,21 @@
     "obs": "Peguem a Toei Shinjuku até Morishita, a Toei Oedo até Tsukishima, a Yurakucho até Shin-Kiba e a JR Keiyo até Maihama. A viagem leva 49 minutos e custa ¥516 no cartão. Às 7h, os quatro trechos costumam ter menos movimento nesse sentido.",
     "horario": null,
     "terreno": "As três baldeações ficam dentro das estações e têm elevador. Em Shin-Kiba, subam para a plataforma da Keiyo. Por esse caminho, vocês evitam os 600 m de corredor da troca na Estação de Tóquio.",
-    "alerta": "Saiam às 6h40 para chegar ao portão às 8h15, 45 minutos antes da abertura. Antes de embarcar, confiram se as 13 pessoas e os três carrinhos estão na plataforma.",
+    "alerta": "Saiam às 6h40 para chegar ao portão às 8h15, 45 minutos antes da abertura.",
     "must": null
    },
    "p2": {
     "obs": "A abertura prevista é às 9h. Reservem 15 minutos para caminhar da entrada ao Fantasy Springs. Confiram no aplicativo as filas e os horários das atrações.",
-    "terreno": "Peguem o mapa de acessibilidade na entrada. No Mysterious Island e no Mediterranean Harbor, os caminhos sem escadas são mais longos. À esquerda da entrada, vocês podem alugar um carrinho com capota e encosto reclinável por ¥1.000 ao dia.",
+    "terreno": "Peguem o mapa de acessibilidade na entrada. No Mysterious Island e no Mediterranean Harbor, os caminhos sem escadas são mais longos.",
     "alerta": "No barco da Rapunzel, o bebê pode ir no colo. Na Jumpin’ Jellyfish, a criança precisa se manter sentada sozinha durante o passeio. Confirmem as regras de cada atração com a equipe.",
     "must": [
-     "Para usar o Rider Switch, mostrem os ingressos ao funcionário na entrada da fila. Quem fica com o bebê recebe um passe para até quatro pessoas e entra depois sem repetir a fila",
-     "O Baby Center do Mediterranean Harbor fica logo depois da entrada. Tem trocador, sala de amamentação, cadeirões, micro-ondas e água quente. Também vende fralda, papinha e fórmula"
+     "Para usar o Rider Switch, mostrem os ingressos ao funcionário na entrada da fila. Quem fica com o bebê recebe um passe para até quatro pessoas e entra depois sem repetir a fila"
     ],
     "comidas": null
    },
    "p3": {
     "obs": "Nas quatro atrações, vocês podem entrar na fila comum sem senha. Três delas oferecem Disney Premier Access de ¥2.000 a ¥2.500 por pessoa e por atração. Para as dez pessoas pagantes, os três passes custam a partir de ¥60.000 no total, cerca de R$ 1.980.",
-    "terreno": "A área é ampla e plana. Dá para circular com os carrinhos enquanto os bebês dormem.",
+    "terreno": null,
     "alerta": "Cadastrem a conta e o cartão no aplicativo antes da viagem. O passe de Frozen costuma esgotar primeiro. Se a espera passar de 90 minutos, comprem o passe logo depois da catraca.",
     "must": [
      "O barco do Frozen Journey leva 16 pessoas e o passeio dura seis minutos e meio",
@@ -7088,7 +7088,6 @@
     "obs": "Depois do almoço, explorem a área coberta do Mermaid Lagoon. Para escolher a próxima atração, consultem as filas no aplicativo. Journey to the Center of the Earth, Toy Story Mania! e Tower of Terror ficam em outros pontos do parque.",
     "must": [
      "Mermaid Lagoon, área coberta para frio ou chuva",
-     "Outras salas de amamentação no Mermaid Lagoon, ao lado da Kiss de Girl Fashions, e no American Waterfront",
      "O show noturno Believe! Sea of Dreams dura cerca de 30 minutos no Mediterranean Harbor. Confiram o horário no aplicativo"
     ],
     "comidas": [
@@ -7105,7 +7104,7 @@
    "p1": {
     "obs": "O Shinjuku Gyoen tem cerca de mil cerejeiras de 65 espécies em 58 hectares. Elas florescem em semanas diferentes. Entrem pelo Portão Shinjuku e saiam pelo Sendagaya para pegar o metrô até o estúdio. A entrada custa ¥500 por adulto e ¥250 para estudantes do ensino médio. Até 15 anos, a entrada é gratuita. Na portaria, a equipe revista as bolsas. Deixem em casa bebidas alcoólicas, bolas e barracas.",
     "horario": "09:00–18:00 (última entrada 17:30)",
-    "terreno": "Parque plano, com gramado, caminhos largos e banheiro com fraldário.",
+    "terreno": null,
     "alerta": "Na época das cerejeiras, o parque exige reserva em algumas datas. Em 2025 e 2026, isso ocorreu só aos sábados e domingos. A visita de vocês cai numa quinta-feira. Confiram a lista de 2027 no início de março.",
     "must": [
      "Gramado inglês, no meio do parque, com as cerejeiras maiores",
@@ -7120,7 +7119,7 @@
    "p3": {
     "obs": "Do 45º andar da prefeitura, a 202 m de altura, vocês têm uma vista de 360° de Tóquio. Cheguem às 17h25 para tentar ver o pôr do sol às 17h56. A espera pelo elevador costuma levar de 20 a 30 minutos.",
     "horario": "Torre Sul 09:30–22:00 (última entrada 21:30)",
-    "terreno": "Elevador amplo, carrinho montado e banheiro acessível no 45º andar.",
+    "terreno": "O elevador vai ao 45º andar, onde há banheiro acessível.",
     "alerta": "Peguem o elevador da Torre Sul. A Torre Norte tem acesso próprio.",
     "must": [
      "Fuji a sudoeste, se a tarde estiver limpa",
@@ -7134,7 +7133,7 @@
    },
    "p4": {
     "obs": "Percorram os dois becos do Omoide Yokocho a caminho do Godzilla. Há cerca de 60 casas de yakitori, muitas com apenas cinco ou seis lugares. O jantar para 13 fica no Mo-Mo-Paradise às 19h25.",
-    "terreno": "Os becos têm 1,5 m de largura. Com os carrinhos, vejam o movimento da entrada.",
+    "terreno": "Os becos têm 1,5 m de largura. Dá para ver o movimento da entrada.",
     "alerta": null,
     "must": null,
     "comidas": [
@@ -7149,7 +7148,7 @@
    "p1": {
     "obs": "O Sensoji é o templo mais antigo de Tóquio. Fundado em 645, foi reconstruído em 1958 após o bombardeio de 1945. No mesmo pátio, o santuário de Asakusa conserva o prédio de 1649. Ele homenageia os irmãos que, segundo a lenda, encontraram a imagem de Kannon no rio em 628.",
     "horario": "salão principal 06:30–17:00 · Nakamise 09:30–19:00",
-    "terreno": "A Nakamise tem 250 m de calçadão. Procurem a rampa lateral junto aos degraus do salão principal. Há fraldário no centro de turismo e no lado oeste do pátio.",
+    "terreno": "Percorram os 250 m do calçadão da Nakamise. Ao lado da escada do salão principal há uma rampa.",
     "alerta": "A Nakamise costuma encher das 11h às 16h. Percorram a rua na chegada e voltem pelas laterais.",
     "must": [
      "Kaminarimon e a lanterna vermelha de 3,9 m",
@@ -7171,7 +7170,7 @@
    "p2": {
     "obs": "A oeste do templo, a Hoppy-dori tem duas quadras de izakayas com mesas na calçada. O Okamoto, em Asakusa 1-40-7, abre às 11h, aceita crianças e tem sala de tatame para 12 a 20 pessoas. Liguem antes para 050-5485-9734 e confirmem o horário e as regras para fumantes.",
     "horario": "casas a partir das 11:00–12:00",
-    "terreno": "A rua é plana e estreita, com carga e descarga. Deixem os três carrinhos juntos à vista da mesa.",
+    "terreno": null,
     "alerta": null,
     "must": null,
     "comidas": [
@@ -7184,7 +7183,7 @@
    "p3": {
     "obs": "Cerca de 170 lojas ao longo de 800 m abastecem os restaurantes de Tóquio. Comparem facas, louças e utensílios de cozinha. Procurem a cabeça de chef no alto do prédio da Niimi, na entrada sul.",
     "horario": "Lojas das 10h às 17h. Muitas fecham aos domingos",
-    "terreno": "A calçada é plana. Algumas lojas têm degrau e corredores com menos de um metro de largura. Prefiram as que têm espaço para os carrinhos.",
+    "terreno": "Algumas lojas têm um degrau na entrada e corredores com menos de um metro de largura.",
     "alerta": "Para gravar o nome na lâmina, entrem na loja até as 16h. A gravação leva de 20 a 30 minutos. Guardem as facas na mala despachada com a embalagem lacrada e a nota.",
     "must": [
      "Estátua do Kappa Kawataro, o duende do rio que dá nome ao bairro"
@@ -7197,7 +7196,7 @@
    "p4": {
     "obs": "Cerca de mil cerejeiras ladeiam o rio, com a Skytree ao fundo. A previsão de 17/12/2026 indica o auge da florada em Tóquio para 27/03. A próxima atualização está prevista para 05/01/2027. Em cerca de dez minutos a pé vocês chegam à Sumida River Walk, a passarela de 160 m sem degraus no caminho da torre.",
     "horario": "aberto 24 horas",
-    "terreno": "Fiquem no nível superior, plano e largo. Para descer ao calçadão, usem as rampas perto das pontes Azumabashi e Sakurabashi. Na florada, as barracas e os piqueniques estreitam a passagem.",
+    "terreno": "Para descer ao calçadão, usem as rampas perto das pontes Azumabashi e Sakurabashi. Se as barracas e os piqueniques estreitarem a passagem, sigam pelo nível superior.",
     "alerta": null,
     "must": [
      "Cerejeiras e Skytree na mesma foto",
@@ -7206,13 +7205,13 @@
     "comidas": [
      "Yakisoba, takoyaki e karaage nas barracas da margem por ¥400–700",
      "Konbini na Kototoi-dori, a 200 m, mais barato que as barracas",
-     "No caminho da torre, o Tokyo Mizumachi tem cafés e padaria com trocador. Preços de ¥400 a ¥1.200"
+     "No caminho da torre, o Tokyo Mizumachi tem cafés e padaria. Preços de ¥400 a ¥1.200"
     ]
    },
    "p5": {
     "obs": "Subam às 16h30 para acompanhar o pôr do sol das 17h57 e ver a cidade iluminada. Às sextas, a torre costuma encher depois das 17h. O orçamento prevê ¥2.100 por adulto para o mirante a 350 m. A Galleria, a 450 m, é opcional.",
     "horario": "10:00–22:00 (última entrada 21:00)",
-    "terreno": "Acesso pelo 4º andar do Solamachi, com elevadores e fraldários. O carrinho sobe montado, mas a equipe pode pedir que seja dobrado.",
+    "terreno": "Peguem o elevador até o 4º andar do Solamachi. A equipe pode pedir que dobrem os carrinhos para subir à torre.",
     "alerta": "Façam duas compras para o mesmo horário. O limite é de oito pessoas por pedido. Levem casaco para a saída, pois venta junto ao rio.",
     "must": [
      "Piso de vidro a 340 m",
@@ -7229,7 +7228,7 @@
    },
    "p6": {
     "obs": "Nos andares 6 e 7, os restaurantes abrem até as 23h. No 6º, o Hateruma serve comida de Okinawa, tem 72 lugares e aceita reservas online. A pizzaria Mar de Napoli, no 7º, tem cadeirão. A Brasserie do 30º andar só recebe crianças maiores e adultos no jantar.",
-    "terreno": "Elevadores, fraldários, salas de amamentação e banheiro familiar.",
+    "terreno": null,
     "alerta": "Reservem a mesa com antecedência. Às 18h30, a espera nos andares 6 e 7 costuma ser de 20 a 40 minutos.",
     "must": null,
     "comidas": [
@@ -7247,7 +7246,7 @@
    "p1": {
     "obs": "Vocês percorrem descalços as salas com água, projeções e espelhos e o jardim de orquídeas suspensas. O museu recomenda duas horas para a visita. A venda já abriu. Para as 9h, adultos pagam ¥5.800, adolescentes de 13 a 17 anos pagam ¥2.800 e crianças de 4 a 12 anos pagam ¥1.500. Até 3 anos, a entrada é gratuita.",
     "horario": "09:00–22:00 (última entrada 21:00)",
-    "terreno": "Prendam os carrinhos com o cabo de aço no estacionamento externo e levem os bebês nos cangurus. Os armários medem 23 × 34 × 37 cm. Deixem mochilas maiores junto aos carrinhos.",
+    "terreno": "Prendam os carrinhos com o cabo de aço no estacionamento externo. Os armários medem 23 × 34 × 37 cm. Deixem mochilas maiores junto aos carrinhos.",
     "alerta": "Cheguem 15 minutos antes e levem uma muda de roupa para as crianças. A água chega aos joelhos dos adultos e há pisos espelhados. Prefiram bermudas ou calças que possam dobrar e evitem saias. O museu empresta bermudas e toalhas.",
     "must": [
      "Carpas de luz projetadas na água",
@@ -7257,7 +7256,7 @@
    "p2": {
     "obs": "Das passarelas envidraçadas, vocês veem o mercado de pescado a dez minutos a pé do teamLab. Em 40 minutos, dá para percorrer o corredor de lojas e subir ao telhado verde. O leilão de atum começa às 5h30, antes da chegada do primeiro trem que sai de Ojima às 5h.",
     "horario": "passarelas e lojas 05:00–17:00 · restaurantes até 15:00",
-    "terreno": "Passarelas cobertas e com elevador.",
+    "terreno": "Usem o elevador para chegar às passarelas cobertas.",
     "alerta": "A espera nos restaurantes pode passar de uma hora. Confiram o calendário de 2027. O mercado fecha aos domingos, feriados e em algumas quartas-feiras.",
     "must": [
      "Passarela do prédio do pescado, sobre o mercado",
@@ -7277,7 +7276,7 @@
    "p3": {
     "obs": "O mercado tem cerca de 400 bancas. Cheguem até as 12h30 para provar um pouco de cada lugar. Alguns comerciantes começam a fechar às 13h. A associação do mercado pede que vocês comam junto à banca onde fizeram a compra.",
     "horario": "Das 9h às 14h. Algumas bancas continuam abertas depois desse horário",
-    "terreno": "Nas vielas, andem em fila. A calçada da Shin-Ohashi-dori é mais larga e facilita a passagem dos carrinhos.",
+    "terreno": "Para evitar as vielas estreitas, sigam pela calçada da Shin-Ohashi-dori.",
     "must": [
      "Namiyoke Inari, na ponta da rua, santuário com memoriais do sushi e do ovo"
     ],
@@ -7294,7 +7293,7 @@
    "p4": {
     "obs": "Parem para fotografar o Kabukiza no caminho do Tsukiji a Ginza. Na reconstrução de 2013, o teatro manteve os telhados curvos do prédio anterior. A temporada de março termina em 22/03, antes da visita.",
     "horario": "fachada a qualquer hora",
-    "terreno": "Calçada larga, em frente à estação Higashi-ginza.",
+    "terreno": null,
     "alerta": null,
     "must": null,
     "comidas": null,
@@ -7303,7 +7302,7 @@
    "p5": {
     "obs": "Aos sábados, os pedestres ocupam 1,1 km da Chuo-dori, com mesas e cadeiras no asfalto. A previsão é chegar às 14h15 e aproveitar a avenida até as 17h. Se chover, os carros continuam circulando.",
     "horario": "avenida sem carros 12:00–17:00 · lojas até 20:00 · Ginza Six até 20:30",
-    "terreno": "Calçadas largas e planas. As lojas grandes têm elevador e fraldário.",
+    "terreno": null,
     "alerta": null,
     "must": [
      "Doze andares de papelaria na Itoya, com lápis a partir de ¥100",
@@ -7318,8 +7317,8 @@
    "p1": {
     "obs": "O parque tem cerca de 1.200 cerejeiras. Aos domingos, a alameda Sakura-dori costuma encher depois das 10h. Para um piquenique, estendam a toalha no Green Park ou no Suribachiyama. O parque proíbe lonas na alameda.",
     "horario": "aberto 24 horas",
-    "terreno": "A margem do lago Shinobazu é larga e plana e leva à alameda. A entrada sul, com a estátua de Saigo, tem escadaria.",
-    "alerta": "Os banheiros podem ter fila. Na estação e no museu, há banheiros com trocador.",
+    "terreno": "Para evitar a escadaria da entrada sul, perto da estátua de Saigo, sigam pela margem do lago Shinobazu até a alameda.",
+    "alerta": null,
     "must": [
      "Alameda Sakura-dori",
      "Lago Shinobazu"
@@ -7332,7 +7331,7 @@
    "p2": {
     "obs": "Fundado em 1872, é o museu mais antigo do Japão. Entrem às 9h45 para visitar o prédio principal antes do horário de maior movimento aos domingos, das 10h30 às 14h30. A entrada para o acervo permanente custa ¥1.000 por adulto e é gratuita até os 17 anos.",
     "horario": "09:30–17:00 (última entrada 16:30)",
-    "terreno": "Elevador, rampa, fraldário e salas amplas de piso liso.",
+    "terreno": "O museu tem rampa e elevador.",
     "alerta": "As salas 2 a 4 do Honkan, o prédio principal, ficam fechadas até 25/04/2027.",
     "must": [
      "Honkan, em cerca de uma hora e meia",
@@ -7343,7 +7342,7 @@
    "p3": {
     "obs": "Há mais de 400 lojas sob os trilhos, entre Ueno e Okachimachi. Procurem tênis, malas, cosméticos e doces a granel. Escolham entre as barracas e os restaurantes das ruas paralelas para o almoço.",
     "horario": "A maioria das bancas abre das 10h às 19h. As de peixe fecham antes",
-    "terreno": "Nos corredores estreitos, sigam em fila com um adulto por carrinho.",
+    "terreno": null,
     "alerta": "Levem dinheiro em espécie. Várias bancas pequenas só aceitam esse tipo de pagamento.",
     "comidas": [
      "Espetinho e frutos do mar, ¥300–800",
@@ -7357,7 +7356,7 @@
    "p4": {
     "obs": "Aos domingos, os pedestres podem circular por 570 m da Chuo-dori entre Manseibashi e Sotokanda 5-chome. Se houver chuva, vento forte ou previsão de tempo ruim, os carros podem continuar circulando. Confiram no dia.",
     "horario": "Avenida sem carros das 13h às 17h. Vejam os horários das lojas no guia do alto da página",
-    "terreno": "As escadas da Super Potato e da Mandarake são estreitas. Para circular com os carrinhos, prefiram a Yodobashi, com elevador grande, corredores largos e fraldário.",
+    "terreno": "A Super Potato e a Mandarake têm escadas estreitas. A Yodobashi tem elevador e corredores largos.",
     "alerta": null,
     "must": null,
     "comidas": [
@@ -7372,7 +7371,7 @@
    "p5": {
     "obs": "A Yodobashi-Akiba tem nove andares e um balcão para visitantes estrangeiros. Bic Camera, Sofmap e Don Quijote ficam a menos de 300 m. Para enviar uma caixa ao hotel de Osaka ou ao aeroporto no domingo, procurem a Yamato em frente à estação, em Sotokanda 1-15-8. A 7-Eleven e a FamilyMart recebem encomendas da Yamato. A Lawson não oferece o serviço e o balcão comum dos Correios fecha aos domingos.",
     "horario": "balcão da Yamato 09:00–19:00",
-    "terreno": "Fraldário no andar infantil da Yodobashi.",
+    "terreno": null,
     "alerta": "Para pedir o reembolso do imposto, paguem o preço cheio na loja e apresentem passaporte, nota e produto no quiosque da alfândega em KIX. A loja devolve o imposto depois. O mínimo é de ¥5.000 por loja e por dia. Compras enviadas ao exterior pelo correio perdem a isenção.",
     "compras": [
      "Guardem as notas em um envelope e anotem em qual mala colocaram cada compra"
@@ -7389,7 +7388,7 @@
    "p1": {
     "obs": "O santuário fica no meio de um bosque plantado em 1920 com árvores doadas por todo o Japão. Reservem 35 minutos para o pátio e os portões. A caminhada pelo bosque já está prevista no trajeto.",
     "horario": "em março, 05:40–17:20",
-    "terreno": "O caminho sob as árvores tem 1 km. Para evitar o cascalho do centro, empurrem os carrinhos pelas lajes de pedra nas bordas.",
+    "terreno": null,
     "must": [
      "Torii de 12 m da entrada sul, de cipreste de 1.500 anos",
      "Parede de barris de saquê e, do outro lado, os barris de vinho da Borgonha"
@@ -7399,7 +7398,7 @@
    "p2": {
     "obs": "Comecem pelas fotos nas cabines da Purikura Land NOA, no subsolo junto à entrada da rua. Sigam pelas vitrines de moda jovem e papelaria. Muitas lojas abrem às 11h. Para o almoço, saiam pela outra ponta às 11h10.",
     "horario": "Purikura Land NOA a partir das 08:00. Lojas por volta das 11:00.",
-    "terreno": "A rua é estreita. Usem o canguru ou contornem o trecho mais cheio para chegar ao restaurante.",
+    "terreno": "Se a rua estiver cheia, sigam pela Meiji-dori até o Sakura-tei.",
     "must": [
      "Cabines de purikura com efeitos de foto",
      "Lojas de moda e papelaria kawaii"
@@ -7411,7 +7410,7 @@
    },
    "p3": {
     "obs": "Comecem pela Fender Flagship Tokyo às 12h35. Às 12h55, caminhem cerca de cinco minutos até a Kiddy Land. Visitem os andares de brinquedos até as 13h35 e sigam pela Cat Street até Shibuya.",
-    "terreno": "Calçada larga. A Kiddy Land tem elevador.",
+    "terreno": null,
     "must": [
      "Guitarras e acessórios na Fender Flagship Tokyo",
      "Brinquedos e personagens da Sanrio e do Studio Ghibli na Kiddy Land"
@@ -7424,7 +7423,7 @@
    "p4": {
     "obs": "Reservem 2h15 para o 6º andar do Shibuya Parco. Confiram as filas da Nintendo TOKYO e do Pokémon Center Shibuya na chegada. Se houver senhas, peguem as do grupo e aproveitem a espera para a Jump Shop e a Capcom Store.",
     "horario": "Nintendo, Pokémon, Jump Shop e Capcom das 10:00 às 21:00",
-    "terreno": "O Parco tem elevador em todos os andares e fraldário. Na Tower Records, há elevador e corredores apertados.",
+    "terreno": null,
     "must": [
      "Nintendo TOKYO e Pokémon Center Shibuya, no 6º andar",
      "Jump Shop e Capcom Store no mesmo andar",
@@ -7441,14 +7440,14 @@
    "p5": {
     "obs": "Atravessem o cruzamento em direção à estação e parem junto à estátua do Hachiko às 16h25. Se a fila estiver longa, fotografem de lado e saiam às 16h35 para o Shibuya Scramble Square.",
     "horario": "aberto 24 horas",
-    "terreno": "Esperem o sinal com os carrinhos. Se o tempo para atravessar estiver curto, aguardem o próximo sinal verde. Cheguem ao 14º andar do Shibuya Scramble Square às 16h45.",
+    "terreno": null,
     "must": null,
     "comidas": null
    },
    "p6": {
     "obs": "A entrada prevista é às 17h. Do terraço a 229 m, procurem o cruzamento que acabaram de atravessar. O sol se põe por volta das 18h. A partir de 12 anos, a tarifa é de adulto. Os três bebês entram de graça.",
     "horario": "10:00–22:30 (última entrada 21:20)",
-    "terreno": "Os carrinhos da família ficam fora do terraço. Levem os cangurus. O mirante empresta poucos carrinhos próprios para crianças de até 18 kg que já se sentam sozinhas. Com eles, o acesso a certas áreas do terraço é limitado.",
+    "terreno": "Os carrinhos da família ficam fora do terraço. O mirante empresta alguns carrinhos para crianças de até 18 kg que já se sentam sozinhas. Com eles, o acesso a certas áreas do terraço é limitado.",
     "alerta": "Cheguem à entrada do 14º andar às 16h45, 15 minutos antes do horário previsto. Guardem bolsas, mochilas, tripés, guarda-chuvas e chapéus nos armários do 46º andar. A moeda de ¥100 é devolvida. Com chuva ou vento forte, o mirante interno pode ser a única área aberta.",
     "must": [
      "Comecem pelo SKY EDGE, o canto do terraço sobre o cruzamento. A fila para a foto costuma crescer rápido"
@@ -7465,12 +7464,12 @@
    "p1": {
     "obs": "Peguem a linha Toei Shinjuku até Ogawamachi. Percorram a passagem interna de 250 m até Awajicho e sigam pela Marunouchi até a estação de Tóquio. O trajeto leva cerca de 33 minutos. A Marunouchi para perto das catracas do Shinkansen. Reservem tempo para atravessar a estação com as malas.",
     "horario": null,
-    "terreno": "Se enviarem as malas grandes ao aeroporto até 29/03, vocês podem levar só as mochilas e os carrinhos no trem."
+    "terreno": null
    },
    "p2": {
     "obs": "O assento reservado custa ¥14.920 na alta temporada, de 21/03 a 05/04. Crianças de 6 a 11 anos pagam meia e até 5 anos viajam de graça no colo. Embarquem na estação de Tóquio, onde o trem começa a viagem. Assim dá tempo de acomodar as malas e os carrinhos. Em Shinagawa, a parada dura cerca de um minuto.",
     "horario": "a cada 10 minutos",
-    "terreno": "Mala grande exige o assento com espaço de bagagem, reservado antes. Nos trens N700S, o trocador de fraldas fica no vagão 11.",
+    "terreno": "Se levarem malas grandes no trem, reservem assentos com espaço para bagagem.",
     "must": [
      "A janela E fica à direita no sentido de Osaka. Cerca de 40 minutos depois da partida, entre Shin-Fuji e Shizuoka, dá para ver o Fuji por menos de um minuto se o céu estiver limpo."
     ],
@@ -7486,7 +7485,7 @@
    "p4": {
     "obs": "A galeria coberta tem 600 m e vai de Shinsaibashi até Dotonbori. No caminho, vocês encontram farmácias e lojas como Uniqlo e GU. A Daimaru e o Parco ficam lado a lado e reúnem lojas como a Onitsuka Tiger e a Disney Store, que abriu em agosto de 2026.\nGuardem as notas junto com as compras. Para receber o reembolso do imposto, vocês precisam mostrar os produtos no aeroporto em 01/04.",
     "horario": "lojas da galeria 11:00–21:00; Daimaru e Parco 10:00–20:00",
-    "terreno": "Galeria coberta e plana, boa com carrinho e com chuva.",
+    "terreno": null,
     "must": [
      "Daimaru de 1933, com fachada art déco de Vories",
      "Disney Store, no 5º andar do Parco"
@@ -7503,7 +7502,7 @@
    },
    "p5": {
     "horario": "restaurantes até tarde; Ramen Kinryu 24 horas",
-    "terreno": "Siga pela Tonbori River Walk, plana e larga junto ao canal, com rampas nas pontes.",
+    "terreno": "Usem as rampas junto às pontes para descer à Tonbori River Walk, na margem do canal.",
     "must": [
      "Ponte Ebisubashi, de frente para os letreiros",
      "Caranguejo mecânico do Kani Doraku",
@@ -7520,7 +7519,7 @@
   "2027-03-31": {
    "cs": {
     "obs": "Contornem o fosso até a praça da torre e procurem as pedras gigantes do portão Sakura. O parque é gratuito. Para ver as peças e os painéis sobre a história do castelo, a entrada no museu da torre custa ¥1.200 por adulto.",
-    "terreno": "Parque asfaltado, com subida leve. A equipe guarda os carrinhos na entrada da torre, sem custo. O elevador vai até o 5º andar e a descida é por escada.",
+    "terreno": "A equipe guarda os carrinhos de graça na entrada da torre. O elevador sobe até o 5º andar. A descida é por escada.",
     "must": [
      "Tako-ishi, a pedra de 130 toneladas do portão Sakura",
      "Fosso interno e muralha de 32 m, a mais alta do Japão"
@@ -7528,7 +7527,7 @@
    },
    "p4": {
     "obs": "Procurem na Suruga-ya os jogos usados, consoles e figuras de coleção que faltaram em Akihabara. Saiam das lojas às 15h40 para seguir ao Namba Parks.",
-    "terreno": "Algumas lojas têm escadas estreitas. Com os carrinhos, prefiram as lojas térreas ou com elevador.",
+    "terreno": "Algumas lojas têm escadas estreitas. Para evitar os degraus, procurem lojas no térreo ou com elevador.",
     "must": null,
     "comidas": null
    },
@@ -7562,7 +7561,7 @@
    },
    "tn": {
     "obs": "A galeria tem 2,6 km. Façam só o caminho do museu até a estação Temma. Almocem perto da estação e encerrem a refeição até as 12h25.",
-    "terreno": "Plana, reta e com espaço para carrinho.",
+    "terreno": null,
     "must": null,
     "comidas": [
      "Udon ou soba em um dos balcões da galeria",
@@ -7628,7 +7627,7 @@
    "kt>e2": "A mesma passagem vale até o fim da linha. Com o primeiro trem, a chegada prevista é às 7h08.",
    "e2>p1": "Atravessem a ponte Togetsukyo e sigam até o bambuzal.",
    "jt>s2": "Passem sob os trilhos e sigam para leste até o rio.",
-   "p2>p3": "Atravessem a ponte Togetsukyo e deixem o carrinho na bilheteria antes de subir a trilha de terra.",
+   "p2>p3": "Atravessem a ponte Togetsukyo e sigam até a bilheteria, no início da trilha.",
    "e4>e5": "O bonde tem um ou dois vagões. Paguem a tarifa única de ¥250 na saída.",
    "e5>on": "Sigam mais cinco paradas com a mesma passagem.",
    "on>nn": "Sigam em frente até o portão Niōmon.",
@@ -7832,18 +7831,24 @@
  "textosAlternativas": {
   "2027-03-20": {
    "2": {
-    "texto": "Troquem o Monkey Park pela casa e pelo jardim de um ator do cinema mudo. A entrada de cerca de ¥1.000 inclui matchá com doce. Reservem 45 minutos. O jardim abre das 9h às 17h. Levem o canguru para o caminho de pedras e degraus."
+    "texto": "Troquem o Monkey Park pela casa e pelo jardim de um ator do cinema mudo. A entrada de cerca de ¥1.000 inclui matchá com doce. Reservem 45 minutos. O jardim abre das 9h às 17h. Há degraus no caminho."
    }
   },
   "2027-03-21": {
    "2": {
-    "texto": "A 300 m do fim do Caminho dos Filósofos, o templo tem um lago, um corredor coberto na encosta e uma estátua do Amida que olha para trás. A entrada custa ¥1.000 e vai das 9h às 16h. A visita de 45 minutos substitui o Heian Jingu. O carrinho circula no jardim de baixo."
+    "texto": "A 300 m do fim do Caminho dos Filósofos, o templo tem um lago, um corredor coberto na encosta e uma estátua do Amida que olha para trás. A entrada custa ¥1.000 e vai das 9h às 16h. A visita de 45 minutos substitui o Heian Jingu."
    }
   },
   "2027-03-24": {
    "0": {
     "titulo": "Mermaid Lagoon",
-    "texto": "A área coberta e climatizada tem trocador e sala de amamentação. Consultem no aplicativo as regras da Jumpin’ Jellyfish, da Blowfish Balloon Race e da Whirlpool antes de entrar na fila."
+    "texto": "A área é coberta e climatizada. Consultem no aplicativo as regras da Jumpin’ Jellyfish, da Blowfish Balloon Race e da Whirlpool antes de entrar na fila.",
+    "ponto": {
+     "nome": "Mermaid Lagoon",
+     "lat": 35.62699,
+     "lng": 139.88248,
+     "gmaps": "Mermaid Lagoon, Tokyo DisneySea"
+    }
    },
    "1": {
     "texto": "Se a espera passar de 90 minutos, vale considerar o passe para uma atração. As três do Fantasy Springs custam a partir de ¥60.000 para dez pessoas, cerca de R$ 1.980. No Soaring, no Journey to the Center of the Earth e no Indiana Jones, os passes custam de ¥1.500 a ¥2.500 por pessoa."
@@ -7857,7 +7862,7 @@
     "texto": "Se houver interrupção na rota principal, peguem a Toei Shinjuku até Iwamotocho. Caminhem cinco minutos pela rua até Akihabara e sigam pela Hibiya até Hatchobori. Desçam ao 4º subsolo para pegar a Keiyo até Maihama. O trajeto leva 53 minutos e custa ¥539."
    },
    "4": {
-    "texto": "O parque funciona com chuva. Levem capas para todos e para os carrinhos. Dá para aproveitar as atrações cobertas do Mermaid Lagoon e do Mysterious Island. Confiram as atrações suspensas no aplicativo. Se houver previsão de temporal, consultem as regras para mudar a data do ingresso."
+    "texto": "O parque funciona com chuva. Levem capas e aproveitem as atrações cobertas do Mermaid Lagoon e do Mysterious Island. Confiram as atrações suspensas no aplicativo. Se houver previsão de temporal, consultem as regras para mudar a data do ingresso."
    }
   },
   "2027-03-30": {
@@ -7914,6 +7919,7 @@
  ],
  "notasFora": [
   6,
+  7,
   10,
   11,
   12,
@@ -8094,14 +8100,6 @@
   "5": {
    "titulo": "Dois teamLab na mesma viagem",
    "texto": "O Biovortex, em Kyoto, tem 10.000 m² quase no escuro, sem reentrada, com uma área de escalar que só aceita tênis. O Planets, em Tóquio, é feito descalço, com água até o joelho. Juntos custam ¥11.400 por adulto. Se for preciso cortar um, o Planets é o que as crianças mais aproveitam, e o Biovortex cai no sábado do feriado."
-  },
-  "7": {
-   "pacotes": [
-    "osaka",
-    "kyoto"
-   ],
-   "titulo": "Onde o carrinho não entra",
-   "texto": "Levem os cangurus ao Monkey Park, aos dois teamLab, ao Shibuya Sky e à Sannenzaka. Os carrinhos da família ficam fora do terraço do Shibuya Sky. Pontocho e Omoide Yokocho são becos sem espaço para carrinho. O estúdio do Harry Potter e o Kaiyukan aceitam carrinho, este de até 85 cm de largura. O Castelo de Osaka guarda os carrinhos na entrada da torre."
   },
   "8": {
    "pacotes": [

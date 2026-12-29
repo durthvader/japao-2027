@@ -90,7 +90,7 @@ def dia(n, d, g, etapa, fpar):
             'cidade': cidade_do_ponto(p['lat'], p['lng']),
             'hora': paginas.hora(p.get('hora')), 'fim': paginas.hora(p.get('fim')),
             'como': caminho(donos[p['id']], por_id, donos),
-            'area': a.get('area'), 'bebe': a.get('bebe'), 'func': a.get('horario'), 'custo': a.get('ingresso'),
+            'area': a.get('area'), 'func': a.get('horario'), 'custo': a.get('ingresso'),
             'gm': p.get('gmaps') or nome,
             'ponta': ('Saída' if p['id'] == 'base' else 'Chegada') if hotel else None,
             'galeria': p.get('galeria'),

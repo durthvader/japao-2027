@@ -18,7 +18,9 @@ Escreva a informação principal em poucas palavras. Use verbos, sujeitos concre
 
 ## Passeios
 
-Use o nome do lugar como título da visita. Na descrição, conte o que a família pode ver ou fazer ali. Evite chamar o passeio de “pausa” ou marcar um horário para descansar. Inclua os dados sobre carrinhos e trocadores nas orientações práticas. Aplique a mesma regra às alternativas e aos mapas.
+Use o nome do lugar como título da visita. Na descrição, conte o que a família pode ver ou fazer ali. Evite chamar o passeio de “pausa” ou marcar um horário para descansar.
+
+As famílias levam os carrinhos todos os dias e decidem na hora como carregar os bebês. Nos detalhes, informe apenas o que muda o trajeto ou exige preparo, como um desvio para evitar escadas ou onde deixar o carrinho quando a entrada é restrita. Preserve as condições de embarque e reserva. Deixe de fora as classificações de carrinho, as recomendações de canguru e as indicações de trocadores e fraldários. Aplique a mesma regra às alternativas e aos mapas.
 
 ## Conteúdo e revisão
 
