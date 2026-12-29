@@ -1,7 +1,7 @@
 {
  "2027-03-30": {
   "titulo": "De Tóquio ao Castelo de Osaka e despedida em Dotonbori",
-  "resumo": "Com a Universal amanhã, o castelo passa para hoje. Depois de deixar as malas em Bentencho, sigam para o jardim Nishinomaru e a praça da torre. Das 17h às 18h30 ficam as compras em Shinsaibashi. Encontro às 18h45 na porta do restaurante reservado em Dotonbori.",
+  "resumo": "Almocem no Shinkansen. Depois de deixar as malas em Bentencho, visitem o jardim Nishinomaru e a praça da torre. Façam compras em Shinsaibashi das 17h às 18h30 e jantem em Dotonbori às 18h45.",
   "centro": [
    35.05,
    137.6
@@ -10,8 +10,8 @@
   "atividades": [
    {
     "usa": "2027-03-30/Check-out + Ojima",
-    "terreno": "Malas e carrinhos ao mesmo tempo. Com as malas grandes despachadas para o KIX até 29/03, o grupo viaja só com mochilas.",
-    "obs": "Toei Shinjuku até Ogawamachi, passagem interna de 250 m até Awajicho e Metro Marunouchi até a Estação de Tokyo: 33 minutos, com uma baldeação. A Marunouchi para perto das catracas do Shinkansen. Reserve tempo para atravessar a estação com as malas.",
+    "terreno": "Se enviarem as malas grandes ao aeroporto até 29/03, vocês podem levar só as mochilas e os carrinhos no trem.",
+    "obs": "Peguem a linha Toei Shinjuku até Ogawamachi. Percorram a passagem interna de 250 m até Awajicho e sigam pela Marunouchi até a estação de Tóquio. O trajeto leva cerca de 33 minutos. A Marunouchi para perto das catracas do Shinkansen. Reservem tempo para atravessar a estação com as malas.",
     "horario": null
    },
    {
@@ -20,7 +20,7 @@
     "de": "Estação de Tóquio",
     "como": "Shinkansen Nozomi, assento reservado",
     "duracao": "2h30",
-    "obs": "Assento reservado a ¥14.920, já com o acréscimo de alta temporada, de 21/03 a 05/04. De 6 a 11 anos, metade; até 5 anos, grátis no colo. Embarque em Tóquio, onde o trem começa o percurso e há tempo para acomodar todos. Em Shinagawa ele para por cerca de um minuto.",
+    "obs": "O assento reservado custa ¥14.920 na alta temporada, de 21/03 a 05/04. Crianças de 6 a 11 anos pagam meia e até 5 anos viajam de graça no colo. Embarquem na estação de Tóquio, onde o trem começa a viagem. Assim dá tempo de acomodar as malas e os carrinhos. Em Shinagawa, a parada dura cerca de um minuto.",
     "horario": "a cada 10 minutos"
    },
    {
@@ -29,7 +29,7 @@
     "horario": "malas a partir das 12:00, quarto a partir das 15:00",
     "bebe": "CARRINHO OK",
     "como": "JR até Osaka e Loop Line até Bentencho",
-    "obs": "Uma troca, na estação Osaka, e 21 minutos de trem. O prédio fica a 600 m da estação Bentencho. O guia do anfitrião está em Voos e hospedagens.",
+    "obs": "Troquem de trem na estação Osaka e desçam em Bentencho. São 21 minutos de trem e mais 600 m a pé até o prédio. O guia do anfitrião está em Voos e hospedagens.",
     "terreno": "Pergunte ao anfitrião se há elevador e como entrar com três carrinhos.",
     "nome": "Malas no GRAND PIA 2"
    },
@@ -42,14 +42,14 @@
     "bebe": "CARRINHO OK",
     "terreno": "Gramado aberto e plano.",
     "ingresso": 300,
-    "obs": "Gramado com 300 cerejeiras e a torre ao fundo, dentro da muralha oeste. ¥300 por adulto; em 2026 foram ¥350 na florada. Até 15 anos, grátis."
+    "obs": "No lado oeste da muralha, o jardim tem 300 cerejeiras e vista para a torre. A entrada custa ¥300 por adulto. Durante a florada de 2026, o preço subiu para ¥350. Até 15 anos, a entrada é gratuita."
    },
    {
     "usa": "2027-03-17/Castelo de Osaka",
     "nome": "Castelo de Osaka e muralhas",
     "horario": "parque com acesso livre",
     "duracao": "55 min",
-    "obs": "Depois do jardim, atravesse a ponte até a praça da torre e siga pelo portão Sakura. Limite a visita ao exterior. Saiam pelo lado de Morinomiya às 16h05 para preservar as compras.",
+    "obs": "Depois do jardim, atravessem a ponte até a praça da torre e sigam pelo portão Sakura. Vejam o castelo por fora. Saiam às 16h05 pelo lado de Morinomiya para chegar a Shinsaibashi às 17h.",
     "terreno": "Caminhos largos e rampas com algumas subidas. Sigam o percurso acessível para os carrinhos.",
     "ingresso": 0,
     "periodo": "Tarde"
@@ -57,7 +57,7 @@
    {
     "usa": "2027-03-30/Shinsaibashi-suji",
     "como": "Linha Nagahori Tsurumi-ryokuchi de Morinomiya a Shinsaibashi",
-    "obs": "Usem os 90 minutos para a lista final de compras. Há farmácias e lojas de roupa na galeria. Para brinquedos e personagens, a Disney Store fica no 5º andar do Parco. Guardem as notas com os produtos.",
+    "obs": "Confiram o que ainda falta comprar. Na galeria há lojas de roupa e farmácias. A Disney Store fica no 5º andar do Parco. Guardem as notas com os produtos.",
     "nome": "Compras em Shinsaibashi",
     "duracao": "1h30",
     "periodo": "Tarde",
@@ -66,7 +66,7 @@
    },
    {
     "usa": "2027-03-30/Dotonbori",
-    "obs": "Encontro às 18h45 na porta do restaurante. Reserve mesa para as 13 pessoas perto do canal. Depois do jantar, caminhem pela margem iluminada se sobrar tempo. O grupo sai cedo para o parque amanhã.",
+    "obs": "Reservem mesa para 13 perto do canal às 18h45. Depois do jantar, caminhem pela margem iluminada se sobrar tempo. Amanhã o grupo sai cedo para o parque.",
     "duracao": "1h30",
     "horario": "restaurantes até tarde; Ramen Kinryu 24 horas",
     "terreno": "Siga pela Tonbori River Walk, plana e larga junto ao canal, com rampas nas pontes.",
@@ -77,7 +77,7 @@
    {
     "usa": "2027-03-30/base",
     "nome": "Hotel Oojima",
-    "alerta": "Malas grandes: despachadas para o KIX até 29/03, ou no Shinkansen com o assento de bagagem reservado."
+    "alerta": "Se levarem as malas grandes no Shinkansen, reservem assentos com espaço para bagagem. Outra opção é enviá-las ao KIX até 29/03."
    },
    {
     "usa": "2027-03-30/p1",
@@ -92,10 +92,10 @@
     "usa": "2027-03-30/p2",
     "sai": "e2",
     "must": [
-     "Assento E, na janela direita no sentido de Osaka: o Fuji aparece cerca de 40 minutos depois da partida, entre Shin-Fuji e Shizuoka, por menos de um minuto"
+     "A janela E fica à direita no sentido de Osaka. Cerca de 40 minutos depois da partida, entre Shin-Fuji e Shizuoka, dá para ver o Fuji por menos de um minuto se o céu estiver limpo."
     ],
     "comidas": [
-     "Ekiben comprado na estação, ¥1.000–1.500, para almoçar no trem por volta das 11h30; o clássico de Tóquio é o Shumai Bento, da Kiyoken"
+     "Comprem um ekiben na estação por ¥1.000 a ¥1.500 para almoçar no trem por volta das 11h30. Uma opção é o Shumai Bento da Kiyoken."
     ]
    },
    {
@@ -154,7 +154,7 @@
     "id": "cs",
     "hora": "15:10",
     "fim": "16:05",
-    "alerta": "Se o Shinkansen atrasar, visitem só a praça da torre e sigam para as compras.",
+    "alerta": "Saiam da praça da torre até as 16h05 para chegar às lojas às 17h.",
     "ativ": "Castelo de Osaka",
     "must": [
      "Tako-ishi, a pedra de 130 toneladas do portão Sakura",
@@ -276,7 +276,7 @@
     "custo": 0,
     "linha": "Metro Marunouchi",
     "cor": "#D62E1F",
-    "desc": "Passagem interna até Awajicho e 2 estações, na mesma tarifa de ¥286 no cartão."
+    "desc": "Usem a passagem interna até Awajicho. São mais duas estações, já incluídas na tarifa de ¥286 no cartão."
    },
    {
     "de": "p2",
@@ -419,7 +419,7 @@
    {
     "usa": "2027-03-30/alt1",
     "titulo": "Despachar as malas de Ojima para o KIX",
-    "texto": "O GRAND PIA 2 não tem recepção para receber encomendas, então o destino é o balcão da Yamato no aeroporto. De Tóquio, cada mala custa ¥2.827 com 120 cm, ¥3.432 com 140 cm e ¥3.817 com 160 cm, no pagamento por cartão. A postagem precisa ser feita até dois dias antes do voo; 29/03 deixa um dia de folga. Fique com roupa para três dias na mochila."
+    "texto": "Como o GRAND PIA 2 não tem recepção, enviem as malas ao balcão da Yamato no aeroporto. Para envios de Tóquio pagos com cartão, a Yamato cobra ¥2.827 por mala de 120 cm, ¥3.432 por mala de 140 cm e ¥3.817 por mala de 160 cm. Despachem tudo pelo menos dois dias antes do voo. Se enviarem em 29/03, terão um dia de folga. Levem roupa para três dias na mochila."
    },
    {
     "tipo": "corte",
@@ -428,7 +428,7 @@
      "nm",
      "cs"
     ],
-    "texto": "A partir das 15h, saiam de Bentencho pela Chuo até Morinomiya para ver o castelo por fora. Se o grupo ainda estiver no apartamento às 16h, sigam direto para Shinsaibashi. Confirmem o jantar antes das compras."
+    "texto": "Se o trem atrasar, troquem o castelo pelo check-in a partir das 15h. Sigam direto para Shinsaibashi e mantenham o jantar das 18h45 em Dotonbori."
    },
    {
     "usa": "2027-03-16/alt3",
@@ -454,7 +454,7 @@
  },
  "2027-03-31": {
   "titulo": "Dia na Universal Studios Japan",
-  "resumo": "O horário do parque e a entrada na área da Nintendo definem a ordem do dia. Confiram o aplicativo na véspera e na chegada. Dividam as atrações por altura e interesse, façam pausas com os bebês e jantem no CityWalk ao sair. Deixem as malas prontas antes de dormir.",
+  "resumo": "Na véspera, confiram a que horas o parque abre. Ao entrar, consultem no aplicativo o horário de acesso à Nintendo. Façam pausas com os bebês e jantem no CityWalk antes de voltar.",
   "centro": [
    34.669,
    135.445
@@ -469,8 +469,8 @@
     "horario": "abertura a confirmar",
     "duracao": "1h",
     "bebe": "CARRINHO OK",
-    "terreno": "Combinem os responsáveis pelos bebês e um ponto de encontro perto do globo. Salvem os ingressos no celular antes de sair.",
-    "obs": "Programem a chegada de 60 a 90 minutos antes da abertura anunciada. O Studio Pass dá acesso ao parque. A partir de ¥8.400 para 12 anos ou mais, conforme a data. Crianças de até 3 anos entram de graça. O valor estimado exclui o Express Pass."
+    "terreno": "Salvem os ingressos no celular e confiram se os 13 estão juntos perto do globo antes de seguir para as catracas.",
+    "obs": "Cheguem de 60 a 90 minutos antes da abertura anunciada. O Studio Pass dá acesso ao parque e custa a partir de ¥8.400 para quem tem 12 anos ou mais. O preço varia conforme a data. Crianças de até 3 anos entram de graça. O Express Pass é vendido à parte."
    },
    {
     "periodo": "Manhã",
@@ -481,7 +481,7 @@
     "duracao": "2h30",
     "bebe": "CARRINHO OK",
     "terreno": "Yoshi exige pelo menos 92 cm. Mario Kart e Mine-Cart Madness exigem 107 cm. Confiram as demais condições na fila. As famílias com bebês podem perguntar pelo Child Switch.",
-    "obs": "Assim que entrarem no parque, consultem o app para obter o acesso à área. Antecipem ou adiem este bloco para a hora que sair. Se a Nintendo motivou a viagem, escolham um Express Pass que inclua a entrada com horário nessa área."
+    "obs": "Assim que entrarem no parque, peçam pelo aplicativo um horário para entrar na área da Nintendo. Ajustem a ordem das visitas ao horário disponível. Se a Nintendo for prioridade, escolham um Express Pass que inclua a entrada com hora marcada nessa área."
    },
    {
     "periodo": "Almoço",
@@ -492,7 +492,7 @@
     "duracao": "1h10",
     "bebe": "CARRINHO OK",
     "terreno": "Localizem no mapa do app o Family Service mais próximo para trocar e alimentar os bebês.",
-    "obs": "Almocem perto da atração em que estiverem. Com 13 pessoas, dividam as mesas. Se a área da Nintendo tiver hora marcada à tarde, almocem antes de entrar."
+    "obs": "Almocem perto da atração que acabaram de visitar. Peçam mesas próximas para os 13 e confirmem se dá para entrar com os carrinhos."
    },
    {
     "periodo": "Tarde",
@@ -503,7 +503,7 @@
     "duracao": "2h30",
     "bebe": "CARRINHO OK",
     "terreno": "Usem o Child Switch onde estiver disponível para que os adultos se revezem com os bebês.",
-    "obs": "Um grupo pode seguir para as montanhas-russas e o outro para a Universal Wonderland. Combinem uma atração de cada vez. Reúnam-se para o lanche e consultem a fila seguinte."
+    "obs": "Confiram o tempo de espera e escolham juntos a próxima atração. Antes de mudar de área, parem para lanchar e cuidar dos bebês."
    },
    {
     "periodo": "Tarde",
@@ -513,8 +513,8 @@
     "horario": "até a saída do parque",
     "duracao": "2h",
     "bebe": "CARRINHO OK",
-    "terreno": "Quem ficar fora das atrações pode passear pela vila com os carrinhos.",
-    "obs": "Passeiem por Hogsmeade e vejam o castelo de Hogwarts. Como o grupo já conhece o estúdio de Tóquio, esta é a primeira visita a encurtar se o acesso à Nintendo sair para o fim da tarde."
+    "terreno": "Percorram a vila com os carrinhos e perguntem à equipe onde deixá-los antes de entrar nas atrações.",
+    "obs": "Passeiem por Hogsmeade e vejam o castelo de Hogwarts. Se o aplicativo oferecer a Nintendo só no fim da tarde, antecipem a visita a Harry Potter para a manhã."
    },
    {
     "periodo": "Noite",
@@ -525,7 +525,7 @@
     "duracao": "1h20",
     "bebe": "CARRINHO OK",
     "terreno": "Há elevadores. Confirmem o acesso para carrinhos antes de entrar no restaurante.",
-    "obs": "Escolham um restaurante entre a saída e a estação. Comam antes de voltar a Bentencho. A manhã seguinte começa cedo com o check-out e inclui o Museu da Moradia."
+    "obs": "Escolham um restaurante no caminho até a estação e jantem antes de voltar a Bentencho. Amanhã o grupo faz check-out."
    }
   ],
   "paradas": [
@@ -570,7 +570,7 @@
     "hora": "09:05",
     "fim": "11:35",
     "gmaps": "Super Nintendo World, Osaka",
-    "alerta": "O Studio Pass sozinho pode deixar o grupo sem acesso à área. Mantenham juntos no aplicativo os ingressos de quem quiser entrar no mesmo horário."
+    "alerta": "Cadastrem os ingressos no aplicativo e solicitem o mesmo horário para o grupo. O Studio Pass sozinho não garante acesso à área."
    },
    {
     "id": "lu",
@@ -736,12 +736,12 @@
    },
    {
     "tipo": "aviso",
-    "titulo": "Se só parte da família for à Universal",
+    "titulo": "Antes de sair do parque",
     "refs": [
      "us",
      "nt"
     ],
-    "texto": "Quem ficar em Osaka pode desmarcar a Universal no próprio aparelho para consultar Den Den Town e Namba Parks. O castelo e a despedida já aconteceram no dia 30. Combinem a volta ao GRAND PIA 2. Seul também ocupa o dia 31."
+    "texto": "Confiram o trem de volta por Nishikujo e deixem tempo para arrumar as malas antes de dormir. O voo é amanhã."
    }
   ],
   "base": "Osaka / Bentencho"

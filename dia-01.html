@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Mapa do dia 1 da viagem ao Japão: Chegada ao Japão e primeira noite em Osaka.">
-<script>window.JP27_MAPAS={"mapas":[{"id":"geral","nome":"Japão inteiro","arquivo":"geral.pmtiles","versao":"14a03f8184de","bytes":3742504,"de":4,"ate":10,"area":[90.0,0.0,180.0,66.5133]},{"id":"osaka","nome":"Osaka e Kansai","arquivo":"osaka.pmtiles","versao":"efb94c3a0748","bytes":6603760,"de":11,"ate":15,"area":[134.8242,34.1618,135.8789,35.03]},{"id":"kyoto","nome":"Kyoto","arquivo":"kyoto.pmtiles","versao":"ec08482576c2","bytes":6512425,"de":11,"ate":15,"area":[135.3516,34.7416,136.2305,35.3174]},{"id":"fuji","nome":"Kawaguchiko e Mishima","arquivo":"fuji.pmtiles","versao":"9e58f139b046","bytes":2919369,"de":11,"ate":15,"area":[138.3398,34.8859,139.3945,35.8891]},{"id":"tokyo","nome":"Tóquio","arquivo":"tokyo.pmtiles","versao":"d65f75726080","bytes":10522736,"de":11,"ate":15,"area":[139.2188,35.3174,140.2734,36.0313]}],"libs":{"app/lib/leaflet.css":"337bfca5cabd","app/lib/leaflet.js":"dc71f8a6880b","app/lib/pmtiles.js":"ca16879182f1","app/lib/protomaps-leaflet.js":"cad322526996","app/mapa.js":"df1110473cde"}};</script>
+<script>window.JP27_MAPAS={"mapas":[{"id":"geral","nome":"Japão inteiro","arquivo":"geral.pmtiles","versao":"14a03f8184de","bytes":3742504,"de":4,"ate":10,"area":[90.0,0.0,180.0,66.5133]},{"id":"osaka","nome":"Osaka e Kansai","arquivo":"osaka.pmtiles","versao":"45c7e13cd13d","bytes":6798018,"de":11,"ate":15,"area":[134.8242,34.1618,135.8789,35.03]},{"id":"kyoto","nome":"Kyoto","arquivo":"kyoto.pmtiles","versao":"ec08482576c2","bytes":6512425,"de":11,"ate":15,"area":[135.3516,34.7416,136.2305,35.3174]},{"id":"fuji","nome":"Kawaguchiko e Mishima","arquivo":"fuji.pmtiles","versao":"9e58f139b046","bytes":2919369,"de":11,"ate":15,"area":[138.3398,34.8859,139.3945,35.8891]},{"id":"tokyo","nome":"Tóquio","arquivo":"tokyo.pmtiles","versao":"c3fd9006ce3c","bytes":10773268,"de":11,"ate":15,"area":[139.2188,35.3174,140.2734,36.0313]}],"libs":{"app/lib/leaflet.css":"337bfca5cabd","app/lib/leaflet.js":"dc71f8a6880b","app/lib/pmtiles.js":"ca16879182f1","app/lib/protomaps-leaflet.js":"cad322526996","app/mapa.js":"df1110473cde"}};</script>
 <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#172622" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -3883,9 +3883,34 @@ body {
 .alt-pe {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 18px;
+  align-items: center;
+  gap: 6px 18px;
   margin-top: 6px;
 }
+#acoesEscolhas:not([hidden]), .escolhas-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+.escolhas-topo { justify-content: space-between; font-size: .94rem; margin: 12px 16px 0; }
+#altsTitulo, #route-heading { scroll-margin-top: 90px; }
+.troca-dia {
+  min-height: 44px;
+  padding: 7px 16px;
+  font: inherit;
+  font-weight: 650;
+  border: 1px solid var(--green);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+}
+.troca-dia:hover { box-shadow: inset 0 0 0 1px var(--green); }
+.troca-dia[aria-pressed="true"] { background: var(--green); color: var(--surface); }
+.alt.escolhida { border-color: var(--green); }
+.orientacoes-titulo { font-size: 1.08rem; margin: 14px 0 0; }
+@media print { #acoesEscolhas, .escolhas-topo, .troca-dia { display: none !important; } }
 
 @media (max-width: 700px) {
   .alt {
@@ -4346,6 +4371,10 @@ body {
     <p class="day-resumo" id="dayResumo"></p>
     <p class="day-lodging" id="dayLodging"></p>
     <div class="day-comprar" id="dayComprar" hidden></div>
+    <div id="acoesEscolhas" hidden data-print-ignore="true">
+      <button type="button" class="link-simples" data-editar>Escolher passeios</button>
+      <button type="button" class="link-simples" data-copiar>Copiar link do roteiro</button>
+    </div>
   </header>
 
   <div class="day-panels">
@@ -4369,6 +4398,7 @@ body {
 
     <details class="day-panel day-options-disclosure" id="day-alts-disclosure">
       <summary id="altsTitulo">Alternativas</summary>
+      <div id="escolhasDia"></div>
       <div class="day-options" id="alts"></div>
     </details>
 
@@ -4385,7 +4415,7 @@ body {
 
   <section class="day-route" id="dia-roteiro" aria-labelledby="route-heading">
     <div class="day-route-head">
-      <h2 id="route-heading">Programa</h2>
+      <h2 id="route-heading" tabindex="-1">Programa</h2>
       <button type="button" class="link-simples" id="abrirTodas" aria-expanded="false">Abrir todas as paradas</button>
     </div>
     <ol class="timeline" id="trilha"></ol>
@@ -5594,7 +5624,7 @@ body {
       const alvo = document.querySelector('#numeros .intro, #main .pag-topo');
       if (alvo && !seletor) {
         let texto = 'O roteiro inclui a Universal em 31/03.';
-        if (document.getElementById('h-rotas')) texto = 'Quem for à Universal em 31/03 precisa abrir mão de Seul.';
+        if (document.getElementById('h-rotas')) texto = 'A visita à Universal ocupa o dia 31/03, a mesma data do passeio a Seul.';
         if (document.getElementById('ingBarra') || document.getElementById('avCompras')) {
           texto = 'O calendário inclui o roteiro com a Universal. Os avisos do app seguem o roteiro sem o parque.';
         }
@@ -5626,6 +5656,7 @@ body {
       root.addEventListener('storage', ev => { if (ev.key === chave || ev.key === null) conferir(); });
       root.addEventListener('pageshow', ev => { if (ev.persisted) conferir(); });
     }
+    return ativo;
   }
 
   function autoInitChrome() {
@@ -5680,11 +5711,280 @@ body {
   };
 })(window);
 
-const DIA = {"data": "2027-03-15", "semana": "segunda", "base": "Osaka / Tengachaya", "cidade": "osaka", "transicao": false, "atividades": [{"periodo": "Tarde", "nome": "Chegada do voo QR 802 ao KIX", "area": "Izumisano", "de": "", "como": "", "km": 0.0, "min": 0, "pe": 0, "transp": 0, "ingresso": null, "horario": "—", "duracao": "Reservar margem para desembarque", "bebe": "CARRINHO OK", "terreno": "Elevadores em todo o percurso até o trem. No embarque em Guarulhos, pergunte se os carrinhos saem na esteira ou na porta do avião.", "obs": "O roteiro conta com a saída da alfândega por volta das 18h15. Imigração, malas e carrinhos podem levar mais, e por isso a noite não tem nada marcado.", "ingressoGratis": false}, {"periodo": "Noite", "nome": "Do KIX a Tengachaya e check-in", "area": "Tengachaya", "de": "Chegada do voo QR 802 ao KIX", "como": "6 min a pé, Nankai Airport Express (46 min) e 3 min a pé", "km": 40.4, "min": 46, "pe": 9, "transp": 970, "ingresso": null, "horario": "—", "duracao": "1h", "bebe": "CARRINHO OK", "terreno": "Use os elevadores e divida o grupo em dois vagões: três carrinhos abertos e as malas não cabem no mesmo.", "obs": "O Airport Express da Nankai vai direto a Tengachaya em 46 minutos, por ¥970 e sem reserva. O Rapi:t leva 35 minutos, com assento marcado e lugar para malas, e custa ¥700 a mais: compre só depois de pegar as malas. Na grade de janeiro de 2027, o Rapi:t sai às 18h36, o Airport Express às 18h44 e o último trem às 23h55.", "ingressoGratis": false}, {"periodo": "Noite", "nome": "Jantar rápido no bairro", "area": "Tengachaya", "de": "KIX → Tengachaya e check-in", "como": "3 min a pé", "km": 0.4, "min": 0, "pe": 6, "transp": 0, "ingresso": null, "horario": "—", "duracao": "1h", "bebe": "CARRINHO OK", "terreno": "Caminhada curta e plana pelo bairro.", "obs": "Jantar simples perto da hospedagem e cama. São 41 horas entre voos e conexões desde Fortaleza.", "ingressoGratis": false}], "total": {"km": 40.8, "min": 46, "pe": 15, "transp": 970, "ingresso": 0, "nota": "Cerca de R$ 32 por adulto, entre transporte e ingressos.", "transportePendente": false, "km_pe": 1.0}, "livre": false, "etapaId": "osaka", "etapaNome": "Osaka", "hospedagemBase": {"nome": "Airbnb Tengachaya", "aprox": true, "gmaps": "Tengachaya Station, Osaka", "endereco": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014", "etapaNome": "Osaka", "cidadeNome": "Osaka"}, "sol": {"nasce": "06:09", "poe": "18:05"}, "compras": {}};
-const GEO = {"titulo": "Chegada ao Japão e primeira noite em Osaka", "resumo": "Pouso às 16h25, vindo de Doha. Trem direto da Nankai até Tengachaya, check-in e jantar simples no bairro. A tarde não tem ingresso marcado, para absorver a fila da imigração.", "centro": [34.55, 135.37], "zoom": 11, "paradas": [{"id": "base", "ativ": "Chegada do voo QR 802 ao KIX", "tipo": "base", "lat": 34.43433, "lng": 135.2442, "hora": "16:25", "fim": "18:15", "gmaps": "Kansai International Airport Terminal 1", "foto": "File:関西国際空港全体写真20220811 (cropped).jpg", "alerta": "Tenha o QR code do Visit Japan Web salvo no celular e ative o eSIM ainda na área de bagagens.", "ai": 0}, {"id": "e1", "nome": "Estação Kansai Airport", "tipo": "estacao", "lat": 34.4358, "lng": 135.24354, "gmaps": "Kansai Airport Station", "hora": "18:35"}, {"id": "e2", "nome": "Tengachaya (Nankai)", "tipo": "estacao", "lat": 34.63768, "lng": 135.49713, "gmaps": "Tengachaya Station, Osaka", "hora": "19:21"}, {"id": "p1", "ativ": "Do KIX a Tengachaya e check-in", "tipo": "hospedagem", "lat": 34.63808, "lng": 135.4989, "aprox": true, "hora": "19:30", "gmaps": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014", "alerta": "Peça ao anfitrião, antes da viagem, as instruções de entrada e confirme que o check-in vale para depois das 19h.", "endereco": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014", "destino": "o Airbnb Tengachaya", "ai": 1}, {"id": "p2", "ativ": "Jantar rápido no bairro", "tipo": "comida", "lat": 34.6378, "lng": 135.4975, "hora": "19:50", "fim": "20:45", "gmaps": "Tengachaya Station shopping street, Osaka", "foto": "File:East entrance of Tengachaya Station.jpg", "comidas": ["Casas de ramen e izakaya da galeria coberta, na saída da estação", "Rede de gyūdon aberta 24 horas, a 300 m", "Konbini: onigiri por ¥150, karaage, leite e água dos bebês"], "compras": ["Supermercado e drogaria na galeria"], "fotonota": "Entrada leste da estação Tengachaya, na região do jantar", "destino": "a galeria da estação", "ai": 2}, {"id": "fim", "nome": "Airbnb Tengachaya", "tipo": "base", "lat": 34.63808, "lng": 135.4989, "aprox": true, "hora": "20:50", "gmaps": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014", "endereco": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014"}], "pernas": [{"de": "base", "para": "e1", "modo": "pe", "km": 0.4, "min": 6, "custo": 0, "desc": "Passarela coberta do Terminal 1 até a estação, no 2º andar, com elevador."}, {"de": "e1", "para": "e2", "modo": "trem", "km": 39.8, "min": 46, "custo": 970, "linha": "Nankai Airport Express", "cor": "#0060A9", "desc": "Direto até Tengachaya. Os vagões das pontas costumam ir mais vazios."}, {"de": "e2", "para": "p1", "modo": "pe", "km": 0.2, "min": 3, "custo": 0, "desc": "Saída da estação e 200 m pela galeria."}, {"de": "p1", "para": "p2", "modo": "pe", "km": 0.2, "min": 3, "custo": 0, "desc": "Volta à galeria da estação, onde está o comércio."}, {"de": "p2", "para": "fim", "modo": "pe", "km": 0.2, "min": 3, "custo": 0}], "alternativas": [{"tipo": "troca", "titulo": "Rapi:t, com assento marcado", "texto": "Custa ¥1.670, leva 35 minutos e tem lugar para malas. Na grade de janeiro de 2027 há saída às 18h36. Compre no guichê da Nankai depois de pegar as malas, porque o bilhete vale só para aquele trem.", "refs": ["p1"]}, {"tipo": "planob", "titulo": "Atraso na chegada", "texto": "Avise o anfitrião pelo Airbnb. O último trem da Nankai sai do aeroporto às 23h55. Depois disso, peça no balcão do desembarque veículos para 13 pessoas e informe os três bebês, as malas e os carrinhos.", "refs": ["base", "p1"]}]};
+/* O mesmo conjunto de escolhas vale para o programa, o mapa geral e a lista dos dias.
+   O gerador já calculou os percursos compatíveis. O navegador só escolhe entre eles. */
+window.JP27Escolhas = function (catalogo, parque, dados, geo, fotos) {
+  "use strict";
+  const armazenamento = "jp27_escolhas_v1";
+  const url = new URL(location.href);
+  const chaveDia = n => String(n) + (parque && (n === 16 || n === 17) ? "u" : "");
+  function ler() {
+    try { return localStorage.getItem(armazenamento) || ""; } catch (_) { return ""; }
+  }
+  function gravar(valor) {
+    try { localStorage.setItem(armazenamento, valor); } catch (_) { /* o link guarda o programa */ }
+  }
+  function decodificar(valor) {
+    const obj = {};
+    for (const bloco of valor.split(",")) {
+      const [dia, ...ids] = bloco.split(".");
+      if (/^(?:[1-9]|1[0-8]|1[67]u)$/.test(dia) && ids.every(id => /^[a-z0-9-]+$/.test(id))) obj[dia] = ids;
+    }
+    return obj;
+  }
+  function codificar(obj) {
+    return Object.keys(obj).filter(k => obj[k].length).map(k => [k, ...obj[k]].join(".")).join(",");
+  }
+  const porLink = url.searchParams.has("opcoes");
+  const salvas = decodificar(porLink ? url.searchParams.get("opcoes") : ler());
+  const inicial = codificar(salvas);
+  if (porLink) gravar(inicial);
+  const porArquivo = location.protocol === "file:" || porLink || ler() !== inicial;
+  if (porArquivo) {
+    const propagar = a => {
+      const href = a?.getAttribute("href") || "";
+      if (!/^(?:dia-\d\d|index|ingressos|roteiro|logistica|preparacao|seul|guias|app|mapa)\.html(?:[?#]|$)/.test(href)) return;
+      const u = new URL(href, location.href);
+      u.searchParams.set("opcoes", inicial);
+      a.setAttribute("href", href.split(/[?#]/)[0] + u.search + u.hash);
+    };
+    document.addEventListener("DOMContentLoaded", () => document.querySelectorAll("a[href]").forEach(propagar));
+    document.addEventListener("click", ev => propagar(ev.target.closest("a")), true);
+  } else {
+    const conferir = () => { if (ler() !== inicial) location.reload(); };
+    window.addEventListener("storage", ev => { if (!ev.key || ev.key === armazenamento) conferir(); });
+    window.addEventListener("pageshow", ev => { if (ev.persisted) conferir(); });
+  }
+
+  function selecionar(k) {
+    const c = catalogo[k];
+    if (!c) return null;
+    const ids = new Set(salvas[k] || []);
+    if (k === "18" && !parque && salvas["17"]?.includes("museu")) {
+      ids.delete("sem-malas");
+      ids.add("aeroporto");
+    }
+    if (k === "2" && !parque && salvas["17"]?.includes("umeda")) ids.add("sem-mirante");
+    const ativos = c.opcoes.filter(o => ids.has(o.id)).map(o => o.id);
+    if (!Object.hasOwn(c.planos, ativos.join("."))) ativos.length = 0;
+    return {c, ativos, plano: c.planos[ativos.join(".")], lista: indices => indices.map(i => c.banco[i])};
+  }
+  if (!geo) {
+    if (Array.isArray(dados.dias)) {
+      for (const [i, dia] of dados.dias.entries()) {
+        const e = selecionar(chaveDia(dia.n || (i + 1)));
+        if (!e) continue;
+        const {plano, lista} = e;
+        if (!dia.n) {
+          dia.titulo = plano.titulo;
+          const titulo = document.querySelector('.etapa-dias time[datetime="'+dia.data+'"] + span');
+          if (titulo) titulo.textContent = dia.titulo;
+          continue;
+        }
+        Object.assign(dia, plano);
+        for (const k of ["paradas", "pernas", "alternativas", "estacoes"]) dia[k] = lista(plano[k]);
+      }
+    } else {
+      document.querySelectorAll(".day-card[data-data]").forEach(li => {
+        const e = selecionar(chaveDia(Number(li.id.slice(3))));
+        if (!e) return;
+        const {plano, ativos} = e;
+        li.querySelector("h3").textContent = plano.titulo;
+        li.querySelector(".day-card-copy p").textContent = plano.visitas.join(" · ");
+        const capa = li.querySelector(".day-foto img");
+        if (ativos.length && capa && plano.capa && !plano.fotos.some(f => capa.src.endsWith("/"+f))) {
+          capa.src = "fotos/" + plano.capa;
+        }
+        li.querySelector(".day-fatos").textContent = [plano.inicio+" às "+plano.fim, plano.pe && plano.pe+" a pé",
+          ativos.length ? ativos.length + (ativos.length === 1 ? " escolha" : " escolhas") : ""].filter(Boolean).join(" · ");
+      });
+    }
+    return;
+  }
+
+  const k = chaveDia(Number(location.pathname.match(/dia-(\d+)\.html/)[1]));
+  const {c, ativos, plano, lista} = selecionar(k);
+  const opcoes = c.opcoes;
+  const porAlt = new Map();
+  const ativadas = new Set(ativos);
+  opcoes.forEach(o => (o.alt || []).forEach(i => porAlt.set(i, o)));
+  const original = geo.paradas;
+  const alternativas = geo.alternativas;
+  Object.assign(geo, {titulo: plano.titulo, resumo: plano.resumo, passe: plano.passe, paradas: lista(plano.p),
+    pernas: lista(plano.l), alternativas: lista(plano.op)});
+  Object.assign(dados, {atividades: lista(plano.a), total: c.banco[plano.t], compras: c.banco[plano.c]});
+  for (const [id, i] of Object.entries(plano.f)) fotos[id] = c.banco[i];
+  document.title = geo.titulo;
+  document.querySelector(".day-hero h1").textContent = geo.titulo;
+  document.getElementById("day-map").setAttribute("aria-label", "Mapa de " + geo.titulo);
+
+  function mudar(id) {
+    const novos = {...salvas};
+    let ids = [];
+    if (id) {
+      const possiveis = new Set(ativos);
+      if (possiveis.has(id)) possiveis.delete(id);
+      else {
+        // Um clique na nova opção substitui apenas as incompatíveis.
+        const ordem = opcoes.map(o => o.id);
+        for (const outro of ativos) {
+          const par = ordem.filter(i => i === id || i === outro).join(".");
+          if (!Object.hasOwn(c.planos, par)) possiveis.delete(outro);
+        }
+        possiveis.add(id);
+      }
+      ids = opcoes.filter(o => possiveis.has(o.id)).map(o => o.id);
+    }
+    if (k === "2" && !parque && !ids.includes("sem-mirante") && novos["17"]) {
+      novos["17"] = novos["17"].filter(x => x !== "umeda");
+    }
+    if ((k === "8" || k === "9") && ids.includes("asama")) {
+      const outro = k === "8" ? "9" : "8";
+      novos[outro] = (novos[outro] || []).filter(x => x !== "asama");
+    }
+    novos[k] = ids;
+    if (k === "18" && !parque && !ids.includes("aeroporto") && novos["17"]) {
+      novos["17"] = novos["17"].filter(x => x !== "museu");
+    }
+    const valor = codificar(novos);
+    gravar(valor);
+    if (porArquivo || ler() !== valor) url.searchParams.set("opcoes", valor);
+    url.hash = "";
+    const alvo = id ? document.querySelector('[data-escolha="'+id+'"]') : null;
+    const foco = {id, topo: alvo?.getBoundingClientRect().top,
+      mapa: document.getElementById("day-map-disclosure").open};
+    // O recarregamento usa os dados embutidos e recria o mapa sem deixar pinos antigos.
+    history.replaceState({...history.state, escolha: foco}, "", url.href);
+    location.reload();
+  }
+
+  function botao(o) {
+    const b = document.createElement("button");
+    const ativo = ativadas.has(o.id);
+    b.type = "button";
+    b.className = "troca-dia";
+    b.dataset.escolha = o.id;
+    b.setAttribute("aria-pressed", String(ativo));
+    b.textContent = ativo ? "✓ Desativar" : "+ Ativar";
+    b.setAttribute("aria-label", (ativo ? "Desativar " : "Ativar ") + o.nome);
+    b.addEventListener("click", () => mudar(o.id));
+    return b;
+  }
+  function montar() {
+    if (!opcoes.length) return;
+    const painel = document.getElementById("day-alts-disclosure");
+    const resumo = document.getElementById("altsTitulo");
+    painel.hidden = false;
+    resumo.textContent = "Alternativas (" + opcoes.length + ")" +
+      (ativos.length ? " · " + ativos.length + (ativos.length === 1 ? " ativa" : " ativas") : "");
+    const caixa = document.getElementById("escolhasDia");
+    caixa.innerHTML = '<div class="escolhas-topo"><span>Escolham o que o grupo vai fazer. O programa e o mapa mudam juntos.</span>' +
+      '<button type="button" class="link-simples" data-restaurar>Restaurar dia</button></div>';
+    const limpar = caixa.querySelector("[data-restaurar]");
+    limpar.hidden = !ativos.length;
+    limpar.addEventListener("click", () => mudar(""));
+    const lista = document.getElementById("alts");
+    const programa = document.getElementById("route-heading");
+    const irAoPrograma = () => {
+      painel.open = false;
+      programa.focus({preventScroll: true});
+      programa.scrollIntoView({block: "start", behavior: "instant"});
+    };
+    // Uma casa pode oferecer dois programas no mesmo endereço, como em Ginza.
+    const modelos = new Map();
+    for (const o of opcoes) {
+      const indice = o.alt?.[0];
+      let card = indice != null && lista.querySelector('article[data-alt="'+indice+'"]');
+      if (card && modelos.has(indice)) {
+        card = modelos.get(indice).cloneNode(true);
+        card.removeAttribute("data-alt");
+      } else if (card) modelos.set(indice, card.cloneNode(true));
+      if (!card) {
+        card = document.createElement("article");
+        card.className = "alt";
+        card.innerHTML = '<div class="alt-txt"><h3></h3><p class="alt-tipo"></p><p></p></div>';
+        lista.appendChild(card);
+      }
+      for (const i of (o.alt || []).slice(1)) lista.querySelector('article[data-alt="'+i+'"]')?.remove();
+      const ativo = ativadas.has(o.id);
+      card.classList.toggle("escolhida", ativo);
+      const corpo = card.querySelector(".alt-txt");
+      corpo.querySelector("h3").textContent = o.nome;
+      corpo.querySelector(".alt-tipo").textContent = ativo ? "No programa" : "Alternativa";
+      corpo.querySelector(".alt-tipo + p").textContent = o.texto;
+      const pe = corpo.querySelector(".alt-pe") || corpo.appendChild(document.createElement("div"));
+      pe.className = "alt-pe";
+      const destino = geo.alternativas[o.alt?.[0]]?.parada;
+      const b = corpo.querySelector(".js-focus-alt");
+      if (destino && b) {
+        b.classList.replace("js-focus-alt", "js-focus-stop");
+        b.dataset.id = destino;
+      }
+      pe.prepend(botao(o));
+      if (ativo) {
+        const ver = document.createElement("button");
+        ver.type = "button";
+        ver.className = "link-simples";
+        ver.textContent = "Ver programa";
+        ver.onclick = irAoPrograma;
+        pe.appendChild(ver);
+      }
+      lista.appendChild(card);
+    }
+    const notas = [...lista.querySelectorAll("article[data-alt]")].filter(a => !porAlt.has(+a.dataset.alt));
+    if (notas.length) {
+      const h = document.createElement("h3");
+      h.className = "orientacoes-titulo";
+      h.textContent = "Orientações";
+      notas.forEach(n => n.querySelector(".alt-tipo")?.remove());
+      lista.append(h,...notas);
+    }
+    // Conserva o acesso ao cartão por links antigos e pelos pinos tracejados.
+    const op = porAlt.get(+location.hash.match(/^#alt-(\d+)$/)?.[1]);
+    if (op) painel.open = true;
+    const foco = history.state?.escolha;
+    if (foco) {
+      history.replaceState({...history.state, escolha: null}, "", location.href);
+      painel.open = true;
+      document.getElementById("day-map-disclosure").open = !!foco.mapa;
+      const alvo = document.querySelector('[data-escolha="'+foco.id+'"]') || resumo;
+      requestAnimationFrame(() => {
+        alvo.focus({preventScroll:true});
+        window.scrollBy({top: alvo.getBoundingClientRect().top - (foco.topo || 95), behavior:"instant"});
+      });
+    }
+    const acao = document.getElementById("acoesEscolhas");
+    acao.hidden = false;
+    const estado = acao.querySelector("[data-editar]");
+    estado.textContent = ativos.length ? "Alterar escolhas ("+ativos.length+")" : "Escolher passeios";
+    estado.onclick = () => {
+      painel.open = true;
+      resumo.focus({preventScroll:true});
+      resumo.scrollIntoView({block:"start",behavior:"instant"});
+    };
+    const copiar = acao.querySelector("[data-copiar]");
+    copiar.onclick = async () => {
+      const link = new URL(location.href);
+      link.hash = "";
+      link.searchParams.set("osaka", parque ? "universal" : "padrao");
+      link.searchParams.set("opcoes", inicial);
+      try {
+        await navigator.clipboard.writeText(link.href);
+        copiar.textContent = "Link copiado";
+        setTimeout(() => { copiar.textContent = "Copiar link do roteiro"; }, 2200);
+      } catch (_) { window.prompt("Copie o link com as escolhas do grupo", link.href); }
+    };
+  }
+  return {montar, original, alternativas};
+};
+
+const DIA = {"data": "2027-03-15", "semana": "segunda", "base": "Osaka / Tengachaya", "cidade": "osaka", "transicao": false, "atividades": [{"periodo": "Tarde", "nome": "Chegada do voo QR 802 ao KIX", "area": "Izumisano", "de": "", "como": "", "km": 0.0, "min": 0, "pe": 0, "transp": 0, "ingresso": null, "horario": "—", "duracao": "Reservar margem para desembarque", "bebe": "CARRINHO OK", "terreno": "Há elevadores até a estação. Em Guarulhos, perguntem à equipe da Qatar se vão receber os carrinhos na porta do avião ou na esteira.", "obs": "A previsão é sair da alfândega por volta das 18h15. Se a imigração ou a entrega das malas e dos carrinhos demorar, peguem o próximo trem.", "ingressoGratis": false}, {"periodo": "Noite", "nome": "Do KIX a Tengachaya e check-in", "area": "Tengachaya", "de": "Chegada do voo QR 802 ao KIX", "como": "6 min a pé, Nankai Airport Express (46 min) e 3 min a pé", "km": 40.4, "min": 46, "pe": 9, "transp": 970, "ingresso": null, "horario": "—", "duracao": "1h", "bebe": "CARRINHO OK", "terreno": "Usem os elevadores até a plataforma e deixem as portas do trem livres ao acomodar as malas e os carrinhos.", "obs": "O Airport Express vai direto a Tengachaya em 46 minutos e custa ¥970 por pessoa, sem reserva. O Rapi:t leva 35 minutos e custa ¥700 a mais, com assento marcado e espaço para malas. Em janeiro de 2027, os horários são 18h36 para o Rapi:t e 18h44 para o Airport Express. O último trem sai às 23h55. Confiram os horários de março na estação.", "ingressoGratis": false}, {"periodo": "Noite", "nome": "Jantar rápido no bairro", "area": "Tengachaya", "de": "KIX → Tengachaya e check-in", "como": "3 min a pé", "km": 0.4, "min": 0, "pe": 6, "transp": 0, "ingresso": null, "horario": "—", "duracao": "1h", "bebe": "CARRINHO OK", "terreno": "Caminhada curta e plana pelo bairro.", "obs": "Jantem na galeria perto da estação. Entre 20h45 e 21h, passem no 7-Eleven da Nankai Tengachaya para comprar o que falta para o café da manhã.", "ingressoGratis": false}], "total": {"km": 40.8, "min": 46, "pe": 15, "transp": 970, "ingresso": 0, "nota": "Cerca de R$ 32 por adulto, entre transporte e ingressos.", "transportePendente": false, "km_pe": 1.0}, "livre": false, "etapaId": "osaka", "etapaNome": "Osaka", "hospedagemBase": {"nome": "Airbnb Tengachaya", "aprox": true, "gmaps": "Tengachaya Station, Osaka", "endereco": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014", "etapaNome": "Osaka", "cidadeNome": "Osaka"}, "sol": {"nasce": "06:09", "poe": "18:05"}, "compras": {}};
+const GEO = {"titulo": "Chegada ao Japão e primeira noite em Osaka", "resumo": "O voo de Doha pousa às 16h25. Depois da imigração, peguem o trem da Nankai até Tengachaya e deixem as malas no apartamento. Se a fila demorar, dá para jantar mais tarde perto da estação.", "centro": [34.55, 135.37], "zoom": 11, "paradas": [{"id": "base", "ativ": "Chegada do voo QR 802 ao KIX", "tipo": "base", "lat": 34.43433, "lng": 135.2442, "hora": "16:25", "fim": "18:15", "gmaps": "Kansai International Airport Terminal 1", "foto": "File:関西国際空港全体写真20220811 (cropped).jpg", "alerta": "Antes de sair do Brasil, preencham o Visit Japan Web e salvem o QR code no celular. Em Osaka, ativem o eSIM enquanto esperam as malas.", "ai": 0}, {"id": "e1", "nome": "Estação Kansai Airport", "tipo": "estacao", "lat": 34.4358, "lng": 135.24354, "gmaps": "Kansai Airport Station", "hora": "18:35"}, {"id": "e2", "nome": "Tengachaya (Nankai)", "tipo": "estacao", "lat": 34.63768, "lng": 135.49713, "gmaps": "Tengachaya Station, Osaka", "hora": "19:21"}, {"id": "p1", "ativ": "Do KIX a Tengachaya e check-in", "tipo": "hospedagem", "lat": 34.63808, "lng": 135.4989, "aprox": true, "hora": "19:30", "gmaps": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014", "alerta": "Antes da viagem, peçam ao anfitrião as instruções para entrar no apartamento e confirmem se dá para chegar depois das 19h.", "endereco": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014", "destino": "o Airbnb Tengachaya", "ai": 1}, {"id": "p2", "ativ": "Jantar rápido no bairro", "tipo": "comida", "lat": 34.6378, "lng": 135.4975, "hora": "19:50", "fim": "20:45", "gmaps": "Tengachaya Station shopping street, Osaka", "foto": "File:East entrance of Tengachaya Station.jpg", "comidas": ["Casas de ramen e izakaya da galeria coberta, na saída da estação", "Rede de gyūdon aberta 24 horas, a 300 m", "Na loja de conveniência, há onigiri por ¥150, karaage, leite e água para os bebês"], "compras": ["Pães ou onigiri, bananas, iogurte, café e água para a manhã de 16/03", "Confiram se têm a comida que os três bebês costumam comer."], "alerta": "Se o voo atrasar, a loja da estação fica aberta até as 23h.", "fotonota": "Entrada leste da estação Tengachaya, na região do jantar", "links": [["Lojas da estação Tengachaya", "https://www.nanshoji.co.jp/station/tengachaya/"]], "destino": "a galeria da estação", "ai": 2}, {"id": "fim", "nome": "Airbnb Tengachaya", "tipo": "base", "lat": 34.63808, "lng": 135.4989, "aprox": true, "hora": "21:05", "gmaps": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014", "endereco": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014"}], "pernas": [{"de": "base", "para": "e1", "modo": "pe", "km": 0.4, "min": 6, "custo": 0, "desc": "No 2º andar do Terminal 1, atravessem a passarela coberta até a estação. Há elevador."}, {"de": "e1", "para": "e2", "modo": "trem", "km": 39.8, "min": 46, "custo": 970, "linha": "Nankai Airport Express", "cor": "#0060A9", "desc": "O trem vai direto a Tengachaya. Os vagões das pontas costumam ter mais espaço."}, {"de": "e2", "para": "p1", "modo": "pe", "km": 0.2, "min": 3, "custo": 0, "desc": "Ao sair da estação, caminhem 200 m pela galeria."}, {"de": "p1", "para": "p2", "modo": "pe", "km": 0.2, "min": 3, "custo": 0, "desc": "Voltem à galeria da estação, onde ficam os restaurantes."}, {"de": "p2", "para": "fim", "modo": "pe", "km": 0.2, "min": 3, "custo": 0, "desc": "Depois das compras no 7-Eleven, voltem a pé para o apartamento."}], "alternativas": [{"tipo": "troca", "titulo": "Rapi:t, com assento marcado", "texto": "O Rapi:t custa ¥1.670 e leva 35 minutos. Há espaço para malas. Em janeiro de 2027, um dos trens sai às 18h36. Como a passagem vale para um trem específico, comprem no guichê da Nankai depois de pegar as malas.", "refs": ["p1"]}, {"tipo": "planob", "titulo": "Atraso na chegada", "texto": "Avisem o anfitrião pelo Airbnb. Se perderem o último trem da Nankai, às 23h55, peçam ajuda no balcão de desembarque para conseguir transporte para 13 pessoas. Avisem que há três bebês, carrinhos e malas.", "refs": ["base", "p1"]}]};
 const FOTOS = {"base": {"termo": "File:関西国際空港全体写真20220811 (cropped).jpg", "arq": "paradas/2027-03-16-base.webp", "titulo": "関西国際空港全体写真20220811 (cropped).jpg", "autor": "User:Ankou1192", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3A%E9%96%A2%E8%A5%BF%E5%9B%BD%E9%9A%9B%E7%A9%BA%E6%B8%AF%E5%85%A8%E4%BD%93%E5%86%99%E7%9C%9F20220811_%28cropped%29.jpg", "lqip": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoWAAoAPuleqE0pJSQiMAgBIB0JQBOgA9DGdXS8wAAA+cm4lKwzQGSDLc7Pu9y7GqYTWdkZcdnLRR7zgAA="}, "p2": {"termo": "File:East entrance of Tengachaya Station.jpg", "arq": "paradas/2027-03-16-p2.webp", "titulo": "East entrance of Tengachaya Station.jpg", "autor": "そらみみ", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AEast_entrance_of_Tengachaya_Station.jpg", "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwBACdASoWABEAPuliqk8pJSOiMBgIASAdCWMAwqEHQWQ6R0IaaBwxs+b+7s4cZ7AA4UDirqcY1fZ5vjO7C40SVTgrH6fs7iB4Kf51UR7PFBip9IJzydm7dKpl09evbt0woAUcAAAAAA==", "luz": "noite"}, "p1": {"termo": "File:Kansai Airport Station platform 2019-11-19 (50100277413).jpg", "arq": "paradas/kix-plataforma.webp", "titulo": "Kansai Airport Station platform 2019-11-19 (50100277413).jpg", "autor": "Cheng-en Cheng from Taichung City, Taiwan", "lic": "CC BY-SA 2.0", "licurl": "https://creativecommons.org/licenses/by-sa/2.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AKansai_Airport_Station_platform_2019-11-19_%2850100277413%29.jpg", "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQBACdASoWAA8APulkq04pJaQiMAgBIB0JZQDG9GlgQTSTpNner1BsAAD++Rbcnia3/eMeyYxF857FhCqqGHU9g/2/wlkZiU33w5PQAAA=", "luz": "interna"}, "alt0": {"termo": "File:Nankai 50000 Series at Kansai Airport Station 2018-07-27.jpg", "arq": "paradas/rapit.webp", "titulo": "Nankai 50000 Series at Kansai Airport Station 2018-07-27.jpg", "autor": "SH6188", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ANankai_50000_Series_at_Kansai_Airport_Station_2018-07-27.jpg", "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABwAwCdASoWAAwAPulgqE0pJaQiMAgBIB0JQBbZAVN1jULhQ6AA/Yh5TjUz6kRdYFydfLS6LIr2EzllWtSdrpeB1awwZhUoTVXJoAAA", "luz": "interna"}, "alt1": {"termo": "File:Night Shot of Terminal (7582547576).jpg", "arq": "paradas/kix-pista-noite.webp", "titulo": "Night Shot of Terminal (7582547576).jpg", "autor": "Aeroprints.com", "lic": "CC BY-SA 3.0", "licurl": "https://creativecommons.org/licenses/by-sa/3.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ANight_Shot_of_Terminal_%287582547576%29.jpg", "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQAwCdASoWAA8APuluq08pJyQiMAgBIB0JZQAAW+sgR9JaIAD+9CLrVV/UFzJ9rCG90xub5sCaFcEtHBrIaCle5yQAAA==", "luz": "noite"}};   // por id de parada: arquivo, credito e placeholder
 const UNIVERSAL = {};
-window.JP27Shared.programaOsaka(UNIVERSAL, DIA, GEO, FOTOS);
+const ESCOLHAS = {"1": {"opcoes": [{"id": "rapit", "nome": "Ir de Rapi:t até Tengachaya", "alt": [0], "texto": "O Rapi:t tem assento marcado e custa ¥700 a mais por adulto. Comprem os bilhetes depois de pegar as malas."}], "banco": [{"id": "base", "ativ": "Chegada do voo QR 802 ao KIX", "tipo": "base", "lat": 34.43433, "lng": 135.2442, "hora": "16:25", "fim": "18:15", "gmaps": "Kansai International Airport Terminal 1", "foto": "File:関西国際空港全体写真20220811 (cropped).jpg", "alerta": "Antes de sair do Brasil, preencham o Visit Japan Web e salvem o QR code no celular. Em Osaka, ativem o eSIM enquanto esperam as malas.", "ai": 0}, {"id": "e1", "nome": "Estação Kansai Airport", "tipo": "estacao", "lat": 34.4358, "lng": 135.24354, "gmaps": "Kansai Airport Station", "hora": "18:35"}, {"id": "e2", "nome": "Tengachaya (Nankai)", "tipo": "estacao", "lat": 34.63768, "lng": 135.49713, "gmaps": "Tengachaya Station, Osaka", "hora": "19:21"}, {"id": "p1", "ativ": "Do KIX a Tengachaya e check-in", "tipo": "hospedagem", "lat": 34.63808, "lng": 135.4989, "aprox": true, "hora": "19:30", "gmaps": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014", "alerta": "Antes da viagem, peçam ao anfitrião as instruções para entrar no apartamento e confirmem se dá para chegar depois das 19h.", "endereco": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014", "destino": "o Airbnb Tengachaya", "ai": 1}, {"id": "p2", "ativ": "Jantar rápido no bairro", "tipo": "comida", "lat": 34.6378, "lng": 135.4975, "hora": "19:50", "fim": "20:45", "gmaps": "Tengachaya Station shopping street, Osaka", "foto": "File:East entrance of Tengachaya Station.jpg", "comidas": ["Casas de ramen e izakaya da galeria coberta, na saída da estação", "Rede de gyūdon aberta 24 horas, a 300 m", "Na loja de conveniência, há onigiri por ¥150, karaage, leite e água para os bebês"], "compras": ["Pães ou onigiri, bananas, iogurte, café e água para a manhã de 16/03", "Confiram se têm a comida que os três bebês costumam comer."], "alerta": "Se o voo atrasar, a loja da estação fica aberta até as 23h.", "fotonota": "Entrada leste da estação Tengachaya, na região do jantar", "links": [["Lojas da estação Tengachaya", "https://www.nanshoji.co.jp/station/tengachaya/"]], "destino": "a galeria da estação", "ai": 2}, {"id": "fim", "nome": "Airbnb Tengachaya", "tipo": "base", "lat": 34.63808, "lng": 135.4989, "aprox": true, "hora": "21:05", "gmaps": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014", "endereco": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014"}, {"de": "base", "para": "e1", "modo": "pe", "km": 0.4, "min": 6, "custo": 0, "desc": "No 2º andar do Terminal 1, atravessem a passarela coberta até a estação. Há elevador."}, {"de": "e1", "para": "e2", "modo": "trem", "km": 39.8, "min": 46, "custo": 970, "linha": "Nankai Airport Express", "cor": "#0060A9", "desc": "O trem vai direto a Tengachaya. Os vagões das pontas costumam ter mais espaço."}, {"de": "e2", "para": "p1", "modo": "pe", "km": 0.2, "min": 3, "custo": 0, "desc": "Ao sair da estação, caminhem 200 m pela galeria."}, {"de": "p1", "para": "p2", "modo": "pe", "km": 0.2, "min": 3, "custo": 0, "desc": "Voltem à galeria da estação, onde ficam os restaurantes."}, {"de": "p2", "para": "fim", "modo": "pe", "km": 0.2, "min": 3, "custo": 0, "desc": "Depois das compras no 7-Eleven, voltem a pé para o apartamento."}, {"periodo": "Tarde", "nome": "Chegada do voo QR 802 ao KIX", "area": "Izumisano", "de": "", "como": "", "km": 0.0, "min": 0, "pe": 0, "transp": 0, "ingresso": null, "horario": "—", "duracao": "Reservar margem para desembarque", "bebe": "CARRINHO OK", "terreno": "Há elevadores até a estação. Em Guarulhos, perguntem à equipe da Qatar se vão receber os carrinhos na porta do avião ou na esteira.", "obs": "A previsão é sair da alfândega por volta das 18h15. Se a imigração ou a entrega das malas e dos carrinhos demorar, peguem o próximo trem.", "ingressoGratis": false}, {"periodo": "Noite", "nome": "Do KIX a Tengachaya e check-in", "area": "Tengachaya", "de": "Chegada do voo QR 802 ao KIX", "como": "6 min a pé, Nankai Airport Express (46 min) e 3 min a pé", "km": 40.4, "min": 46, "pe": 9, "transp": 970, "ingresso": null, "horario": "—", "duracao": "1h", "bebe": "CARRINHO OK", "terreno": "Usem os elevadores para chegar à plataforma. No trem, mantenham as portas livres ao acomodar as malas e os carrinhos.", "obs": "O Airport Express vai direto a Tengachaya em 46 minutos e custa ¥970 por pessoa, sem reserva. O Rapi:t leva 35 minutos e custa ¥700 a mais, com assento marcado e espaço para malas. Em janeiro de 2027, os horários são 18h36 para o Rapi:t e 18h44 para o Airport Express. O último trem sai às 23h55. Confiram os horários de março na estação.", "ingressoGratis": false}, {"periodo": "Noite", "nome": "Jantar rápido no bairro", "area": "Tengachaya", "de": "Do KIX a Tengachaya e check-in", "como": "3 min a pé", "km": 0.4, "min": 0, "pe": 6, "transp": 0, "ingresso": null, "horario": "—", "duracao": "1h", "bebe": "CARRINHO OK", "terreno": "Caminhada curta e plana pelo bairro.", "obs": "Jantem na galeria perto da estação. Entre 20h45 e 21h, passem no 7-Eleven da Nankai Tengachaya para comprar o que falta para o café da manhã.", "ingressoGratis": false}, {"km": 40.8, "min": 46, "pe": 15, "transp": 970, "ingresso": 0, "nota": "Cerca de R$ 32 por adulto, entre transporte e ingressos.", "transportePendente": false, "km_pe": 1.0}, {}, {"tipo": "troca", "titulo": "Rapi:t, com assento marcado", "texto": "O Rapi:t custa ¥1.670 e leva 35 minutos. Há espaço para malas. Em janeiro de 2027, um dos trens sai às 18h36. Como a passagem vale para um trem específico, comprem no guichê da Nankai depois de pegar as malas.", "refs": ["p1"]}, {"tipo": "planob", "titulo": "Atraso na chegada", "texto": "Avisem o anfitrião pelo Airbnb. Se perderem o último trem da Nankai, às 23h55, peçam ajuda no balcão de desembarque para conseguir transporte para 13 pessoas. Avisem que há três bebês, carrinhos e malas.", "refs": ["base", "p1"]}, {"id": "e1", "nome": "Estação Kansai Airport", "tipo": "estacao", "lat": 34.4358, "lng": 135.24354, "gmaps": "Kansai Airport Station", "hora": "18:36"}, {"id": "e2", "nome": "Tengachaya (Nankai)", "tipo": "estacao", "lat": 34.63768, "lng": 135.49713, "gmaps": "Tengachaya Station, Osaka", "hora": "19:11"}, {"id": "p1", "ativ": "Do KIX a Tengachaya e check-in", "tipo": "hospedagem", "lat": 34.63808, "lng": 135.4989, "aprox": true, "hora": "19:20", "gmaps": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014", "alerta": "Antes da viagem, peçam ao anfitrião as instruções para entrar no apartamento e confirmem se dá para chegar depois das 19h.", "endereco": "2-6-25 Tengachaya, Nishinari-ku, Osaka 557-0014", "destino": "o Airbnb Tengachaya", "ai": 1, "fim": "19:40"}, {"de": "e1", "para": "e2", "modo": "trem", "km": 39.8, "min": 35, "custo": 1670, "linha": "Nankai Rapi:t", "desc": "Assentos marcados e espaço para malas. Desçam em Tengachaya.", "cor": "#346981"}, {"periodo": "Noite", "nome": "Do KIX a Tengachaya e check-in", "area": "Tengachaya", "de": "Chegada do voo QR 802 ao KIX", "como": "6 min a pé, Nankai Rapi:t (35 min) e 3 min a pé", "km": 40.4, "min": 35, "pe": 9, "transp": 1670, "ingresso": null, "horario": "—", "duracao": "20 min", "bebe": "CARRINHO OK", "terreno": "Usem os elevadores para chegar à plataforma. No trem, mantenham as portas livres ao acomodar as malas e os carrinhos.", "obs": "Em janeiro, o Rapi:t sai às 18h36. Confiram os horários de março no guichê da Nankai. O bilhete só vale para o trem escolhido. Se faltarem lugares, procurem a próxima saída com assentos para o grupo.", "ingressoGratis": false}, {"km": 40.8, "min": 35, "pe": 15, "transp": 1670, "ingresso": 0, "nota": "Cerca de R$ 55 por adulto, entre transporte e ingressos.", "transportePendente": false, "km_pe": 1.0}], "planos": {"": {"p": [0, 1, 2, 3, 4, 5], "l": [6, 7, 8, 9, 10], "a": [11, 12, 13], "t": 14, "c": 15, "f": {}, "titulo": "Chegada ao Japão e primeira noite em Osaka", "resumo": "O voo de Doha pousa às 16h25. Depois da imigração, peguem o trem da Nankai até Tengachaya e deixem as malas no apartamento. Se a fila demorar, dá para jantar mais tarde perto da estação.", "op": [16, 17], "passe": null}, "rapit": {"p": [0, 18, 19, 20, 4, 5], "l": [6, 21, 8, 9, 10], "a": [11, 22, 13], "t": 23, "c": 15, "f": {}, "titulo": "Chegada ao Japão e primeira noite em Osaka", "resumo": "O voo de Doha pousa às 16h25. Depois da imigração, peguem as malas e comprem os bilhetes do Rapi:t até Tengachaya. Deixem a bagagem no apartamento e jantem perto da estação.", "op": [16, 17], "passe": null}}}};
+const parqueAtivo = window.JP27Shared.programaOsaka(UNIVERSAL, DIA, GEO, FOTOS);
+const selecao = window.JP27Escolhas(ESCOLHAS, parqueAtivo, DIA, GEO, FOTOS);
 try { if (DIA && DIA.etapaId) localStorage.setItem("jp27_etapa", DIA.etapaId); } catch (e) {}
 const el = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -5748,7 +6048,7 @@ const diaVoo = !!(paradaFim && paradaFim.ai != null);
 
   const fatos = [];
   if (paradaBase && paradaBase.hora && paradaFim && paradaFim.hora) {
-    fatos.push(["relogio", `${horaTxt(paradaBase.hora)} às ${horaTxt(paradaFim.hora)}`]);
+    fatos.push(["relogio", `${horaTxt(paradaBase.cafe || paradaBase.hora)} às ${horaTxt(paradaFim.hora)}`]);
   }
   fatos.push(["pe", nf(kmPe, 1) + " km a pé"]);
   if (t.min) fatos.push(["trem", minTxt(t.min) + " em transporte"]);
@@ -6325,6 +6625,11 @@ function linhaPonta(p, frase, texto) {
     const seg = i > 0 ? segments[i - 1] : null;
     const trajeto = seg ? linhaTrajeto(seg, i - 1) : "";
     if (p.id === "base" && p.ai == null) {
+      if (p.cafe) linhas.push(`<li class="tl-row tl-ponta">
+        <p class="tl-time">${relogio(p.cafe)}<small>até ${horaTxt(p.fimCafe)}</small></p>
+        <span class="tl-rail" aria-hidden="true"><span class="tl-no menor">${ic("casa")}</span></span>
+        <div class="tl-ponta-txt"><span class="stop-quando">${horaTxt(p.cafe)} até ${horaTxt(p.fimCafe)}</span><strong>Café da manhã no apartamento de Tengachaya</strong><p>${esc(p.cafeTexto)}</p></div>
+      </li>`);
       if (p.alerta || (segments[0] && comTrecho(segments[0].legs).length)) linhas.push(linhaPonta(p, "Saída do", p.alerta));
       return;
     }
@@ -6383,8 +6688,8 @@ setInterval(marcarAgora, 60000);
 /* ---- guias do dia ---- */
 const GUIAS = {
   "2027-03-24": ["Filas e passes da DisneySea", `
-    <p>Os ingressos são digitais: as bilheterias do parque ficam fechadas. O Priority Pass gratuito acabou em 31/08/2026, e quem quer encurtar a fila compra o Disney Premier Access (DPA) no aplicativo.</p>
-    <p>A compra do DPA abre depois das catracas. A seguinte é liberada em 60 minutos ou quando começa o horário do passe anterior. Crianças de até 3 anos acompanham um adulto com DPA, respeitada a altura mínima.</p>
+    <p>Comprem os ingressos pela internet. As bilheterias do parque ficam fechadas. O Priority Pass gratuito acabou em 31/08/2026. Para pegar uma fila mais curta, o parque oferece o Disney Premier Access (DPA) pelo aplicativo.</p>
+    <p>Vocês podem comprar o primeiro DPA depois de passar pelas catracas. Para comprar outro, esperem 60 minutos ou o início do horário do passe anterior, o que vier primeiro. Crianças de até 3 anos podem acompanhar um adulto com DPA se tiverem a altura mínima da atração.</p>
     <div class="tabela-rola"><table class="tabela">
       <thead><tr><th scope="col">Atração</th><th scope="col">Fila média</th><th scope="col">Altura</th><th scope="col">DPA</th></tr></thead>
       <tbody>
@@ -6399,9 +6704,9 @@ const GUIAS = {
         <tr><th scope="row">Indiana Jones Adventure</th><td>variável</td><td>117 cm</td><td>¥1.500</td></tr>
         <tr><th scope="row">Nemo &amp; Friends SeaRider</th><td>variável</td><td>90 cm</td><td>não tem</td></tr>
       </tbody></table></div>
-    <p>À noite, Believe! Sea of Dreams dura cerca de 30 minutos no Mediterranean Harbor. Parte da borda tem visão obstruída: pergunte a um funcionário antes de escolher o lugar. A área reservada custa ¥2.500 no DPA. Os fogos podem ser cancelados por vento, mesmo com céu limpo.</p>`],
+    <p>À noite, Believe! Sea of Dreams dura cerca de 30 minutos no Mediterranean Harbor. Em alguns pontos da margem, é difícil ver o show. Perguntem a um funcionário onde a vista é melhor. A área reservada custa ¥2.500 no DPA. Os fogos podem ser cancelados por vento, mesmo com céu limpo.</p>`],
   "2027-03-28": ["Lojas de Akihabara", `
-    <p>A estação Akihabara atende JR e metrô Hibiya. Radio Kaikan, Super Potato e Mandarake fecham às 20h: comece por elas.</p>
+    <p>Dá para chegar a Akihabara de trem pela JR ou de metrô pela linha Hibiya. Comecem pela Radio Kaikan, pela Super Potato e pela Mandarake, que fecham às 20h.</p>
     <div class="tabela-rola"><table class="tabela">
       <thead><tr><th scope="col">Loja</th><th scope="col">Horário</th><th scope="col">O que tem</th></tr></thead>
       <tbody>
@@ -6410,7 +6715,7 @@ const GUIAS = {
         <tr><th scope="row">Mandarake Complex</th><td>12h às 20h</td><td>Mangás, jogos antigos e colecionáveis usados</td></tr>
         <tr><th scope="row">Yodobashi Camera</th><td>9h30 às 22h</td><td>Eletrônicos, câmeras, brinquedos e restaurantes no 8º andar</td></tr>
         <tr><th scope="row">Bic Camera AKIBA</th><td>10h às 22h</td><td>Eletrônicos, áudio e beleza</td></tr>
-        <tr><th scope="row">GiGO Building 3</th><td>10h às 23h30</td><td>Fliperamas e máquinas de garra; menores de 16 anos só até as 18h</td></tr>
+        <tr><th scope="row">GiGO Building 3</th><td>10h às 23h30</td><td>Fliperamas e máquinas de garra. Menores de 16 anos podem ficar até as 18h.</td></tr>
         <tr><th scope="row">at-home cafe</th><td>11h às 22h</td><td>Maid café tradicional do bairro; veja a fila na recepção</td></tr>
         <tr><th scope="row">Don Quijote</th><td>24 horas</td><td>Doces, lembranças e artigos de cultura pop</td></tr>
         <tr><th scope="row">Seijo Ishii, no atré 1</th><td>8h às 22h30</td><td>Supermercado ao lado da estação: frutas, lanches e bebidas</td></tr>
@@ -6427,8 +6732,9 @@ const LBL = { troca: "Troca", corte: "Corte", extra: "Se sobrar tempo", planob: 
 /* Um ponto próprio precisa de foto própria. As referências podem indicar o que sai do dia. */
 function altFoto(x, i) {
   if (FOTOS["alt" + i]) return [FOTOS["alt" + i], x];
-  if (x.ponto) return [null, x];
-  const p = GEO.paradas.find(p => FOTOS[p.id] && p.id === (x.refs || []).find(r => FOTOS[r]));
+  if (x.ponto || selecao.alternativas?.[i]?.ponto) return [null, x];
+  const ref = (selecao.alternativas[i]?.refs || x.refs || []).find(r => FOTOS[r]);
+  const p = selecao.original.find(p => p.id === ref);
   return p ? [FOTOS[p.id], p] : [null, x];
 }
 
@@ -6472,6 +6778,7 @@ if (!altsList.length) {
   }
 }
 
+selecao.montar();
 const hasSupportStations = GEO.paradas.some(p => p.id !== "fim" && p.ai == null && p.tipo === "estacao");
 if (hasSupportStations && el("legendStationItem")) {
   el("legendStationItem").hidden = false;
@@ -6696,6 +7003,7 @@ async function initLeafletMap() {
         `<h3>${esc(x.ponto.nome)}</h3>` +
         (altDesc ? `<p class="pop-desc">${esc(altDesc)}</p>` : "") +
         `<div class="popup-actions">` +
+          (x.galeria ? `<a class="popup-link" href="${esc(x.galeria)}" target="_blank" rel="noopener">Ver fotos oficiais</a>` : "") +
           `<button type="button" class="popup-link js-go-alt" data-alt="${i}">Ver nas alternativas</button>` +
           `<a class="popup-link" href="${gm(x.ponto.gmaps || x.ponto.nome, x.ponto)}" target="_blank" rel="noopener">Abrir no Google Maps</a>` +
         `</div>` +

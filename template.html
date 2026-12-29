@@ -3217,7 +3217,7 @@
 <main id="main" class="pagina">
   <header class="pag-topo">
     <h1>Dia a dia</h1>
-    <p>Cada dia abre em uma página com a linha do tempo, os trajetos de trem e metrô, o mapa e as alternativas.</p>
+    <p>Abram o dia e toquem em “Escolher passeios”. Ao ativar uma alternativa, vocês veem os novos horários e o percurso no mapa. Usem “Copiar link do roteiro” para compartilhar as escolhas com a família.</p>
   </header>
   <section id="roteiro">
     <nav class="destination-tabs" id="roteiroTabs" aria-label="Etapas do roteiro">{{roteiroAbas}}</nav>
@@ -3488,7 +3488,7 @@
     {{comer}}
     <h3 style="margin:30px 0 10px">Na mesa com 13 pessoas</h3>
     <ul class="lista">
-      <li>Poucos restaurantes juntam 13 lugares. Divida o grupo em duas ou três mesas, ou chegue antes das 11h30 e das 18h.</li>
+      <li>Para comerem juntos, reservem uma mesa para 13 ou peçam mesas vizinhas. Sem reserva, tentem chegar antes das 11h30 para o almoço ou das 18h para o jantar.</li>
       <li>No kushikatsu, o molho é de todos: mergulhe o espeto uma vez e use a couve para pegar mais.</li>
       <li>Izakaya costuma cobrar uma entrada por pessoa, o otoshi. Gorjeta não existe, e a conta se paga no caixa.</li>
       <li>Mercados e barracas pedem para comer ali mesmo, sem andar com a comida na mão.</li>
@@ -3549,7 +3549,7 @@
               <label>Comum (US$)<input id="sumo-comum" type="number" inputmode="decimal" min="0" step="0.01" value="17"></label>
             </div>
             <output id="sumo-total" for="sumo-luta sumo-plateia sumo-premium sumo-comum" aria-live="polite"></output>
-            <small>Ajustem os preços por pessoa ao consultar a data. A simulação usa os menores valores anunciados, sem contar os bebês, taxas ou câmbio. Para ir só quem vai lutar, escolham zero ingressos comuns.</small>
+            <small>Ajustem os preços por pessoa ao consultar a data. A simulação usa os menores valores anunciados, sem contar os bebês, taxas ou câmbio. Se todos forem lutar, deixem a quantidade de ingressos comuns em zero.</small>
           </div>
         </dd>
       </div>
@@ -3587,7 +3587,7 @@
       </div>
       <div>
         <dt>Treino em Ginza<br>16h às 17h</dt>
-        <dd>Quem quiser pode praticar os movimentos a partir dos 4 anos. Segundo a <a href="https://www.klook.com/en-PH/activity/165080-tokyo-sumo-show-and-mikoshi-experience/" target="_blank" rel="noopener">Klook</a>, a equipe escolhe até dez pessoas para vestir o <i>mawashi</i> e enfrentar um ex-lutador. O <a href="https://japan-sumo.jp/" target="_blank" rel="noopener">treino sem refeição</a> custa ¥8.000 a partir de 13 anos e ¥6.000 de 4 a 12.</dd>
+        <dd>Crianças a partir de 4 anos já podem praticar os movimentos. Segundo a <a href="https://www.klook.com/en-PH/activity/165080-tokyo-sumo-show-and-mikoshi-experience/" target="_blank" rel="noopener">Klook</a>, a equipe escolhe até dez pessoas para vestir o <i>mawashi</i> e enfrentar um ex-lutador. O <a href="https://japan-sumo.jp/" target="_blank" rel="noopener">treino sem refeição</a> custa ¥8.000 a partir de 13 anos e ¥6.000 de 4 a 12.</dd>
       </div>
       <div>
         <dt>Museu de Sumô<br>Entrada gratuita</dt>
@@ -3766,7 +3766,8 @@
 // __SHARED_JS__
 const DADOS = __DADOS__;
 const UNIVERSAL = __UNIVERSAL__;
-window.JP27Shared.programaOsaka(UNIVERSAL, DADOS);
+const ESCOLHAS = __ESCOLHAS__;
+window.JP27Escolhas(ESCOLHAS, window.JP27Shared.programaOsaka(UNIVERSAL, DADOS), DADOS);
 
 const REDUZIR = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const el = (id) => document.getElementById(id);

@@ -68,7 +68,6 @@
   "estudio-expresso": {"arquivo": "Warner Bros. Studio Tour Tokyo - The Making of Harry Potter.jpg", "luz": "interna"},
   "godzilla-road": {"arquivo": "Central Road Kabukicho-Sinjyuku-Tokyo.jpg", "luz": "noite"},
   "shabu-shabu": {"arquivo": "Shabu-shabu Sapporo.jpg", "luz": "interna", "nota": "Shabu-shabu de outra casa"},
-  "pokemon-ikebukuro": {"arquivo": "Mega Tokyo Pokémon Center 1.jpg", "luz": "interna", "nota": "Pokémon Center Mega Tokyo, no Sunshine City"},
   "asakusa-mesas": {"arquivo": "Asakusa 26 (15144927704).jpg", "luz": "dia"},
   "solamachi-lojas": {"arquivo": "3F イーストヤード 8番地 ファッションゾーン.jpg", "luz": "interna"},
   "character-street": {"arquivo": "Pokemon store in Tokyo Station 01.jpg", "luz": "interna", "foco": "center top"},
@@ -99,7 +98,8 @@
   "kix-terminal1": {"arquivo": "KIX T1 Departure.jpg", "luz": "interna", "foco": "center 60%", "nota": "Balcões de embarque internacional do Terminal 1 de Kansai"},
   "citywalk-osaka": {"arquivo": "Universal Citywalk Osaka at night 1.jpg", "luz": "noite", "foco": "center 50%"},
   "namba-leao": {"arquivo": "Namba Yasaka-Jinja.png", "luz": "dia", "foco": "center 40%"},
-  "namba-restaurantes": {"arquivo": "Namba Parks Level 6 2013.jpg", "luz": "interna", "foco": "center 52%", "nota": "Área de restaurantes no 6º andar do Namba Parks em 2013"}
+  "namba-restaurantes": {"arquivo": "Namba Parks Level 6 2013.jpg", "luz": "interna", "foco": "center 52%", "nota": "Área de restaurantes no 6º andar do Namba Parks em 2013"},
+  "ikebukuro-parco": {"arquivo": "Ikebukuro PARCO 2017-11-01.jpg", "luz": "noite", "foco": "center 31%"}
  },
  "cartoes": {
   "2027-03-15": {"p1": "kix-plataforma", "alt0": "rapit", "alt1": "kix-pista-noite"},
@@ -112,7 +112,7 @@
   "2027-03-22": {"p1": "shinkansen-kyoto", "p5": "onsen-aberto", "alt4": "mala-yamato", "p2": "mishima-saida-sul", "p4": "quarto-hotel", "al": "hoto", "jt": "jantar-hotel", "alt5": "lago-kawaguchi"},
   "2027-03-23": {"e5": "estacao-kawaguchiko", "p3": "onibus-fujikyu", "p4": "ojima-catracas", "alt3": "armarios", "ck": "ojima-saida-a4", "jt": "saizeriya", "alt5": "gotemba"},
   "2027-03-24": {"p1": "maihama-manha", "pt": "mermaid-lagoon", "p4": "disneysea-noite", "alt2": "disneysea-porto-noite"},
-  "2027-03-25": {"al": "estudio-saguao", "hp": "estudio-expresso", "kb": "godzilla-road", "jt": "shabu-shabu", "alt2": "pokemon-ikebukuro"},
+  "2027-03-25": {"al": "estudio-saguao", "hp": "estudio-expresso", "kb": "godzilla-road", "jt": "shabu-shabu", "alt2": "ikebukuro-parco"},
   "2027-03-26": {"p6": "solamachi-noite", "p2": "asakusa-mesas", "so": "solamachi-lojas"},
   "2027-03-27": {"jt": "kitte-atrio", "cs": "character-street", "mk": "kitte-terraco"},
   "2027-03-28": {"p5": "yodobashi-tarde", "jt": "yodobashi-noite", "alt4": "yamato-furgao", "alt1": "yakiniku"},

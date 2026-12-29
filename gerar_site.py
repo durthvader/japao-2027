@@ -48,6 +48,7 @@ creditos_fotos = json.loads(io.open(os.path.join(BASE, 'fotos', 'creditos.json')
 tpl = io.open(TPL, encoding='utf-8').read()
 shared_css = io.open(SHARED_CSS_F, encoding='utf-8').read() if os.path.exists(SHARED_CSS_F) else ''
 shared_js = io.open(SHARED_JS_F, encoding='utf-8').read() if os.path.exists(SHARED_JS_F) else ''
+shared_js += '\n' + io.open(os.path.join(BASE, 'core', 'escolhas.js'), encoding='utf-8').read()
 # pinos e baloes: so nas paginas que abrem mapa
 mapa_css = io.open(MAPA_CSS_F, encoding='utf-8').read().split('*/\n', 1)[1].rstrip('\n')
 # sprite de icones: vai inteiro no comeco do <body>, e as paginas usam <use href="#i-...">
@@ -66,6 +67,7 @@ compras = ingressos.carregar(geo_bruto)
 compras_usj = ingressos.carregar(geo_usj_bruto, universal=True)
 import paginas
 import viagem
+import escolhas
 import aparelho
 import avisos
 
@@ -448,6 +450,19 @@ def dados_dia(dia, mapas, fotos, bilhetes):
     return {'dia': detalhes, 'geo': mapas[data], 'fotos': cartoes}
 
 
+catalogos = {'mapa': {}, 'roteiro': {}, 'inicio': {}}
+
+
+def planos_dia(n, programa, parque=False):
+    chave = str(n) + ('u' if parque else '')
+    dia, mapa, resumo = escolhas.preparar(n, programa, parque)
+    catalogos['mapa'][chave] = mapa
+    catalogos['roteiro'][chave] = resumo
+    catalogos['inicio'][chave] = dict(opcoes=resumo['opcoes'], planos={
+        k: {'titulo': v['titulo']} for k, v in resumo['planos'].items()})
+    return chave, dia
+
+
 def gerar_dias():
     if not (geo and os.path.exists(DTPL)):
         return
@@ -509,9 +524,11 @@ def gerar_dias():
         )
 
         principal = dados_dia(dia, geo, fpar, compras)
+        opcoes = dict([planos_dia(n, principal)])
         parque = {}
         if dia['data'] in otimizacao.DIAS_UNIVERSAL:
             parque = dados_dia(djs_usj['dias'][n - 1], geo_usj, fpar_usj, compras_usj)
+            opcoes.update([planos_dia(n, parque, True)])
         nav_sidebar, nav_mobile = render_nav('roteiro')
         topbar_html = render_topbar('roteiro', f'Dia {n}')
 
@@ -530,6 +547,7 @@ def gerar_dias():
                    .replace('__DIA__', embutir(principal['dia']))
                    .replace('__GEO__', embutir(principal['geo']))
                    .replace('__FOTOS__', embutir(principal['fotos']))
+                   .replace('__ESCOLHAS__', embutir(podar(opcoes)))
                    .replace('__UNIVERSAL__', embutir(parque)))
         head = ('<meta name="description" content="Mapa do dia %d da viagem ao Japão: %s.">\n%s'
                 % (n, html_esc(g['titulo'], quote=True), aparelho.mapas_no_head()))
@@ -635,6 +653,7 @@ for pag in PAGINAS:
     if cred:
         cred = '<details data-print-ignore="true"><summary>Créditos das fotos</summary><p>%s</p></details>' % cred
     pag_tpl = (so_desta(pag['id'], shell).replace('__CONTEUDO__', secoes[pag['id']])
+                    .replace('__ESCOLHAS__', embutir(podar(catalogos.get(pag['id'], {}))))
                     .replace('__TITULO__', pag['titulo'])
                     .replace('__CREDITOS__', cred)
                     .replace('__CONFERIDO__', blocos['ingConferido'])

@@ -20,8 +20,8 @@
    "id": "osaka",
    "nome": "Osaka e Kansai",
    "arquivo": "osaka.pmtiles",
-   "versao": "efb94c3a0748",
-   "bytes": 6603760,
+   "versao": "45c7e13cd13d",
+   "bytes": 6798018,
    "de": 11,
    "ate": 15,
    "area": [
@@ -65,8 +65,8 @@
    "id": "tokyo",
    "nome": "Tóquio",
    "arquivo": "tokyo.pmtiles",
-   "versao": "d65f75726080",
-   "bytes": 10522736,
+   "versao": "c3fd9006ce3c",
+   "bytes": 10773268,
    "de": 11,
    "ate": 15,
    "area": [

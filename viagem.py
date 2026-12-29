@@ -72,6 +72,8 @@ def dia(n, d, g, etapa, fpar):
     for p in lista:
         a = d['atividades'][p['ai']] if p.get('ai') is not None else {}
         nome = a.get('nome') or p['nome']
+        if p.get('cafe'):
+            nome += ' · Café da manhã às ' + paginas.hora(p['cafe'])
         conta = bool(a) and p['tipo'] not in SEM_NUMERO
         numero += conta
         hotel = p['id'] in ('base', 'fim') and not a
@@ -92,6 +94,8 @@ def dia(n, d, g, etapa, fpar):
     gasto = (t.get('transp') or 0) + (t.get('ingresso') or 0)
     if gasto:
         fatos.append('%s por adulto' % paginas.iene(gasto))
+    if t.get('sumoPendente'):
+        fatos.append('ingresso do sumô à parte')
     visitas = [p['cidade'] for p in paradas if p['tipo'] not in SEM_NUMERO]
     return {
         'n': n, 'data': d['data'], 'semana': d['semana'], 'titulo': g['titulo'], 'url': 'dia-%02d.html' % n,
@@ -107,7 +111,7 @@ def dia(n, d, g, etapa, fpar):
             'i': i, 'tipo': x['tipo'], 'titulo': x['titulo'], 'texto': x['texto'], 'nome': x['ponto']['nome'],
             'lat': x['ponto']['lat'], 'lng': x['ponto']['lng'], 'gm': x['ponto'].get('gmaps') or x['ponto']['nome'],
             'cidade': cidade_do_ponto(x['ponto']['lat'], x['ponto']['lng']),
-            'foto': foto(fpar, '%s-alt%d' % (d['data'], i), x)})
+            'galeria': x.get('galeria'), 'foto': foto(fpar, '%s-alt%d' % (d['data'], i), x)})
             for i, x in enumerate(g.get('alternativas') or []) if x.get('ponto')],
     }
 

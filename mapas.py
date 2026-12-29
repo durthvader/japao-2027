@@ -59,6 +59,11 @@ def paradas():
         if not m:
             sys.exit('%s nao tem o bloco GEO' % os.path.basename(f))
         programas = [json.loads(m.group(1))]
+        escolhas = re.search(r'const ESCOLHAS\s*=\s*(\{.*?\});?\s*\n', html)
+        if escolhas:
+            for catalogo in json.loads(escolhas.group(1)).values():
+                pts.update((p['lat'], p['lng']) for p in catalogo['banco']
+                           if isinstance(p, dict) and 'lat' in p and 'lng' in p)
         parque = re.search(r'const UNIVERSAL\s*=\s*(\{.*?\});?\s*\n', html)
         if parque:
             programa = json.loads(parque.group(1))

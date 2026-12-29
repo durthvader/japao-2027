@@ -13,10 +13,9 @@ SUMMARY:Consultar venda: Universal Studios Japan
 DESCRIPTION:Consulte em 30/12 em Fortaleza\, quando já for 31/12 no Jap
  ão. A venda costuma começar três meses antes e varia conforme o passe
  .\nEscolha o 1-Day Studio Pass para 31/03. Confira a tarifa do dia para
-  os dez pagantes e cadastre os ingressos no aplicativo oficial da USJ. S
- e parte do grupo for a Seul\, compre só para quem ficar em Osaka.\nPre
- ço: a partir de ¥8.400 por adulto.\nhttps://www.usj.co.jp/web/en/us/ti
- ckets
+  os dez pagantes e cadastre os ingressos no aplicativo oficial da USJ.\n
+ Preço: a partir de ¥8.400 por adulto.\nhttps://www.usj.co.jp/web/en/us
+ /tickets
 URL:https://www.usj.co.jp/web/en/us/tickets
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -81,11 +80,11 @@ DTSTAMP:20261229T000000Z
 DTSTART:20270104T010000Z
 DTEND:20270104T013000Z
 SUMMARY:Consultar venda: Sumô no Kaminari Ichimon
-DESCRIPTION:Consulte a casa em janeiro para combinar a sessão dos intere
- ssados.\nReserve só para quem quiser ir. Compare as ofertas para 17/03
-  na seção de sumô dos Guias. Escreva para sumoshow.osaka@gmail.com pa
- ra confirmar a sessão\, as tarifas dos menores e onde guardar os carrin
- hos.\nhttps://www.sumoshow.jp/
+DESCRIPTION:Em janeiro\, confirmem se há lugar para 13 pessoas\, incluin
+ do os três bebês.\nAntes de reservar\, comparem as opções de 17/03 n
+ a seção de sumô dos Guias. Escrevam para sumoshow.osaka@gmail.com par
+ a confirmar a sessão\, as tarifas dos menores e onde guardar os carrinh
+ os.\nhttps://www.sumoshow.jp/
 URL:https://www.sumoshow.jp/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -174,10 +173,10 @@ DTEND:20270213T153000Z
 SUMMARY:Consultar venda: Aquário Kaiyukan
 DESCRIPTION:A venda começa 30 dias antes\, em 14/02 no Japão. Consulte
   o site a partir do meio-dia de 13/02 em Fortaleza. A hora de abertura d
- epende do aquário.\nReservem o Kaiyukan para 16/03 às 12h15. Saiam do
-  Kuromon às 11h15. A visita vai até as 14h45\, com tempo para as lojas
-  da LUCUA SOUTH e o pôr do sol no Umeda Sky.\nPreço: até ¥3.500 por
-  adulto.\nhttps://www.kaiyukan.com/info/ticket/kaiyukan/
+ epende do aquário.\nPara entrar às 12h15 em 16/03\, saiam do Kuromon
+  às 11h15. Se escolherem almoçar às 11h30\, reservem a entrada das 13
+ h30 e saiam do mercado até as 12h20.\nPreço: até ¥3.500 por adulto.\
+ nhttps://www.kaiyukan.com/info/ticket/kaiyukan/
 URL:https://www.kaiyukan.com/info/ticket/kaiyukan/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -218,9 +217,10 @@ DTSTAMP:20261229T000000Z
 DTSTART:20270218T120000Z
 DTEND:20270218T123000Z
 SUMMARY:Consultar venda: Samurai Ninja Museum
-DESCRIPTION:Já à venda\; um mês antes basta.\nCombine quem vai entrar
-  e compre a visita das 12h30 de 18/03. O preço muda conforme a data. Qu
- em não for fica nas lojas de Teramachi.\nhttps://mai-ko.com/samurai/
+DESCRIPTION:Já à venda\; um mês antes basta.\nPara visitar o museu em
+  18/03\, reservem a sessão das 12h30 e cheguem às 12h25. O preço vari
+ a conforme a data. A visita ocupa o horário das galerias Teramachi e Sh
+ inkyogoku.\nhttps://mai-ko.com/samurai/
 URL:https://mai-ko.com/samurai/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -240,10 +240,11 @@ DTSTART:20270219T000000Z
 DTEND:20270219T003000Z
 SUMMARY:Abre a venda: Jantares para 13 em Kyoto
 DESCRIPTION:Quinta\, 18/02\, às 21h em Fortaleza (19/02 às 9h no Japão
- ).\nPara 19/03\, em Pontocho\, procure salas reservadas para 13\, ou dua
- s mesas vizinhas\, e informe três bebês com carrinhos dobráveis. Para
-  20/03\, às 19h15\, reserve o Ginza Lion do Avanti\, ao lado da Estaç
- ão de Kyoto.
+ ).\nPara 19/03\, peçam uma sala para 13 ou duas mesas vizinhas em Ponto
+ cho. Avisem que vão com três bebês e carrinhos dobráveis. Se visitar
+ em a iluminação do Castelo Nijō\, reservem para as 20h. Para 20/03\,
+  às 19h15\, reserve o Ginza Lion do Avanti\, ao lado da Estação de Ky
+ oto.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Abre a venda: Jantares para 13 em Kyoto

@@ -1175,7 +1175,7 @@
       const alvo = document.querySelector('#numeros .intro, #main .pag-topo');
       if (alvo && !seletor) {
         let texto = 'O roteiro inclui a Universal em 31/03.';
-        if (document.getElementById('h-rotas')) texto = 'Quem for à Universal em 31/03 precisa abrir mão de Seul.';
+        if (document.getElementById('h-rotas')) texto = 'A visita à Universal ocupa o dia 31/03, a mesma data do passeio a Seul.';
         if (document.getElementById('ingBarra') || document.getElementById('avCompras')) {
           texto = 'O calendário inclui o roteiro com a Universal. Os avisos do app seguem o roteiro sem o parque.';
         }
@@ -1207,6 +1207,7 @@
       root.addEventListener('storage', ev => { if (ev.key === chave || ev.key === null) conferir(); });
       root.addEventListener('pageshow', ev => { if (ev.persisted) conferir(); });
     }
+    return ativo;
   }
 
   function autoInitChrome() {

@@ -4,8 +4,8 @@
     python exportar_xlsx.py [destino.xlsx]
 
 Sem destino, sai em 'Roteiro Japao - FINAL.xlsx', na pasta acima, ao lado da planilha
-original. O programa vem de otimizacao.montar(), o mesmo que o gerar_site.py publica, e
-as compras vêm do ingressos.json. O total de cada hospedagem é lido da planilha original,
+original. A exportação usa o roteiro padrão do site, com todas as opções desligadas.
+As compras vêm do ingressos.json. O total de cada hospedagem é lido da planilha original,
 onde os pagamentos são corrigidos.
 
 Por que um arquivo separado e não a planilha de sempre:
@@ -34,6 +34,8 @@ import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
+import ajustes
+import escolhas
 import extrair
 import ingressos
 import otimizacao
@@ -82,6 +84,8 @@ def data(v):
 
 def hora(v):
     """Hora de verdade, ou o texto que o programa anterior usa no lugar dela, como 'Livre'."""
+    # O horário do café também pode vir na grafia usada nos cartões do site.
+    v = re.sub(r'^(\d{1,2})h(\d\d)?$', lambda m: f'{int(m[1]):02d}:{m[2] or "00"}', v or '')
     return datetime.time.fromisoformat(v) if re.fullmatch(r'\d\d:\d\d', v or '') else v or None
 
 
@@ -140,6 +144,38 @@ def altura(ws, linha, larguras):
 
 # ---------------------------------------------------------------- aba Roteiro
 
+def roteiro_padrao(djs, geo, fotos):
+    """Aplica as mesmas escolhas iniciais do site antes de somar os dias."""
+    cfg = otimizacao.carregar()
+    # Validar as referências enquanto as paradas opcionais ainda existem.
+    compras = ingressos.carregar(geo)
+    for n, dia in enumerate(djs['dias'], 1):
+        data_dia = dia['data']
+        if otimizacao._novo(cfg, data_dia) is False:
+            continue
+        g = geo[data_dia]
+        for p in g['paradas']:
+            if p.get('ativ'):
+                a = otimizacao._atividade(dia, p['ativ'])
+                p['ai'] = dia['atividades'].index(a)
+        cartoes = {k.split('-', 3)[3]: v for k, v in fotos.items() if k.startswith(data_dia + '-')}
+        dados = dict(dia, compras=ingressos.por_parada(compras, data_dia))
+        rota = escolhas.Rota(dict(dia=dados, geo=g, fotos=cartoes))
+        escolhas.modulo(n).aplicar(n, set(), rota, False)
+        rota.fechar()
+        djs['dias'][n - 1], geo[data_dia] = rota.d, rota.g
+
+    ajustes._refazer_resumo(djs, False)
+    for item in djs['resumo']:
+        if item['label'].startswith('Caminhada total estimada'):
+            media = item['valor'] / len(djs['dias'])
+            item['nota'] = ('Em média, são %s km por dia entre as paradas. A conta exclui as caminhadas '
+                            'dentro de parques, templos e lojas.' % ('%.1f' % media).replace('.', ','))
+    for lista in ('itens', 'noDia'):
+        compras[lista] = [i for i in compras[lista] if not i.get('parada') or
+                          any(p['id'] == i['parada'] for p in geo[i['visita']]['paradas'])]
+    return compras
+
 def lugar(p):
     """Nome curto de uma parada, para a coluna De: 'Almoço no Tennoji MIO' vira 'Tennoji MIO'."""
     if p.get('destino'):
@@ -179,6 +215,13 @@ def linhas_do_dia(dia, g):
     mapa = abs(sum(t.get('custo') or 0 for t in g['pernas']) - dia['total']['transp']) < .06
     linhas = []
     for p in lista:
+        if p.get('cafe'):
+            inicio, fim = hora(p['cafe']), hora(p['fimCafe'])
+            linhas.append(dict(
+                hotel=False, periodo='Manhã', inicio=inicio, fim=fim, nome='Café da manhã',
+                area=p['nome'], de='', como='', km=0, min=0, pe=0, transp=0, ingresso=0,
+                horario='', duracao=duracao(minutos(fim) - minutos(inicio)),
+                bebe='', terreno='', obs=texto(p.get('cafeTexto'))))
         a, trechos = atividades.get(p.get('ativ'), {}), donos[p['id']]
         hotel = p['id'] in ('base', 'fim') and not a
         nome = a.get('nome') or p['nome']
@@ -291,9 +334,8 @@ def aba_simples(wb, nome, titulos, larguras, linhas, formatos=None):
     return ws
 
 
-def abas_compras(wb, geo):
+def abas_compras(wb, cfg):
     """O que tem data para comprar ou reservar e o que se paga na bilheteria, por adulto."""
-    cfg = ingressos.carregar(geo)
     antes = []
     for i in cfg['itens']:
         q = ingressos.quando(i)
@@ -359,7 +401,9 @@ def aba_mudancas(wb):
 def main():
     def ler(*caminho):
         return json.loads(io.open(os.path.join(BASE, *caminho), encoding='utf-8').read())
-    djs, geo = otimizacao.montar(ler('dados.json'), ler('mapa', 'pontos.json'), {})
+    fotos = ler('fotos', 'paradas.json')
+    djs, geo = otimizacao.montar(ler('dados.json'), ler('mapa', 'pontos.json'), fotos)
+    compras = roteiro_padrao(djs, geo, fotos)
 
     wb = openpyxl.Workbook()
     wb.remove(wb.active)
@@ -373,7 +417,7 @@ def main():
         ('15 de março a 1 de abril de 2027 · 18 dias, 17 noites · 13 pessoas', 'sub'),
         ('Osaka de 15 a 18/03, Kyoto de 18 a 22/03, Fuji de 22 a 23/03, Tóquio de 23 a 30/03 e Osaka de 30/03 a 01/04.', 'sub'),
         ('', ''),
-        ('Gerado em %s, com o mesmo programa do site.' % hoje, ''),
+        ('Gerado em %s com o roteiro padrão do site. As escolhas feitas no celular ficam no aparelho.' % hoje, ''),
         ('Preços em ienes, por adulto. ¥1 = R$ 0,033.', ''),
         ('', ''),
         ('Roteiro: cada linha é uma parada, com a hora de chegada e a de saída. De, Como, Km, Min, A pé e Transp ¥ descrevem o trajeto até ela.', ''),
@@ -394,7 +438,7 @@ def main():
         capa.row_dimensions[capa.max_row].height = 30 if estilo == 'titulo' else 18
 
     n_linhas = aba_roteiro(wb, djs, geo)
-    n_compras = abas_compras(wb, geo)
+    n_compras = abas_compras(wb, compras)
     n_ops = aba_mudancas(wb)
 
     ws = aba_simples(wb, 'Resumo', ['Item', 'Valor', 'Unidade', 'Nota'], [44, 12, 10, 90],

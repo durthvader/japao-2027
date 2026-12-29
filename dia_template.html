@@ -1015,9 +1015,34 @@ body {
 .alt-pe {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 18px;
+  align-items: center;
+  gap: 6px 18px;
   margin-top: 6px;
 }
+#acoesEscolhas:not([hidden]), .escolhas-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+.escolhas-topo { justify-content: space-between; font-size: .94rem; margin: 12px 16px 0; }
+#altsTitulo, #route-heading { scroll-margin-top: 90px; }
+.troca-dia {
+  min-height: 44px;
+  padding: 7px 16px;
+  font: inherit;
+  font-weight: 650;
+  border: 1px solid var(--green);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+}
+.troca-dia:hover { box-shadow: inset 0 0 0 1px var(--green); }
+.troca-dia[aria-pressed="true"] { background: var(--green); color: var(--surface); }
+.alt.escolhida { border-color: var(--green); }
+.orientacoes-titulo { font-size: 1.08rem; margin: 14px 0 0; }
+@media print { #acoesEscolhas, .escolhas-topo, .troca-dia { display: none !important; } }
 
 @media (max-width: 700px) {
   .alt {
@@ -1106,6 +1131,10 @@ __SELETOR_OSAKA__
     <p class="day-resumo" id="dayResumo"></p>
     <p class="day-lodging" id="dayLodging"></p>
     <div class="day-comprar" id="dayComprar" hidden></div>
+    <div id="acoesEscolhas" hidden data-print-ignore="true">
+      <button type="button" class="link-simples" data-editar>Escolher passeios</button>
+      <button type="button" class="link-simples" data-copiar>Copiar link do roteiro</button>
+    </div>
   </header>
 
   <div class="day-panels">
@@ -1129,6 +1158,7 @@ __SELETOR_OSAKA__
 
     <details class="day-panel day-options-disclosure" id="day-alts-disclosure">
       <summary id="altsTitulo">Alternativas</summary>
+      <div id="escolhasDia"></div>
       <div class="day-options" id="alts"></div>
     </details>
 
@@ -1145,7 +1175,7 @@ __SELETOR_OSAKA__
 
   <section class="day-route" id="dia-roteiro" aria-labelledby="route-heading">
     <div class="day-route-head">
-      <h2 id="route-heading">Programa</h2>
+      <h2 id="route-heading" tabindex="-1">Programa</h2>
       <button type="button" class="link-simples" id="abrirTodas" aria-expanded="false">Abrir todas as paradas</button>
     </div>
     <ol class="timeline" id="trilha"></ol>
@@ -1170,7 +1200,9 @@ const DIA = __DIA__;
 const GEO = __GEO__;
 const FOTOS = __FOTOS__;   // por id de parada: arquivo, credito e placeholder
 const UNIVERSAL = __UNIVERSAL__;
-window.JP27Shared.programaOsaka(UNIVERSAL, DIA, GEO, FOTOS);
+const ESCOLHAS = __ESCOLHAS__;
+const parqueAtivo = window.JP27Shared.programaOsaka(UNIVERSAL, DIA, GEO, FOTOS);
+const selecao = window.JP27Escolhas(ESCOLHAS, parqueAtivo, DIA, GEO, FOTOS);
 try { if (DIA && DIA.etapaId) localStorage.setItem("jp27_etapa", DIA.etapaId); } catch (e) {}
 const el = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -1234,7 +1266,7 @@ const diaVoo = !!(paradaFim && paradaFim.ai != null);
 
   const fatos = [];
   if (paradaBase && paradaBase.hora && paradaFim && paradaFim.hora) {
-    fatos.push(["relogio", `${horaTxt(paradaBase.hora)} às ${horaTxt(paradaFim.hora)}`]);
+    fatos.push(["relogio", `${horaTxt(paradaBase.cafe || paradaBase.hora)} às ${horaTxt(paradaFim.hora)}`]);
   }
   fatos.push(["pe", nf(kmPe, 1) + " km a pé"]);
   if (t.min) fatos.push(["trem", minTxt(t.min) + " em transporte"]);
@@ -1811,6 +1843,11 @@ function linhaPonta(p, frase, texto) {
     const seg = i > 0 ? segments[i - 1] : null;
     const trajeto = seg ? linhaTrajeto(seg, i - 1) : "";
     if (p.id === "base" && p.ai == null) {
+      if (p.cafe) linhas.push(`<li class="tl-row tl-ponta">
+        <p class="tl-time">${relogio(p.cafe)}<small>até ${horaTxt(p.fimCafe)}</small></p>
+        <span class="tl-rail" aria-hidden="true"><span class="tl-no menor">${ic("casa")}</span></span>
+        <div class="tl-ponta-txt"><span class="stop-quando">${horaTxt(p.cafe)} até ${horaTxt(p.fimCafe)}</span><strong>Café da manhã no apartamento de Tengachaya</strong><p>${esc(p.cafeTexto)}</p></div>
+      </li>`);
       if (p.alerta || (segments[0] && comTrecho(segments[0].legs).length)) linhas.push(linhaPonta(p, "Saída do", p.alerta));
       return;
     }
@@ -1869,8 +1906,8 @@ setInterval(marcarAgora, 60000);
 /* ---- guias do dia ---- */
 const GUIAS = {
   "2027-03-24": ["Filas e passes da DisneySea", `
-    <p>Os ingressos são digitais: as bilheterias do parque ficam fechadas. O Priority Pass gratuito acabou em 31/08/2026, e quem quer encurtar a fila compra o Disney Premier Access (DPA) no aplicativo.</p>
-    <p>A compra do DPA abre depois das catracas. A seguinte é liberada em 60 minutos ou quando começa o horário do passe anterior. Crianças de até 3 anos acompanham um adulto com DPA, respeitada a altura mínima.</p>
+    <p>Comprem os ingressos pela internet. As bilheterias do parque ficam fechadas. O Priority Pass gratuito acabou em 31/08/2026. Para pegar uma fila mais curta, o parque oferece o Disney Premier Access (DPA) pelo aplicativo.</p>
+    <p>Vocês podem comprar o primeiro DPA depois de passar pelas catracas. Para comprar outro, esperem 60 minutos ou o início do horário do passe anterior, o que vier primeiro. Crianças de até 3 anos podem acompanhar um adulto com DPA se tiverem a altura mínima da atração.</p>
     <div class="tabela-rola"><table class="tabela">
       <thead><tr><th scope="col">Atração</th><th scope="col">Fila média</th><th scope="col">Altura</th><th scope="col">DPA</th></tr></thead>
       <tbody>
@@ -1885,9 +1922,9 @@ const GUIAS = {
         <tr><th scope="row">Indiana Jones Adventure</th><td>variável</td><td>117 cm</td><td>¥1.500</td></tr>
         <tr><th scope="row">Nemo &amp; Friends SeaRider</th><td>variável</td><td>90 cm</td><td>não tem</td></tr>
       </tbody></table></div>
-    <p>À noite, Believe! Sea of Dreams dura cerca de 30 minutos no Mediterranean Harbor. Parte da borda tem visão obstruída: pergunte a um funcionário antes de escolher o lugar. A área reservada custa ¥2.500 no DPA. Os fogos podem ser cancelados por vento, mesmo com céu limpo.</p>`],
+    <p>À noite, Believe! Sea of Dreams dura cerca de 30 minutos no Mediterranean Harbor. Em alguns pontos da margem, é difícil ver o show. Perguntem a um funcionário onde a vista é melhor. A área reservada custa ¥2.500 no DPA. Os fogos podem ser cancelados por vento, mesmo com céu limpo.</p>`],
   "2027-03-28": ["Lojas de Akihabara", `
-    <p>A estação Akihabara atende JR e metrô Hibiya. Radio Kaikan, Super Potato e Mandarake fecham às 20h: comece por elas.</p>
+    <p>Dá para chegar a Akihabara de trem pela JR ou de metrô pela linha Hibiya. Comecem pela Radio Kaikan, pela Super Potato e pela Mandarake, que fecham às 20h.</p>
     <div class="tabela-rola"><table class="tabela">
       <thead><tr><th scope="col">Loja</th><th scope="col">Horário</th><th scope="col">O que tem</th></tr></thead>
       <tbody>
@@ -1896,7 +1933,7 @@ const GUIAS = {
         <tr><th scope="row">Mandarake Complex</th><td>12h às 20h</td><td>Mangás, jogos antigos e colecionáveis usados</td></tr>
         <tr><th scope="row">Yodobashi Camera</th><td>9h30 às 22h</td><td>Eletrônicos, câmeras, brinquedos e restaurantes no 8º andar</td></tr>
         <tr><th scope="row">Bic Camera AKIBA</th><td>10h às 22h</td><td>Eletrônicos, áudio e beleza</td></tr>
-        <tr><th scope="row">GiGO Building 3</th><td>10h às 23h30</td><td>Fliperamas e máquinas de garra; menores de 16 anos só até as 18h</td></tr>
+        <tr><th scope="row">GiGO Building 3</th><td>10h às 23h30</td><td>Fliperamas e máquinas de garra. Menores de 16 anos podem ficar até as 18h.</td></tr>
         <tr><th scope="row">at-home cafe</th><td>11h às 22h</td><td>Maid café tradicional do bairro; veja a fila na recepção</td></tr>
         <tr><th scope="row">Don Quijote</th><td>24 horas</td><td>Doces, lembranças e artigos de cultura pop</td></tr>
         <tr><th scope="row">Seijo Ishii, no atré 1</th><td>8h às 22h30</td><td>Supermercado ao lado da estação: frutas, lanches e bebidas</td></tr>
@@ -1913,8 +1950,9 @@ const LBL = { troca: "Troca", corte: "Corte", extra: "Se sobrar tempo", planob: 
 /* Um ponto próprio precisa de foto própria. As referências podem indicar o que sai do dia. */
 function altFoto(x, i) {
   if (FOTOS["alt" + i]) return [FOTOS["alt" + i], x];
-  if (x.ponto) return [null, x];
-  const p = GEO.paradas.find(p => FOTOS[p.id] && p.id === (x.refs || []).find(r => FOTOS[r]));
+  if (x.ponto || selecao.alternativas?.[i]?.ponto) return [null, x];
+  const ref = (selecao.alternativas[i]?.refs || x.refs || []).find(r => FOTOS[r]);
+  const p = selecao.original.find(p => p.id === ref);
   return p ? [FOTOS[p.id], p] : [null, x];
 }
 
@@ -1958,6 +1996,7 @@ if (!altsList.length) {
   }
 }
 
+selecao.montar();
 const hasSupportStations = GEO.paradas.some(p => p.id !== "fim" && p.ai == null && p.tipo === "estacao");
 if (hasSupportStations && el("legendStationItem")) {
   el("legendStationItem").hidden = false;
@@ -2182,6 +2221,7 @@ async function initLeafletMap() {
         `<h3>${esc(x.ponto.nome)}</h3>` +
         (altDesc ? `<p class="pop-desc">${esc(altDesc)}</p>` : "") +
         `<div class="popup-actions">` +
+          (x.galeria ? `<a class="popup-link" href="${esc(x.galeria)}" target="_blank" rel="noopener">Ver fotos oficiais</a>` : "") +
           `<button type="button" class="popup-link js-go-alt" data-alt="${i}">Ver nas alternativas</button>` +
           `<a class="popup-link" href="${gm(x.ponto.gmaps || x.ponto.nome, x.ponto)}" target="_blank" rel="noopener">Abrir no Google Maps</a>` +
         `</div>` +

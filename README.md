@@ -30,13 +30,31 @@ reembolsos. As planilhas mantêm sua formatação.
 O grupo fica em Tengachaya na primeira passagem por Osaka e em Bentencho na volta.
 Em 16/03, o aquário ocupa a tarde. Em 17/03, o sumô é opcional. O comparativo de
 `guias.html#sumo` inclui uma calculadora para os ingressos comuns e os de primeira fila.
-O dia 27/03 traz uma opção em Ginza para quem preferir o sumô em Tóquio.
+Também dá para assistir ao sumô em Ginza, em Tóquio, no dia 27/03.
+
+Cada dia tem um botão **Escolher passeios**. Ativar uma opção muda o programa
+de toda a família, os horários, os trechos e os pinos dos mapas. Uma escolha
+incompatível substitui a anterior. **Restaurar dia** volta ao programa inicial.
+Em 16/03, o café no apartamento começa às 7h45, às 7h15 com o Kizu ou às 8h30
+com o metrô direto para o Kuromon.
+
+O navegador guarda as escolhas em `jp27_escolhas_v1`. **Copiar link do roteiro**
+inclui as opções dos 18 dias e o plano de Osaka. Quem abre o link recebe as
+escolhas daquele momento. As reservas e os pagamentos continuam separados.
+
+`escolhas.py` monta as combinações com os módulos `escolhas_osaka.py`,
+`escolhas_centro.py`, `escolhas_toquio.py` e `escolhas_final.py`. A página
+do dia, a lista e o mapa consultam a mesma combinação via `core/escolhas.js`.
+Ao mudar coordenadas, gere o site, atualize os recortes com `mapas.py` e gere
+novamente. Confira os horários e os trajetos com `node checar.js`.
+O Excel exporta o programa inicial.
 
 Em **Dia a dia → Osaka final**, a família pode escolher a Universal em 31/03 ou
 manter o castelo e as compras. A opção também aparece nas páginas de 30 e 31/03.
 Com o parque, o castelo e o jantar de despedida passam para 30/03. As compras em
-Shinsaibashi ficam das 17h às 18h30. Nos dois roteiros, o museu e o almoço na
-Tenjinbashi-suji ocupam a manhã do voo de 01/04.
+Shinsaibashi ficam das 17h às 18h30. O Museu da Moradia e o almoço na
+Tenjinbashi-suji ficam na manhã de 01/04. Se o grupo antecipar a visita
+para 31/03, no dia seguinte sai de Bentencho direto para o aeroporto.
 
 O gerador lê o programa padrão de `otimizacao.json` e monta o segundo com os dois dias de
 `universal.json`. Nas páginas gerais e nas compras, use `universal` para substituir campos,

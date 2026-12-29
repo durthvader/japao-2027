@@ -284,6 +284,7 @@ function verificarMapaDaViagem(parque = false) {
     for (const a of d.alternativas) {
       const x = (geo.alternativas || [])[a.i || 0];
       if (!x || x.titulo !== a.titulo) aviso('mapa.html', 'dia ' + d.n + ' com alternativa trocada: ' + a.titulo);
+      if (a.galeria && a.galeria === x?.galeria && !a.foto) continue;
       if (!a.foto || a.foto.arq !== fotos['alt' + (a.i || 0)]?.arq) {
         aviso('mapa.html', 'dia ' + d.n + ' sem a foto própria de ' + a.nome);
       }
@@ -734,6 +735,7 @@ function verificarFotos(arq, data, geo, fotos) {
     }
   }
   (geo.alternativas || []).forEach((a, i) => {
+    if (a.galeria && !fotos['alt' + i] && /^https:\/\/[^/\s]+\/\S+$/.test(a.galeria)) return;
     if (a.ponto && !fotos['alt' + i]) {
       aviso(arq, 'falta foto própria para o ponto ' + a.ponto.nome);
     } else if (!fotos['alt' + i] && !(a.refs || []).some(r => fotos[r])) {
@@ -748,12 +750,14 @@ function verificarFotos(arq, data, geo, fotos) {
  * segue o relogio percebe. O que foge da regra de proposito esta em RITMO, com o motivo. */
 const VISITA_MAX = 150, VAZIO_MAX = 25, FOLGA_DURACAO = 25;
 const RITMO = {
+  '2027-03-17/ed': 'lutas do torneio de março, das 14h30 às 18h',
   '2027-03-24/p3': 'Fantasy Springs, dia inteiro no parque',
   '2027-03-24/p2': 'a duracao do cartao e a do dia inteiro no parque',
   '2027-03-24/pt': 'demais areas da DisneySea, dia inteiro no parque',
   '2027-03-24/p4': 'a duracao do cartao inclui o metro',
   '2027-03-24/fim': 'saida do parque com a multidao',
   '2027-03-25/hp': 'percurso do estudio, de 3 a 4 horas, mais a loja',
+  '2027-03-27/p5': 'compras em Ginza no horário liberado ao tirar uma visita',
   '2027-03-28/p4': 'Akihabara, quatro horas pedidas pelo grupo',
   '2027-03-18/p2': 'o trecho de trem ja esta dentro do bloco',
   '2027-03-20/p7': 'margem para a hora marcada do teamLab',
@@ -813,6 +817,54 @@ function verificarRitmo(arq, data, geo, atividades) {
     && minutos(p.hora) < b && minutos(p.fim || p.hora) > a);
   if (!come(11 * 60, 14 * 60 + 30) && !livre('almoco')) aviso(arq, 'dia sem almoco');
   if (!come(17 * 60 + 30, 21 * 60) && !livre('jantar')) aviso(arq, 'dia sem jantar');
+}
+
+// Os três catálogos têm as mesmas combinações. Cada dia usa os mesmos trechos
+// e a mesma ordem de visitas no celular e no mapa geral, inclusive sem internet.
+const escolhasMapa = constante(fs.readFileSync(path.join(BASE, 'mapa.html'), 'utf8'), 'ESCOLHAS');
+const escolhasResumo = constante(fs.readFileSync(path.join(BASE, 'roteiro.html'), 'utf8'), 'ESCOLHAS');
+let totalProgramas = 0;
+function verificarEscolhas(arq, html, dia) {
+  const opcoes = constante(html, 'ESCOLHAS');
+  const numero = Number(arq.slice(4, 6));
+  if (!opcoes?.[numero]) return aviso(arq, 'faltam as escolhas do dia');
+  for (const [k, c] of Object.entries(opcoes)) {
+    const m = escolhasMapa?.[k], resumo = escolhasResumo?.[k];
+    if (!m || !resumo || !c.planos['']) {
+      aviso(arq, 'falta o programa do dia ' + k);
+      continue;
+    }
+    for (const o of c.opcoes) {
+      if (!c.planos[o.id]) aviso(arq, 'opção sem trajeto: ' + o.id);
+    }
+    for (const [id, p] of Object.entries(c.planos)) {
+      const onde = arq + ' ' + k + '.' + (id || 'base');
+      const mapa = m.planos[id];
+      if (!mapa || p.titulo !== mapa.titulo || p.titulo !== resumo.planos[id]?.titulo) {
+        aviso(onde, 'programa diferente entre roteiro, dia e mapa');
+        continue;
+      }
+      const ler = i => c.banco[i];
+      const paradas = p.p.map(ler), pernas = p.l.map(ler), atividades = p.a.map(ler);
+      const ids = new Set(paradas.map(x => x.id));
+      const exibidas = mapa.paradas.map(i => m.banco[i]);
+      const estacoes = new Set(mapa.estacoes.map(i => m.banco[i][0]));
+      const lista = paradas.filter(x => !estacoes.has(x.id));
+      if (ids.size !== paradas.length || exibidas.length !== lista.length || exibidas.some((x,i) =>
+          x.id !== lista[i].id || x.lat !== lista[i].lat || x.lng !== lista[i].lng)) aviso(onde, 'pinos divergentes');
+      if (mapa.pernas.length !== pernas.length || pernas.some((l, i) => {
+        const [a, b] = m.banco[mapa.pernas[i]];
+        return a !== l.de || b !== l.para || !ids.has(a) || !ids.has(b);
+      })) aviso(onde, 'percurso incompleto');
+      if (paradas.some(x => x.ativ && x.ativ !== atividades[x.ai]?.nome)) aviso(onde, 'atividade trocada');
+      if (Object.keys(ler(p.c)).some(x => !ids.has(x))) aviso(onde, 'reserva sem parada');
+      for (const o of c.opcoes.filter(o => id.split('.').includes(o.id))) {
+        if (o.alt?.some(i => ler(p.op[i])?.ponto)) aviso(onde, 'pino repetido da opção ativa');
+      }
+      verificarRitmo(onde, dia.data, {paradas, pernas}, atividades);
+      totalProgramas++;
+    }
+  }
 }
 
 for (const arq of paginas) {
@@ -882,6 +934,7 @@ for (const arq of paginas) {
 
   const dia = constante(html, 'DIA') || {};
   verificarDia(arq, geo, fotos, dia);
+  verificarEscolhas(arq, html, dia);
   if (['2027-03-30', '2027-03-31'].includes(dia.data)) {
     const plano = constante(html, 'UNIVERSAL');
     if (!plano?.geo || plano.dia?.data !== dia.data) aviso(arq, 'falta o dia com a Universal');
@@ -889,6 +942,7 @@ for (const arq of paginas) {
   }
 }
 
+console.log('roteiros         ' + totalProgramas + ' combinações conferidas nos dias e no mapa');
 function verificarDia(arq, geo, fotos, dia) {
   const ids = new Set(geo.paradas.map(p => p.id));
   if (ids.size !== geo.paradas.length) aviso(arq, 'duas paradas com o mesmo identificador');
