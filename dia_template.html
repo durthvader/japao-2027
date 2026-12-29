@@ -1578,7 +1578,7 @@ function lugar(p) {
   if (p.id === "fim" && p.ai == null) return `o <strong>${esc(nomeDe(p))}</strong>`;
   const nome = nomeDe(p).replace(/\s*\([^)]*\)/g, "").replace(/\s+e\s+(volta|check-in|jantar|compras|malas)\b.*$/i, "");
   if (/^(transfer|shinkansen|retirada|volta|compras \+|check-out e|voo)/i.test(nome)) return "a próxima parada";
-  const m = nome.match(/^(?:almoço|jantar|café da manhã|compras(?: finais)?|noite|sakura|hanami|sumô|malas|pausa|check-in|check-out)\b.*?\s(no|na|em|do|da|nos|nas)\s(.+)$/i);
+  const m = nome.match(/^(?:almoço|jantar|café da manhã|compras(?: finais)?|noite|sakura|hanami|sumô|malas|check-in|check-out)\b.*?\s(no|na|em|do|da|nos|nas)\s(.+)$/i);
   if (m) {
     const art = { no: "o ", na: "a ", em: "", do: "o ", da: "a ", nos: "os ", nas: "as " }[m[1].toLowerCase()];
     return art + `<strong>${esc(m[2])}</strong>`;

@@ -68,7 +68,7 @@
    "dia": "17/03",
    "tipo": "trocar",
    "nome": "Sumiyoshi Taisha e Shitennoji",
-   "motivo": "O grupo conhece um santuário xintoísta e um templo budista. O almoço no MIO e a pausa no Tenshiba ajudam quem está com os bebês."
+   "motivo": "O grupo conhece um santuário xintoísta e um templo budista. O almoço no MIO fica no caminho para o Shitennoji. Do templo, o grupo segue pelo Parque Tennoji até Shinsekai."
   },
   {
    "pacote": "kyoto",
@@ -336,7 +336,7 @@
      "ingresso": 3500,
      "horario": "entrada prevista às 12:15",
      "duracao": "2h30",
-     "obs": "Desçam em espiral do túnel Aqua Gate até o tanque do Pacífico. Procurem o tubarão-baleia em andares diferentes e façam pausas com os bebês. O ingresso varia conforme a data. Para o orçamento, estimamos ¥3.500 por adulto.",
+     "obs": "Desçam em espiral do túnel Aqua Gate até o tanque do Pacífico. Acompanhem o tubarão-baleia pelas janelas de cada andar para vê-lo de vários ângulos. O ingresso varia conforme a data. Para o orçamento, estimamos ¥3.500 por adulto.",
      "terreno": "O aquário permite carrinhos de até 85 cm de largura, com cinto e trava nas rodas. Perguntem à equipe quais elevadores usar. Se preferirem, deixem os carrinhos à esquerda da bilheteria.",
      "periodo": "Tarde"
     },
@@ -735,7 +735,7 @@
   "2027-03-17": {
    "pacote": "osaka",
    "titulo": "Sumiyoshi Taisha, Shitennoji e jantar em Shinsekai",
-   "resumo": "Comecem no santuário Sumiyoshi Taisha. Depois do almoço no Tennoji MIO, visitem o Shitennoji, descansem no Tenshiba e explorem Shinsekai a pé até o jantar às 18h.",
+   "resumo": "Comecem no santuário Sumiyoshi Taisha. Depois do almoço no Tennoji MIO, visitem o Shitennoji e passeiem pelo Tenshiba. De lá, sigam a pé até Shinsekai para conhecer a galeria Janjan Yokocho antes do jantar das 18h.",
    "centro": [
     34.637,
     135.505
@@ -761,14 +761,14 @@
     },
     {
      "periodo": "Tarde",
-     "nome": "Pausa no Tenshiba",
+     "nome": "Tenshiba",
      "area": "Tennoji",
      "horario": "07:00–22:00",
      "duracao": "40 min",
      "bebe": "CARRINHO OK",
-     "terreno": "Caminhos largos e planos contornam o gramado.",
+     "terreno": "Caminhos largos e planos contornam o gramado. O parque tem banheiro com trocador e sala de amamentação.",
      "ingresso": 0,
-     "obs": "O gramado fica perto da estação. Há cafés, trocador e sala de amamentação. Aproveitem a pausa para alimentar os bebês. Se chover, descansem no Tennoji MIO."
+     "obs": "Na entrada do Parque Tennoji, as famílias se espalham pelo gramado do Tenshiba para fazer piquenique. Dá para tomar um café vendo o movimento do parque ou caminhar em volta do gramado com vista para o Abeno Harukas."
     },
     {
      "periodo": "Tarde",
@@ -865,8 +865,7 @@
      "hora": "14:25",
      "fim": "15:05",
      "gmaps": "Tenshiba, Tennoji Park",
-     "fotoDe": "2027-03-17-tenshiba",
-     "alerta": "Façam uma pausa perto dos banheiros e do trocador."
+     "fotoDe": "2027-03-17-tenshiba"
     },
     {
      "id": "j1",
@@ -1161,7 +1160,7 @@
       "p2",
       "tb"
      ],
-     "texto": "Em caso de chuva, visitem a parte coberta do templo e descansem no Tennoji MIO. A estação Shitennoji-mae Yuhigaoka fica a uma parada de Tennoji pela linha Tanimachi."
+     "texto": "Se chover, visitem a parte coberta do templo. As lojas e os cafés do Tennoji MIO ficam perto do parque. A estação Shitennoji-mae Yuhigaoka fica a uma parada de Tennoji pela linha Tanimachi."
     }
    ],
    "base": "Osaka / Tengachaya"
@@ -3561,7 +3560,7 @@
       "am",
       "p5"
      ],
-     "texto": "Se chover, troquem a Amerikamura por uma pausa na Shinsaibashi-suji. Jantem perto da ponte Ebisubashi e sigam pela galeria coberta até Namba."
+     "texto": "Se chover, explorem a parte sul da galeria Shinsaibashi-suji no lugar da Amerikamura. Jantem perto da ponte Ebisubashi e sigam pela galeria coberta até Namba."
     },
     {
      "usa": "2027-03-16/alt3",
@@ -3642,7 +3641,7 @@
      "bebe": "CARRINHO OK",
      "terreno": "Elevador em todos os andares, trocador no 2º e duas salas de amamentação no 5º.",
      "ingresso": 0,
-     "obs": "Procurem as lojas de brinquedos no 1º andar, a Tower Records no 4º e os jogos no 6º. Antes do jantar, subam de elevador ao jardim para descansar."
+     "obs": "Procurem as lojas de brinquedos no 1º andar, a Tower Records no 4º e os jogos no 6º. Antes do jantar, dá para subir de elevador ao Parks Garden e caminhar entre as árvores nos terraços do shopping."
     }
    ],
    "paradas": [
@@ -3737,7 +3736,7 @@
      "must": [
       "Lojas infantis no 1º andar",
       "Tower Records no 4º andar",
-      "Pausa entre as árvores do Parks Garden"
+      "Terraços arborizados do Parks Garden"
      ]
     },
     {
@@ -6467,7 +6466,7 @@
      "refs": [
       "p2"
      ],
-     "texto": "Se a rua estiver cheia, contornem a Takeshita-dori pelo lado da Meiji-dori e aproveitem para fazer uma pausa com os bebês. Mantenham a reserva da Sakura-tei às 11h15."
+     "texto": "Se a Takeshita-dori estiver cheia, o caminho pela Meiji-dori facilita a passagem com os carrinhos. Mantenham a reserva da Sakura-tei às 11h15."
     },
     {
      "usa": "2027-03-29/alt3",
@@ -6628,7 +6627,7 @@
     "alerta": null
    },
    "kk": {
-    "obs": "Desçam em espiral do túnel Aqua Gate até o tanque do Pacífico. Procurem o tubarão-baleia em andares diferentes e façam pausas com os bebês. O ingresso varia conforme a data. Para o orçamento, estimamos ¥3.500 por adulto.",
+    "obs": "Desçam em espiral do túnel Aqua Gate até o tanque do Pacífico. Acompanhem o tubarão-baleia pelas janelas de cada andar para vê-lo de vários ângulos. O ingresso varia conforme a data. Para o orçamento, estimamos ¥3.500 por adulto.",
     "terreno": "O aquário permite carrinhos de até 85 cm de largura, com cinto e trava nas rodas. Perguntem à equipe quais elevadores usar. Se preferirem, deixem os carrinhos à esquerda da bilheteria.",
     "alerta": "A partir de 14/02, no horário do Japão, procurem ingressos para 16/03 às 12h15. Levem um lanche para a saída. Se precisarem, há uma praça de alimentação no Tempozan Marketplace, ao lado. A sala para bebês fica no 3º andar.",
     "must": [
@@ -7123,7 +7122,7 @@
    },
    "p3": {
     "obs": "Nas quatro atrações, vocês podem entrar na fila comum sem senha. Três delas oferecem Disney Premier Access de ¥2.000 a ¥2.500 por pessoa e por atração. Para as dez pessoas pagantes, os três passes custam a partir de ¥60.000 no total, cerca de R$ 1.980.",
-    "terreno": "A área é ampla e plana. Sem hora marcada, fica mais fácil fazer uma pausa para o cochilo dos bebês.",
+    "terreno": "A área é ampla e plana. Dá para circular com os carrinhos enquanto os bebês dormem.",
     "alerta": "Cadastrem a conta e o cartão no aplicativo antes da viagem. O passe de Frozen costuma esgotar primeiro. Se a espera passar de 90 minutos, comprem o passe logo depois da catraca.",
     "must": [
      "O barco do Frozen Journey leva 16 pessoas e o passeio dura seis minutos e meio",
@@ -7143,7 +7142,7 @@
     "must": null
    },
    "pt": {
-    "obs": "Façam uma pausa no Mermaid Lagoon depois do almoço. Escolham as próximas atrações pelo tempo de espera no aplicativo. Journey to the Center of the Earth, Toy Story Mania! e Tower of Terror ficam em outros pontos do parque.",
+    "obs": "Depois do almoço, explorem a área coberta do Mermaid Lagoon. Para escolher a próxima atração, consultem as filas no aplicativo. Journey to the Center of the Earth, Toy Story Mania! e Tower of Terror ficam em outros pontos do parque.",
     "must": [
      "Mermaid Lagoon, área coberta para frio ou chuva",
      "Outras salas de amamentação no Mermaid Lagoon, ao lado da Kiss de Girl Fashions, e no American Waterfront",
@@ -7335,7 +7334,7 @@
    "p3": {
     "obs": "O mercado tem cerca de 400 bancas. Cheguem até as 12h30 para provar um pouco de cada lugar. Alguns comerciantes começam a fechar às 13h. A associação do mercado pede que vocês comam junto à banca onde fizeram a compra.",
     "horario": "Das 9h às 14h. Algumas bancas continuam abertas depois desse horário",
-    "terreno": "Percorram as vielas em fila e usem a calçada larga da Shin-Ohashi-dori para fazer uma pausa.",
+    "terreno": "Nas vielas, andem em fila. A calçada da Shin-Ohashi-dori é mais larga e facilita a passagem dos carrinhos.",
     "must": [
      "Namiyoke Inari, na ponta da rua, santuário com memoriais do sushi e do ovo"
     ],
@@ -7489,7 +7488,7 @@
      "Se sobrar tempo, terraço gratuito no alto do Parco"
     ],
     "comidas": [
-     "Na pausa, procurem um café no Parco ou perto da Tower Records."
+     "Há cafés no Parco e perto da Tower Records."
     ],
     "alerta": "Entrem na fila do caixa às 16h. Saiam do Parco até as 16h15 para chegar ao Hachiko às 16h25.",
     "compras": [
@@ -7899,7 +7898,7 @@
   },
   "2027-03-24": {
    "0": {
-    "titulo": "Pausa com os bebês no Mermaid Lagoon",
+    "titulo": "Mermaid Lagoon",
     "texto": "A área coberta e climatizada tem trocador e sala de amamentação. Consultem no aplicativo as regras da Jumpin’ Jellyfish, da Blowfish Balloon Race e da Whirlpool antes de entrar na fila."
    },
    "1": {
@@ -7914,7 +7913,7 @@
     "texto": "Se houver interrupção na rota principal, peguem a Toei Shinjuku até Iwamotocho. Caminhem cinco minutos pela rua até Akihabara e sigam pela Hibiya até Hatchobori. Desçam ao 4º subsolo para pegar a Keiyo até Maihama. O trajeto leva 53 minutos e custa ¥539."
    },
    "4": {
-    "texto": "O parque funciona com chuva. Levem capas para todos e para os carrinhos. Façam pausas no Mermaid Lagoon e nas áreas cobertas do Mysterious Island. Confiram as atrações suspensas no aplicativo. Se houver previsão de temporal, consultem as regras para mudar a data do ingresso."
+    "texto": "O parque funciona com chuva. Levem capas para todos e para os carrinhos. Dá para aproveitar as atrações cobertas do Mermaid Lagoon e do Mysterious Island. Confiram as atrações suspensas no aplicativo. Se houver previsão de temporal, consultem as regras para mudar a data do ingresso."
    }
   },
   "2027-03-30": {

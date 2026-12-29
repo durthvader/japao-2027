@@ -558,7 +558,7 @@
     {"visita": "2027-03-16", "nome": "Namba Yasaka"},
     {"visita": "2027-03-16", "parada": "lc", "hora": "15:35", "nome": "LUCUA SOUTH. Se o calendário indicar fila virtual, peçam as senhas pelo AirWAIT em 16/03 a partir das 8h de Osaka", "anterior": {"pacote": "osaka", "retirar": true}},
     {"visita": "2027-03-17", "hora": "09:25", "parada": "su", "nome": "Santuário Sumiyoshi Taisha às 9h25", "anterior": {"pacote": "osaka", "retirar": true}},
-    {"visita": "2027-03-17", "nome": "Gramado Tenshiba (pausa opcional)", "anterior": {"pacote": "osaka", "retirar": true}},
+    {"visita": "2027-03-17", "nome": "Tenshiba, no Parque Tennoji", "anterior": {"pacote": "osaka", "retirar": true}},
     {"visita": "2027-03-18", "nome": "Canal Shirakawa e margem do Kamo", "anterior": {"pacote": "kyoto", "retirar": true}},
     {"visita": "2027-03-19", "nome": "Nishi e Higashi Honganji"},
     {"visita": "2027-03-19", "nome": "Gion e Santuário Yasaka"},

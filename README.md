@@ -86,7 +86,7 @@ sempre:
 | Pacote | Dia | Visitas novas |
 |---|---|---|
 | `osaka` | 16/03 | Kizu opcional, almoço no Kuromon, Kaiyukan às 12h15, LUCUA SOUTH e Umeda Sky. O Tempozan fica como apoio |
-| `osaka` | 17/03 | Sumiyoshi Taisha, Shitennoji, pausa no Tenshiba e sumô opcional antes de Shinsekai |
+| `osaka` | 17/03 | Sumiyoshi Taisha, Shitennoji, Tenshiba e sumô opcional antes de Shinsekai |
 | `kyoto` | 18/03 | Samurai Ninja Museum, opcional |
 | `kyoto` | 19/03 | Kennin-ji, parque Maruyama e Kōdai-ji iluminado |
 | `kyoto` | 20/03 | Ninna-ji e jantar no Ginza Lion |

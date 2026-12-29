@@ -16,6 +16,10 @@ Escreva a informação principal em poucas palavras. Use verbos, sujeitos concre
 8. **Nomeie quem age.** Atribua ações às pessoas ou aos serviços que as executam. Exemplo: “As famílias registram os pagamentos.” Descrições de operações de cálculo, como “o saldo inclui as transferências”, podem ser usadas quando ajudam a entender a conta.
 9. **Use medidas e condições verificáveis.** Evite “sempre”, “nunca”, “todo mundo” e outras generalizações retóricas. Informe a frequência ou a condição conhecida. “Todas as famílias” pode nomear uma opção de filtro que inclui as famílias cadastradas.
 
+## Passeios
+
+Use o nome do lugar como título da visita. Na descrição, conte o que a família pode ver ou fazer ali. Evite chamar o passeio de “pausa” ou marcar um horário para descansar. Inclua os dados sobre carrinhos e trocadores nas orientações práticas. Aplique a mesma regra às alternativas e aos mapas.
+
 ## Conteúdo e revisão
 
 Preserve valores, datas, nomes e condições dos documentos. Escreva as pendências de forma que a família saiba qual informação falta e onde pode completá-la. Mantenha as restrições necessárias para usar o serviço, como o tamanho mínimo da senha e a data permitida para um pagamento.

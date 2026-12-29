@@ -6,8 +6,8 @@ def opcoes(n, universal):
         4: [
             dict(id='galerias', nome='Trocar o Samurai Ninja Museum pelas galerias', alt=2,
                  texto='Das 12h25 às 13h15, o grupo percorre Teramachi e Shinkyogoku. A troca poupa ¥2.970 por adulto.'),
-            dict(id='gion', nome='Descansar em Gion depois do almoço', alt=0, grupo='tarde',
-                 texto='Saem Kiyomizu-dera e as ladeiras. O check-in passa para as 15h. Para visitar o templo no domingo, escolham Kiyomizu também em 21/03.'),
+            dict(id='gion', nome='Gion e Laon Inn', alt=0, grupo='tarde',
+                 texto='Depois do almoço, dá para conhecer os cafés da Shijo e fazer o check-in às 15h. Kiyomizu-dera e as ladeiras ficam de fora. A visita ao templo também está disponível nas opções de 21/03.'),
             dict(id='nacional', nome='Visitar o Museu Nacional de Kyoto', alt=1, grupo='tarde',
                  texto='Se chover, troquem Kiyomizu-dera e as ladeiras por uma visita à coleção do museu. O grupo volta ao hotel antes do passeio pelo canal.'),
         ],
@@ -26,8 +26,8 @@ def opcoes(n, universal):
                  texto='Substituam Kōdai-ji e Yasaka pela abertura do Kyoto Kōgen às 18h. Comprem o ingresso separado e combinem o jantar para as 20h antes de trocar.'),
         ],
         6: [
-            dict(id='sem-macacos', nome='Pular o Monkey Park', alt=0, grupo='arashiyama',
-                 texto='Depois do Tenryū-ji, fiquem nas lojas da rua principal e almocem com calma. A troca evita a subida e poupa ¥800 por adulto.'),
+            dict(id='sem-macacos', nome='Rua principal de Arashiyama', alt=0, grupo='arashiyama',
+                 texto='Depois do Tenryū-ji, vocês podem conhecer as lojas perto da estação Randen. Sem a subida ao Monkey Park, a economia é de ¥800 por adulto.'),
             dict(id='sagano', nome='Trocar os macacos pelo Trem Romântico de Sagano', alt=1, grupo='arashiyama',
                  texto='Reservem os dois sentidos antes de escolher. O trem sai às 10h02 e volta às 10h56. Os dois trechos com assento marcado custam ¥3.000 por adulto.'),
             dict(id='okochi', nome='Visitar o jardim Ōkōchi Sansō', alt=2, grupo='arashiyama',
@@ -39,7 +39,7 @@ def opcoes(n, universal):
         ],
         7: [
             dict(id='sem-tofukuji', nome='Pular o Tōfuku-ji', alt=5, grupo='manha',
-                 texto='Voltem de Fushimi Inari direto para o trem da Keihan. O grupo ganha uma hora para descansar e almoçar mais cedo perto do Ginkaku-ji.'),
+                 texto='De Fushimi Inari, o grupo segue direto para o trem da Keihan. Assim dá para almoçar às 11h15 perto do Ginkaku-ji.'),
             dict(id='topo', nome='Subir ao topo do Inari-yama', alt=1, grupo='manha', conflitos=['kyocera'],
                  texto='Troquem o Tōfuku-ji pela subida ao Ichinomine. Sigam apenas com tempo seco e se todos puderem subir as escadas com os bebês no canguru.'),
             dict(id='kyocera', nome='Visitar o Museu de Arte Kyocera', alt=4, grupo='tarde',
@@ -62,8 +62,8 @@ def opcoes(n, universal):
                  texto='Entre o check-in e o jantar, caminhem até os sete cedros. O grupo fica na parte baixa do santuário e deixa o banho termal para depois do jantar.'),
         ],
         9: [
-            dict(id='lago', nome='Pular o pagode e ficar à beira do lago', grupo='manha',
-                 texto='Depois do teleférico, descansem à beira do lago. A troca evita 398 degraus e poupa ¥620 de trem por adulto. O ônibus sai às 14h30.'),
+            dict(id='lago', nome='Lago Kawaguchi e píer Funatsu', grupo='manha',
+                 texto='Depois do teleférico, dá para caminhar à beira do lago. Sem a ida ao pagode, vocês evitam 398 degraus e economizam ¥620 de trem por adulto. O ônibus sai às 14h30.'),
             dict(id='appare', nome='Trocar o pagode pelo barco Appare', alt=0, grupo='manha',
                  texto='Depois do teleférico, deem uma volta de 20 minutos no lago. O passeio custa ¥1.000 por adulto. O ônibus das 14h30 continua no roteiro.'),
             dict(id='asama', nome='Trocar o pagode pelo santuário Kawaguchi Asama', alt=1, grupo='manha',
@@ -100,16 +100,16 @@ def _chegada(ativas, r):
     programa = 'as galerias cobertas' if lojas else 'o Samurai Ninja Museum'
     final = 'Kiyomizu-dera e as ladeiras de Sannenzaka e Ninenzaka'
     if 'gion' in ativas:
-        lanche = r.visita('lanche', None, 'Lanche na Shijo, em Gion', '13:50', '14:45', 'comida',
+        lanche = r.visita('lanche', None, 'Shijo, em Gion', '13:50', '14:45', 'comida',
                           ponto=dict(lat=35.0034, lng=135.7733, gmaps='Shijo Nawate, Kyoto'),
                           foto='lg', area='Gion', ingresso=None,
-                          obs='Antes de entrar no hotel, escolham um café perto da esquina da Shijo com a Nawate-dori. Aproveitem para dar o lanche dos bebês.')
+                          obs='Perto da esquina da Shijo com a Nawate-dori há cafés a poucos minutos do hotel. Se for hora do lanche dos bebês, vale conferir onde cabem os carrinhos.')
         lanche['fotonota'] = 'Nawate-dori, perto da hospedagem'
         r.trecho(ultimo, 'p3', [lanche], [r.pe(ultimo, 'lanche', 1.2, 25, 'Atravessem a ponte Shijo-Ohashi.'), r.pe('lanche', 'p3', 0.2, 4)])
         r.hora('p3', '15:00', '17:15')
-        r.a('p3')['nome'] = 'Check-in e descanso no Laon Inn'
-        r.a('p3')['obs'] += ' Depois do check-in, descansem no quarto até a saída para o canal.'
-        final = 'check-in às 15h e descanso no hotel'
+        r.a('p3')['nome'] = 'Laon Inn Gion Nawate'
+        r.a('p3')['obs'] += ' O check-in começa às 15h. A saída para o canal Shirakawa está prevista para as 17h15.'
+        final = 'cafés da Shijo e check-in no Laon Inn às 15h'
     elif 'nacional' in ativas:
         museu = r.visita('mn', 1, 'Museu Nacional de Kyoto', '14:15', '16:00', 'museu',
                          area='Higashiyama', ingresso=700, horario='9h30 às 17h', bebe='CARRINHO OK',
@@ -211,7 +211,7 @@ def _castelo(ativas, r):
 
 
 def _arashiyama(ativas, r):
-    manha = 'lojas da rua principal e tempo para descansar'
+    manha = 'lojas da rua principal de Arashiyama'
     tarde = 'Ninna-ji, Ryōan-ji e Kinkaku-ji'
     if 'sagano' in ativas:
         trem = r.visita('sagano', 1, 'Trem Romântico de Sagano', '09:40', '10:56', 'evento',
@@ -244,7 +244,7 @@ def _arashiyama(ativas, r):
     else:
         rua = r.visita('rua', None, 'Lojas da rua principal de Arashiyama', '09:45', '10:50', 'compras',
                        ponto=r.p('e4'), foto='e3', area='Arashiyama', bebe='CARRINHO OK',
-                       obs='Comecem pelas colunas de tecido do Kimono Forest, na estação Randen. Sigam pela rua principal, entre as lojas de chá, doces e lembranças.')
+                       obs='Na estação Randen, dá para ver as colunas de tecido do Kimono Forest. Na rua principal há lojas de chá, doces e lembranças.')
         r.trecho('p2', 'e3', [rua], [r.pe('p2', 'rua', 0.5, 10, 'Saiam pelo portão principal.'), r.pe('rua', 'e3', 0.4, 6)])
         r.hora('e3', '11:00', '12:15')
         r.p('e3')['texto'] = 'Escolham um restaurante na rua principal. Se já tiverem reserva no Shigetsu para as 11h25, almocem no próprio Tenryū-ji.'
@@ -260,7 +260,7 @@ def _arashiyama(ativas, r):
                 r.pe('e3', 'saga', 0.9, 16), r.trem('saga', 'nij', 6.1, 10, 200, 'JR Sagano', 'Usem o trem para Kyoto e desçam em Nijō.'),
                 r.trem('nij', 'oike', 2, 5, 220, 'Metrô Tozai'), r.pe('oike', 'mm', 0.2, 4),
                 r.pe('mm', 'oike2', 0.2, 4), r.trem('oike2', 'ky', 2.7, 6, 220, 'Metrô Karasuma'),
-                r.pe('ky', 'p7', 0.7, 12, 'Procurem a saída Hachijo East. Se chegarem cedo, façam uma pausa na estação.')])
+                r.pe('ky', 'p7', 0.7, 12, 'A saída Hachijo East fica do lado do teamLab.')])
         r.a('p7')['obs'] = 'Usem o ingresso das 17h. A visita dura cerca de duas horas e inclui quatro andares de instalações interativas. Guardem os carrinhos onde a equipe indicar.'
         r.g['titulo'] = 'Arashiyama, Museu do Mangá e teamLab'
         tarde = 'Museu Internacional do Mangá'
@@ -278,7 +278,7 @@ def _inari(ativas, r):
         r.a('p1')['obs'] = 'Subam pelos túneis de portais até o mirante. Confirmem se o grupo tem disposição para continuar antes de seguir para o cume.'
         r.p('p1')['must'][2] = 'Mirante Yotsutsuji, a meia altura'
         topo = r.visita('topo', 1, 'Ichinomine, o cume do Inari-yama', '08:20', '08:35', 'templo',
-                        area='Fushimi', bebe='CANGURU', terreno='Há degraus na subida e na descida. Levem os bebês no canguru e façam pausas no caminho.',
+                        area='Fushimi', bebe='CANGURU', terreno='Há degraus na subida e na descida. Para levar os bebês até o cume, usem os cangurus.',
                         obs='O cume fica a 233 m de altitude, 195 m acima da entrada. Visitem o pequeno santuário e desçam pelo mirante até a estação da Keihan.')
         r.trecho('p1', 'e4', [topo, r.estacao('ret', 'Fushimi-Inari (Keihan)', 34.96846, 135.76915)], [
             r.pe('p1', 'topo', 1.9, 40, 'Sigam as placas para Ichinomine a partir de Yotsutsuji.'),
@@ -296,7 +296,7 @@ def _inari(ativas, r):
         r.hora('e5', '09:50')
         r.hora('p2', '10:00', '11:00')
         r.hora('al', '11:15', '12:40')
-        r.p('al')['texto'] = 'O Omen abre às 10h30 aos domingos. Confirmem a mesa das 11h15 pelo telefone 075-771-8994. Depois, descansem até a saída para o canal às 13h.'
+        r.p('al')['texto'] = 'O Omen abre às 10h30 aos domingos. Para confirmar a mesa das 11h15, liguem para 075-771-8994. A caminhada pelo canal começa às 13h.'
         manha = 'Fushimi Inari e trem para Demachiyanagi'
     if 'kyocera' in ativas:
         r.a('p1')['obs'] = 'Percorram os túneis de portais até o Okusha. Voltem antes da escadaria e tomem o café da manhã na rua da estação.'
@@ -366,8 +366,8 @@ def _kawaguchiko(ativas, r):
             passeio = 'visita ao Museu Itchiku Kubota'
         else:
             r.hora('p4', '13:30', '15:25')
-            r.a('p4')['nome'] = 'Pausa no La Vista e check-in às 15h'
-            r.a('p4')['obs'] = 'A pausa até as 15h serve de margem para atrasos do ônibus de Mishima. Se chegarem cedo, deixem as mochilas na recepção e descansem antes do check-in. Peçam a primeira sessão do jantar.'
+            r.a('p4')['nome'] = 'La Vista Fujikawaguchiko'
+            r.a('p4')['obs'] = 'Mesmo que o ônibus de Mishima atrase, há margem até o check-in das 15h. Se chegarem cedo, vocês podem pedir à recepção para guardar as mochilas. A equipe confirma o horário do jantar por ordem de chegada.'
             passeio = 'linha vermelha até o ponto do Museu Kubota e caminhada curta até o hotel'
     if 'barco' in ativas:
         pier = r.estacao('pier', 'Píer Funatsu, barco Ensoleillé', 35.5036, 138.7698)
@@ -415,16 +415,16 @@ def _partida(ativas, r):
         manha = 'Exposição sobre o Fuji no Centro do Patrimônio Mundial'
     else:
         barco = 'appare' in ativas
-        nome = 'Volta no lago a bordo do Appare' if barco else 'Pausa na margem do lago Kawaguchi'
-        texto = ('O passeio leva 20 minutos. Confiram a próxima saída e as condições de embarque dos carrinhos na bilheteria. O intervalo inclui a espera.'
-                 if barco else 'Passeiem pela margem perto do píer Funatsu e façam uma pausa para o lanche dos bebês. Voltem a pé para a estação.')
+        nome = 'Barco Appare no lago Kawaguchi' if barco else 'Lago Kawaguchi e píer Funatsu'
+        texto = ('O passeio de barco leva 20 minutos. O tempo previsto inclui a espera pelo embarque. A bilheteria informa a próxima saída e como embarcar com os carrinhos.'
+                 if barco else 'Perto do píer Funatsu, vocês podem caminhar à beira do lago e fotografar os barcos. Se os bebês precisarem de um lanche, dá tempo antes da volta a pé à estação.')
         lago = r.visita('lago', None, nome, '10:20', '11:40', 'evento' if barco else 'parque',
                         ponto=dict(lat=35.5036, lng=138.7698, gmaps='Kawaguchiko Sightseeing Boat Appare'),
                         foto='lago-kawaguchi', area='Funatsu', ingresso=1000 if barco else 0, obs=texto)
         lago['fotonota'] = 'Margem do lago Kawaguchi'
         r.trecho('p1', 'e5', [lago], [
             r.pe('p1', 'lago', 0.3, 6, 'Desçam até a margem do lago.'), r.pe('lago', 'e5', 0.9, 16)])
-        manha = 'Teleférico e ' + ('barco Appare' if barco else 'pausa à beira do lago')
+        manha = 'Teleférico e ' + ('barco Appare' if barco else 'margem do lago Kawaguchi, perto do píer Funatsu')
     hora = '12:55' if 'asama' in ativas else '12:15'
     r.hora('e5', hora, '14:05')
     r.p('e5')['nome'] = 'Almoço e retirada das mochilas em Kawaguchiko'

@@ -829,6 +829,14 @@ function verificarEscolhas(arq, html, dia) {
   const numero = Number(arq.slice(4, 6));
   if (!opcoes?.[numero]) return aviso(arq, 'faltam as escolhas do dia');
   for (const [k, c] of Object.entries(opcoes)) {
+    const textos = [...c.opcoes, ...c.banco, ...Object.values(c.planos)];
+    for (const item of textos) {
+      const campos = [item.nome, item.ativ, item.titulo, item.resumo, item.obs, item.terreno,
+        item.alerta, item.texto, item.desc, item.must, item.comidas, item.compras];
+      if (campos.flat().some(t => typeof t === 'string' && /\bpausas?\b/i.test(t))) {
+        aviso(arq, 'use o nome do lugar e descreva o passeio em ' + (item.nome || item.titulo || item.id || k));
+      }
+    }
     const m = escolhasMapa?.[k], resumo = escolhasResumo?.[k];
     if (!m || !resumo || !c.planos['']) {
       aviso(arq, 'falta o programa do dia ' + k);

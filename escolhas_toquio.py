@@ -4,8 +4,8 @@
 def opcoes(n, universal):
     return {
         10: [
-            dict(id='mermaid', nome='Pausa de 1h30 no Mermaid Lagoon', alt=0,
-                 texto='Reservem o começo da tarde para o almoço, as atrações cobertas e uma pausa com os bebês.'),
+            dict(id='mermaid', nome='Mermaid Lagoon', alt=0,
+                 texto='Das 12h15 às 13h45, dá para almoçar na Sebastian’s Calypso Kitchen e conhecer as atrações cobertas. Há trocador e sala de amamentação.'),
             dict(id='hatchobori', nome='Ir ao parque por Hatchobori', alt=3,
                  texto='Façam uma troca a menos na ida. O caminho inclui cinco minutos a pé pela rua e uma descida ao 4º subsolo.'),
             dict(id='voltar-cedo', nome='Voltar às 19h30', alt=2,
@@ -54,8 +54,8 @@ def opcoes(n, universal):
                  texto='Reservem o rodízio das 18h30. Voltem de trem a Ueno depois das compras e contem chegar ao hotel por volta das 21h.'),
         ],
         15: [
-            dict(id='yoyogi', nome='Yoyogi Park no lugar do jardim', alt=3, grupo='jardim',
-                 texto='Caminhem do santuário ao gramado do parque. Reservem 20 minutos para as cerejeiras. A entrada é gratuita.'),
+            dict(id='yoyogi', nome='Yoyogi Park', alt=3, grupo='jardim',
+                 texto='No lugar do jardim interno do santuário, vocês podem ver as cerejeiras do parque das 10h às 10h20. A entrada é gratuita.'),
             dict(id='sem-jardim', nome='Pular o jardim interno', grupo='jardim',
                  texto='Ganhem meia hora para visitar o santuário e percorrer o bosque com calma.'),
             dict(id='sem-takeshita', nome='Pular a Takeshita-dori', alt=2,
@@ -96,16 +96,16 @@ def _disney(ativas, r):
         resumo.append('Na ida, troquem de trem em Morishita, Tsukishima e Shin-Kiba.')
     resumo.append('Comecem pelo Fantasy Springs.')
     if 'mermaid' in ativas:
-        pausa = r.visita('ml', 0, 'Almoço e pausa no Mermaid Lagoon', '12:15', '13:45',
+        lagoa = r.visita('ml', 0, 'Mermaid Lagoon', '12:15', '13:45',
                          tipo='parque', area='DisneySea', bebe='CARRINHO OK',
                          horario='Confiram os horários no aplicativo.',
                          terreno='A área coberta e climatizada tem sala de amamentação e trocador.',
-                         obs='Façam uma pausa depois do almoço. Antes de entrar na fila da Jumpin’ Jellyfish, da Blowfish Balloon Race ou da Whirlpool, confiram as regras para os bebês. Na Jumpin’ Jellyfish, a criança precisa se manter sentada sozinha.')
-        r.p('p3')['comidas'] = ['Enquanto esperam na fila, consultem os horários de retirada do almoço no aplicativo.']
-        pausa['comidas'] = ['A Sebastian’s Calypso Kitchen aceita pedidos pelo aplicativo da Disney. Retirem a refeição no balcão.']
-        pausa['links'] = [['Sebastian’s Calypso Kitchen', 'https://www.tokyodisneyresort.jp/en/tds/restaurant/detail/468/'],
+                         obs='Na Jumpin’ Jellyfish, as conchas sobem e descem. A criança precisa conseguir se manter sentada sozinha durante o passeio. Para a Blowfish Balloon Race e a Whirlpool, confiram com a equipe as regras para os bebês antes de entrar na fila.')
+        r.p('p3')['comidas'] = ['O aplicativo mostra os horários de retirada do almoço.']
+        lagoa['comidas'] = ['Na Sebastian’s Calypso Kitchen, vocês podem pedir o almoço pelo aplicativo da Disney e retirar a refeição no balcão.']
+        lagoa['links'] = [['Sebastian’s Calypso Kitchen', 'https://www.tokyodisneyresort.jp/en/tds/restaurant/detail/468/'],
                           ['Regras da Jumpin’ Jellyfish', 'https://www.tokyodisneyresort.jp/en/tds/attraction/detail/239/']]
-        r.trecho('p3', 'pt', [pausa], [
+        r.trecho('p3', 'pt', [lagoa], [
             r.pe('p3', 'ml', 0.5, 10, 'Sigam as placas do Mermaid Lagoon.'),
             r.pe('ml', 'pt', 0.7, 15, 'Atravessem o Mysterious Island até o Mediterranean Harbor.'),
         ])
@@ -116,7 +116,7 @@ def _disney(ativas, r):
         r.f['pt'] = r.f['alt2']
         r.hora('pt', '14:00', '19:10' if cedo else '20:20')
         r.trecho('pt', 'p4', [], [r.pe('pt', 'p4', 0.5, 10, 'Voltem à praça da entrada para pegar o monotrilho.')])
-        resumo.append('Parem no Mermaid Lagoon das 12h15 às 13h45 antes de visitar os outros portos.')
+        resumo.append('Das 12h15 às 13h45, dá para almoçar no Mermaid Lagoon e conhecer as atrações cobertas antes de seguir para os outros portos.')
     if not cedo:
         r.g.update(titulo='Dia inteiro na DisneySea', resumo=' '.join(resumo + ['Saiam do parque às 20h40 para chegar a Ojima às 22h15.']))
         return
@@ -408,10 +408,10 @@ def _shibuya(ativas, r):
     sem_rua = 'sem-takeshita' in ativas
     discos = 'tower-records' in ativas
     if parque:
-        gramado = r.visita('yoyogi', 3, 'Cerejeiras no Yoyogi Park', '10:00', '10:20',
+        gramado = r.visita('yoyogi', 3, 'Yoyogi Park', '10:00', '10:20',
                            tipo='parque', area='Harajuku', horario='Aberto o dia inteiro', bebe='CARRINHO OK',
-                           terreno='Fiquem perto da entrada de Harajuku para facilitar a saída.',
-                           obs='Façam uma pausa no gramado e procurem as cerejeiras perto das alamedas.')
+                           terreno='A entrada de Harajuku fica no caminho de volta à estação.',
+                           obs='Nas alamedas junto ao gramado, vocês podem passear com os carrinhos e fotografar as cerejeiras.')
         r.trecho('p1', 'p2', [gramado], [
             r.pe('p1', 'yoyogi', 1.45, 25, 'Voltem pelo caminho sul e sigam para a entrada do parque.'),
             r.pe('yoyogi', 'p2', 1, 18, 'Voltem pela estação Harajuku até a entrada da Takeshita-dori.'),

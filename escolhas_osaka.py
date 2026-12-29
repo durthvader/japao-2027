@@ -78,7 +78,7 @@ def aquario(ids, r):
         destino = 'p6' if subir else 'tk'
         nak = r.visita('naka',1,'Cafés e brechós de Nakazakicho','17:05' if tarde else '15:50',
                        '18:05' if tarde or not subir else '16:50', area='Nakazakicho',
-                       obs='Entre as casas de madeira, procurem os brechós e as lojas de cerâmica. Para descansar, escolham um café com espaço para os 13.',
+                       obs='Entre as casas de madeira, procurem os brechós e as lojas de cerâmica. Se quiserem provar os doces de um dos cafés, perguntem se há lugar para os 13.',
                        terreno='Algumas lojas têm degraus e pouco espaço para os carrinhos.')
         r.trecho('e7',destino,[nak],[r.pe('e7','naka',1.15,23,'Sigam para o leste e passem ao lado da estação Hankyu.'),
                                     r.pe('naka',destino,1.85,35,'Voltem pelo Grand Front e sigam pelo parque Umekita.')])
@@ -97,8 +97,6 @@ def aquario(ids, r):
 
 def tennoji(ids, r):
     r.p('su')['alerta'] = r.p('su')['alerta'].split(' Quem')[0]
-    r.p('tb')['alerta'] = 'Há banheiro e trocador perto dos restaurantes.'
-    r.a('tb')['obs'] = 'Descansem no gramado ou usem as mesas do parque para alimentar os bebês. Se chover, façam a pausa no Tennoji MIO.'
     r.a('p3')['terreno'] = 'As ruas são planas. Na Yokozuna, peçam uma mesa para 13 com espaço para os carrinhos.'
     if 'hankai' in ids:
         # A estação JR Tennoji também é usada após o parque.
@@ -133,14 +131,13 @@ def tennoji(ids, r):
         r.p('sm')['alerta'] = 'Antes de reservar, confirmem o tipo de ingresso, a idade mínima e o espaço para os carrinhos.'
         next(l for l in r.g['pernas'] if l['de']=='tb')['desc']='Voltem à estação JR Tennoji para seguir até Imamiya.'
         r.g.update(titulo='Sumiyoshi, Shitennoji, sumô no Kaminari e Shinsekai',
-                   resumo='Visitem o Sumiyoshi Taisha de manhã e o Shitennoji depois do almoço. Após a pausa no Tenshiba, peguem o trem da JR para a apresentação das 16h em Imamiya. Às 18h, jantem em Shinsekai.')
+                   resumo='Visitem o Sumiyoshi Taisha de manhã e o Shitennoji depois do almoço. Do Tenshiba, voltem à estação Tennoji e peguem o trem da JR para a apresentação das 16h em Imamiya. Às 18h, jantem em Shinsekai.')
     else:
         r.hora('tb','14:25','15:35')
         passeio = r.visita('jan',None,'Janjan Yokocho e ruas de Shinsekai','15:55','17:45',area='Shinsekai',
                         ponto=dict(lat=34.6499,lng=135.5059,gmaps='Janjan Yokocho, Osaka'),foto='tsutenkaku-dia',
-                        obs='Entrem na galeria Janjan Yokocho, perto do zoológico. Parem para um lanche e passem pelos fliperamas a caminho da torre Tsūtenkaku.',
+                        obs='Entrem na galeria Janjan Yokocho, perto do zoológico. A caminho da torre Tsūtenkaku, há lanchonetes e fliperamas.',
                         terreno='A galeria é estreita. Caminhem em fila nos trechos de maior movimento.')
         r.trecho('tb','p3',[passeio],[r.pe('tb','jan',0.9,20,'Atravessem o parque em direção a Shinsekai.'),
                                       r.pe('jan','p3',0.45,10)])
-        r.g.update(titulo='Sumiyoshi Taisha, Shitennoji e Shinsekai',
-                   resumo='Comecem no santuário Sumiyoshi Taisha. Depois do almoço no Tennoji MIO, visitem o Shitennoji e façam uma pausa no Tenshiba. À tarde, explorem Shinsekai a pé até o jantar às 18h.')
+        r.g['titulo'] = 'Sumiyoshi Taisha, Shitennoji e Shinsekai'

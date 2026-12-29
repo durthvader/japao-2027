@@ -82,7 +82,7 @@ def _volta(ativas, r, universal):
         if 'sem-castelo' in ativas:
             r.hora('p3', '13:10', '15:15')
             r.p('p3')['alerta'] = 'Deixem as malas a partir do meio-dia. A porta abre por código. Entrem no apartamento às 15h e saiam às 15h15.'
-            r.a('p3')['obs'] = 'Aproveitem a espera para descansar perto da estação e cuidar dos bebês. Se o trem atrasar, confirmem o jantar antes das compras.'
+            r.a('p3')['obs'] = 'Até a entrada no apartamento às 15h, dá para conhecer os arredores da estação de Bentencho. Se o trem atrasar, confirmem o jantar antes das compras.'
             r.trecho('e6', 'e4', [], [_metro(r, 'e6', 'e4', 4.9, 18, 'Chuo + Midosuji', 'Troquem em Hommachi para a Midosuji.')])
             r.p('e6')['hora'] = '15:32'
             r.p('e4').update(nome='Shinsaibashi (Midosuji)', hora='15:50', gmaps='Shinsaibashi Station, Osaka')
@@ -113,17 +113,17 @@ def _volta(ativas, r, universal):
                          f'e cheguem ao píer às {chegada.replace(":", "h")}. O barco sai às {barco} e o jantar começa às ' + ('18h45.' if universal else '18h.'))
     elif 'canal' in ativas or 'chuva' in ativas:
         chuva = 'chuva' in ativas
-        trecho = 'uma pausa na galeria coberta' if chuva else 'uma caminhada à beira do canal'
-        passeio = r.visita('dia', None, 'Pausa na Shinsaibashi-suji' if chuva else 'Dotonbori à luz do dia',
+        trecho = 'percorram a parte sul da galeria coberta' if chuva else 'caminhem à beira do canal'
+        passeio = r.visita('dia', None, 'Galeria Shinsaibashi-suji' if chuva else 'Dotonbori à luz do dia',
                            '16:55', '17:45', area='Minami', bebe='CARRINHO OK',
-                           obs=('Tomem um café na parte sul da galeria. Aproveitem a pausa para cuidar dos bebês.' if chuva else
+                           obs=('No trecho sul da galeria, dá para olhar as vitrines e tomar um café enquanto a rua enche no fim da tarde. Sigam pela passagem coberta até a ponte Ebisubashi.' if chuva else
                                 'Na rua dos restaurantes, procurem o caranguejo mecânico na fachada do Kani Doraku. Voltem pela margem do canal.'),
                            ponto=(dict(lat=34.6706, lng=135.5014, gmaps='Shinsaibashi-suji Shopping Street') if chuva else
                                   dict(lat=34.6688, lng=135.5023, gmaps='Dotonbori, Osaka')),
                            foto='2027-03-31-p3' if chuva else 'dotonbori-dia')
         r.trecho('p4', 'p5', [passeio], [r.pe('p4', 'dia', 0.4 if chuva else 0.75, 9 if chuva else 15),
                                          r.pe('dia', 'p5', 0.25, 6)])
-        r.g['resumo'] = f'Almocem no Shinkansen. Depois das compras em Shinsaibashi, façam {trecho}. Jantem às 18h perto da ponte Ebisubashi.'
+        r.g['resumo'] = f'Almocem no Shinkansen. Depois das compras em Shinsaibashi, {trecho}. Jantem às 18h perto da ponte Ebisubashi.'
         r.a('p5')['obs'] = ('Escolham um restaurante na galeria perto da ponte. Se continuar chovendo, sigam pela Ebisubashi-suji até Namba.' if chuva else
                             'Jantem perto da ponte Ebisubashi. Quando os letreiros acenderem, voltem à margem para ver os reflexos na água.')
         if chuva:
@@ -232,9 +232,7 @@ def _museu(r):
 
 
 def _parque(ativas, r):
-    r.g['resumo'] = 'Na véspera, confiram a que horas o parque abre. Ao entrar, consultem no aplicativo o horário de acesso à Nintendo. Façam pausas com os bebês e jantem no CityWalk antes de voltar.'
     r.g['alternativas'][1].update(titulo='Antes de sair do parque', texto='Confiram o trem de volta por Nishikujo e deixem tempo para arrumar as malas antes de dormir. O voo é amanhã.')
-    r.a('at')['obs'] = 'Confiram o tempo de espera e escolham juntos a próxima atração. Antes de mudar de área, parem para lanchar e cuidar dos bebês.'
     r.a('lu')['obs'] = 'Almocem perto da atração que acabaram de visitar. Peçam mesas próximas para os 13 e confirmem se dá para entrar com os carrinhos.'
     r.a('hp')['terreno'] = 'Percorram a vila com os carrinhos e perguntem à equipe onde deixá-los antes de entrar nas atrações.'
     r.a('nt')['obs'] = 'Escolham um restaurante no caminho até a estação e jantem antes de voltar a Bentencho. Amanhã vocês entregam o apartamento.'

@@ -454,7 +454,7 @@
  },
  "2027-03-31": {
   "titulo": "Dia na Universal Studios Japan",
-  "resumo": "Na véspera, confiram a que horas o parque abre. Ao entrar, consultem no aplicativo o horário de acesso à Nintendo. Façam pausas com os bebês e jantem no CityWalk antes de voltar.",
+  "resumo": "Na véspera, confiram a que horas o parque abre. Ao entrar, consultem no aplicativo o horário de acesso à Nintendo. À noite, jantem no CityWalk antes de voltar.",
   "centro": [
    34.669,
    135.445
@@ -496,14 +496,14 @@
    },
    {
     "periodo": "Tarde",
-    "nome": "Atrações e pausa com os bebês",
+    "nome": "Área de Hollywood",
     "area": "Universal Studios Japan",
     "ingresso": null,
     "horario": "conforme as filas",
     "duracao": "2h30",
     "bebe": "CARRINHO OK",
     "terreno": "Usem o Child Switch onde estiver disponível para que os adultos se revezem com os bebês.",
-    "obs": "Confiram o tempo de espera e escolham juntos a próxima atração. Antes de mudar de área, parem para lanchar e cuidar dos bebês."
+    "obs": "Na área de Hollywood, passeiem pelas fachadas de cinema e acompanhem o movimento da montanha-russa Hollywood Dream. Consultem as filas no aplicativo para escolher a próxima atração."
    },
    {
     "periodo": "Tarde",
@@ -581,11 +581,11 @@
     "hora": "11:50",
     "fim": "13:00",
     "gmaps": "Universal Studios Japan, Osaka",
-    "alerta": "O marcador serve de referência para a pausa. Escolham o restaurante conforme as filas e a área em que estiverem."
+    "alerta": "O mapa indica um ponto de referência para o almoço. Escolham o restaurante conforme as filas e a área em que estiverem."
    },
    {
     "id": "at",
-    "ativ": "Atrações e pausa",
+    "ativ": "Área de Hollywood",
     "tipo": "parque",
     "lat": 34.666546,
     "lng": 135.433928,
