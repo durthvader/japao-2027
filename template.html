@@ -4359,7 +4359,7 @@ function montarViagem() {
     const nome = p.etapa ? p.nome : p.alt ? p.titulo : ponta + p.nome;
     const linha = p.etapa ? p.etapa.noites : p.alt ? p.alt : [horario(p), p.area && p.area !== p.nome ? p.area : ""].filter(Boolean).join(" · ");
     const foto = completa && p.foto
-      ? `<img src="fotos/${esc(p.foto.arq)}" alt="" loading="lazy" decoding="async"${p.foto.foco ? ` style="object-position:${esc(p.foto.foco)}"` : ""}>` : "";
+      ? `<img ${JP27Shared.imgFoto(p.foto, esc)} alt="" loading="lazy" decoding="async"${p.foto.foco ? ` style="object-position:${esc(p.foto.foco)}"` : ""}>` : "";
     return `<button type="button" class="vg-item ${classe}" data-k="${p.k}">${selo(p)}<span><small>${esc(linha)}</small><strong>${esc(nome)}</strong></span>${foto}</button>`;
   }
 
@@ -4410,10 +4410,10 @@ function montarViagem() {
   function fotoDoBalao(p, nome) {
     const f = p.foto;
     if (!f) return "";
-    const dados = {src: "fotos/" + f.arq, title: nome, autor: f.autor, lic: f.lic, licurl: f.licurl, pagina: f.pagina, nota: f.nota};
+    const dados = {src: JP27Shared.fotoSrc(f), title: nome, autor: f.autor, lic: f.lic, licurl: f.licurl, pagina: f.pagina, nota: f.nota};
     return `<button type="button" class="photo-trigger pop-photo-trigger" ${Object.keys(dados).map((k) => `data-photo-${k}="${esc(dados[k])}"`).join(" ")} aria-label="Ampliar foto: ${esc(nome)}">
-      <img class="pop-img" src="fotos/${esc(f.arq)}" alt="${esc(f.nota || nome)}"${f.foco ? ` style="object-position:${esc(f.foco)}"` : ""}>${LUPA}</button>
-      <span class="photo-credit">${f.nota ? esc(f.nota) + ". " : ""}<a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a> (<a href="${esc(f.licurl)}" target="_blank" rel="noopener">${esc(f.lic)}</a>)</span>`;
+      <img class="pop-img" ${JP27Shared.imgFoto(f, esc)} alt="${esc(f.nota || nome)}"${f.foco ? ` style="object-position:${esc(f.foco)}"` : ""}>${LUPA}</button>
+      <span class="photo-credit">${f.nota ? esc(f.nota) + ". " : ""}<a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a>${f.lic ? ` (<a href="${esc(f.licurl)}" target="_blank" rel="noopener">${esc(f.lic)}</a>)` : ""}</span>`;
   }
 
   function balao(p) {

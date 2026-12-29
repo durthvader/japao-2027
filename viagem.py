@@ -51,7 +51,8 @@ def foto(fpar, chave, p):
     f = fpar.get(chave)
     if not f:
         return None
-    return limpo({'arq': f['arq'], 'autor': f['autor'], 'lic': f['lic'], 'licurl': f['licurl'],
+    return limpo({'arq': f['arq'], 'externa': f.get('externa'), 'apoio': f.get('apoio'),
+                  'autor': f['autor'], 'lic': f['lic'], 'licurl': f['licurl'],
                   'pagina': f['pagina'], 'foco': p.get('foco'), 'nota': p.get('fotonota')})
 
 

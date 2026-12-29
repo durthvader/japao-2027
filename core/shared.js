@@ -396,6 +396,41 @@
     }
   }
 
+  const apoios = new Map();
+  function fotoSrc(f) {
+    return f.externa || 'fotos/' + f.arq;
+  }
+
+  // A miniatura, a ampliação e os créditos precisam acompanhar a mesma imagem.
+  function imgFoto(f, esc) {
+    if (!f.externa) return 'src="fotos/' + esc(f.arq) + '"';
+    apoios.set(f.arq, f.apoio);
+    return 'src="' + esc(f.externa) + '" referrerpolicy="no-referrer" data-apoio="' + esc(f.arq) + '"';
+  }
+  document.addEventListener('error', function (ev) {
+    const img = ev.target;
+    const arq = img.dataset?.apoio;
+    const apoio = apoios.get(arq);
+    if (!apoio) return;
+    delete img.dataset.apoio;
+    img.src = 'fotos/' + arq;
+    img.alt = apoio.nota;
+    const botao = img.closest('[data-photo-src]');
+    if (!botao) return;
+    botao.dataset.photoSrc = img.getAttribute('src');
+    for (const campo of ['nota', 'pagina', 'autor', 'lic', 'licurl']) {
+      botao.setAttribute('data-photo-' + campo, apoio[campo]);
+    }
+    const bloco = botao.closest('figure') || botao.parentElement;
+    const credito = bloco.querySelector('.photo-credit');
+    const nota = bloco.querySelector('.fig-nota');
+    if (nota) nota.textContent = apoio.nota;
+    if (credito) {
+      renderPhotoCredit(credito, apoio);
+      if (!nota) credito.prepend(apoio.nota + '. ');
+    }
+  }, true);
+
   function extractPhotoInfo(trigger) {
     var id = trigger.getAttribute('data-photo-id');
     var stored = id && photoRegistry[id] ? photoRegistry[id] : {};
@@ -614,7 +649,7 @@
       pageLink.href = info.pagina;
       pageLink.target = '_blank';
       pageLink.rel = 'noopener noreferrer';
-      pageLink.textContent = 'Fonte no Wikimedia Commons';
+      pageLink.textContent = info.pagina.includes('commons.wikimedia.org/') ? 'Fonte no Wikimedia Commons' : 'Foto da bilheteria';
       creditEl.appendChild(pageLink);
       hasParts = true;
     }
@@ -628,6 +663,7 @@
     var parts = dlg._jp27Parts;
 
     photoLastTrigger = trigger || document.activeElement;
+    parts.img.referrerPolicy = 'no-referrer';
     parts.img.src = info.src;
     parts.img.alt = info.title || '';
     parts.titleEl.textContent = info.title || '';
@@ -1254,6 +1290,8 @@
     initPrintDisclosures: initPrintDisclosures,
     initMoreDrawer: initMoreDrawer,
     initTopbarActions: initTopbarActions,
+    fotoSrc: fotoSrc,
+    imgFoto: imgFoto,
     registerPhoto: registerPhoto,
     initPhotoViewer: initPhotoViewer,
     carregarMapa: carregarMapa,

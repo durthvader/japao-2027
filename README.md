@@ -432,8 +432,11 @@ pelo `File:` certo e rode de novo.
 
 A foto mostra o lugar na hora da visita. A parada da manhã leva foto de dia, o jantar leva
 foto de noite e o mirante no fim da tarde leva pôr do sol. Para uma visita sem foto local
-adequada, use `galeria` na parada com o link HTTPS das fotos oficiais. O cartão e os dois
-mapas exibem esse link. Para fotos de apoio, use `nota` para identificar o local na legenda.
+adequada, use `galeria` na parada com o link HTTPS das fotos oficiais. Para mostrar uma
+foto hospedada pela bilheteria no cartão e nos mapas, preencha `oficial` na entrada do
+acervo com `src`, `autor`, `pagina` e `nota`. No dia 17/03, cada casa de sumô tem sua
+própria foto. Se a imagem externa falhar, o navegador usa o WebP local, a legenda e os
+créditos da foto de apoio. A legenda deve identificar o evento e o ano da foto.
 
 Uma alternativa com `ponto` precisa da própria foto. Use `fotoDe` ou indique o arquivo em
 `fotos/cartoes.json`. Uma alternativa que só muda o horário ou o percurso pode usar a foto
@@ -514,7 +517,7 @@ Regere com `python gerar_site.py --usar-extrato-existente` para que a lista de
 `roteiro.html` e as paradas de `dia-NN.html` trazem miniaturas; a foto inteira aparece ao
 abrir a parada ou o balão do pino em `mapa.html`.
 
-As imagens vêm do **Wikimedia Commons**, com licença que permite redistribuição, e ficam
+As imagens locais vêm do **Wikimedia Commons**, com licença que permite redistribuição, e ficam
 reduzidas e recomprimidas em WebP dentro de `fotos/`:
 
 | Uso | Foto | Autor | Licença |

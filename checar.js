@@ -865,6 +865,15 @@ function verificarEscolhas(arq, html, dia) {
         const outro = id.split('.').includes('kaminari');
         const sm = paradas.filter(x => /\bsum[oô](?:\s|$)/i.test(x.ativ));
         const compra = ler(p.c).sm || [];
+        const originais = constante(html, 'FOTOS');
+        const foto = ler(p.f.sm) || originais.sm;
+        const noMapa = mapa.paradas.map(i => m.banco[i]).find(x => x.id === 'sm')?.foto;
+        const casa = outro ? '7784' : '7890';
+        if (!foto?.externa?.startsWith('https://images.japanticket.com/shop/' + casa + '/product/') ||
+            foto.externa !== noMapa?.externa || foto.arq !== noMapa?.arq || !foto.apoio?.nota ||
+            !originais.alt0?.externa || originais.alt0.externa === originais.sm?.externa ||
+            (outro && foto.externa !== originais.alt0.externa))
+          aviso(onde, 'confira as fotos do sumô no cartão e nos mapas');
         if (sm.length !== 1 || sm[0].id !== 'sm' || !sm[0].ativ.includes(outro ? 'Kaminari' : 'Osaka Sumo Shinsekai') ||
             compra.length !== 1 || !compra[0].antes || compra[0].nome !== sm[0].ativ || compra[0].hora !== (outro ? '16:00' : '18:00') ||
             paradas.find(x => x.id === 'p3')?.hora !== (outro ? '18:00' : '19:15') || paradas.some(x => x.id === 'jan') === outro)

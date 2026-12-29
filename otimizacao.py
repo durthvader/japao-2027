@@ -556,7 +556,16 @@ def _cartoes(geo, fotos, cfg=None, universal=False):
             if not baixadas[nome]:
                 raise SystemExit('cartoes.json: falta baixar "%s"; rode fotos.py' % nome)
             usadas.add(nome)
-            fotos['%s-%s' % (data, cid)] = dict(baixadas[nome], luz=f['luz'])
+            foto = dict(baixadas[nome], luz=f['luz'])
+            fotos['%s-%s' % (data, cid)] = foto
+            if 'oficial' in f:
+                # A casa hospeda o original. O app guarda uma foto de apoio com crédito próprio.
+                oficial = f['oficial']
+                apoio = {k: foto[k] for k in ('autor', 'pagina', 'lic', 'licurl')}
+                apoio['nota'] = f['nota']
+                foto.update(apoio=apoio, externa=oficial['src'], autor=oficial['autor'],
+                            pagina=oficial['pagina'], lic='', licurl='')
+                f = dict(f, nota=oficial['nota'])
             for campo, de in (('foco', 'foco'), ('fotonota', 'nota')):
                 alvo.pop(campo, None)
                 if f.get(de):

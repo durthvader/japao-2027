@@ -897,13 +897,16 @@
      "gmaps": "Osaka Sumo Shinsekai, 3-3-26 Ebisunishi, Naniwa-ku, Osaka",
      "hora": "17:40",
      "fim": "19:00",
-     "galeria": "https://www.osaka-sumo-shinsekai.com/#experience",
      "alerta": "Para tentar lutar, avisem a equipe na entrada. A casa escolhe os participantes e não garante cinco vagas no ringue.",
      "must": [
       "Gravuras japonesas na galeria Anime Ukiyo-e, incluída no ingresso",
       "Foto do grupo com os lutadores"
      ],
      "links": [
+      [
+       "Ver fotos oficiais",
+       "https://www.osaka-sumo-shinsekai.com/#experience"
+      ],
       [
        "Ingressos das 18h",
        "https://e.japanticket.com/shops/7890/products/17112/"
@@ -1097,7 +1100,6 @@
       "sm"
      ],
      "texto": "Saiam do Tenshiba às 15h05 e peguem o trem para Imamiya. No Kaminari, a sessão vai das 16h às 17h30. A oferta de primeira fila garante o desafio para até quatro pessoas, com a faixa de sumô sobre a roupa. O jantar passa para as 18h. Na volta, atravessem a Janjan Yokocho a caminho do metrô.",
-     "galeria": "https://lp.sumoshow.jp/en.html#gallery",
      "links": [
       [
        "Ver fotos oficiais",

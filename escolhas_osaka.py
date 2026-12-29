@@ -113,6 +113,7 @@ def tennoji(ids, r):
     r.hora('fim','20:10')
     sm = r.p('sm')
     local = r.g['alternativas'][0]
+    r.f['sm'] = r.f['alt0']
     convite = r.d['compras']['sm'][0]
     convite.update(convite.pop('alternativa'))
     convite['quando'] = convite.pop('abreTexto')
@@ -122,8 +123,8 @@ def tennoji(ids, r):
              obs='Ex-lutadores mostram as técnicas do sumô. Para enfrentar um deles, vocês vestem o mawashi, a faixa de sumô, sobre camiseta e shorts. A oferta de primeira fila da GetYourGuide garante o desafio para até quatro pessoas. A quinta luta depende de confirmação da casa.',
              terreno='A bilheteria cobra ¥500 por bebê de até 2 anos. Perguntem onde guardar os três carrinhos.', bebe='—')
     sm.update({k: local['ponto'][k] for k in ('lat','lng','gmaps')}, ativ=a['nome'], destino='o Kaminari Ichimon',
-              galeria=local['galeria'], hora='15:40', fim='17:30',
-              links=[['Ingressos das 16h',convite['link']]],
+              foco=local['foco'], fotonota=local['fotonota'], hora='15:40', fim='17:30',
+              links=local['links'] + [['Ingressos das 16h',convite['link']]],
               alerta='O valor de ¥13.000 por adulto é o da bilheteria. Antes de comprar, confirmem quantas lutas o ingresso escolhido inclui.',
               must=['Rituais e demonstração dos golpes','Desafio com um ex-lutador para os participantes confirmados','Foto com os lutadores'])
     r.trecho('tb','p3',[
