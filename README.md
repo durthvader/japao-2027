@@ -35,8 +35,8 @@ Também dá para assistir ao sumô em Ginza, em Tóquio, no dia 27/03.
 Cada dia tem um botão **Escolher passeios**. Ativar uma opção muda o programa
 de toda a família, os horários, os trechos e os pinos dos mapas. Uma escolha
 incompatível substitui a anterior. **Restaurar dia** volta ao programa inicial.
-Em 16/03, o café no apartamento começa às 7h45, às 7h15 com o Kizu ou às 8h30
-com o metrô direto para o Kuromon.
+Em 16/03, o café no apartamento começa às 7h45 ou às 7h15 com o Kizu.
+Nos dois casos, o grupo visita o Namba Yasaka às 9h15 e segue para o Kuromon.
 
 O navegador guarda as escolhas em `jp27_escolhas_v1`. **Copiar link do roteiro**
 inclui as opções dos 18 dias e o plano de Osaka. Quem abre o link recebe as

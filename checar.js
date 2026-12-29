@@ -846,6 +846,12 @@ function verificarEscolhas(arq, html, dia) {
       }
       const ler = i => c.banco[i];
       const paradas = p.p.map(ler), pernas = p.l.map(ler), atividades = p.a.map(ler);
+      if (dia.data === '2027-03-16') {
+        const santuario = paradas.findIndex(x => x.id === 'p2' && x.ativ?.includes('Namba Yasaka'));
+        if (santuario < 0 || santuario >= paradas.findIndex(x => x.id === 'p1')) {
+          aviso(onde, 'o grupo visita o Namba Yasaka antes do Kuromon');
+        }
+      }
       const ids = new Set(paradas.map(x => x.id));
       const exibidas = mapa.paradas.map(i => m.banco[i]);
       const estacoes = new Set(mapa.estacoes.map(i => m.banco[i][0]));

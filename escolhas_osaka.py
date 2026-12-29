@@ -4,15 +4,13 @@
 def opcoes(n, universal):
     if n == 2:
         return [
-            dict(id='kizu', nome='Incluir o Mercado Kizu', alt=0, grupo='manha',
+            dict(id='kizu', nome='Incluir o Mercado Kizu', alt=0,
                  texto='Tomem café às 7h15 e saiam às 8h05. Visitem as peixarias do Kizu antes de seguir para Namba Yasaka. O almoço continua no Kuromon.'),
-            dict(id='direto', nome='Ir direto ao Kuromon', alt=1, grupo='manha',
-                 texto='Para pular o Kizu e o santuário, tomem café às 8h30 e saiam às 9h15. Peguem a linha Sakaisuji até Nippombashi.'),
-            dict(id='nakazakicho', nome='Trocar a LUCUA SOUTH por Nakazakicho', alt=2,
+            dict(id='nakazakicho', nome='Trocar a LUCUA SOUTH por Nakazakicho', alt=1,
                  texto='Troquem a visita às lojas da Nintendo e de Star Wars por uma volta entre os cafés e brechós do bairro. Dali, sigam a pé até o Umeda Sky.'),
-            dict(id='tarde', nome='Almoçar às 11h30 e entrar no aquário às 13h30', alt=3,
+            dict(id='tarde', nome='Almoçar às 11h30 e entrar no aquário às 13h30', alt=2,
                  texto='Assim dá para passear mais uma hora no Kuromon. Confiram se há ingressos para o Kaiyukan nesse horário.'),
-            dict(id='sem-mirante', nome='Pular o mirante se o céu fechar', alt=4,
+            dict(id='sem-mirante', nome='Pular o mirante se o céu fechar', alt=3,
                  texto='Fiquem mais tempo nas lojas ou nos cafés e sigam direto para o jantar no subsolo do Umeda Sky.'),
         ]
     return [
@@ -50,14 +48,6 @@ def aquario(ids, r):
              r.pe('ie','kz',0.45,8,'Sigam pela saída oeste até o mercado.'),
              r.pe('kz','p2',0.92,18,'Sigam a pé para o santuário de Namba Yasaka.')])
         manha = 'Visitem o Mercado Kizu e o santuário Namba Yasaka'
-    if 'direto' in ids:
-        base.update(hora='09:15', cafe='08:30', fimCafe='09:00')
-        r.trecho('base','p1',[r.estacao('sk','Tengachaya (Sakaisuji)',34.63768,135.49713),
-                             r.estacao('np','Nippombashi (Sakaisuji)',34.66679,135.50739)],
-            [r.pe('base','sk',0.2,4),r.trem('sk','np',3.5,9,240,'Sakaisuji','Sigam no sentido de Tenjimbashisuji Rokuchome.'),
-             r.pe('np','p1',0.4,7,'Entrem pela ponta norte da galeria do Kuromon.')])
-        manha = 'Peguem o metrô direto até Nippombashi'
-
     if tarde:
         r.hora('p1','09:55','12:20')
         r.a('p1')['obs'] = ('Percorram as bancas com calma e aproveitem a manhã para provar as frutas. '
@@ -86,7 +76,7 @@ def aquario(ids, r):
         r.hora('lc',inicio,fim)
     if bairro:
         destino = 'p6' if subir else 'tk'
-        nak = r.visita('naka',2,'Cafés e brechós de Nakazakicho','17:05' if tarde else '15:50',
+        nak = r.visita('naka',1,'Cafés e brechós de Nakazakicho','17:05' if tarde else '15:50',
                        '18:05' if tarde or not subir else '16:50', area='Nakazakicho',
                        obs='Entre as casas de madeira, procurem os brechós e as lojas de cerâmica. Para descansar, escolham um café com espaço para os 13.',
                        terreno='Algumas lojas têm degraus e pouco espaço para os carrinhos.')
