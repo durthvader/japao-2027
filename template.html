@@ -4406,8 +4406,8 @@ function montarViagem() {
     if (!f) return "";
     const dados = {src: "fotos/" + f.arq, title: nome, autor: f.autor, lic: f.lic, licurl: f.licurl, pagina: f.pagina, nota: f.nota};
     return `<button type="button" class="photo-trigger pop-photo-trigger" ${Object.keys(dados).map((k) => `data-photo-${k}="${esc(dados[k])}"`).join(" ")} aria-label="Ampliar foto: ${esc(nome)}">
-      <img class="pop-img" src="fotos/${esc(f.arq)}" alt="${esc(nome)}"${f.foco ? ` style="object-position:${esc(f.foco)}"` : ""}>${LUPA}</button>
-      <span class="photo-credit"><a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a> (<a href="${esc(f.licurl)}" target="_blank" rel="noopener">${esc(f.lic)}</a>)</span>`;
+      <img class="pop-img" src="fotos/${esc(f.arq)}" alt="${esc(f.nota || nome)}"${f.foco ? ` style="object-position:${esc(f.foco)}"` : ""}>${LUPA}</button>
+      <span class="photo-credit">${f.nota ? esc(f.nota) + ". " : ""}<a href="${esc(f.pagina)}" target="_blank" rel="noopener">${esc(f.autor)}</a> (<a href="${esc(f.licurl)}" target="_blank" rel="noopener">${esc(f.lic)}</a>)</span>`;
   }
 
   function balao(p) {
@@ -4420,7 +4420,7 @@ function montarViagem() {
       : p.ic === "estacao" ? "" : `<a class="popup-link" href="${p.d.url}#${p.alt ? "alt-" + p.i : "c-" + p.id}">${p.alt ? "Ver nas alternativas do dia" : "Ver no programa do dia"}</a>`;
     return `<div class="place-popup">${fotoDoBalao(p, nome)}<span class="pop-eyebrow">${esc(p.ic === "estacao" ? "Estação" : antes)}</span><h3>${esc(nome)}</h3>
       ${p.func ? `<strong class="pop-hours">Funcionamento: ${esc(p.func)}</strong>` : ""}${texto ? `<p class="pop-desc">${esc(texto)}</p>` : ""}
-      <div class="popup-actions">${acao}${!dia && p.d ? `<button type="button" class="popup-link" data-dia="${p.d.n}">Ver só este dia</button>` : ""}
+      <div class="popup-actions">${p.galeria ? `<a class="popup-link" href="${esc(p.galeria)}" target="_blank" rel="noopener">Ver fotos oficiais</a>` : ""}${acao}${!dia && p.d ? `<button type="button" class="popup-link" data-dia="${p.d.n}">Ver só este dia</button>` : ""}
       <a class="popup-link" href="${esc(googleMaps(p))}" target="_blank" rel="noopener">Abrir no Google Maps</a></div></div>`;
   }
 

@@ -55,15 +55,6 @@ def foto(fpar, chave, p):
                   'pagina': f['pagina'], 'foco': p.get('foco'), 'nota': p.get('fotonota')})
 
 
-def foto_da_alternativa(fpar, data, i, x, por_id):
-    """A foto própria ou, na falta dela, a da primeira parada citada, como na página do dia."""
-    propria = foto(fpar, '%s-alt%d' % (data, i), x)
-    if propria:
-        return propria
-    citada = next((r for r in x.get('refs') or [] if '%s-%s' % (data, r) in fpar), None)
-    return foto(fpar, '%s-%s' % (data, citada), por_id[citada]) if citada else None
-
-
 def costa(de, para):
     """As estações do Tokaido entre as duas pontas de um trecho de trem-bala."""
     def perto(p):
@@ -93,6 +84,7 @@ def dia(n, d, g, etapa, fpar):
             'area': a.get('area'), 'bebe': a.get('bebe'), 'func': a.get('horario'), 'custo': a.get('ingresso'),
             'gm': p.get('gmaps') or nome,
             'ponta': ('Saída' if p['id'] == 'base' else 'Chegada') if hotel else None,
+            'galeria': p.get('galeria'),
             'foto': foto(fpar, '%s-%s' % (d['data'], p['id']), p)}))
     fatos = ['%s km' % paginas.km(t['km']), '%s em trajetos' % paginas.duracao(t['min'])]
     if t.get('km_pe'):
@@ -115,7 +107,7 @@ def dia(n, d, g, etapa, fpar):
             'i': i, 'tipo': x['tipo'], 'titulo': x['titulo'], 'texto': x['texto'], 'nome': x['ponto']['nome'],
             'lat': x['ponto']['lat'], 'lng': x['ponto']['lng'], 'gm': x['ponto'].get('gmaps') or x['ponto']['nome'],
             'cidade': cidade_do_ponto(x['ponto']['lat'], x['ponto']['lng']),
-            'foto': foto_da_alternativa(fpar, d['data'], i, x, por_id)})
+            'foto': foto(fpar, '%s-alt%d' % (d['data'], i), x)})
             for i, x in enumerate(g.get('alternativas') or []) if x.get('ponto')],
     }
 

@@ -1664,12 +1664,13 @@ function fotoCredito(f) {
 
 function foto(p, titulo) {
   const f = FOTOS[p.id];
+  if (p.galeria) return linksVisita({links: [["Abrir galeria oficial de fotos", p.galeria]]});
   if (!f) return "";
   const nota = p.fotonota || "";
   return `<figure class="fig">
     <div class="fig-frame" style="background-image:url(${f.lqip})">
       <button type="button" class="photo-trigger" ${photoTriggerAttrs(f, titulo, nota)}>
-        <img src="fotos/${esc(f.arq)}" alt="${esc(titulo)}" loading="lazy" decoding="async"
+        <img src="fotos/${esc(f.arq)}" alt="${esc(nota || titulo)}" loading="lazy" decoding="async"
           width="620" height="465"${enquadra(p)}>
         ${ZOOM_ICON_SVG}
       </button>
@@ -1909,9 +1910,10 @@ if (GUIAS[DIA.data]) {
 
 /* ---- alternativas ---- */
 const LBL = { troca: "Troca", corte: "Corte", extra: "Se sobrar tempo", planob: "Plano B", aviso: "Atenção" };
-/* a foto própria ou, na falta dela, a da primeira parada citada, com a legenda e o enquadramento de cada uma */
+/* Um ponto próprio precisa de foto própria. As referências podem indicar o que sai do dia. */
 function altFoto(x, i) {
   if (FOTOS["alt" + i]) return [FOTOS["alt" + i], x];
+  if (x.ponto) return [null, x];
   const p = GEO.paradas.find(p => FOTOS[p.id] && p.id === (x.refs || []).find(r => FOTOS[r]));
   return p ? [FOTOS[p.id], p] : [null, x];
 }
@@ -1928,7 +1930,7 @@ if (!altsList.length) {
     return `<article class="alt" data-alt="${i}">
       ${f ? `<figure class="alt-fig">
         <button type="button" class="photo-trigger" ${photoTriggerAttrs(f, x.titulo || "", nota)}>
-          <img src="fotos/${esc(f.arq)}" alt="${esc(x.titulo || "")}" loading="lazy" decoding="async"${enquadra(dono)}>
+          <img src="fotos/${esc(f.arq)}" alt="${esc(nota || x.ponto?.nome || x.titulo || "")}" loading="lazy" decoding="async"${enquadra(dono)}>
           ${ZOOM_ICON_SVG}
         </button>
         <figcaption class="photo-credit">${nota ? `${esc(nota)}. ` : ""}Foto: ${fotoCredito(f)}</figcaption>
@@ -2095,8 +2097,8 @@ async function initLeafletMap() {
     const a = at(p);
     const fp = FOTOS[p.id];
     const popImg = fp
-      ? `<button type="button" class="photo-trigger pop-photo-trigger" ${photoTriggerAttrs(fp, nomeDe(p), p.fotonota || "")}><img class="pop-img" src="fotos/${esc(fp.arq)}" alt="${esc(nomeDe(p))}" loading="lazy"${enquadra(p)}>${ZOOM_ICON_SVG}</button>` +
-        `<span class="photo-credit">${fotoCredito(fp)}</span>`
+      ? `<button type="button" class="photo-trigger pop-photo-trigger" ${photoTriggerAttrs(fp, nomeDe(p), p.fotonota || "")}><img class="pop-img" src="fotos/${esc(fp.arq)}" alt="${esc(p.fotonota || nomeDe(p))}" loading="lazy"${enquadra(p)}>${ZOOM_ICON_SVG}</button>` +
+        `<span class="photo-credit">${p.fotonota ? esc(p.fotonota) + ". " : ""}${fotoCredito(fp)}</span>`
       : "";
     const eyebrowParts = [];
     if (dataCurta) eyebrowParts.push(dataCurta);
@@ -2120,6 +2122,7 @@ async function initLeafletMap() {
         descHtml +
         (p.aprox ? '<span class="pop-approx">Ponto aproximado</span>' : "") +
         `<div class="popup-actions">` +
+          (p.galeria ? `<a class="popup-link" href="${esc(p.galeria)}" target="_blank" rel="noopener">Ver fotos oficiais</a>` : "") +
           irCardBtn +
           `<a class="popup-link" href="${gm(p.gmaps || nomeDe(p), p)}" target="_blank" rel="noopener">Abrir no Google Maps</a>` +
         `</div>` +
@@ -2168,8 +2171,8 @@ async function initLeafletMap() {
     }).addTo(map);
     const [af, dono] = altFoto(x, i);
     const altPopImg = af
-      ? `<button type="button" class="photo-trigger pop-photo-trigger" ${photoTriggerAttrs(af, x.titulo || x.ponto.nome, dono.fotonota || "")}><img class="pop-img" src="fotos/${esc(af.arq)}" alt="${esc(x.titulo || x.ponto.nome)}" loading="lazy"${enquadra(dono)}>${ZOOM_ICON_SVG}</button>` +
-        `<span class="photo-credit">${fotoCredito(af)}</span>`
+      ? `<button type="button" class="photo-trigger pop-photo-trigger" ${photoTriggerAttrs(af, x.ponto.nome, dono.fotonota || "")}><img class="pop-img" src="fotos/${esc(af.arq)}" alt="${esc(dono.fotonota || x.ponto.nome)}" loading="lazy"${enquadra(dono)}>${ZOOM_ICON_SVG}</button>` +
+        `<span class="photo-credit">${dono.fotonota ? esc(dono.fotonota) + ". " : ""}${fotoCredito(af)}</span>`
       : "";
     const altDesc = resumoCurtoPopup(x.texto || "");
     x._m.bindPopup(

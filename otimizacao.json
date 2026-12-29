@@ -229,6 +229,7 @@
     },
     {
      "usa": "2027-03-15/p2",
+     "fotonota": "Entrada leste da estação Tengachaya, na região do jantar",
      "hora": "19:50",
      "fim": "20:45",
      "alerta": null
@@ -696,7 +697,6 @@
       "lc"
      ],
      "texto": "De Umeda, caminhem até as casas de madeira de Nakazakicho. Há cafés pequenos, brechós e lojas de cerâmica nas vielas. Voltem à LUCUA SOUTH para o encontro das 17h05 no térreo. As ruas são estreitas e alguns cafés têm pouco espaço para carrinhos.",
-     "fotoDe": "2027-03-16-p7",
      "ponto": {
       "nome": "Nakazakicho",
       "lat": 34.7072,
@@ -879,8 +879,7 @@
      "hora": "15:40",
      "fim": "17:30",
      "gmaps": "Osaka Sumo Show Kaminari Ichimon",
-     "fotoDe": "2027-03-17-sumo",
-     "fotonota": "Treino de sumô em Tóquio",
+     "galeria": "https://lp.sumoshow.jp/en.html#gallery",
      "alerta": "Reserve apenas para os interessados. Confirme o tipo de ingresso, a idade mínima e o espaço para carrinhos. Quem quiser só assistir ao torneio profissional precisa ir à EDION Arena, em Namba.",
      "must": [
       "Demonstração de técnica por ex-lutadores",
@@ -3912,9 +3911,9 @@
      "titulo": "Se chover",
      "texto": "Com chuva, troque o jardim pelo museu da torre se as escadas forem viáveis. Depois do almoço, o grupo pode ir direto ao Namba Parks. As lojas de Den Den Town ficam em ruas abertas.",
      "refs": [
+      "mo",
       "nm",
-      "cs",
-      "mo"
+      "cs"
      ]
     },
     {

@@ -5,7 +5,7 @@
   "rapit": {"arquivo": "Nankai 50000 Series at Kansai Airport Station 2018-07-27.jpg", "luz": "interna"},
   "kix-pista-noite": {"arquivo": "Night Shot of Terminal (7582547576).jpg", "luz": "noite"},
   "castelo-sem-flor": {"arquivo": "Osaka Osaka-jo Hauptturm 26.jpg", "luz": "dia", "foco": "center 10%"},
-  "tengachaya-manha": {"arquivo": "天下茶屋駅 東口 2022.jpg", "luz": "dia"},
+  "tengachaya-manha": {"arquivo": "天下茶屋駅 東口 2022.jpg", "luz": "dia", "nota": "Entrada leste da estação Tengachaya"},
   "keihan": {"arquivo": "Keihan 8000 series 2017-01-01.jpg", "luz": "dia", "foco": "85% center"},
   "nawate-dori": {"arquivo": "Nawate dori kyoto.JPG", "luz": "dia"},
   "ponte-yamato": {"arquivo": "大和橋（京都市）.JPG", "luz": "dia"},
@@ -31,14 +31,13 @@
   "shibuya-noite": {"arquivo": "Tokyo Shibuya Scramble Crossing 2021-04-27.jpg", "luz": "noite"},
   "shibuya-center-gai": {"arquivo": "Shibuya Center-gai at night 201704.jpg", "luz": "noite"},
   "estacao-toquio": {"arquivo": "Marunouchi & Tokyo Station 1.jpg", "luz": "dia"},
-  "bentencho-tarde": {"arquivo": "Bentencho Station (JR) 20190130-1.jpg", "luz": "dia"},
+  "bentencho-tarde": {"arquivo": "Bentencho Station (JR) 20190130-1.jpg", "luz": "dia", "nota": "Estação JR Bentencho, perto do apartamento"},
   "yamato-caminhao": {"arquivo": "Toyota Dyna U600 2022.jpg", "luz": "dia"},
   "seul-palacio": {"arquivo": "Side of Geunjeongjeon.jpg", "luz": "dia", "foco": "center 10%"},
-  "okonomiyaki": {"arquivo": "2019-11-15 Okonomiyaki at Namba.jpg", "luz": "interna"},
   "seul-bukchon": {"arquivo": "Bukchon Hanok Village Mar 2025 28.jpg", "luz": "dia"},
   "gozabune": {"arquivo": "Osaka Castle (224515369).jpeg", "luz": "dia", "foco": "center 90%"},
-  "bentencho-manha": {"arquivo": "Bentencho Station (JR) 20190130-2.jpg", "luz": "dia"},
-  "bentencho-jr": {"arquivo": "JR Bentenchō Station 2020.jpg", "luz": "dia"},
+  "bentencho-manha": {"arquivo": "Bentencho Station (JR) 20190130-2.jpg", "luz": "dia", "nota": "Entrada da estação JR Bentencho, perto do apartamento"},
+  "bentencho-jr": {"arquivo": "JR Bentenchō Station 2020.jpg", "luz": "dia", "nota": "Entorno da estação JR Bentencho, perto do apartamento"},
   "trem-kix": {"arquivo": "JRW 225-5000 Kansai Airport Rapid at Kansai Airport Station 2016-08-25.jpg", "luz": "interna", "foco": "30% 40%"},
   "kix-anoitecer": {"arquivo": "Twilight take off at Osaka Kansai International Airport.jpg", "luz": "noite"},
   "taxi-osaka": {"arquivo": "Kokusaikogyo-osaka-taxi.jpg", "luz": "dia"},
@@ -46,7 +45,6 @@
   "ponte-tatsumi": {"arquivo": "祇園 巽橋.JPG", "luz": "dia", "foco": "30% center"},
   "mishima-saida-sul": {"arquivo": "Mishima Station south exit - 2024 April 14 various 14 53 40 220000.jpeg", "luz": "dia"},
   "armarios": {"arquivo": "それは詐欺 (47476794282).jpg", "luz": "interna", "nota": "Armários da estação Ueno, em Tóquio"},
-  "kix-embarque": {"arquivo": "JP 日本 Japan 關西國際 Kansai International Airport 05.jpg", "luz": "interna"},
   "kodaiji-noite": {"arquivo": "高台寺 03.JPG", "luz": "tarde"},
   "nishiki-conservas": {"arquivo": "Nishiki Market (38212708871).jpg", "luz": "dia"},
   "nishi-honganji-karamon": {"arquivo": "2023.08.14 Kara-mon in Nishi Hongwanji.jpg", "luz": "dia"},
@@ -88,19 +86,25 @@
   "museu-osaka": {"arquivo": "- panoramio - jetsun (64).jpg", "luz": "interna", "foco": "center 52%"},
   "kizu": {"arquivo": "Osaka Kizu Wholesale Market 2018-01-07 (41186542061).jpg", "luz": "dia", "foco": "center 62%"},
   "usj-globo": {"arquivo": "Universal Studios Japan entrance.jpg", "luz": "dia", "foco": "center 66%"},
-  "usj-noite": {"arquivo": "Minion Park at night.jpg", "luz": "noite", "foco": "center 46%"},
   "usj-nintendo": {"arquivo": "USJ Super Nintendo World overview.jpg", "luz": "dia", "foco": "center 50%"},
   "usj-potter": {"arquivo": "Harry Potter and the Forbidden Journey USJ.JPG", "luz": "dia", "foco": "center 30%"},
   "usj-almoco": {"arquivo": "Lunch at Kinopio's Cafe.jpg", "luz": "interna", "foco": "center 45%", "nota": "Almoço no Kinopio’s Cafe, em Super Nintendo World"},
   "usj-atracoes": {"arquivo": "Hollywood Dream – The Ride 06.jpg", "luz": "dia", "foco": "center 44%"},
   "morinomiya": {"arquivo": "Morinomiya Q's MALL BASE (1).jpg", "luz": "dia", "foco": "center 52%"},
   "lucua-south": {"arquivo": "大阪駅中央南口.jpg", "luz": "dia", "foco": "center 80%"},
-  "dotonbori-dia": {"arquivo": "Dotonbori Osaka Japan01-r.jpg", "luz": "dia"}
+  "dotonbori-dia": {"arquivo": "Dotonbori Osaka Japan01-r.jpg", "luz": "dia", "nota": "Rua dos restaurantes em Dotonbori, perto da ponte Ebisubashi"},
+  "edion-osaka": {"arquivo": "EDION ARENA OSAKA (1).jpg", "luz": "dia", "foco": "center 50%"},
+  "nakazakicho": {"arquivo": "RZ Planet Plus One.jpg", "luz": "dia", "foco": "center 67%"},
+  "tenjinbashi": {"arquivo": "Tenjinbashisuji shopping street - panoramio (49).jpg", "luz": "interna", "foco": "center 36%", "nota": "Entrada do trecho 5 da galeria, vista do trecho 6"},
+  "kix-terminal1": {"arquivo": "KIX T1 Departure.jpg", "luz": "interna", "foco": "center 60%", "nota": "Balcões de embarque internacional do Terminal 1 de Kansai"},
+  "citywalk-osaka": {"arquivo": "Universal Citywalk Osaka at night 1.jpg", "luz": "noite", "foco": "center 50%"},
+  "namba-leao": {"arquivo": "Namba Yasaka-Jinja.png", "luz": "dia", "foco": "center 40%"},
+  "namba-restaurantes": {"arquivo": "Namba Parks Level 6 2013.jpg", "luz": "interna", "foco": "center 52%", "nota": "Área de restaurantes no 6º andar do Namba Parks em 2013"}
  },
  "cartoes": {
   "2027-03-15": {"p1": "kix-plataforma", "alt0": "rapit", "alt1": "kix-pista-noite"},
-  "2027-03-16": {"alt0": "kizu", "lc": "lucua-south"},
-  "2027-03-17": {"su": "sumiyoshi", "al": "tennoji-mio", "p3": "shinsekai-noite"},
+  "2027-03-16": {"alt0": "kizu", "lc": "lucua-south", "p2": "namba-leao", "alt2": "nakazakicho"},
+  "2027-03-17": {"su": "sumiyoshi", "al": "tennoji-mio", "p3": "shinsekai-noite", "alt1": "edion-osaka"},
   "2027-03-18": {"p1": "tengachaya-manha", "p2": "keihan", "lg": "nawate-dori", "p3": "ponte-yamato", "jt": "kawaramachi-noite", "sk": "ponte-tatsumi", "alt0": "nishiki-conservas", "sj": "samurai-museu"},
   "2027-03-19": {"al": "estacao-kyoto", "e9": "pontocho-sexta", "alt0": "nijo-noite", "alt1": "nishi-honganji-karamon", "kd": "kodaiji-noite", "p7": "hanamikoji-dia", "alt4": "kodaiji-dia", "alt5": "otani-sobyo"},
   "2027-03-20": {"e3": "arashiyama-rua", "jt": "ginza-lion", "alt5": "adashino"},
@@ -114,8 +118,8 @@
   "2027-03-28": {"p5": "yodobashi-tarde", "jt": "yodobashi-noite", "alt4": "yamato-furgao", "alt1": "yakiniku"},
   "2027-03-29": {"jt": "shibuya-noite", "alt4": "shibuya-center-gai", "gy": "meiji-casa-de-cha", "al": "okonomiyaki-chapa", "alt5": "nakameguro-noite"},
   "2027-03-30": {"p1": "estacao-toquio", "p3": "bentencho-tarde", "alt1": "yamato-caminhao", "alt2": "seul-palacio", "am": "amerikamura", "p5": "dotonbori-canal-noite"},
-  "2027-03-31": {"jd": "okonomiyaki", "alt0": "seul-bukchon", "alt2": "gozabune", "alt4": "castelo-sem-flor", "nm": "nishinomaru", "np": "namba-parks", "mo": "morinomiya", "alt6": "museu-osaka", "alt7": "dotonbori-dia"},
-  "2027-04-01": {"p1": "bentencho-manha", "mg": "bentencho-jr", "p2": "trem-kix", "fim": "kix-anoitecer", "alt3": "taxi-osaka", "alt2": "kix-embarque", "mu": "museu-osaka"}
+  "2027-03-31": {"jd": "namba-restaurantes", "alt0": "seul-bukchon", "alt2": "gozabune", "alt4": "castelo-sem-flor", "nm": "nishinomaru", "np": "namba-parks", "mo": "morinomiya", "alt6": "museu-osaka", "alt7": "dotonbori-dia"},
+  "2027-04-01": {"p1": "bentencho-manha", "mg": "bentencho-jr", "p2": "trem-kix", "fim": "kix-anoitecer", "alt3": "taxi-osaka", "alt2": "kix-terminal1", "mu": "museu-osaka", "tn": "tenjinbashi"}
  },
  "luz": {
   "paradas/2027-03-16-p2.webp": "noite",
@@ -150,6 +154,6 @@
  },
  "universal": {
   "2027-03-30": {"p1": "estacao-toquio", "p3": "bentencho-tarde", "alt1": "yamato-caminhao", "p5": "dotonbori-canal-noite", "nm": "nishinomaru"},
-  "2027-03-31": {"us": "usj-globo", "ni": "usj-nintendo", "lu": "usj-almoco", "at": "usj-atracoes", "hp": "usj-potter", "nt": "usj-noite"}
+  "2027-03-31": {"us": "usj-globo", "ni": "usj-nintendo", "lu": "usj-almoco", "at": "usj-atracoes", "hp": "usj-potter", "nt": "citywalk-osaka"}
  }
 }

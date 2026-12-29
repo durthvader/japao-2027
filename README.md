@@ -412,9 +412,14 @@ primeira rodada a busca por "Kuromon Ichiba Market" trouxe uma réplica do merca
 shopping, e "Nakazakicho" trouxe a plataforma do metrô. Quando vier ruim, troque o termo
 pelo `File:` certo e rode de novo.
 
-A foto mostra o lugar na hora da visita: parada da manhã leva foto de dia, jantar leva foto
-de noite, mirante no fim da tarde leva pôr do sol. Todo card tem foto, inclusive os de trem,
-refeição, check-in e alternativa. Esses ficam em `fotos/cartoes.json`, que tem quatro partes:
+A foto mostra o lugar na hora da visita. A parada da manhã leva foto de dia, o jantar leva
+foto de noite e o mirante no fim da tarde leva pôr do sol. Para uma visita sem foto local
+adequada, use `galeria` na parada com o link HTTPS das fotos oficiais. O cartão e os dois
+mapas exibem esse link. Para fotos de apoio, use `nota` para identificar o local na legenda.
+
+Uma alternativa com `ponto` precisa da própria foto. Use `fotoDe` ou indique o arquivo em
+`fotos/cartoes.json`. Uma alternativa que só muda o horário ou o percurso pode usar a foto
+da primeira parada citada em `refs`. O arquivo `fotos/cartoes.json` contém:
 
 - `acervo`: um nome para cada arquivo do Commons, com a luz em que foi feito (`dia`, `tarde`,
   `noite` ou `interna`), o enquadramento (`foco`, como `center 30%`) e uma `nota`, quando a
@@ -425,9 +430,9 @@ refeição, check-in e alternativa. Esses ficam em `fotos/cartoes.json`, que tem
 - `foco`: o enquadramento dessas mesmas fotos, para o recorte estreito da miniatura e a faixa
   larga da alternativa não cortarem o assunto.
 
-`node checar.js` calcula o pôr do sol de cada parada e acusa card sem foto, foto de noite em
-visita de dia e foto de dia em visita que começa depois de escurecer. Ao mudar o horário de
-uma parada, rode-o para saber se a foto ainda serve.
+`node checar.js` compara as fotos do mapa geral com as de cada dia e verifica se os pontos
+alternativos têm foto própria. Também calcula o pôr do sol e verifica se a luz das fotos
+combina com o horário da visita. Confira o conteúdo das imagens ao mudar o roteiro.
 
 As fotos das paradas são carregadas pelo navegador quando a pessoa abre o detalhe da
 parada em `dia-NN.html` ou o balão de um pino em `mapa.html`; em `dia-NN.html`, o

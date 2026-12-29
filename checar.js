@@ -252,7 +252,9 @@ function verificarMapaDaViagem(parque = false) {
   if (mapa.dias.length !== (parque ? 2 : 18)) aviso('mapa.html', 'o mapa tem ' + mapa.dias.length + ' dias');
   for (const d of mapa.dias) {
     const pagina = fs.readFileSync(path.join(BASE, d.url), 'utf8');
-    const geo = parque ? constante(pagina, 'UNIVERSAL').geo : constante(pagina, 'GEO');
+    const plano = parque ? constante(pagina, 'UNIVERSAL') : null;
+    const geo = plano ? plano.geo : constante(pagina, 'GEO');
+    const fotos = plano ? plano.fotos : constante(pagina, 'FOTOS');
     const numero = {}, doDia = {};
     let n = 0;
     for (const p of geo.paradas) {
@@ -266,14 +268,25 @@ function verificarMapaDaViagem(parque = false) {
       paradas++;
       if (!doDia[p.id]) aviso('mapa.html', onde(p.id) + ' nao existe na pagina do dia');
       else if ((p.n || 0) !== (numero[p.id] || 0)) aviso('mapa.html', onde(p.id) + ' tem outro numero na pagina do dia');
-      if (!p.foto && !p.ponta) aviso('mapa.html', onde(p.id) + ' sem foto');
+      if (!p.foto && !p.galeria && !p.ponta) aviso('mapa.html', onde(p.id) + ' sem foto');
+      if (p.foto?.arq !== fotos[p.id]?.arq || p.galeria !== doDia[p.id]?.galeria) {
+        aviso('mapa.html', onde(p.id) + ' com foto ou galeria diferente da página do dia');
+      }
       if (!p.hora) aviso('mapa.html', onde(p.id) + ' sem hora');
     }
     const lugares = new Set(d.paradas.map(p => p.id).concat(d.estacoes.map(s => s[0])));
     for (const t of d.pernas) if (!lugares.has(t[0]) || !lugares.has(t[1])) aviso('mapa.html', 'dia ' + d.n + ' com trecho solto: ' + t[0] + ' a ' + t[1]);
+    for (const [i, x] of (geo.alternativas || []).entries()) {
+      if (x.ponto && !d.alternativas.some(a => (a.i || 0) === i)) {
+        aviso('mapa.html', 'dia ' + d.n + ' sem o ponto ' + x.ponto.nome);
+      }
+    }
     for (const a of d.alternativas) {
       const x = (geo.alternativas || [])[a.i || 0];
       if (!x || x.titulo !== a.titulo) aviso('mapa.html', 'dia ' + d.n + ' com alternativa trocada: ' + a.titulo);
+      if (!a.foto || a.foto.arq !== fotos['alt' + (a.i || 0)]?.arq) {
+        aviso('mapa.html', 'dia ' + d.n + ' sem a foto própria de ' + a.nome);
+      }
     }
   }
   console.log('mapa da viagem   ' + mapa.dias.length + ' dias e ' + paradas + ' paradas iguais aos das paginas dos dias');
@@ -706,6 +719,10 @@ function verificarFotos(arq, data, geo, fotos) {
     && !((p.id === 'base' || p.id === 'fim') && p.ai == null));
   for (const p of cards) {
     const nome = p.id + ' (' + (p.ativ || p.nome) + ')', f = fotos[p.id];
+    if (p.galeria) {
+      if (f || !/^https:\/\/[^/\s]+\/\S+$/.test(p.galeria)) aviso(arq, 'revise a galeria oficial de ' + nome);
+      continue;
+    }
     if (!f) {
       aviso(arq, 'card sem foto: ' + nome);
       continue;
@@ -717,7 +734,9 @@ function verificarFotos(arq, data, geo, fotos) {
     }
   }
   (geo.alternativas || []).forEach((a, i) => {
-    if (!fotos['alt' + i] && !(a.refs || []).some(r => fotos[r])) {
+    if (a.ponto && !fotos['alt' + i]) {
+      aviso(arq, 'falta foto própria para o ponto ' + a.ponto.nome);
+    } else if (!fotos['alt' + i] && !(a.refs || []).some(r => fotos[r])) {
       aviso(arq, 'alternativa sem foto: ' + a.titulo);
     }
   });
