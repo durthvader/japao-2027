@@ -1086,6 +1086,7 @@ body {
   <header class="day-hero">
     <h1>__TITULO__</h1>
     <p class="day-data" id="dayData"></p>
+__SELETOR_OSAKA__
     <ul class="day-facts" id="dayFacts" aria-label="O dia em números"></ul>
     <p class="day-resumo" id="dayResumo"></p>
     <p class="day-lodging" id="dayLodging"></p>
@@ -1153,6 +1154,8 @@ body {
 const DIA = __DIA__;
 const GEO = __GEO__;
 const FOTOS = __FOTOS__;   // por id de parada: arquivo, credito e placeholder
+const UNIVERSAL = __UNIVERSAL__;
+window.JP27Shared.programaOsaka(UNIVERSAL, DIA, GEO, FOTOS);
 try { if (DIA && DIA.etapaId) localStorage.setItem("jp27_etapa", DIA.etapaId); } catch (e) {}
 const el = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -1247,6 +1250,9 @@ const comprado = (c) => !!marcadas["compra-" + c.id];
   if (faltam.length) frases.push(`Comprar antes: ${lista(faltam.map(c => `${elo(c)} (${esc(c.prazo || (c.aberto ? "venda aberta" : "venda em " + c.curto.toLowerCase()))})`))}.`);
   if (prontas.length) frases.push(`Comprado: ${lista(prontas.map(elo))}.`);
   if (vale.length) frases.push(`Vale reservar: ${lista(vale.map(elo))}.`);
+  if (["2027-03-17", "2027-03-27"].includes(DIA.data)) {
+    frases.push('<a href="guias.html#sumo">Compare os preços e as opções de sumô em Osaka e Tóquio</a>.');
+  }
   if (frases.length) {
     el("dayComprar").innerHTML = ic("ingresso") + `<span>${frases.join(" ")}</span>`;
     el("dayComprar").hidden = false;

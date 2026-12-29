@@ -244,14 +244,15 @@ function verificarAncoras(arq, html) {
 
 /* O mapa da viagem repete os 18 dias. O numero de cada parada, a foto e o endereco do card
  * precisam ser os mesmos da pagina do dia, porque o balao leva de um para o outro. */
-function verificarMapaDaViagem() {
-  const mapa = constante(fs.readFileSync(path.join(BASE, 'mapa.html'), 'utf8'), 'DADOS');
+function verificarMapaDaViagem(parque = false) {
+  const mapa = constante(fs.readFileSync(path.join(BASE, 'mapa.html'), 'utf8'), parque ? 'UNIVERSAL' : 'DADOS');
   if (!mapa || mapa.__erro) { aviso('mapa.html', 'dados do mapa ausentes ou invalidos'); return; }
   const SEM_NUMERO = ['base', 'hospedagem', 'evento', 'estacao'];
   let paradas = 0;
-  if (mapa.dias.length !== 18) aviso('mapa.html', 'o mapa tem ' + mapa.dias.length + ' dias');
+  if (mapa.dias.length !== (parque ? 2 : 18)) aviso('mapa.html', 'o mapa tem ' + mapa.dias.length + ' dias');
   for (const d of mapa.dias) {
-    const geo = constante(fs.readFileSync(path.join(BASE, d.url), 'utf8'), 'GEO');
+    const pagina = fs.readFileSync(path.join(BASE, d.url), 'utf8');
+    const geo = parque ? constante(pagina, 'UNIVERSAL').geo : constante(pagina, 'GEO');
     const numero = {}, doDia = {};
     let n = 0;
     for (const p of geo.paradas) {
@@ -279,24 +280,26 @@ function verificarMapaDaViagem() {
 }
 
 /* Um lembrete por venda que ainda vai abrir; quem ja esta a venda fica fora do calendario. */
-function verificarAgenda() {
-  const f = path.join(BASE, 'ingressos.ics');
+function verificarAgenda(parque = false) {
+  const arquivo = parque ? 'ingressos-universal.ics' : 'ingressos.ics';
+  const f = path.join(BASE, arquivo);
   if (!fs.existsSync(f)) {
-    aviso('ingressos.ics', 'calendario de compras ausente');
+    aviso(arquivo, 'calendario de compras ausente');
     return;
   }
   const ics = fs.readFileSync(f, 'utf8');
   const eventos = (ics.match(/^BEGIN:VEVENT\r$/gm) || []).length;
-  const html = limparHtmlParaInspecao(fs.readFileSync(path.join(BASE, 'ingressos.html'), 'utf8'));
+  const pagina = fs.readFileSync(path.join(BASE, 'ingressos.html'), 'utf8');
+  const html = parque ? constante(pagina, 'UNIVERSAL').main : limparHtmlParaInspecao(pagina);
   const itens = [...html.matchAll(/<li class="ing-item[^>]*>/g)].map(m => m[0]);
   const futuros = itens.filter(i => !/data-aberto/.test(i)).length;
   if (!eventos || eventos !== futuros) {
-    aviso('ingressos.ics', eventos + ' lembretes para ' + futuros + ' vendas futuras');
+    aviso(arquivo, eventos + ' lembretes para ' + futuros + ' vendas futuras');
   }
   if (ics.split('\r\n').some(l => Buffer.byteLength(l) > 75)) {
-    aviso('ingressos.ics', 'linha com mais de 75 bytes, que alguns calendarios recusam');
+    aviso(arquivo, 'linha com mais de 75 bytes, que alguns calendarios recusam');
   }
-  console.log('ingressos.ics    ' + eventos + ' lembrete(s)');
+  console.log(arquivo + '    ' + eventos + ' lembrete(s)');
 }
 
 /* O que o app baixa. Uma soma errada nesta lista faz o celular recusar o arquivo e o download
@@ -737,7 +740,6 @@ const RITMO = {
   '2027-03-20/p7': 'margem para a hora marcada do teamLab',
   '2027-03-22/p1': 'cafe da manha comprado na estacao antes do Shinkansen',
   '2027-03-30/p2': 'ekiben e embarque na Estacao de Toquio',
-  '2027-04-01/kk': 'o aquario abre as 10h',
   '2027-04-01/fim': 'alfandega, check-in e embarque do voo',
   '2027-03-15/almoco': 'o grupo pousa as 16h25',
   '2027-04-01/jantar': 'servido a bordo',
@@ -776,7 +778,9 @@ function verificarRitmo(arq, data, geo, atividades) {
     pronto = minutos(p.fim || p.hora);
     trajeto = 0;
   };
-  if (geo.paradas.length) chegar(geo.paradas[0]);
+  // O check-out pode ocupar o primeiro bloco no mesmo prédio da partida.
+  const inicio = geo.pernas[0] && paradas[geo.pernas[0].de];
+  if (geo.paradas.length) chegar(inicio?.fim && inicio.hora === geo.paradas[0].hora ? inicio : geo.paradas[0]);
   for (const g of geo.pernas) {
     const de = paradas[g.de], para = paradas[g.para];
     if (!de || !para) continue;
@@ -857,7 +861,21 @@ for (const arq of paginas) {
     continue;
   }
 
+  const dia = constante(html, 'DIA') || {};
+  verificarDia(arq, geo, fotos, dia);
+  if (['2027-03-30', '2027-03-31'].includes(dia.data)) {
+    const plano = constante(html, 'UNIVERSAL');
+    if (!plano?.geo || plano.dia?.data !== dia.data) aviso(arq, 'falta o dia com a Universal');
+    else verificarDia(arq + ' (Universal)', plano.geo, plano.fotos, plano.dia);
+  }
+}
+
+function verificarDia(arq, geo, fotos, dia) {
   const ids = new Set(geo.paradas.map(p => p.id));
+  if (ids.size !== geo.paradas.length) aviso(arq, 'duas paradas com o mesmo identificador');
+  for (const id of Object.keys(dia.compras || {})) {
+    if (!ids.has(id)) aviso(arq, 'compra sem parada: ' + id);
+  }
   for (const g of geo.pernas) {
     for (const lado of ['de', 'para']) {
       if (!ids.has(g[lado])) aviso(arq, 'perna aponta para parada inexistente: ' + g[lado]);
@@ -901,7 +919,6 @@ for (const arq of paginas) {
   if (dup.length) aviso(arq, 'foto repetida no mesmo dia: ' + [...new Set(dup)].join(', '));
 
   // todo card tem foto, e a luz dela combina com a hora da visita
-  const dia = constante(html, 'DIA') || {};
   const cards = verificarFotos(arq, dia.data, geo, fotos);
   verificarRitmo(arq, dia.data, geo, dia.atividades || []);
 
@@ -916,7 +933,9 @@ for (const arq of paginas) {
 }
 
 verificarAgenda();
+verificarAgenda(true);
 verificarMapaDaViagem();
+verificarMapaDaViagem(true);
 verificarApp();
 verificarAvisos();
 

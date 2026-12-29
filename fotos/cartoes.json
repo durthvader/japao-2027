@@ -4,8 +4,6 @@
   "kix-plataforma": {"arquivo": "Kansai Airport Station platform 2019-11-19 (50100277413).jpg", "luz": "interna"},
   "rapit": {"arquivo": "Nankai 50000 Series at Kansai Airport Station 2018-07-27.jpg", "luz": "interna"},
   "kix-pista-noite": {"arquivo": "Night Shot of Terminal (7582547576).jpg", "luz": "noite"},
-  "grand-front": {"arquivo": "Grand Front Osaka (03) IMG 2331 20130427.JPG", "luz": "interna"},
-  "tsutenkaku-dia": {"arquivo": "New Tsutenkaku in 201409 001.JPG", "luz": "dia", "foco": "center 10%"},
   "castelo-sem-flor": {"arquivo": "Osaka Osaka-jo Hauptturm 26.jpg", "luz": "dia", "foco": "center 10%"},
   "tengachaya-manha": {"arquivo": "天下茶屋駅 東口 2022.jpg", "luz": "dia"},
   "keihan": {"arquivo": "Keihan 8000 series 2017-01-01.jpg", "luz": "dia", "foco": "85% center"},
@@ -52,10 +50,7 @@
   "kodaiji-noite": {"arquivo": "高台寺 03.JPG", "luz": "tarde"},
   "nishiki-conservas": {"arquivo": "Nishiki Market (38212708871).jpg", "luz": "dia"},
   "nishi-honganji-karamon": {"arquivo": "2023.08.14 Kara-mon in Nishi Hongwanji.jpg", "luz": "dia"},
-  "pokemon-osaka": {"arquivo": "Osaka Pokémon Center.jpg", "luz": "interna"},
-  "dotonbori-dia": {"arquivo": "Dotonbori Osaka Japan01-r.jpg", "luz": "dia"},
   "tennoji-mio": {"arquivo": "TENNOJI MIO.jpg", "luz": "dia"},
-  "harukas-dia": {"arquivo": "Abeno Harukas - panoramio (7).jpg", "luz": "dia"},
   "shinsekai-noite": {"arquivo": "Shinsekai Tsutenkaku at night 2022-04-23.jpg", "luz": "noite"},
   "samurai-museu": {"arquivo": "Samurai armors in a museum.jpg", "luz": "interna"},
   "hanamikoji-dia": {"arquivo": "花見小路通 - panoramio.jpg", "luz": "dia"},
@@ -88,12 +83,22 @@
   "nakameguro-noite": {"arquivo": "Meguro River - sakura.JPG", "luz": "noite"},
   "amerikamura": {"arquivo": "Amerikamura (Busy).jpg", "luz": "dia"},
   "nishinomaru": {"arquivo": "Osaka Castle Keep Tower in 201504 012.JPG", "luz": "dia"},
-  "namba-parks": {"arquivo": "JP-Osaka-NambaParks-Shopping-Mall.JPG", "luz": "dia"}
+  "namba-parks": {"arquivo": "JP-Osaka-NambaParks-Shopping-Mall.JPG", "luz": "dia"},
+  "sumiyoshi": {"arquivo": "Sumiyoshi-taisha, Sorihashi.jpg", "luz": "dia", "foco": "center 48%"},
+  "museu-osaka": {"arquivo": "- panoramio - jetsun (64).jpg", "luz": "interna", "foco": "center 52%"},
+  "kizu": {"arquivo": "Osaka Kizu Wholesale Market 2018-01-07 (41186542061).jpg", "luz": "dia", "foco": "center 62%"},
+  "usj-globo": {"arquivo": "Universal Studios Japan entrance.jpg", "luz": "dia", "foco": "center 66%"},
+  "usj-noite": {"arquivo": "Minion Park at night.jpg", "luz": "noite", "foco": "center 46%"},
+  "usj-nintendo": {"arquivo": "USJ Super Nintendo World overview.jpg", "luz": "dia", "foco": "center 50%"},
+  "usj-potter": {"arquivo": "Harry Potter and the Forbidden Journey USJ.JPG", "luz": "dia", "foco": "center 30%"},
+  "usj-almoco": {"arquivo": "Lunch at Kinopio's Cafe.jpg", "luz": "interna", "foco": "center 45%", "nota": "Almoço no Kinopio’s Cafe, em Super Nintendo World"},
+  "usj-atracoes": {"arquivo": "Hollywood Dream – The Ride 06.jpg", "luz": "dia", "foco": "center 44%"},
+  "morinomiya": {"arquivo": "Morinomiya Q's MALL BASE (1).jpg", "luz": "dia", "foco": "center 52%"}
  },
  "cartoes": {
   "2027-03-15": {"p1": "kix-plataforma", "alt0": "rapit", "alt1": "kix-pista-noite"},
-  "2027-03-16": {"alt4": "grand-front", "alt0": "dotonbori-canal-noite", "lc": "pokemon-osaka", "dt": "dotonbori-dia"},
-  "2027-03-17": {"alt1": "castelo-sem-flor", "alt3": "tsutenkaku-dia", "al": "tennoji-mio", "hk": "harukas-dia", "p3": "shinsekai-noite"},
+  "2027-03-16": {"kz": "kizu"},
+  "2027-03-17": {"su": "sumiyoshi", "al": "tennoji-mio", "p3": "shinsekai-noite"},
   "2027-03-18": {"p1": "tengachaya-manha", "p2": "keihan", "lg": "nawate-dori", "p3": "ponte-yamato", "jt": "kawaramachi-noite", "sk": "ponte-tatsumi", "alt0": "nishiki-conservas", "sj": "samurai-museu"},
   "2027-03-19": {"al": "estacao-kyoto", "e9": "pontocho-sexta", "alt0": "nijo-noite", "alt1": "nishi-honganji-karamon", "kd": "kodaiji-noite", "p7": "hanamikoji-dia", "alt4": "kodaiji-dia", "alt5": "otani-sobyo"},
   "2027-03-20": {"e3": "arashiyama-rua", "jt": "ginza-lion", "alt5": "adashino"},
@@ -107,13 +112,12 @@
   "2027-03-28": {"p5": "yodobashi-tarde", "jt": "yodobashi-noite", "alt4": "yamato-furgao", "alt1": "yakiniku"},
   "2027-03-29": {"jt": "shibuya-noite", "alt4": "shibuya-center-gai", "gy": "meiji-casa-de-cha", "al": "okonomiyaki-chapa", "alt5": "nakameguro-noite"},
   "2027-03-30": {"p1": "estacao-toquio", "p3": "bentencho-tarde", "alt1": "yamato-caminhao", "alt2": "seul-palacio", "am": "amerikamura", "p5": "dotonbori-canal-noite"},
-  "2027-03-31": {"jd": "okonomiyaki", "alt0": "seul-bukchon", "alt2": "gozabune", "alt4": "castelo-sem-flor", "nm": "nishinomaru", "np": "namba-parks"},
-  "2027-04-01": {"p1": "bentencho-manha", "mg": "bentencho-jr", "p2": "trem-kix", "fim": "kix-anoitecer", "alt3": "taxi-osaka", "alt2": "kix-embarque"}
+  "2027-03-31": {"jd": "okonomiyaki", "alt0": "seul-bukchon", "alt2": "gozabune", "alt4": "castelo-sem-flor", "nm": "nishinomaru", "np": "namba-parks", "mo": "morinomiya", "alt6": "museu-osaka"},
+  "2027-04-01": {"p1": "bentencho-manha", "mg": "bentencho-jr", "p2": "trem-kix", "fim": "kix-anoitecer", "alt3": "taxi-osaka", "alt2": "kix-embarque", "mu": "museu-osaka"}
  },
  "luz": {
   "paradas/2027-03-16-p2.webp": "noite",
   "paradas/2027-03-16-takimi.webp": "interna",
-  "paradas/2027-03-17-p5.webp": "noite",
   "paradas/2027-03-17-sumo.webp": "interna",
   "paradas/2027-03-18-p3.webp": "interna",
   "paradas/2027-03-18-p6.webp": "tarde",
@@ -130,11 +134,9 @@
   "paradas/2027-03-26-p5.webp": "tarde",
   "paradas/2027-03-27-p1.webp": "interna",
   "paradas/2027-03-29-p6.webp": "tarde",
-  "paradas/2027-03-30-p5.webp": "noite",
-  "paradas/2027-03-31-p3.webp": "interna"
+  "paradas/2027-03-30-p5.webp": "noite"
  },
  "foco": {
-  "paradas/2027-03-18-alt1.webp": "center top",
   "paradas/2027-03-20-p3.webp": "center 20%",
   "paradas/2027-03-21-heian.webp": "center 15%",
   "paradas/2027-03-22-p3.webp": "center 15%",
@@ -143,5 +145,9 @@
   "paradas/2027-03-29-p6.webp": "center 20%",
   "paradas/2027-03-30-p2.webp": "20% center",
   "paradas/2027-03-30-p4.webp": "center 12%"
+ },
+ "universal": {
+  "2027-03-30": {"p1": "estacao-toquio", "p3": "bentencho-tarde", "alt1": "yamato-caminhao", "p5": "dotonbori-canal-noite", "nm": "nishinomaru"},
+  "2027-03-31": {"us": "usj-globo", "ni": "usj-nintendo", "lu": "usj-almoco", "at": "usj-atracoes", "hp": "usj-potter", "nt": "usj-noite"}
  }
 }

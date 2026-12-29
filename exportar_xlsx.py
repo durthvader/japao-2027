@@ -346,6 +346,8 @@ def aba_mudancas(wb):
             dia = op.get('dia', '')
         dia = re.sub(r'2027-(\d\d)-(\d\d)', r'\2/\1', dia)
         alvo = op.get('nome') or (op.get('atividade') or {}).get('nome') or ''
+        if alvo.startswith('Kappabashi'):
+            alvo = cfg['nomes'].get(alvo, alvo)
         if tipo == 'nota':
             alvo = (op.get('texto', '')[:120] + '…') if op.get('texto') else ''
         linhas.append(['até setembro de 2026', tipo, dia, alvo, op.get('motivo', '')])

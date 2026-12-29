@@ -39,6 +39,7 @@ import copy, io, json, os, re
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 ARQ = os.path.join(BASE, 'otimizacao.json')
+DIAS_UNIVERSAL = ('2027-03-30', '2027-03-31')
 CARTOES = os.path.join(BASE, 'fotos', 'cartoes.json')
 TAXA_IENE = 0.033
 # marcadores que a planilha usava dentro do texto; a página já mostra o tipo de cada aviso
@@ -48,10 +49,25 @@ MARCAS = re.compile('[\u26a0\U0001f6d2\U0001f4b4\U0001f4cd\U0001f35c]\ufe0f?\\s*
 CHECKOUT = re.compile(r'\b([Cc])heckout\b(?!=)')
 
 
-def carregar():
+def carregar(universal=False):
     if not os.path.exists(ARQ):
         return None
-    return json.loads(io.open(ARQ, encoding='utf-8').read())
+    cfg = json.loads(io.open(ARQ, encoding='utf-8').read())
+    if universal:
+        with io.open(os.path.join(BASE, 'universal.json'), encoding='utf-8') as arquivo:
+            dias = json.load(arquivo)
+        if set(dias) != set(DIAS_UNIVERSAL):
+            raise SystemExit('universal.json precisa dos programas de 30 e 31/03.')
+        cfg['dias'].update(dias)
+        # As duas agendas chegam completas. Os complementos por parada do
+        # programa normal podem se referir a outros locais com o mesmo id.
+        for chave in ('textosDia', 'textos', 'textosPernas', 'textosAlternativas', 'destinos'):
+            for data in dias:
+                cfg.get(chave, {}).pop(data, None)
+        for chave in ('correcoes', 'correcoesParadas', 'correcoesPernas', 'paradasNovas'):
+            cfg[chave] = [c for c in cfg.get(chave, []) if c['dia'] not in dias]
+    cfg['notas'] = escolher(cfg.get('notas', {}), fora=set(), universal=universal)
+    return cfg
 
 
 def _ligado(cfg, pacote):
@@ -67,26 +83,32 @@ def _novo(cfg, data):
     return _ligado(cfg, d.get('pacote')) if d else None
 
 
-def escolher(o, fora=None):
+def escolher(o, fora=None, universal=False):
     """Lê o ingressos.json e o paginas.json conforme os pacotes ligados.
 
     Um item pode trazer "anterior": {"pacote": "osaka", ...}, com os campos do programa
     anterior, ou uma lista deles. Eles só entram quando o pacote está em false. Com
     "retirar": true, o item só existe no programa novo e sai da lista nesse caso.
+    "universal" altera campos quando o grupo escolhe o parque. Um item com
+    "soUniversal": true só aparece na lista com o parque.
     """
     if fora is None:
         fora = {p for p, ligado in (carregar() or {}).get('pacotes', {}).items() if not ligado}
     if isinstance(o, list):
-        itens = [escolher(x, fora) for x in o]
+        itens = [escolher(x, fora, universal) for x in o]
         return [x for x in itens if not (isinstance(x, dict) and x.get('retirar'))]
     if not isinstance(o, dict):
         return o
-    novo = {k: v for k, v in o.items() if k != 'anterior'}
+    if o.get('soUniversal') and not universal:
+        return {'retirar': True}
+    novo = {k: v for k, v in o.items() if k not in ('anterior', 'universal', 'soUniversal')}
     antes = o.get('anterior', [])
     for campos in antes if isinstance(antes, list) else [antes]:
         if campos['pacote'] in fora:
             novo.update((k, v) for k, v in campos.items() if k != 'pacote')
-    return {k: escolher(v, fora) for k, v in novo.items()}
+    if universal:
+        novo.update(o.get('universal', {}))
+    return {k: escolher(v, fora, universal) for k, v in novo.items()}
 
 
 def _dia(djs, data):
@@ -161,9 +183,10 @@ def _distribuir_pernas(atividades, paradas, pernas, tarifas=True):
     somar(ultima, monte)
 
 
-def aplicar(djs, geo, fotos):
+def aplicar(djs, geo, fotos, cfg=None):
     """Troca o programa dos dias reorganizados. Roda antes da camada de apresentação."""
-    cfg = carregar()
+    if cfg is None:
+        cfg = carregar()
     if not cfg:
         return
     djs0, geo0, fotos0 = copy.deepcopy(djs), copy.deepcopy(geo), dict(fotos)
@@ -409,12 +432,13 @@ def _caminhos(atividades, paradas, pernas):
         a['como'] = a.get('como') or como
 
 
-def finalizar(djs, geo, anteriores=()):
+def finalizar(djs, geo, anteriores=(), cfg=None, universal=False):
     """Nomes, textos e notas. Roda depois da camada de apresentação.
 
     Em "anteriores" vêm os nomes do programa consolidado: um deles pode ficar sem uso
     enquanto o pacote do dia está ligado."""
-    cfg = carregar()
+    if cfg is None:
+        cfg = carregar(universal)
     if not cfg:
         return
     nomes, sobraram = cfg.get('nomes', {}), set(cfg.get('nomes', {}))
@@ -445,7 +469,8 @@ def finalizar(djs, geo, anteriores=()):
     for k in list(geo):
         geo[k] = _trocar(geo[k], pares, usados)
     orfas = [de for de, _ in pares if de not in usados]
-    if orfas:
+    # O gerador já conferiu as substituições no programa completo sem parque.
+    if orfas and not universal:
         raise SystemExit('otimizacao.json: troca sem uso: "%s"' % orfas[0][:90])
 
     _textos(djs, geo, cfg)
@@ -478,20 +503,27 @@ def finalizar(djs, geo, anteriores=()):
                      'Cerca de R$ %s por adulto, entre transporte e ingressos.' % valor)
 
 
-def _cartoes(geo, fotos):
+def _cartoes(geo, fotos, cfg=None, universal=False):
     """A foto de cada cartão que fotos/cartoes.json descreve, por cima da que veio do mapa.
 
     Cada foto leva também a luz em que foi feita. O checar.js compara com o horário da
     parada: foto de noite em visita de manhã é erro."""
     if not fotos or not os.path.exists(CARTOES):       # a planilha exportada não leva fotos
         return
-    tab, cfg = json.loads(io.open(CARTOES, encoding='utf-8').read()), carregar() or {'dias': {}}
+    cfg = cfg or carregar(universal) or {'dias': {}}
+    tab = json.loads(io.open(CARTOES, encoding='utf-8').read())
+    outras = tab.get('universal', {})
+    if universal:
+        outras = {data: tab['cartoes'].pop(data, {}) for data in DIAS_UNIVERSAL}
+        tab['cartoes'].update(tab.get('universal', {}))
     baixadas = {nome: fotos.pop(nome, None) for nome in tab['acervo']}
     por_arquivo = {}
     for chave, info in fotos.items():
         por_arquivo.setdefault(info['arq'], []).append(chave)
     for arq, luz in tab['luz'].items():
         if arq not in por_arquivo:
+            if universal:
+                continue
             raise SystemExit('cartoes.json: a foto %s não é usada em nenhum cartão' % arq)
         for chave in por_arquivo[arq]:
             fotos[chave] = dict(fotos[chave], luz=luz)
@@ -503,10 +535,12 @@ def _cartoes(geo, fotos):
                          for i, x in enumerate(g.get('alternativas', [])))
     for arq, foco in tab['foco'].items():
         if arq not in por_arquivo:
+            if universal:
+                continue
             raise SystemExit('cartoes.json: a foto %s não é usada em nenhum cartão' % arq)
         for chave in set(por_arquivo[arq]) & set(donos):
             donos[chave]['foco'] = foco
-    usadas = set()
+    usadas = {nome for dia in outras.values() for nome in dia.values()}
     for data, cartoes in tab['cartoes'].items():
         if _novo(cfg, data) is False:
             continue
@@ -531,7 +565,7 @@ def _cartoes(geo, fotos):
         print('cartoes.json: foto sem uso: %s' % nome)
 
 
-def montar(dados, geo, fotos):
+def montar(dados, geo, fotos, universal=False):
     """O roteiro pronto para publicar, do extrato da planilha à grafia final.
 
     O site e a planilha de exportação saem daqui, para os dois terem o mesmo programa.
@@ -541,9 +575,10 @@ def montar(dados, geo, fotos):
     djs = ajustes.aplicar(dados)
     anteriores = {a['nome'] for dia in djs['dias'] for a in dia['atividades']}
     # os dias novos entram antes da apresentação, para o texto dela valer também neles
-    aplicar(djs, geo, fotos)
+    cfg = carregar(universal)
+    aplicar(djs, geo, fotos, cfg)
     djs, geo = apresentacao.preparar(djs), apresentacao.limpar_textos(geo)
-    finalizar(djs, geo, anteriores)
+    finalizar(djs, geo, anteriores, cfg, universal)
     djs['dias'], geo = apresentacao.grafar(djs['dias']), apresentacao.grafar(geo)
-    _cartoes(geo, fotos)
+    _cartoes(geo, fotos, cfg, universal)
     return djs, geo

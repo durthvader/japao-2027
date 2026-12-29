@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Mapa do dia 7 da viagem ao Japão: Fushimi Inari ao amanhecer e o leste de Kyoto.">
-<script>window.JP27_MAPAS={"mapas":[{"id":"geral","nome":"Japão inteiro","arquivo":"geral.pmtiles","versao":"952c37f208e3","bytes":3733445,"de":4,"ate":10,"area":[90.0,0.0,180.0,66.5133]},{"id":"osaka","nome":"Osaka e Kansai","arquivo":"osaka.pmtiles","versao":"61ab5e6299fb","bytes":5910520,"de":11,"ate":15,"area":[134.8242,34.1618,135.8789,35.03]},{"id":"kyoto","nome":"Kyoto","arquivo":"kyoto.pmtiles","versao":"ec08482576c2","bytes":6512425,"de":11,"ate":15,"area":[135.3516,34.7416,136.2305,35.3174]},{"id":"fuji","nome":"Kawaguchiko e Mishima","arquivo":"fuji.pmtiles","versao":"9e58f139b046","bytes":2919369,"de":11,"ate":15,"area":[138.3398,34.8859,139.3945,35.8891]},{"id":"tokyo","nome":"Tóquio","arquivo":"tokyo.pmtiles","versao":"d5da40a047f2","bytes":10449503,"de":11,"ate":15,"area":[139.2188,35.3174,140.2734,36.0313]}],"libs":{"app/lib/leaflet.css":"337bfca5cabd","app/lib/leaflet.js":"dc71f8a6880b","app/lib/pmtiles.js":"ca16879182f1","app/lib/protomaps-leaflet.js":"cad322526996","app/mapa.js":"df1110473cde"}};</script>
+<script>window.JP27_MAPAS={"mapas":[{"id":"geral","nome":"Japão inteiro","arquivo":"geral.pmtiles","versao":"14a03f8184de","bytes":3742504,"de":4,"ate":10,"area":[90.0,0.0,180.0,66.5133]},{"id":"osaka","nome":"Osaka e Kansai","arquivo":"osaka.pmtiles","versao":"efb94c3a0748","bytes":6603760,"de":11,"ate":15,"area":[134.8242,34.1618,135.8789,35.03]},{"id":"kyoto","nome":"Kyoto","arquivo":"kyoto.pmtiles","versao":"ec08482576c2","bytes":6512425,"de":11,"ate":15,"area":[135.3516,34.7416,136.2305,35.3174]},{"id":"fuji","nome":"Kawaguchiko e Mishima","arquivo":"fuji.pmtiles","versao":"9e58f139b046","bytes":2919369,"de":11,"ate":15,"area":[138.3398,34.8859,139.3945,35.8891]},{"id":"tokyo","nome":"Tóquio","arquivo":"tokyo.pmtiles","versao":"d5da40a047f2","bytes":10449503,"de":11,"ate":15,"area":[139.2188,35.3174,140.2734,36.0313]}],"libs":{"app/lib/leaflet.css":"337bfca5cabd","app/lib/leaflet.js":"dc71f8a6880b","app/lib/pmtiles.js":"ca16879182f1","app/lib/protomaps-leaflet.js":"cad322526996","app/mapa.js":"df1110473cde"}};</script>
 <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#172622" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -786,6 +786,89 @@ details[open] > summary::after {
 
 .stage-head .link-simples {
   margin-block: -8px;
+}
+
+#plano-osaka {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  scroll-margin-top: 120px;
+}
+
+.osaka-escolha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.osaka-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 350px);
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--surface-2);
+}
+
+.osaka-opcoes button {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  font: 650 14px/1.3 var(--sans);
+  text-wrap: balance;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.osaka-opcoes button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--surface);
+}
+
+.osaka-opcoes button[aria-pressed="false"]:hover {
+  background: var(--green-soft);
+}
+
+#plano-osaka p, .osaka-nota {
+  max-width: 76ch;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#plano-osaka small {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#plano-osaka a, .osaka-nota a {
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.osaka-nota {
+  border-left: 3px solid var(--green);
+  padding: 8px 12px;
+  background: var(--green-soft);
+  margin: 0 0 16px;
+}
+
+@media print {
+  #plano-osaka, .osaka-nota a { display: none; }
 }
 
 .day-list {
@@ -4221,7 +4304,7 @@ body {
 <a class="skip-link" href="#dia-roteiro">Ir para o programa do dia</a>
 <aside class="sidebar" aria-label="Navegação principal">
   <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">日</span>Japão 2027</a>
-  <nav class="sidebar-nav" aria-label="Seções do site"><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-6h4v6"/></svg><span>Visão geral</span></a><a href="roteiro.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></svg><span>Dia a dia</span><span class="nav-count">18<span class="visually-hidden"> dias</span></span></a><a href="ingressos.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a3.5 3.5 0 0 0 0 7v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-2a3.5 3.5 0 0 0 0-7ZM14 5v3m0 3v2m0 3v3"/></svg><span>Ingressos</span><span class="nav-count">12<span class="visually-hidden"> compras</span></span></a><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg><span>Voos e hospedagens</span></a><a href="mapa.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></svg><span>Mapa da viagem</span></a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg><span>Bate e volta a Seul</span></a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Comida e compras</span></a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg><span>Preparar a viagem</span></a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg><span>App no celular</span></a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Financeiro</span></a></nav>
+  <nav class="sidebar-nav" aria-label="Seções do site"><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-6h4v6"/></svg><span>Visão geral</span></a><a href="roteiro.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></svg><span>Dia a dia</span><span class="nav-count">18<span class="visually-hidden"> dias</span></span></a><a href="ingressos.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a3.5 3.5 0 0 0 0 7v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-2a3.5 3.5 0 0 0 0-7ZM14 5v3m0 3v2m0 3v3"/></svg><span>Ingressos</span><span class="nav-count" data-conta-usj="12">11<span class="visually-hidden"> compras</span></span></a><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg><span>Voos e hospedagens</span></a><a href="mapa.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></svg><span>Mapa da viagem</span></a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg><span>Bate e volta a Seul</span></a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Comida, compras e sumô</span></a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg><span>Preparar a viagem</span></a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg><span>App no celular</span></a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Financeiro</span></a></nav>
   <div class="sidebar-bottom">
     <button type="button" class="sidebar-theme-btn" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span data-theme-label>Tema escuro</span></button>
     <span class="side-date">15/03 a 01/04/2027</span>
@@ -4243,6 +4326,7 @@ body {
   <header class="day-hero">
     <h1>Fushimi Inari ao amanhecer e o leste de Kyoto</h1>
     <p class="day-data" id="dayData"></p>
+
     <ul class="day-facts" id="dayFacts" aria-label="O dia em números"></ul>
     <p class="day-resumo" id="dayResumo"></p>
     <p class="day-lodging" id="dayLodging"></p>
@@ -4313,7 +4397,7 @@ body {
     <h2 id="moreDrawerTitle">Mais páginas</h2>
     <button type="button" class="more-drawer-close" id="moreDrawerClose" aria-label="Fechar menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <nav class="more-drawer-links" aria-label="Outras seções"><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg>Voos e hospedagens</a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>Preparar a viagem</a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Comida e compras</a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg>Bate e volta a Seul</a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg>App no celular</a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Financeiro</a></nav>
+  <nav class="more-drawer-links" aria-label="Outras seções"><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg>Voos e hospedagens</a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>Preparar a viagem</a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Comida, compras e sumô</a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg>Bate e volta a Seul</a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg>App no celular</a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Financeiro</a></nav>
   <div class="more-drawer-footer"><button type="button" class="sidebar-theme-btn" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span data-theme-label>Tema escuro</span></button></div>
 </div>
 
@@ -5399,6 +5483,136 @@ body {
     return api;
   }
 
+  // A escolha dos dois dias acontece antes de montar os mapas, cartões,
+  // contagens de ingressos e a navegação. Tudo já está no próprio HTML.
+  function programaOsaka(parque, dados, geo, fotos) {
+    const chave = 'jp27_osaka_2027';
+    const local = root.location.protocol === 'file:';
+    const parametro = new URL(root.location.href).searchParams.get('osaka');
+    const informado = parametro === 'universal' || parametro === 'padrao';
+    const plano = informado ? parametro : readStorage(chave) === 'universal' ? 'universal' : 'padrao';
+    const ativo = plano === 'universal';
+    if (informado) writeStorage(chave, plano);
+
+    function substituir(destino, origem) {
+      Object.keys(destino).forEach(k => { delete destino[k]; });
+      Object.assign(destino, origem);
+    }
+
+    if (ativo) {
+      if (parque.dia) {
+        substituir(dados, parque.dia);
+        substituir(geo, parque.geo);
+        substituir(fotos, parque.fotos);
+        document.title = geo.titulo;
+        document.querySelector('.day-hero h1').textContent = geo.titulo;
+        document.getElementById('day-map').setAttribute('aria-label', 'Mapa de ' + geo.titulo);
+      } else {
+        if (parque.main) document.getElementById('main').outerHTML = parque.main;
+        if (parque.creditos) document.querySelector('.rodape details p').innerHTML = parque.creditos;
+        if (parque.legado) dados.legado = parque.legado;
+        if (parque.chaves) dados.chaves = parque.chaves;
+        if (parque.dias) {
+          const dias = new Map(parque.dias.map(d => [d.data, d]));
+          dados.dias = dados.dias.map(d => dias.get(d.data) || d);
+        }
+      }
+      document.querySelectorAll('[data-conta-usj]').forEach(n => {
+        n.firstChild.nodeValue = n.dataset.contaUsj;
+      });
+      document.querySelectorAll('[data-titulo-usj]').forEach(a => {
+        const titulo = a.querySelector('strong');
+        const trocar = texto => texto.replace(a.dataset.tituloNormal, () => a.dataset.tituloUsj);
+        a.title = trocar(a.title);
+        titulo.textContent = trocar(titulo.textContent);
+      });
+      const agenda = document.querySelector('a[href="ingressos.ics"]');
+      if (agenda) {
+        agenda.href = 'ingressos-universal.ics';
+        agenda.download = 'japao-2027-ingressos-universal.ics';
+      }
+    }
+
+    const seletor = document.querySelector('[data-plano-osaka]');
+    if (seletor) {
+      const resumo = ativo
+        ? 'Em 30/03, o grupo visita o castelo, faz 1h30 de compras em Shinsaibashi e janta em Dotonbori. A Universal ocupa o dia 31. Saem Amerikamura, Den Den Town e Namba Parks.'
+        : 'Com a Universal em 31/03, o castelo e o jantar de despedida passam para 30/03. Sobram 1h30 para compras em Shinsaibashi.';
+      seletor.innerHTML =
+        '<div class="osaka-escolha"><strong id="osaka-titulo">Osaka em 30 e 31/03</strong>' +
+        '<div class="osaka-opcoes" role="group" aria-labelledby="osaka-titulo" aria-describedby="osaka-resumo">' +
+          '<button type="button" data-plano="padrao" aria-pressed="' + !ativo + '">Castelo e compras</button>' +
+          '<button type="button" data-plano="universal" aria-pressed="' + ativo + '">Universal em 31/03</button>' +
+        '</div></div>' +
+        '<p id="osaka-resumo">' + resumo + '</p>' +
+        '<small>A escolha vale neste navegador. ' +
+          (geo ? dados.data === '2027-03-30'
+            ? '<a href="dia-17.html">Ver 31/03</a>'
+            : '<a href="dia-16.html">Ver 30/03</a>' : '') +
+          (ativo ? ' <a href="ingressos.html#antes">Ver ingressos</a>' : '') + '</small>';
+      seletor.querySelectorAll('button').forEach(botao => {
+        botao.addEventListener('click', () => {
+          const novo = botao.dataset.plano;
+          if (novo === plano) return;
+          writeStorage(chave, novo);
+          // Um recarregamento local também encerra o mapa e os listeners
+          // antigos. A âncora mantém a escolha à vista na lista dos 18 dias.
+          const url = new URL(root.location.href);
+          url.hash = 'plano-osaka';
+          if (local || informado || readStorage(chave) !== novo) {
+            url.searchParams.set('osaka', novo);
+            root.location.replace(url.href);
+          } else {
+            root.history.replaceState(root.history.state, '', url.href);
+            root.location.reload();
+          }
+        });
+      });
+      if (root.location.hash === '#plano-osaka') {
+        root.addEventListener('DOMContentLoaded', () => {
+          seletor.querySelector('[aria-pressed="true"]').focus({preventScroll: true});
+        });
+      }
+    }
+
+    if (ativo) {
+      const alvo = document.querySelector('#numeros .intro, #main .pag-topo');
+      if (alvo && !seletor) {
+        let texto = 'O roteiro inclui a Universal em 31/03.';
+        if (document.getElementById('h-rotas')) texto = 'Quem for à Universal em 31/03 precisa abrir mão de Seul.';
+        if (document.getElementById('ingBarra') || document.getElementById('avCompras')) {
+          texto = 'O calendário inclui o roteiro com a Universal. Os avisos do app seguem o roteiro sem o parque.';
+        }
+        alvo.insertAdjacentHTML('afterend', '<p class="osaka-nota">' + texto +
+          ' <a href="roteiro.html#plano-osaka">Mudar o roteiro de Osaka</a></p>');
+      }
+    }
+
+    // Alguns navegadores isolam cada arquivo local ou bloqueiam a gravação.
+    // Nesse caso a escolha acompanha os links internos, inclusive os do mapa.
+    if (local || informado) {
+      function propagar(a) {
+        if (!a) return;
+        const href = a.getAttribute('href') || '';
+        if (!/^(?:dia-\d\d|index|ingressos|roteiro|logistica|preparacao|seul|guias|app|mapa)\.html(?:[?#]|$)/.test(href)) return;
+        const link = new URL(href, root.location.href);
+        link.searchParams.set('osaka', plano);
+        a.setAttribute('href', href.split(/[?#]/)[0] + link.search + link.hash);
+      }
+      if (dados.dias) dados.dias.forEach(d => {
+        if (d.url) d.url += '?osaka=' + plano;
+      });
+      document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('a[href]').forEach(propagar));
+      document.addEventListener('click', ev => propagar(ev.target.closest('a')), true);
+    } else {
+      const conferir = () => {
+        if ((readStorage(chave) === 'universal') !== ativo) root.location.reload();
+      };
+      root.addEventListener('storage', ev => { if (ev.key === chave || ev.key === null) conferir(); });
+      root.addEventListener('pageshow', ev => { if (ev.persisted) conferir(); });
+    }
+  }
+
   function autoInitChrome() {
     bindThemeToggle();
     initMoreDrawer();
@@ -5431,6 +5645,7 @@ body {
   }
 
   root.JP27Shared = {
+    programaOsaka: programaOsaka,
     THEME_KEY: THEME_KEY,
     getStoredTheme: getStoredTheme,
     getResolvedTheme: getResolvedTheme,
@@ -5453,6 +5668,8 @@ body {
 const DIA = {"data": "2027-03-21", "semana": "domingo", "base": "Kyoto", "cidade": "kyoto", "transicao": false, "atividades": [{"periodo": "Manhã", "nome": "Fushimi Inari Taisha ao amanhecer", "area": "Fushimi", "de": "Laon Inn Gion Nawate", "como": "5 min a pé, Keihan (9 min) e 10 min a pé", "km": 5.0, "min": 9, "pe": 15, "transp": 240, "ingresso": 0, "horario": "aberto 24 horas", "duracao": "1h50", "bebe": "CARRINHO OK", "terreno": "A base e o Senbon Torii são planos. Depois do santuário Okusha começam os degraus, só com canguru.", "obs": "Feriado do equinócio. Saia do hotel às 6h20 para estar nos torii antes das 7h; depois das 9h o trecho das fotos vira fila. Até o mirante Yotsutsuji são cerca de 45 minutos de subida. O circuito completo leva 2 horas, com 195 m de desnível.", "ingressoGratis": true}, {"area": "Higashiyama", "de": "Fushimi Inari Taisha ao amanhecer", "como": "17 min a pé", "ingresso": 1000, "horario": "9h–16h (última entrada 15h30)", "duracao": "1h10", "bebe": "CANGURU", "terreno": "Terreno amplo e plano. Nos salões tiram-se os sapatos, e o carrinho fica na entrada.", "obs": "Templo zen de 1236, no caminho a pé entre Fushimi Inari e a estação seguinte. O ingresso de ¥1.000 inclui os quatro jardins do Hōjō, desenhados em 1939, e a Tsūtenkyō, ponte coberta sobre um vale de bordos. Até 15 anos, ¥500.", "periodo": "Manhã", "nome": "Tōfuku-ji e a ponte Tsūtenkyō", "km": 1.1, "min": 0, "pe": 17, "transp": 0, "ingressoGratis": false}, {"periodo": "Manhã", "nome": "Ginkaku-ji, Pavilhão de Prata", "area": "Sakyo", "de": "Tōfuku-ji e a ponte Tsūtenkyō", "como": "14 min a pé, Keihan (18 min), ônibus 203 (9 min) e 8 min a pé", "km": 8.8, "min": 27, "pe": 22, "transp": 530, "ingresso": 1000, "horario": "8h30–17h", "duracao": "45 min", "bebe": "CARRINHO C/ ESFORÇO", "terreno": "Entrada plana. O circuito sobe uma colina por degraus de pedra, com mão única; o pavilhão e o jardim de areia se veem sem subir.", "obs": "Jardim de areia branca e colina coberta de musgo. O pavilhão tem prata só no nome: o revestimento não chegou a ser feito. ¥1.000 por adulto e ¥500 de 6 a 15 anos.", "ingressoGratis": false}, {"periodo": "Tarde", "nome": "Caminho dos Filósofos", "area": "Sakyo", "de": "Almoço no começo do canal", "como": "10 min a pé", "km": 1.1, "min": 0, "pe": 16, "transp": 0, "ingresso": 0, "horario": "aberto 24 horas; lojas a partir das 10h", "duracao": "55 min, com a caminhada", "bebe": "CARRINHO OK", "terreno": "O melhor trecho da viagem para os três carrinhos: 2 km pavimentados, em descida suave e com sombra.", "obs": "Trilha de 2 km ao lado do canal, do Ginkaku-ji ao Nanzen-ji, em descida suave. A previsão marca a abertura das cerejeiras em Kyoto para 24/03: hoje deve haver botões e as primeiras flores.", "ingressoGratis": true}, {"periodo": "Tarde", "nome": "Nanzen-ji e o aqueduto de tijolos", "area": "Sakyo", "de": "Caminho dos Filósofos", "como": "15 min a pé", "km": 1.0, "min": 0, "pe": 15, "transp": 0, "ingresso": 600.0, "horario": "8h40–17h", "duracao": "45 min", "bebe": "CARRINHO OK", "terreno": "Cascalho plano, que trepida. O Sanmon tem escada íngreme e escura, e no Hōjō tiram-se os sapatos: com carrinhos, fique na área externa.", "obs": "O terreno e o aqueduto são gratuitos. O portão Sanmon e o jardim Hōjō cobram ¥600 cada. O orçamento conta uma entrada.", "ingressoGratis": false}, {"area": "Okazaki", "de": "Nanzen-ji e o aqueduto de tijolos", "como": "19 min a pé", "ingresso": 0, "horario": "6h–18h", "duracao": "30 min", "bebe": "CARRINHO OK", "terreno": "Pátio plano de cascalho, onde as rodas pequenas trepidam.", "obs": "Santuário de 1895 que reproduz, em escala menor, o palácio da antiga capital. O pátio é gratuito; o jardim, com entrada à parte, custa ¥600.", "periodo": "Tarde", "nome": "Heian Jingu", "km": 1.3, "min": 0, "pe": 19, "transp": 0, "ingressoGratis": true}, {"area": "Higashiyama", "de": "Heian Jingu", "como": "16 min a pé", "ingresso": 0, "horario": "portões do templo fecham às 16h", "duracao": "10 min", "bebe": "CARRINHO OK", "terreno": "O portão se vê da rua, sem subir a escadaria.", "obs": "Portão de madeira de 24 m de altura, de 1621, um dos maiores do Japão. A parada é só do lado de fora.", "periodo": "Tarde", "nome": "Portão Sanmon do Chion-in", "km": 1.1, "min": 0, "pe": 16, "transp": 0, "ingressoGratis": true}, {"area": "Shijo-Kawaramachi", "de": "Portão Sanmon do Chion-in", "como": "20 min a pé", "ingresso": null, "horario": "lojas a partir das 10h; muitas fecham às 19h", "duracao": "1h25", "bebe": "CARRINHO OK", "terreno": "Galerias cobertas e planas.", "obs": "Duas galerias paralelas entre a Shijo e a Sanjo. A Shinkyogoku tem lembranças, roupas e farmácias; a Teramachi, papelaria, chá e livros antigos. Ficam a 10 minutos a pé do hotel, e as malas grandes são despachadas à noite para Ojima: guarde nelas o que comprar.", "periodo": "Tarde", "nome": "Compras em Teramachi e Shinkyogoku", "km": 2.1, "min": 0, "pe": 31, "transp": 0, "ingressoGratis": false}], "total": {"km": 21.5, "min": 36, "pe": 151, "transp": 770, "ingresso": 2600.0, "nota": "Cerca de R$ 111 por adulto, entre transporte e ingressos.", "transportePendente": false, "km_pe": 10.2}, "livre": false, "etapaId": "kyoto", "etapaNome": "Kyoto", "hospedagemBase": {"nome": "Laon Inn Gion Nawate", "aprox": true, "gmaps": "Laon Inn Gion Nawate, 16-1 Yamatocho, Kyoto", "endereco": "16-1 Yamatocho, Higashiyama-ku, Kyoto 605-0802, Japão", "etapaNome": "Kyoto", "cidadeNome": "Kyoto"}, "sol": {"nasce": "06:00", "poe": "18:09"}, "compras": {}};
 const GEO = {"titulo": "Fushimi Inari ao amanhecer e o leste de Kyoto", "resumo": "Torii às 6h55, antes do movimento do feriado, e o Tōfuku-ji logo depois, a 1 km a pé. Do outro lado da cidade, Ginkaku-ji, Caminho dos Filósofos, Nanzen-ji e Heian Jingu. A tarde termina com compras nas galerias Teramachi e Shinkyogoku e jantar em Kawaramachi, a 10 minutos a pé do hotel.", "centro": [35.002, 135.783], "zoom": 12, "paradas": [{"id": "base", "nome": "Laon Inn Gion Nawate", "tipo": "base", "lat": 35.0026, "lng": 135.7731, "aprox": true, "hora": "06:20", "gmaps": "Laon Inn Gion Nawate, 16-1 Yamatocho, Kyoto", "endereco": "16-1 Yamatocho, Higashiyama-ku, Kyoto 605-0802", "confere": "Endereço do site oficial; marcador aproximado, conferir mapa do hotel."}, {"id": "e1", "nome": "Gion-Shijo (Keihan)", "tipo": "estacao", "lat": 35.003, "lng": 135.7722, "hora": "06:36", "gmaps": "Gion-Shijo Station Kyoto", "aprox": true}, {"id": "e2", "nome": "Fushimi-Inari, Keihan", "tipo": "estacao", "lat": 34.96846, "lng": 135.76915, "hora": "06:45", "gmaps": "Fushimi-Inari Station Keihan", "aprox": true}, {"id": "p1", "ativ": "Fushimi Inari Taisha ao amanhecer", "tipo": "templo", "lat": 34.96752, "lng": 135.77971, "hora": "06:55", "fim": "08:45", "gmaps": "Fushimi Inari Taisha, Kyoto", "foto": "Fushimi Inari Taisha torii", "must": ["Senbon Torii: entre pelo túnel da direita", "Pedra Omokaru-ishi, no Okusha: faça um pedido e erga a pedra; se parecer leve, a resposta é favorável", "Yotsutsuji, mirante a meia altura e ponto de volta", "Nome do doador e data gravados no verso de cada torii", "Raposas de pedra no portão Rōmon, de 1589"], "comidas": ["Café da manhã do konbini, porque às 7h poucas barracas abriram", "Inari-zushi e senbei na rua da estação, ¥200–500", "Casa de chá no Yotsutsuji, por volta das 9h, ¥400–700"], "alerta": "Os expressos da Keihan não param em Fushimi-Inari: use o trem local.", "destino": "o Fushimi Inari", "ai": 0}, {"id": "tf", "ativ": "Tōfuku-ji e a ponte Tsūtenkyō", "tipo": "templo", "lat": 34.976, "lng": 135.7738, "hora": "09:05", "fim": "10:15", "gmaps": "Tofuku-ji Temple, Kyoto", "must": ["Tsūtenkyō, ponte coberta de madeira sobre o vale", "Jardim norte do Hōjō, quadriculado de pedra e musgo", "Portão Sanmon, de 1425, o mais antigo do gênero no Japão"], "destino": "o Tōfuku-ji", "ai": 1}, {"id": "e3", "nome": "Tofukuji (Keihan)", "tipo": "estacao", "lat": 34.98145, "lng": 135.7699, "gmaps": "Tofukuji Station", "hora": "10:32"}, {"id": "e4", "nome": "Demachiyanagi (Keihan)", "tipo": "estacao", "lat": 35.03067, "lng": 135.77319, "hora": "10:50", "gmaps": "Demachiyanagi Station"}, {"id": "e5", "nome": "Ginkakuji-michi (ônibus)", "tipo": "estacao", "lat": 35.02724, "lng": 135.79145, "hora": "11:05", "gmaps": "Ginkakuji-michi bus stop, Kyoto"}, {"id": "p2", "ativ": "Ginkaku-ji, Pavilhão de Prata", "tipo": "templo", "lat": 35.0269, "lng": 135.79837, "hora": "11:15", "fim": "12:00", "gmaps": "Ginkaku-ji, Kyoto", "foto": "File:Ginkakuji 20181015e.jpg", "must": ["Ginshadan, o mar de areia prateada, riscado à mão", "Kogetsudai, o cone de areia ligado à lua", "Corredor de entrada entre duas sebes altas"], "compras": ["Omamori e incenso na loja da bilheteria; carimbo goshuin por ¥300–500"], "destino": "o Ginkaku-ji", "ai": 2}, {"id": "al", "nome": "Almoço no começo do canal", "tipo": "comida", "lat": 35.0262, "lng": 135.7946, "aprox": true, "hora": "12:10", "fim": "13:00", "gmaps": "Omen Ginkakuji, Kyoto", "texto": "Udon no Omen, casa de 77 lugares a poucos minutos do templo. Aos domingos e feriados serve das 10h30 às 16h. Para sentar as 13 pessoas, ligue antes: 075-771-8994.", "destino": "o restaurante Omen", "fotonota": "Udon com tempura de outra casa"}, {"id": "p3", "ativ": "Caminho dos Filósofos", "tipo": "parque", "lat": 35.0208, "lng": 135.7959, "hora": "13:10", "fim": "13:40", "gmaps": "Philosopher's Path, Kyoto", "foto": "Philosopher's Walk Kyoto", "must": ["Cerejeiras debruçadas sobre o canal até a ponte Nyakuōji", "Gatos que moram nas casas de chá", "Artesanato e cerâmica nas casas da margem"], "comidas": ["Sorvete de matchá, ¥400–600, e café, ¥500–700"], "alerta": "No feriado, o trecho mais cheio é entre 11h e 15h. Se travar nos pontos de foto, siga pela rua paralela.", "destino": "o Caminho dos Filósofos", "ai": 3}, {"id": "p4", "ativ": "Nanzen-ji e o aqueduto de tijolos", "tipo": "templo", "lat": 35.01153, "lng": 135.79272, "hora": "13:55", "fim": "14:40", "gmaps": "Nanzen-ji, Kyoto", "foto": "File:Nanzen-ji Temple 南禅寺10 - panoramio.jpg", "must": ["Suirokaku, aqueduto de tijolo de 1888, ainda em uso, visto do chão", "Portão Sanmon, de 1628, com 22 m de madeira"], "comidas": ["Yudofu, o tofu cozido de Kyoto, nos restaurantes da entrada. Menu tradicional a partir de ¥3.000; versões simples nas barracas por ¥800–1.500."], "destino": "o Nanzen-ji", "ai": 4}, {"id": "hj", "ativ": "Heian Jingu", "tipo": "templo", "lat": 35.0152, "lng": 135.7824, "hora": "15:00", "fim": "15:30", "gmaps": "Heian Jingu, Kyoto", "must": ["Salão Daigokuden, vermelho e verde, no fundo do pátio", "Torii de 24 m, na avenida de acesso"], "destino": "o Heian Jingu", "foco": "center 15%", "ai": 5}, {"id": "ch", "ativ": "Portão Sanmon do Chion-in", "tipo": "templo", "lat": 35.005, "lng": 135.7812, "hora": "15:50", "fim": "16:00", "gmaps": "Chion-in Sanmon Gate, Kyoto", "destino": "o portão Sanmon", "ai": 6}, {"id": "tm", "ativ": "Compras em Teramachi e Shinkyogoku", "tipo": "compras", "lat": 35.005, "lng": 135.7673, "hora": "16:20", "fim": "17:45", "gmaps": "Shinkyogoku Shopping Street, Kyoto", "destino": "as galerias Teramachi e Shinkyogoku", "ai": 7}, {"id": "jt", "nome": "Jantar em Kawaramachi", "tipo": "comida", "lat": 35.0034, "lng": 135.7689, "hora": "18:00", "fim": "19:15", "gmaps": "Kyoto Takashimaya", "texto": "Domingo de feriado, última noite em Kyoto. Os andares de restaurantes da Takashimaya e da Daimaru têm elevador e atendem sem reserva. Quem preferir ramen encontra o Ichiran na Kawaramachi, a 400 m, com balcões individuais.", "destino": "os restaurantes de Kawaramachi"}, {"id": "fim", "nome": "Laon Inn Gion Nawate", "tipo": "base", "lat": 35.0026, "lng": 135.7731, "aprox": true, "hora": "19:30", "gmaps": "Laon Inn Gion Nawate, 16-1 Yamatocho, Kyoto", "endereco": "16-1 Yamatocho, Higashiyama-ku, Kyoto 605-0802", "confere": "Endereço do site oficial; marcador aproximado, conferir mapa do hotel.", "alerta": "Feche as malas hoje: a saída amanhã é às 6h45. As grandes ficam na recepção, para a Yamato levar a Ojima na noite de 23/03. Para o Fuji vai uma mochila por pessoa."}], "pernas": [{"de": "base", "para": "e1", "modo": "pe", "km": 0.3, "min": 5, "custo": 0}, {"de": "e1", "para": "e2", "modo": "metro", "km": 4.0, "min": 9, "custo": 240, "linha": "Keihan", "cor": "#1C6E3C", "desc": "Trem local das 6h36, sentido Yodoyabashi. O das 6h34 é expresso e não para em Fushimi-Inari."}, {"de": "e2", "para": "p1", "modo": "pe", "km": 0.7, "min": 10, "custo": 0, "desc": "Rua das barracas até o primeiro torii."}, {"de": "p1", "para": "tf", "modo": "pe", "km": 1.1, "min": 17, "custo": 0, "desc": "Rumo norte, pelas ruas do bairro."}, {"de": "tf", "para": "e3", "modo": "pe", "km": 0.9, "min": 14, "custo": 0, "desc": "Pelo portão norte do templo até a estação."}, {"de": "e3", "para": "e4", "modo": "metro", "km": 5.6, "min": 18, "custo": 300, "linha": "Keihan", "cor": "#1C6E3C", "desc": "Trem das 10h32, direto até o fim da linha."}, {"de": "e4", "para": "e5", "modo": "metro", "km": 1.7, "min": 9, "custo": 230, "linha": "Ônibus 203", "cor": "#5D7234", "desc": "Quatro paradas, do ponto B em frente à estação. O 102 também serve.", "unico": true}, {"de": "e5", "para": "p2", "modo": "pe", "km": 0.6, "min": 8, "custo": 0, "desc": "Rua de lojas em subida leve até o portão."}, {"de": "p2", "para": "al", "modo": "pe", "km": 0.4, "min": 6, "custo": 0, "desc": "Desça a rua de lojas até o canal."}, {"de": "al", "para": "p3", "modo": "pe", "km": 0.7, "min": 10, "custo": 0, "desc": "O caminho começa ali: siga o canal rumo sul."}, {"de": "p3", "para": "p4", "modo": "pe", "km": 1.0, "min": 15, "custo": 0, "desc": "O canal termina na ponte Nyakuoji; o Nanzen-ji fica 500 m ao sul."}, {"de": "p4", "para": "hj", "modo": "pe", "km": 1.3, "min": 19, "custo": 0, "desc": "Rumo oeste, pela margem do canal de Okazaki."}, {"de": "hj", "para": "ch", "modo": "pe", "km": 1.1, "min": 16, "custo": 0, "desc": "Passe sob o torii gigante e desça a Jingu-michi."}, {"de": "ch", "para": "tm", "modo": "pe", "km": 1.4, "min": 20, "custo": 0, "desc": "Desça até a Shijo e cruze o rio."}, {"de": "tm", "para": "jt", "modo": "pe", "km": 0.2, "min": 3, "custo": 0}, {"de": "jt", "para": "fim", "modo": "pe", "km": 0.5, "min": 8, "custo": 0, "desc": "Pela ponte Shijo-Ohashi."}], "alternativas": [{"tipo": "troca", "titulo": "Kiyomizu hoje, se ficou de fora em 18/03", "texto": "Do Nanzen-ji, vá de metrô até Higashiyama e de ônibus até Kiyomizu-michi. Kiyomizu-dera das 15h20 às 16h30 e as ladeiras até as 17h30 entram no lugar do Heian Jingu, do Chion-in e das compras. No feriado, o Sannenzaka fica cheio até o fechamento das lojas, às 18h.", "ponto": {"nome": "Kiyomizu-dera", "lat": 34.9943, "lng": 135.78444, "gmaps": "Kiyomizu-dera"}}, {"tipo": "extra", "titulo": "Subir ao topo do Inari-yama", "texto": "Do Yotsutsuji ao cume Ichinomine são mais 40 a 50 minutos de degraus. O topo fica a 233 m de altitude, 195 m acima da entrada. Quem subir pula o Tōfuku-ji e encontra o grupo às 10h25 na estação Tofukuji.", "ponto": {"nome": "Ichinomine, o cume, 233 m", "lat": 34.967, "lng": 135.78556, "gmaps": "Ichinomine Fushimi Inari", "foto": "File:Summit of Mount Inariyama @ Fushimi Inari Shrine @ Kyoto (13406173185).jpg"}}, {"tipo": "extra", "titulo": "Eikan-dō, no meio do caminho do canal", "texto": "Templo a 300 m do fim do Caminho dos Filósofos, com lago, corredor coberto na encosta e a estátua do Amida que olha para trás. ¥1.000, com entrada das 9h às 16h. Pede 45 minutos e entra no lugar do Heian Jingu. O carrinho circula no jardim de baixo.", "ponto": {"nome": "Eikan-dō (Zenrin-ji)", "lat": 35.01399, "lng": 135.795, "gmaps": "Eikando Zenrinji, Kyoto", "foto": "File:Kyoto Eikan-do Zenrin-ji Hojo Teich 01.jpg"}}, {"tipo": "corte", "titulo": "Ir direto do Nanzen-ji às compras", "refs": ["hj", "ch"], "texto": "Da estação Keage, ao lado do Nanzen-ji, o metrô Tozai chega a Kyotoshiyakusho-mae em 5 minutos, por ¥220, na ponta norte das galerias. Poupa 3,8 km a pé e adianta o dia em cerca de uma hora."}, {"tipo": "planob", "titulo": "Se chover", "texto": "Em Fushimi Inari, fique no Okusha e evite os degraus molhados. Troque o Caminho dos Filósofos pelo Museu de Arte Kyocera, em Okazaki: prédio de 1933 com elevador e trocador, coleção permanente por cerca de ¥730, das 10h às 18h.", "ponto": {"nome": "Museu de Arte Kyocera de Kyoto", "lat": 35.01356, "lng": 135.78329, "gmaps": "Kyoto City KYOCERA Museum of Art"}}, {"tipo": "corte", "titulo": "Pular o Tōfuku-ji", "refs": ["tf"], "texto": "Com chuva ou atraso, volte à estação Fushimi-Inari e pegue o trem até Demachiyanagi, por ¥300. O resto do dia começa uma hora antes."}]};
 const FOTOS = {"p1": {"termo": "Fushimi Inari Taisha torii", "arq": "paradas/2027-03-21-p1.webp", "titulo": "Torii path with lantern at Fushimi Inari Taisha Shrine, Kyoto, Japan.jpg", "autor": "Basile Morin", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ATorii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine%2C_Kyoto%2C_Japan.jpg", "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwBACdASoWAA8APulep00pJSOiMAgBIB0JbACdMoRwACEcjMuCHIMXMYAA9b0m4jfjEyWzrOrt7jwFItLB9un6jD9m9jpNrhviid6roah57GZw1mCVcvwAAAA="}, "p2": {"termo": "File:Ginkakuji 20181015e.jpg", "arq": "paradas/2027-03-21-p2.webp", "titulo": "Ginkakuji 20181015e.jpg", "autor": "Yamato369", "lic": "CC0", "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "pagina": "https://commons.wikimedia.org/wiki/File%3AGinkakuji_20181015e.jpg", "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoWABAAPulkqE0pJaQiMAgBIB0JYwAATA90kP3UqpUwOAD+0COkBovTEDju/ucBdMuzv8kLb/cF5zzF8F+xNe7IuhPktlug6AAAAA=="}, "p3": {"termo": "Philosopher's Walk Kyoto", "arq": "paradas/2027-03-21-p3.webp", "titulo": "Tetsugaku-no-michi - Philosopher's Walk - Kyoto.jpg", "autor": "Gzzz", "lic": "CC BY 4.0", "licurl": "https://creativecommons.org/licenses/by/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ATetsugaku-no-michi_-_Philosopher%27s_Walk_-_Kyoto.jpg", "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoWAA8APuliqU2pJaQiMAgBIB0JQBAAARdIrTRK/sCLbwiQAP50gyCc0g5t/0kSgOBgqQXH4j4HryOV/+yyRi/AOo/FvvFLOuwBvAAA"}, "p4": {"termo": "File:Nanzen-ji Temple 南禅寺10 - panoramio.jpg", "arq": "paradas/2027-03-21-p4.webp", "titulo": "Nanzen-ji Temple 南禅寺10 - panoramio.jpg", "autor": "baggio4ever", "lic": "CC BY 3.0", "licurl": "https://creativecommons.org/licenses/by/3.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ANanzen-ji_Temple_%E5%8D%97%E7%A6%85%E5%AF%BA10_-_panoramio.jpg", "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACQAwCdASoWAAwAPulgqE2pJaQiMAgBIB0JQBfnAdgd3kUcAmsAAM4dPOide2dEvUGo996rb0DwlbesYqUUFumYf0tbxEAA"}, "hj": {"termo": "File:Heian Shrine, Torii (Gate) -1 (November 2008) - panoramio.jpg", "arq": "paradas/2027-03-21-heian.webp", "titulo": "Heian Shrine, Torii (Gate) -1 (November 2008) - panoramio.jpg", "autor": "ttshr1970", "lic": "CC BY 3.0", "licurl": "https://creativecommons.org/licenses/by/3.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AHeian_Shrine%2C_Torii_%28Gate%29_-1_%28November_2008%29_-_panoramio.jpg", "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwBACdASoWAA8APulgqk2pJaQiMAgBIB0JagCdL49AAAfHnVOqDwhj2FK30ADifp/J7wNPqV1ATEs7m1DioCPSnciQlBSEHr5grAXj+qBMtrimPFh0AeEQzXtNjZt0mlfmPlW7gdiU5x3v+INA45mOQAAAAA=="}, "ch": {"termo": "File:Chion-in Temple Kyoto Japan.jpg", "arq": "paradas/2027-03-21-chionin.webp", "titulo": "Chion-in Temple Kyoto Japan.jpg", "autor": "hashi photo", "lic": "CC BY 3.0", "licurl": "https://creativecommons.org/licenses/by/3.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AChion-in_Temple_Kyoto_Japan.jpg", "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQAwCdASoWAA8ALq10ul0jKSkpCQCsSgCdLwADokA163k3UuIAAP38O0RxTyzzbhMTlG4+5YItWcA0wqwFtK7KlKbEeZlkY6wxGW2vXQa69TC4/3UN3irVGxHslEAA"}, "tm": {"termo": "File:Shinkyogoku shopping arcade, Kyoto, August 2019.jpg", "arq": "paradas/2027-03-19-shinkyogoku.webp", "titulo": "Shinkyogoku shopping arcade, Kyoto, August 2019.jpg", "autor": "NevinThompson", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AShinkyogoku_shopping_arcade%2C_Kyoto%2C_August_2019.jpg", "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoWABEAPuliq02pJaQiKA1RIB0JZQCw7AdKp72uKthI0tSgAPrfab4htiqifKXu0bThMt/kePzOujPriDh2/dx3BM55WLIy3tDuzL7sCiP6UB8j6FhZYgdBMBw/MfkAAAA=", "luz": "interna"}, "alt0": {"termo": "File:Main Hall, Kiyomizu-dera 02.jpg", "arq": "paradas/2027-03-21-p5.webp", "titulo": "Main Hall, Kiyomizu-dera 02.jpg", "autor": "Motokoka", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AMain_Hall%2C_Kiyomizu-dera_02.jpg", "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwBACdASoWABEAPt1ap00opSOiMAwBEBuJZQDLLCHYIjK2WyVBpZEnNA/G8tQAAP7xz+rOf/BuUMnaox7Bv1wwdpFS3SkQGcpvudadjU6fuR09HK64xAATwYAAAA=="}, "alt1": {"termo": "File:Summit of Mount Inariyama @ Fushimi Inari Shrine @ Kyoto (13406173185).jpg", "arq": "paradas/2027-03-21-alt0.webp", "titulo": "Summit of Mount Inariyama @ Fushimi Inari Shrine @ Kyoto (13406173185).jpg", "autor": "Guilhem Vellut from Annecy, France", "lic": "CC BY 2.0", "licurl": "https://creativecommons.org/licenses/by/2.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ASummit_of_Mount_Inariyama_%40_Fushimi_Inari_Shrine_%40_Kyoto_%2813406173185%29.jpg", "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQBACdASoWABEAPulgqE0pJaQiMAgBIB0JZwDLpBt/xCoWFhywV7xD1IXs64AA/ex5JOtSr4pIzShYdM5aO6Yoz3cYumYQR/UVJlrjkiwCqNPYRxFAbHlxwAA="}, "alt2": {"termo": "File:Kyoto Eikan-do Zenrin-ji Hojo Teich 01.jpg", "arq": "paradas/2027-03-21-alt1.webp", "titulo": "Kyoto Eikan-do Zenrin-ji Hojo Teich 01.jpg", "autor": "Zairon", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AKyoto_Eikan-do_Zenrin-ji_Hojo_Teich_01.jpg", "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwBACdASoWAA8APulgqU0pJaQiMAgBIB0JQBOj+ABgP29NDXu8VkcMY8AA/rII6OQpTqNiXgIaqIBQEoBZR2aX1E01OJvK0+XJ67ZEroHZX99iylqRaEvlOg0anNwA"}, "alt4": {"termo": "Kyoto City KYOCERA Museum of Art", "arq": "paradas/2027-03-21-alt4.webp", "titulo": "Kyoto-City-KYOCERA-Museum-of-Art.jpg", "autor": "Tokyo-Good", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AKyoto-City-KYOCERA-Museum-of-Art.jpg", "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQAwCdASoWAA8APulkqU4pJaQiMAgBIB0JYgCdAA+Khjxrli5wANaV7qhLNHGqZ0D8F/77dKyjx1q8SwXMSbY4DYdrXAeazS3AdSsDnTEcHzM3K8cUQAAA"}, "jt": {"termo": "File:Kyoto at Night 02.jpg", "arq": "paradas/kawaramachi-noite.webp", "titulo": "Kyoto at Night 02.jpg", "autor": "John Gillespie", "lic": "CC BY-SA 2.0", "licurl": "https://creativecommons.org/licenses/by-sa/2.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AKyoto_at_Night_02.jpg", "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAwCdASoWAA8APuliqE2pJaOiMAgBIB0JZQC2yCEdoukvLOHIkwAA/RyJMtkXPNiHniLZUDEpEBJ0jL7q1LtXg2TRbc6RSAA=", "luz": "noite"}, "tf": {"termo": "File:Gate, Tofukuji temple, Kyoto - Jan 9, 2022.jpg", "arq": "paradas/tofukuji-sanmon.webp", "titulo": "Gate, Tofukuji temple, Kyoto - Jan 9, 2022.jpg", "autor": "Joi Ito", "lic": "CC BY 2.0", "licurl": "https://creativecommons.org/licenses/by/2.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AGate%2C_Tofukuji_temple%2C_Kyoto_-_Jan_9%2C_2022.jpg", "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoWAA8APuliqk2pJaQiMAgBIB0JQBOmUABfljMhw8UDF0VkAP7nTzqmdIqGtmOBcgE5T6061J1nZK6SoLhDWtaw7cNonlIZeTy3b4+pWXEYUoAA", "luz": "dia"}, "al": {"termo": "File:Udon noodle with tempura (41393119520).jpg", "arq": "paradas/udon.webp", "titulo": "Udon noodle with tempura (41393119520).jpg", "autor": "pelican from Tokyo, Japan", "lic": "CC BY-SA 2.0", "licurl": "https://creativecommons.org/licenses/by-sa/2.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AUdon_noodle_with_tempura_%2841393119520%29.jpg", "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoWAA8APulgqU2pJaQiMAgBIB0JQBOgBDbUOpHu1a5jOT/JAAD+6aw42GvLO3OoCHF+P8J7otstfAaQUHqWDy2VVzhElldBcaZYJFgxwq/3q+GW005Hr/KQO8ohAAAA", "luz": "interna"}};   // por id de parada: arquivo, credito e placeholder
+const UNIVERSAL = {};
+window.JP27Shared.programaOsaka(UNIVERSAL, DIA, GEO, FOTOS);
 try { if (DIA && DIA.etapaId) localStorage.setItem("jp27_etapa", DIA.etapaId); } catch (e) {}
 const el = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -5547,6 +5764,9 @@ const comprado = (c) => !!marcadas["compra-" + c.id];
   if (faltam.length) frases.push(`Comprar antes: ${lista(faltam.map(c => `${elo(c)} (${esc(c.prazo || (c.aberto ? "venda aberta" : "venda em " + c.curto.toLowerCase()))})`))}.`);
   if (prontas.length) frases.push(`Comprado: ${lista(prontas.map(elo))}.`);
   if (vale.length) frases.push(`Vale reservar: ${lista(vale.map(elo))}.`);
+  if (["2027-03-17", "2027-03-27"].includes(DIA.data)) {
+    frases.push('<a href="guias.html#sumo">Compare os preços e as opções de sumô em Osaka e Tóquio</a>.');
+  }
   if (frases.length) {
     el("dayComprar").innerHTML = ic("ingresso") + `<span>${frases.join(" ")}</span>`;
     el("dayComprar").hidden = false;

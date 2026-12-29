@@ -5,8 +5,8 @@
    "id": "geral",
    "nome": "Japão inteiro",
    "arquivo": "geral.pmtiles",
-   "versao": "952c37f208e3",
-   "bytes": 3733445,
+   "versao": "14a03f8184de",
+   "bytes": 3742504,
    "de": 4,
    "ate": 10,
    "area": [
@@ -20,8 +20,8 @@
    "id": "osaka",
    "nome": "Osaka e Kansai",
    "arquivo": "osaka.pmtiles",
-   "versao": "61ab5e6299fb",
-   "bytes": 5910520,
+   "versao": "efb94c3a0748",
+   "bytes": 6603760,
    "de": 11,
    "ate": 15,
    "area": [

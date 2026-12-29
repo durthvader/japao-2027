@@ -791,6 +791,89 @@ details[open] > summary::after {
   margin-block: -8px;
 }
 
+#plano-osaka {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  scroll-margin-top: 120px;
+}
+
+.osaka-escolha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.osaka-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 350px);
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--surface-2);
+}
+
+.osaka-opcoes button {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  font: 650 14px/1.3 var(--sans);
+  text-wrap: balance;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.osaka-opcoes button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--surface);
+}
+
+.osaka-opcoes button[aria-pressed="false"]:hover {
+  background: var(--green-soft);
+}
+
+#plano-osaka p, .osaka-nota {
+  max-width: 76ch;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#plano-osaka small {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#plano-osaka a, .osaka-nota a {
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.osaka-nota {
+  border-left: 3px solid var(--green);
+  padding: 8px 12px;
+  background: var(--green-soft);
+  margin: 0 0 16px;
+}
+
+@media print {
+  #plano-osaka, .osaka-nota a { display: none; }
+}
+
 .day-list {
   display: grid;
   gap: 8px;
@@ -4604,6 +4687,7 @@ html:not(.iphone) .so-iphone {
 }
 
 
+
 /* celular em pé: os cartões acompanham a margem menor da página */
 @media (max-width: 480px) {
   .ing-det > .ing-sum {
@@ -4729,7 +4813,7 @@ html:not(.iphone) .so-iphone {
 <a class="skip-link" href="#main">Ir para o conteúdo</a>
 <aside class="sidebar" aria-label="Navegação principal">
   <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">日</span>Japão 2027</a>
-  <nav class="sidebar-nav" aria-label="Seções do site"><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-6h4v6"/></svg><span>Visão geral</span></a><a href="roteiro.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></svg><span>Dia a dia</span><span class="nav-count">18<span class="visually-hidden"> dias</span></span></a><a href="ingressos.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a3.5 3.5 0 0 0 0 7v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-2a3.5 3.5 0 0 0 0-7ZM14 5v3m0 3v2m0 3v3"/></svg><span>Ingressos</span><span class="nav-count">12<span class="visually-hidden"> compras</span></span></a><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg><span>Voos e hospedagens</span></a><a href="mapa.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></svg><span>Mapa da viagem</span></a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg><span>Bate e volta a Seul</span></a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Comida e compras</span></a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg><span>Preparar a viagem</span></a><a href="app.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg><span>App no celular</span></a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Financeiro</span></a></nav>
+  <nav class="sidebar-nav" aria-label="Seções do site"><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-6h4v6"/></svg><span>Visão geral</span></a><a href="roteiro.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></svg><span>Dia a dia</span><span class="nav-count">18<span class="visually-hidden"> dias</span></span></a><a href="ingressos.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a3.5 3.5 0 0 0 0 7v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-2a3.5 3.5 0 0 0 0-7ZM14 5v3m0 3v2m0 3v3"/></svg><span>Ingressos</span><span class="nav-count" data-conta-usj="12">11<span class="visually-hidden"> compras</span></span></a><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg><span>Voos e hospedagens</span></a><a href="mapa.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></svg><span>Mapa da viagem</span></a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg><span>Bate e volta a Seul</span></a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Comida, compras e sumô</span></a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg><span>Preparar a viagem</span></a><a href="app.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg><span>App no celular</span></a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Financeiro</span></a></nav>
   <div class="sidebar-bottom">
     <button type="button" class="sidebar-theme-btn" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span data-theme-label>Tema escuro</span></button>
     <span class="side-date">15/03 a 01/04/2027</span>
@@ -4752,7 +4836,7 @@ html:not(.iphone) .so-iphone {
   </header>
 
   <section class="progresso app-cartao" id="appCartao" aria-labelledby="appTitulo">
-    <p><b id="appTitulo">Instale para usar sem internet</b> <span id="appParte">43 MB</span></p>
+    <p><b id="appTitulo">Instale para usar sem internet</b> <span id="appParte">44 MB</span></p>
     <div class="progress-track" id="appBarra" role="progressbar" aria-label="Guardado no aparelho" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div>
     <p class="app-texto" id="appTexto" role="status">Depois de instalar, abra o ícone uma vez no Wi‑Fi e espere aparecer “Tudo guardado”.</p>
     <div class="acoes">
@@ -4826,8 +4910,8 @@ html:not(.iphone) .so-iphone {
 
   <section class="sec" aria-labelledby="h-guardado">
     <h2 id="h-guardado">O que fica guardado</h2>
-    <p class="intro">O app baixa 43 MB na primeira vez e depois só o que mudar no roteiro. Quem usa o site pelo navegador, sem instalar, guarda as páginas.</p>
-    <ul class="app-lista"><li data-app-parte="paginas"><span><strong>Páginas</strong><small>Os 18 dias, os ingressos, as reservas, os guias e o checklist.</small></span><span class="app-tam">6,0 MB<small class="app-estado"></small></span></li><li data-app-parte="fotos"><span><strong>Fotos</strong><small>Das paradas, das alternativas e das etapas.</small></span><span class="app-tam">7,4 MB<small class="app-estado"></small></span></li><li data-app-parte="app/mapas/geral.pmtiles"><span><strong>Mapa do Japão</strong><small>Estradas, linhas de trem e cidades, para ver os trajetos longos.</small></span><span class="app-tam">3,7 MB<small class="app-estado"></small></span></li><li data-app-parte="app/mapas/osaka.pmtiles"><span><strong>Ruas de Osaka</strong><small>As paradas da cidade e o aeroporto de Kansai.</small></span><span class="app-tam">5,9 MB<small class="app-estado"></small></span></li><li data-app-parte="app/mapas/kyoto.pmtiles"><span><strong>Ruas de Kyoto</strong><small>Do centro a Arashiyama e Fushimi Inari.</small></span><span class="app-tam">6,5 MB<small class="app-estado"></small></span></li><li data-app-parte="app/mapas/fuji.pmtiles"><span><strong>Ruas de Kawaguchiko</strong><small>O lago, a pagoda Chureito e a estação de Mishima.</small></span><span class="app-tam">2,9 MB<small class="app-estado"></small></span></li><li data-app-parte="app/mapas/tokyo.pmtiles"><span><strong>Ruas de Tóquio</strong><small>As paradas da cidade e a DisneySea.</small></span><span class="app-tam">10 MB<small class="app-estado"></small></span></li></ul>
+    <p class="intro">O app baixa 44 MB na primeira vez e depois só o que mudar no roteiro. Quem usa o site pelo navegador, sem instalar, guarda as páginas.</p>
+    <ul class="app-lista"><li data-app-parte="paginas"><span><strong>Páginas</strong><small>Os 18 dias, os ingressos, as reservas, os guias e o checklist.</small></span><span class="app-tam">6,5 MB<small class="app-estado"></small></span></li><li data-app-parte="fotos"><span><strong>Fotos</strong><small>Das paradas, das alternativas e das etapas.</small></span><span class="app-tam">7,3 MB<small class="app-estado"></small></span></li><li data-app-parte="app/mapas/geral.pmtiles"><span><strong>Mapa do Japão</strong><small>Estradas, linhas de trem e cidades, para ver os trajetos longos.</small></span><span class="app-tam">3,7 MB<small class="app-estado"></small></span></li><li data-app-parte="app/mapas/osaka.pmtiles"><span><strong>Ruas de Osaka</strong><small>As paradas da cidade e o aeroporto de Kansai.</small></span><span class="app-tam">6,6 MB<small class="app-estado"></small></span></li><li data-app-parte="app/mapas/kyoto.pmtiles"><span><strong>Ruas de Kyoto</strong><small>Do centro a Arashiyama e Fushimi Inari.</small></span><span class="app-tam">6,5 MB<small class="app-estado"></small></span></li><li data-app-parte="app/mapas/fuji.pmtiles"><span><strong>Ruas de Kawaguchiko</strong><small>O lago, a pagoda Chureito e a estação de Mishima.</small></span><span class="app-tam">2,9 MB<small class="app-estado"></small></span></li><li data-app-parte="app/mapas/tokyo.pmtiles"><span><strong>Ruas de Tóquio</strong><small>As paradas da cidade e a DisneySea.</small></span><span class="app-tam">10 MB<small class="app-estado"></small></span></li></ul>
   </section>
 
   <section class="sec" aria-labelledby="h-mapa-app">
@@ -4862,7 +4946,7 @@ html:not(.iphone) .so-iphone {
 </main>
 
 <footer class="rodape">
-  <p>Reais calculados com o iene a R$ 0,033. Preços e horários conferidos em 27/12/2026; confirme antes de comprar.</p>
+  <p>Reais calculados com o iene a R$ 0,033. Preços e horários conferidos em 29/12/2026; confirme antes de comprar.</p>
   
 </footer>
 </div>
@@ -4876,7 +4960,7 @@ html:not(.iphone) .so-iphone {
     <h2 id="moreDrawerTitle">Mais páginas</h2>
     <button type="button" class="more-drawer-close" id="moreDrawerClose" aria-label="Fechar menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <nav class="more-drawer-links" aria-label="Outras seções"><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg>Voos e hospedagens</a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>Preparar a viagem</a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Comida e compras</a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg>Bate e volta a Seul</a><a href="app.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg>App no celular</a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Financeiro</a></nav>
+  <nav class="more-drawer-links" aria-label="Outras seções"><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg>Voos e hospedagens</a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>Preparar a viagem</a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Comida, compras e sumô</a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg>Bate e volta a Seul</a><a href="app.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg>App no celular</a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Financeiro</a></nav>
   <div class="more-drawer-footer"><button type="button" class="sidebar-theme-btn" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span data-theme-label>Tema escuro</span></button></div>
 </div>
 
@@ -5963,6 +6047,136 @@ html:not(.iphone) .so-iphone {
     return api;
   }
 
+  // A escolha dos dois dias acontece antes de montar os mapas, cartões,
+  // contagens de ingressos e a navegação. Tudo já está no próprio HTML.
+  function programaOsaka(parque, dados, geo, fotos) {
+    const chave = 'jp27_osaka_2027';
+    const local = root.location.protocol === 'file:';
+    const parametro = new URL(root.location.href).searchParams.get('osaka');
+    const informado = parametro === 'universal' || parametro === 'padrao';
+    const plano = informado ? parametro : readStorage(chave) === 'universal' ? 'universal' : 'padrao';
+    const ativo = plano === 'universal';
+    if (informado) writeStorage(chave, plano);
+
+    function substituir(destino, origem) {
+      Object.keys(destino).forEach(k => { delete destino[k]; });
+      Object.assign(destino, origem);
+    }
+
+    if (ativo) {
+      if (parque.dia) {
+        substituir(dados, parque.dia);
+        substituir(geo, parque.geo);
+        substituir(fotos, parque.fotos);
+        document.title = geo.titulo;
+        document.querySelector('.day-hero h1').textContent = geo.titulo;
+        document.getElementById('day-map').setAttribute('aria-label', 'Mapa de ' + geo.titulo);
+      } else {
+        if (parque.main) document.getElementById('main').outerHTML = parque.main;
+        if (parque.creditos) document.querySelector('.rodape details p').innerHTML = parque.creditos;
+        if (parque.legado) dados.legado = parque.legado;
+        if (parque.chaves) dados.chaves = parque.chaves;
+        if (parque.dias) {
+          const dias = new Map(parque.dias.map(d => [d.data, d]));
+          dados.dias = dados.dias.map(d => dias.get(d.data) || d);
+        }
+      }
+      document.querySelectorAll('[data-conta-usj]').forEach(n => {
+        n.firstChild.nodeValue = n.dataset.contaUsj;
+      });
+      document.querySelectorAll('[data-titulo-usj]').forEach(a => {
+        const titulo = a.querySelector('strong');
+        const trocar = texto => texto.replace(a.dataset.tituloNormal, () => a.dataset.tituloUsj);
+        a.title = trocar(a.title);
+        titulo.textContent = trocar(titulo.textContent);
+      });
+      const agenda = document.querySelector('a[href="ingressos.ics"]');
+      if (agenda) {
+        agenda.href = 'ingressos-universal.ics';
+        agenda.download = 'japao-2027-ingressos-universal.ics';
+      }
+    }
+
+    const seletor = document.querySelector('[data-plano-osaka]');
+    if (seletor) {
+      const resumo = ativo
+        ? 'Em 30/03, o grupo visita o castelo, faz 1h30 de compras em Shinsaibashi e janta em Dotonbori. A Universal ocupa o dia 31. Saem Amerikamura, Den Den Town e Namba Parks.'
+        : 'Com a Universal em 31/03, o castelo e o jantar de despedida passam para 30/03. Sobram 1h30 para compras em Shinsaibashi.';
+      seletor.innerHTML =
+        '<div class="osaka-escolha"><strong id="osaka-titulo">Osaka em 30 e 31/03</strong>' +
+        '<div class="osaka-opcoes" role="group" aria-labelledby="osaka-titulo" aria-describedby="osaka-resumo">' +
+          '<button type="button" data-plano="padrao" aria-pressed="' + !ativo + '">Castelo e compras</button>' +
+          '<button type="button" data-plano="universal" aria-pressed="' + ativo + '">Universal em 31/03</button>' +
+        '</div></div>' +
+        '<p id="osaka-resumo">' + resumo + '</p>' +
+        '<small>A escolha vale neste navegador. ' +
+          (geo ? dados.data === '2027-03-30'
+            ? '<a href="dia-17.html">Ver 31/03</a>'
+            : '<a href="dia-16.html">Ver 30/03</a>' : '') +
+          (ativo ? ' <a href="ingressos.html#antes">Ver ingressos</a>' : '') + '</small>';
+      seletor.querySelectorAll('button').forEach(botao => {
+        botao.addEventListener('click', () => {
+          const novo = botao.dataset.plano;
+          if (novo === plano) return;
+          writeStorage(chave, novo);
+          // Um recarregamento local também encerra o mapa e os listeners
+          // antigos. A âncora mantém a escolha à vista na lista dos 18 dias.
+          const url = new URL(root.location.href);
+          url.hash = 'plano-osaka';
+          if (local || informado || readStorage(chave) !== novo) {
+            url.searchParams.set('osaka', novo);
+            root.location.replace(url.href);
+          } else {
+            root.history.replaceState(root.history.state, '', url.href);
+            root.location.reload();
+          }
+        });
+      });
+      if (root.location.hash === '#plano-osaka') {
+        root.addEventListener('DOMContentLoaded', () => {
+          seletor.querySelector('[aria-pressed="true"]').focus({preventScroll: true});
+        });
+      }
+    }
+
+    if (ativo) {
+      const alvo = document.querySelector('#numeros .intro, #main .pag-topo');
+      if (alvo && !seletor) {
+        let texto = 'O roteiro inclui a Universal em 31/03.';
+        if (document.getElementById('h-rotas')) texto = 'Quem for à Universal em 31/03 precisa abrir mão de Seul.';
+        if (document.getElementById('ingBarra') || document.getElementById('avCompras')) {
+          texto = 'O calendário inclui o roteiro com a Universal. Os avisos do app seguem o roteiro sem o parque.';
+        }
+        alvo.insertAdjacentHTML('afterend', '<p class="osaka-nota">' + texto +
+          ' <a href="roteiro.html#plano-osaka">Mudar o roteiro de Osaka</a></p>');
+      }
+    }
+
+    // Alguns navegadores isolam cada arquivo local ou bloqueiam a gravação.
+    // Nesse caso a escolha acompanha os links internos, inclusive os do mapa.
+    if (local || informado) {
+      function propagar(a) {
+        if (!a) return;
+        const href = a.getAttribute('href') || '';
+        if (!/^(?:dia-\d\d|index|ingressos|roteiro|logistica|preparacao|seul|guias|app|mapa)\.html(?:[?#]|$)/.test(href)) return;
+        const link = new URL(href, root.location.href);
+        link.searchParams.set('osaka', plano);
+        a.setAttribute('href', href.split(/[?#]/)[0] + link.search + link.hash);
+      }
+      if (dados.dias) dados.dias.forEach(d => {
+        if (d.url) d.url += '?osaka=' + plano;
+      });
+      document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('a[href]').forEach(propagar));
+      document.addEventListener('click', ev => propagar(ev.target.closest('a')), true);
+    } else {
+      const conferir = () => {
+        if ((readStorage(chave) === 'universal') !== ativo) root.location.reload();
+      };
+      root.addEventListener('storage', ev => { if (ev.key === chave || ev.key === null) conferir(); });
+      root.addEventListener('pageshow', ev => { if (ev.persisted) conferir(); });
+    }
+  }
+
   function autoInitChrome() {
     bindThemeToggle();
     initMoreDrawer();
@@ -5995,6 +6209,7 @@ html:not(.iphone) .so-iphone {
   }
 
   root.JP27Shared = {
+    programaOsaka: programaOsaka,
     THEME_KEY: THEME_KEY,
     getStoredTheme: getStoredTheme,
     getResolvedTheme: getResolvedTheme,
@@ -6015,6 +6230,8 @@ html:not(.iphone) .so-iphone {
 })(window);
 
 const DADOS = {};
+const UNIVERSAL = {};
+window.JP27Shared.programaOsaka(UNIVERSAL, DADOS);
 
 const REDUZIR = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const el = (id) => document.getElementById(id);
@@ -6023,6 +6240,7 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({"&": "
 const nf = (n, d = 0) => Number(n).toLocaleString("pt-BR", {minimumFractionDigits: d, maximumFractionDigits: d});
 const dm = (iso) => iso.slice(8, 10) + "/" + iso.slice(5, 7);
 const deslizar = REDUZIR ? "auto" : "smooth";
+
 
 /* ---------- datas ---------- */
 function hojeNoJapao() {

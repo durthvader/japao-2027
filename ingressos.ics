@@ -6,7 +6,7 @@ METHOD:PUBLISH
 X-WR-CALNAME:Japão 2027: vendas
 BEGIN:VEVENT
 UID:biovortex@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20261231T030000Z
 DTEND:20261231T033000Z
 SUMMARY:Abre a venda: teamLab Biovortex
@@ -29,7 +29,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:skytree@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20261231T150000Z
 DTEND:20261231T153000Z
 SUMMARY:Abre a venda: Tokyo Skytree
@@ -52,16 +52,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:sumo@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20270104T010000Z
 DTEND:20270104T013000Z
 SUMMARY:Consultar venda: Sumô no Kaminari Ichimon
-DESCRIPTION:Escreva em janeiro para combinar a sessão do grupo.\nEscreva
-  para sumoshow.osaka@gmail.com e peça a sessão das 16h de 17/03 para d
- ez pessoas e três bebês de colo. Pergunte o preço dos adolescentes\, 
- a regra para os bebês e onde ficam os carrinhos. Antes de pagar\, compa
- re com os revendedores.\nPreço: ¥14.000 por adulto.\nhttps://www.sumos
- how.jp/
+DESCRIPTION:Consulte a casa em janeiro para combinar a sessão dos intere
+ ssados.\nReserve só para quem quiser ir. Compare as ofertas para 17/03
+  na seção de sumô dos Guias. Escreva para sumoshow.osaka@gmail.com pa
+ ra confirmar a sessão\, as tarifas dos menores e onde guardar os carrin
+ hos.\nhttps://www.sumoshow.jp/
 URL:https://www.sumoshow.jp/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -76,7 +75,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:disneysea@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20270124T050000Z
 DTEND:20270124T053000Z
 SUMMARY:Abre a venda: Tokyo DisneySea
@@ -99,7 +98,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:nijo-luz@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20270127T150000Z
 DTEND:20270127T153000Z
 SUMMARY:Consultar venda: Nijō iluminado\, noite de abertura
@@ -120,8 +119,55 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:sumo-torneio@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270205T210000Z
+DTEND:20270205T213000Z
+SUMMARY:Consultar venda: Grande Torneio de Sumô em vez do Kaminari
+DESCRIPTION:Venda geral em 06/02/2027 no Japão. Em Fortaleza\, confira o
+  horário em 05/02\, pois a venda pode começar à noite.\nEscolham Osak
+ a em 17/03\, quarto dia do torneio. Confiram o limite por pedido e combi
+ nem antes se aceitam sentar separados.\nPreço: ¥6.000 em 2026 por adul
+ to.\nhttps://sumo.pia.jp/en/sumo03.jsp
+URL:https://sumo.pia.jp/en/sumo03.jsp
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Grande Torneio de Sumô em vez do Kaminari
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Grande Torneio de Sumô em vez do Kaminari
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiyukan@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270213T150000Z
+DTEND:20270213T153000Z
+SUMMARY:Consultar venda: Aquário Kaiyukan
+DESCRIPTION:A venda começa 30 dias antes\, em 14/02 no Japão. Consulte
+  o site a partir do meio-dia de 13/02 em Fortaleza. A hora de abertura d
+ epende do aquário.\nReserve a entrada de 16/03 às 13h30. Depois do alm
+ oço no Tempozan\, fiquem no aquário até as 16h para sair a tempo do U
+ meda Sky.\nPreço: até ¥3.500 por adulto.\nhttps://www.kaiyukan.com/in
+ fo/ticket/kaiyukan/
+URL:https://www.kaiyukan.com/info/ticket/kaiyukan/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Aquário Kaiyukan
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Aquário Kaiyukan
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:nijo-honmaru@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20270216T150000Z
 DTEND:20270216T153000Z
 SUMMARY:Abre a venda: Palácio Honmaru do Castelo Nijō
@@ -143,13 +189,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:samurai@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20270218T120000Z
 DTEND:20270218T123000Z
 SUMMARY:Consultar venda: Samurai Ninja Museum
-DESCRIPTION:Já à venda\; um mês antes basta.\nCombine quem vai entrar 
- e compre a visita das 12h30 de 18/03. O preço muda conforme a data. Que
- m não for fica nas lojas de Teramachi.\nhttps://mai-ko.com/samurai/
+DESCRIPTION:Já à venda\; um mês antes basta.\nCombine quem vai entrar
+  e compre a visita das 12h30 de 18/03. O preço muda conforme a data. Qu
+ em não for fica nas lojas de Teramachi.\nhttps://mai-ko.com/samurai/
 URL:https://mai-ko.com/samurai/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -164,7 +210,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mesa-pontocho@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20270219T000000Z
 DTEND:20270219T003000Z
 SUMMARY:Abre a venda: Jantares para 13 em Kyoto
@@ -186,7 +232,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:shigetsu@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20270220T000000Z
 DTEND:20270220T003000Z
 SUMMARY:Abre a venda: Almoço no Shigetsu\, em Arashiyama
@@ -208,14 +254,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:onibus-fuji@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20270221T150000Z
 DTEND:20270221T153000Z
 SUMMARY:Abre a venda: Ônibus de Mishima a Kawaguchiko
 DESCRIPTION:Domingo\, 21/02\, às 12h em Fortaleza (22/02 às 0h no Japã
- o).\nReserve a saída das 10h20\, que encontra o Hikari 640 em Mishima. 
- São 11 no dia\, todas com assento marcado.\nPreço: ¥2.500 por adulto.
- \nhttps://bus.fujikyu.co.jp/en/highway/mishima/
+ o).\nReserve a saída das 10h20\, que encontra o Hikari 640 em Mishima.
+  São 11 no dia\, todas com assento marcado.\nPreço: ¥2.500 por adulto
+ .\nhttps://bus.fujikyu.co.jp/en/highway/mishima/
 URL:https://bus.fujikyu.co.jp/en/highway/mishima/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -230,14 +276,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:onibus-toquio@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20270222T150000Z
 DTEND:20270222T153000Z
 SUMMARY:Abre a venda: Ônibus de Kawaguchiko a Shinjuku
 DESCRIPTION:Segunda\, 22/02\, às 12h em Fortaleza (23/02 às 0h no Japã
- o).\nReserve a saída das 14h30. São cerca de 55 partidas no dia\, e o 
- site vende até 10 minutos antes de cada uma.\nPreço: ¥2.000 por adult
- o.\nhttps://bus.fujikyu.co.jp/en/highway/fujisan/shinjuku-kawaguchiko/
+ o).\nReserve a saída das 14h30. São cerca de 55 partidas no dia\, e o
+  site vende até 10 minutos antes de cada uma.\nPreço: ¥2.000 por adul
+ to.\nhttps://bus.fujikyu.co.jp/en/highway/fujisan/shinjuku-kawaguchiko/
 URL:https://bus.fujikyu.co.jp/en/highway/fujisan/shinjuku-kawaguchiko/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -252,15 +298,15 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mesas-toquio@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20270225T120000Z
 DTEND:20270225T123000Z
 SUMMARY:Consultar venda: Mesas para 13 em Tóquio
 DESCRIPTION:Um mês antes\, a partir de 25/02.\nQuatro refeições do rot
  eiro têm casa indicada para o grupo: 25/03 às 19h25\, em Shinjuku\; 26
- /03 às 18h30\, no Solamachi\; 27/03 às 18h25\, no KITTE\; e 29/03 às 
- 12h15\, na Sakura-tei. Telefones e lugares estão na página de cada dia
- .
+ /03 às 18h30\, no Solamachi\; 27/03 às 18h25\, no KITTE\; e 29/03 às
+  12h15\, na Sakura-tei. Telefones e lugares estão na página de cada di
+ a.
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Consultar venda: Mesas para 13 em Tóquio
@@ -274,34 +320,35 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:mesa-despedida@japao-2027
-DTSTAMP:20261227T000000Z
-DTSTART:20270228T000000Z
-DTEND:20270228T003000Z
-SUMMARY:Abre a venda: Jantar de despedida em Namba Parks
-DESCRIPTION:Sábado\, 27/02\, às 21h em Fortaleza (28/02 às 9h no Japã
- o).\nReserve mesa para 13 no 6º ou no 7º andar do Namba Parks\, onde o
-  grupo já estará. O An-bai\, no 7º\, tem salas reservadas.
+DTSTAMP:20261229T000000Z
+DTSTART:20270227T130000Z
+DTEND:20270227T133000Z
+SUMMARY:Consultar venda: Jantar de despedida em Namba Parks
+DESCRIPTION:Consulte o restaurante no fim de fevereiro. Cada casa define
+  quando aceita reservas.\nReserve mesa para 13 às 18h de 31/03 no 6º o
+ u no 7º andar do Namba Parks. Peça cadeirões e espaço para três car
+ rinhos.
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Abre a venda: Jantar de despedida em Namba Parks
+DESCRIPTION:Consultar venda: Jantar de despedida em Namba Parks
 TRIGGER:-P1D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Abre a venda: Jantar de despedida em Namba Parks
+DESCRIPTION:Consultar venda: Jantar de despedida em Namba Parks
 TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:shinkansen-osaka@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20270301T010000Z
 DTEND:20270301T013000Z
 SUMMARY:Abre a venda: Shinkansen de Tóquio a Shin-Osaka
 DESCRIPTION:Domingo\, 28/02\, às 22h em Fortaleza (01/03 às 10h no Jap
- ão).\nReserve o Nozomi por volta das 9h50 pela SmartEX. O assento E\, 
- à direita\, fica de frente para o Fuji.\nPreço: ¥14.920 por adulto.\n
- https://smart-ex.jp/en/index.php
+ ão).\nReserve o Nozomi por volta das 9h50 pela SmartEX. O assento E\,
+  à direita\, fica de frente para o Fuji.\nPreço: ¥14.920 por adulto.\
+ nhttps://smart-ex.jp/en/index.php
 URL:https://smart-ex.jp/en/index.php
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -315,30 +362,8 @@ TRIGGER:-PT30M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:kaiyukan@japao-2027
-DTSTAMP:20261227T000000Z
-DTSTART:20270301T150000Z
-DTEND:20270301T153000Z
-SUMMARY:Abre a venda: Aquário Kaiyukan
-DESCRIPTION:Segunda\, 01/03\, às 12h em Fortaleza (02/03 às 0h no Japã
- o).\nReserve a primeira sessão de 01/04. Se ela começar depois das 10h
- 30\, use 16/03\, a partir das 13h40.\nPreço: até ¥3.500 por adulto.\n
- https://www.kaiyukan.com/info/ticket/kaiyukan/
-URL:https://www.kaiyukan.com/info/ticket/kaiyukan/
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Abre a venda: Aquário Kaiyukan
-TRIGGER:-P1D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Abre a venda: Aquário Kaiyukan
-TRIGGER:-PT30M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:shibuya-sky@japao-2027
-DTSTAMP:20261227T000000Z
+DTSTAMP:20261229T000000Z
 DTSTART:20270314T150000Z
 DTEND:20270314T153000Z
 SUMMARY:Abre a venda: Shibuya Sky

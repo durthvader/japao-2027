@@ -1815,6 +1815,44 @@
   text-anchor: middle;
 }
 
+/* SO:guias */
+.sumo-preco {
+  margin: 16px 0 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.94rem;
+}
+.sumo-preco .sumo-valores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.sumo-preco label { display: flex; flex-direction: column; justify-content: end; gap: 5px; }
+.sumo-preco select, .sumo-preco input {
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 8px;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--bg);
+}
+.sumo-preco output {
+  display: block;
+  padding: 12px;
+  background: var(--green-soft);
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.sumo-preco small { display: block; margin-top: 9px; color: var(--muted); }
+/* /SO:guias */
+
 /* SO:mapa */
 /* ============ MAPA DA VIAGEM ============ */
 /* __MAPA_CSS__ */
@@ -3169,7 +3207,7 @@
       <li><a href="logistica.html"><strong>Voos e hospedagens</strong><small>Seis voos, deslocamentos entre bases, plano das malas e reservas.</small></a></li>
       <li><a href="mapa.html"><strong>Mapa da viagem</strong><small>A viagem toda, uma cidade ou um dia no mesmo mapa.</small></a></li>
       <li><a href="seul.html"><strong>Bate e volta a Seul</strong><small>Um ou dois dias, com voos, custos e o que sai do roteiro.</small></a></li>
-      <li><a href="guias.html"><strong>Guias de comida e compras</strong><small>Onde comer e comprar em cada cidade, no dia em que o grupo passa.</small></a></li>
+      <li><a href="guias.html"><strong>Comida, compras e sumô</strong><small>Onde comer e comprar, com preços e opções de sumô em Osaka e Tóquio.</small></a></li>
     </ul>
   </section>
 </main>
@@ -3354,7 +3392,8 @@
       <section>
         <h3>Saída, 01/04</h3>
         <ol class="linha-datas">
-          <li><b>9h</b><div><strong>Check-out do GRAND PIA 2</strong><p>As malas ficam lá, por US$ 5 o volume, se o anfitrião confirmar. A manhã é do Aquário Kaiyukan.</p></div></li>
+          <li><b>8h45</b><div><strong>Check-out do GRAND PIA 2</strong><p>Combinem a guarda das malas com o anfitrião por US$ 5 o volume. O Museu da Moradia abre às 10h. Saiam da galeria Tenjinbashi-suji até as 12h30 para voltar a Bentencho.</p></div></li>
+          <li><b>13h15</b><div><strong>Retirada das malas</strong><p>Saiam do prédio até as 13h35. Quem despachou as malas para o aeroporto pode seguir direto para a plataforma da JR.</p></div></li>
           <li><b>14h01</b><div><strong>Trem de Bentencho ao KIX</strong><p>JR direto, com chegada às 14h59.</p></div></li>
           <li><b>15h10</b><div><strong>Malas e alfândega</strong><p>Retire as malas enviadas pela Yamato e passe no quiosque do tax-free com passaportes, recibos e produtos. Só depois faça o check-in.</p></div></li>
           <li><b>18h55</b><div><strong>Voo LA 5306 para Doha</strong><p>São quase quatro horas entre a chegada ao aeroporto e a decolagem.</p></div></li>
@@ -3440,8 +3479,8 @@
 <!-- SECAO:guias -->
 <main id="main" class="pagina">
   <header class="pag-topo">
-    <h1>Comida e compras</h1>
-    <p>Lugares do roteiro, no dia em que o grupo passa por eles. O link abre a parada, com horário, trajeto e acesso para carrinho.</p>
+    <h1>Comida, compras e sumô</h1>
+    <p>Confira onde comer e comprar em cada dia da viagem. Para escolher o sumô, <a href="#sumo">compare as sessões de Osaka e Tóquio</a>.</p>
   </header>
 
   <section id="comer" aria-labelledby="h-comer">
@@ -3483,6 +3522,77 @@
       <div><dt>Polícia</dt><dd><a href="tel:110">110</a></dd></div>
       <div><dt>Ambulância e bombeiros</dt><dd><a href="tel:119">119</a></dd></div>
       <div><dt>Japan Visitor Hotline</dt><dd><a href="tel:+815038162787">+81 50 3816 2787</a>, 24 horas, em inglês. Ajuda com acidentes, doença e desastres. <a href="https://www.japan.travel/en/plan/emergencies/" target="_blank" rel="noopener">Orientações do Japan Travel</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" id="sumo" aria-labelledby="h-sumo">
+    <h2 id="h-sumo">Sumô em Osaka e Tóquio</h2>
+    <p class="intro">A tarde de <a href="dia-03.html">17/03 em Osaka</a> dá mais liberdade. Quem quer lutar pode tentar a sessão das 16h no Kaminari. Quem prefere ver uma competição pode ir ao Grande Torneio. Quem ficar de fora passeia por Shinsekai e encontra o grupo para jantar.</p>
+    <div class="texto">
+      <p><strong>O que se veste?</strong> No Kaminari, o visitante usa o <i>mawashi</i>, a faixa de sumô, por cima de camiseta e shorts. No Shinsekai e no Hirakuza, veste uma fantasia que imita o corpo do lutador. As casas não especificam se o traje é inflável ou de espuma.</p>
+      <p><strong>Antes de pagar</strong>, confiram quem tem vaga no ringue e quem só vai assistir. Os preços abaixo são referências de 29/12/2026. As contas para dez pagantes consideram oito adultos e dois adolescentes. Confirmem os descontos por idade e as vagas para os três bebês na data escolhida.</p>
+    </div>
+
+    <h3 style="margin:26px 0 10px">Osaka em 17/03</h3>
+    <dl class="pares">
+      <div>
+        <dt>Kaminari Ichimon<br>16h às 17h30</dt>
+        <dd>
+          <p>Ex-lutadores demonstram os golpes a três minutos a pé da estação JR Imamiya. A <a href="https://lp.sumoshow.jp/en.html" target="_blank" rel="noopener">casa</a> anuncia US$ 88 por pessoa. Na GetYourGuide, o <a href="https://www.getyourguide.com/osaka-l1204/osaka-authentic-sumo-experience-challenge-on-sacred-ring-t1283952/" target="_blank" rel="noopener">ingresso comum</a> aparece em promoção desde US$ 17, com condições para lutar. A <a href="https://www.getyourguide.com/osaka-l1204/osaka-sumo-wrestling-show-with-first-row-seats-photos-t1490542/" target="_blank" rel="noopener">primeira fila com luta garantida</a> aparece desde US$ 46, para até quatro pessoas.</p>
+          <p style="margin-top:8px">Antes de combinar ingressos, perguntem ao <a href="https://www.sumoshow.jp/book-now" target="_blank" rel="noopener">Kaminari</a> se as duas ofertas valem na mesma sessão, quanto pagam os menores e onde guardar os carrinhos.</p>
+          <div class="sumo-preco" role="group" aria-labelledby="sumo-conta">
+            <strong id="sumo-conta">Quanto fica para o grupo?</strong>
+            <div class="sumo-valores">
+              <label>Com luta garantida<select id="sumo-luta"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+              <label>Ingresso comum<select id="sumo-plateia"></select></label>
+              <label>Primeira fila (US$)<input id="sumo-premium" type="number" inputmode="decimal" min="0" step="0.01" value="46"></label>
+              <label>Comum (US$)<input id="sumo-comum" type="number" inputmode="decimal" min="0" step="0.01" value="17"></label>
+            </div>
+            <output id="sumo-total" for="sumo-luta sumo-plateia sumo-premium sumo-comum" aria-live="polite"></output>
+            <small>Ajustem os preços por pessoa ao consultar a data. A simulação usa os menores valores anunciados, sem contar os bebês, taxas ou câmbio. Para ir só quem vai lutar, escolham zero ingressos comuns.</small>
+          </div>
+        </dd>
+      </div>
+      <div>
+        <dt>Grande Torneio<br>14h30 às 18h</dt>
+        <dd>
+          <p><strong>Só para assistir.</strong> O dia 17 é o quarto do <a href="https://sumo.or.jp/EnTicket/year_schedule" target="_blank" rel="noopener">torneio de 14 a 28/03</a> na EDION Arena Osaka, em Namba. A venda começa em <strong>06/02/2027</strong>. Dá para chegar à tarde e ver as lutas das divisões principais.</p>
+          <p style="margin-top:8px">Em 2026, a cadeira C em dia útil custava ¥4.000 mais ¥2.000 de taxa no <a href="https://sumo.pia.jp/en/sumo03.jsp" target="_blank" rel="noopener">Ticket Oosumo em inglês</a>. Dez ingressos saíam por ¥60.000. Menores de 4 anos no colo entravam grátis. Os <a href="https://www.sumo.or.jp/TicketKiyaku/kansenji" target="_blank" rel="noopener">carrinhos ficam no balcão</a>. Confiram os preços de 2027 e contem com a possibilidade de sentar separados.</p>
+        </dd>
+      </div>
+      <div>
+        <dt>Osaka Sumo Club<br>16h às 17h30</dt>
+        <dd>O <a href="https://travelingjapan.com/experiences/1321150/" target="_blank" rel="noopener">clube</a> sorteia seis participantes por sessão. A partir de ¥5.500 por pessoa de 13 anos ou mais, ou ¥55.000 para dez nessa faixa. Consultem a tarifa de 0 a 12 anos. A sala fica no subsolo perto de Sakaisuji-Hommachi, sem acesso para cadeira de rodas. Perguntem pelos carrinhos.</dd>
+      </div>
+      <div>
+        <dt>Sumo Studio Osaka<br>15h ou 17h30</dt>
+        <dd>São 90 minutos perto da saída 4 de Hanazonocho. A equipe <a href="https://sumowrestlingshow.jp/faq/" target="_blank" rel="noopener">seleciona voluntários</a> para o desafio. A partir de ¥9.600 por pessoa de 13 anos ou mais, ou ¥96.000 para dez. De 2 a 12 anos, ¥8.000. Até 1 ano, grátis no colo.</dd>
+      </div>
+      <div>
+        <dt>Osaka Sumo Shinsekai<br>18h às 19h</dt>
+        <dd>O <a href="https://www.osaka-sumo-shinsekai.com/" target="_blank" rel="noopener">show no bairro do jantar</a> inclui bebida e foto. O apresentador chama voluntários. Cheguem até 17h45 e jantem depois. A casa guarda carrinhos e recebe bebês de até 2 anos de graça. A tarifa é ¥12.000 a partir de 14 anos e ¥6.000 de 3 a 13. Se a promoção de 50% valer em março, o grupo paga de ¥54.000 a ¥60.000, conforme as idades.</dd>
+      </div>
+      <div>
+        <dt>Hirakuza<br>17h às 19h</dt>
+        <dd>O <a href="https://hirakuza.net/osaka/calendar/202703/" target="_blank" rel="noopener">Namba Parks tem sessões em 17 e 31/03</a>. No dia 31, o show pode substituir o jantar de despedida. O <a href="https://hirakuza.net/osaka/shows/" target="_blank" rel="noopener">ingresso comum</a> inclui bentô ou lanche, bebida e sorteio. Com a taxa, custa ¥13.200 a partir de 13 anos e ¥9.700 de 3 a 12. Até 2 anos, grátis no colo. A casa guarda carrinhos. O <a href="https://hirakuza.net/osaka/faq/" target="_blank" rel="noopener">camarote Premium BL</a> dá uma vaga garantida para lutar por camarote, mesmo com quatro ocupantes.</dd>
+      </div>
+    </dl>
+
+    <h3 style="margin:26px 0 10px">Se o grupo preferir Tóquio</h3>
+    <p class="intro">Em <a href="dia-13.html">27/03</a>, escolham uma das sessões do Tokyo Sumo Festival, em Ginza, no lugar da última parte das compras e da Tokyo Character Street. As duas terminam às 17h. Crianças de 0 a 3 anos assistem de graça no colo.</p>
+    <dl class="pares">
+      <div>
+        <dt>Show em Ginza<br>15h30 às 17h</dt>
+        <dd>O <a href="https://japan-sumo.jp/official-tickets/en.html" target="_blank" rel="noopener">plano D</a>, sem comida ou bebida, sai em promoção por ¥6.000 a partir de 13 anos e ¥4.500 de 4 a 12. O desafio usa traje acolchoado. A casa publica informações diferentes sobre o número de participantes. Confirmem a vaga antes de comprar.</dd>
+      </div>
+      <div>
+        <dt>Treino em Ginza<br>16h às 17h</dt>
+        <dd>Quem quiser pode praticar os movimentos a partir dos 4 anos. Segundo a <a href="https://www.klook.com/en-PH/activity/165080-tokyo-sumo-show-and-mikoshi-experience/" target="_blank" rel="noopener">Klook</a>, a equipe escolhe até dez pessoas para vestir o <i>mawashi</i> e enfrentar um ex-lutador. O <a href="https://japan-sumo.jp/" target="_blank" rel="noopener">treino sem refeição</a> custa ¥8.000 a partir de 13 anos e ¥6.000 de 4 a 12.</dd>
+      </div>
+      <div>
+        <dt>Museu de Sumô<br>Entrada gratuita</dt>
+        <dd>Para conhecer a história do esporte, o <a href="https://www.sumo.or.jp/EnSumoMuseum/schedule/2027-03" target="_blank" rel="noopener">museu de Ryogoku</a> abre de 23 a 25/03, das 10h às 16h30, com entrada até 16h. Em <a href="dia-11.html">25/03</a> a visita ocuparia a manhã do Shinjuku Gyoen, antes do estúdio de Harry Potter. De 26 a 30/03, o museu fecha.</dd>
+      </div>
     </dl>
   </section>
 </main>
@@ -3655,6 +3765,8 @@
 "use strict";
 // __SHARED_JS__
 const DADOS = __DADOS__;
+const UNIVERSAL = __UNIVERSAL__;
+window.JP27Shared.programaOsaka(UNIVERSAL, DADOS);
 
 const REDUZIR = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const el = (id) => document.getElementById(id);
@@ -3663,6 +3775,33 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({"&": "
 const nf = (n, d = 0) => Number(n).toLocaleString("pt-BR", {minimumFractionDigits: d, maximumFractionDigits: d});
 const dm = (iso) => iso.slice(8, 10) + "/" + iso.slice(5, 7);
 const deslizar = REDUZIR ? "auto" : "smooth";
+
+// SO:guias
+{
+  const luta = el("sumo-luta"), comum = el("sumo-plateia");
+  const precoLuta = el("sumo-premium"), precoComum = el("sumo-comum");
+  const total = el("sumo-total");
+  function calcularSumo() {
+    const qtd = Number(luta.value);
+    const plateia = Math.min(comum.options.length ? Number(comum.value) : 8, 10 - qtd);
+    if (comum.options.length !== 11 - qtd) {
+      comum.replaceChildren(...Array.from({length: 11 - qtd}, (_, i) => new Option(i, i)));
+      comum.value = String(plateia);
+    }
+    if ((qtd && (!precoLuta.value || !precoLuta.validity.valid)) ||
+        (plateia && (!precoComum.value || !precoComum.validity.valid))) {
+      total.textContent = "Confira os preços dos ingressos selecionados.";
+      return;
+    }
+    const valor = qtd * Number(precoLuta.value) + plateia * Number(precoComum.value);
+    const pessoas = qtd + plateia;
+    total.textContent = "US$ " + nf(valor, 2) + " para " + pessoas +
+      (pessoas === 1 ? " pessoa" : " pessoas") + " · " + qtd + (qtd === 1 ? " desafio garantido" : " desafios garantidos");
+  }
+  [luta, comum, precoLuta, precoComum].forEach(c => c.addEventListener("input", calcularSumo));
+  calcularSumo();
+}
+// /SO:guias
 
 /* ---------- datas ---------- */
 function hojeNoJapao() {

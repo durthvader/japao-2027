@@ -1,0 +1,413 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Japao 2027//Ingressos//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Japão 2027: vendas
+BEGIN:VEVENT
+UID:universal@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20261230T150000Z
+DTEND:20261230T153000Z
+SUMMARY:Consultar venda: Universal Studios Japan
+DESCRIPTION:Consulte em 30/12 em Fortaleza\, quando já for 31/12 no Jap
+ ão. A venda costuma começar três meses antes e varia conforme o passe
+ .\nEscolha o 1-Day Studio Pass para 31/03. Confira a tarifa do dia para
+  os dez pagantes e cadastre os ingressos no aplicativo oficial da USJ. S
+ e parte do grupo for a Seul\, compre só para quem ficar em Osaka.\nPre
+ ço: a partir de ¥8.400 por adulto.\nhttps://www.usj.co.jp/web/en/us/ti
+ ckets
+URL:https://www.usj.co.jp/web/en/us/tickets
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Universal Studios Japan
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Universal Studios Japan
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:biovortex@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20261231T030000Z
+DTEND:20261231T033000Z
+SUMMARY:Abre a venda: teamLab Biovortex
+DESCRIPTION:Quinta\, 31/12\, às 0h em Fortaleza\, na virada de 30 para 3
+ 1 (31/12 às 12h no Japão).\nEscolha 20/03 na faixa das 17h. É sábado
+  de feriado prolongado\, então deixe cadastro e cartão prontos na vés
+ pera.\nPreço: até ¥5.600 por adulto.\nhttps://kyoto.tickets.teamlab.a
+ rt/
+URL:https://kyoto.tickets.teamlab.art/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: teamLab Biovortex
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: teamLab Biovortex
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:skytree@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20261231T150000Z
+DTEND:20261231T153000Z
+SUMMARY:Abre a venda: Tokyo Skytree
+DESCRIPTION:Quinta\, 31/12\, às 12h em Fortaleza (01/01 às 0h no Japão
+ ).\nReserve a entrada das 16h30: na sexta-feira a torre enche a partir d
+ as 17h\, e o sol se põe às 17h57. Cada compra aceita até oito pessoas
+ \, então faça duas para o mesmo horário.\nPreço: desde ¥1.800 por a
+ dulto.\nhttps://global-official-ticket.tokyo-skytree.jp/en/home
+URL:https://global-official-ticket.tokyo-skytree.jp/en/home
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Tokyo Skytree
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Tokyo Skytree
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sumo@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270104T010000Z
+DTEND:20270104T013000Z
+SUMMARY:Consultar venda: Sumô no Kaminari Ichimon
+DESCRIPTION:Consulte a casa em janeiro para combinar a sessão dos intere
+ ssados.\nReserve só para quem quiser ir. Compare as ofertas para 17/03
+  na seção de sumô dos Guias. Escreva para sumoshow.osaka@gmail.com pa
+ ra confirmar a sessão\, as tarifas dos menores e onde guardar os carrin
+ hos.\nhttps://www.sumoshow.jp/
+URL:https://www.sumoshow.jp/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Sumô no Kaminari Ichimon
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Sumô no Kaminari Ichimon
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:disneysea@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270124T050000Z
+DTEND:20270124T053000Z
+SUMMARY:Abre a venda: Tokyo DisneySea
+DESCRIPTION:Domingo\, 24/01\, às 2h em Fortaleza (24/01 às 14h no Japã
+ o).\nCompre pelo site ou pelo aplicativo do Tokyo Disney Resort. A venda
+  abre dois meses antes\, às 14h do Japão. As bilheterias do parque est
+ ão fechadas.\nPreço: ¥10.900 por adulto.\nhttps://www.tokyodisneyreso
+ rt.jp/en/ticket/index.html
+URL:https://www.tokyodisneyresort.jp/en/ticket/index.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Tokyo DisneySea
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Tokyo DisneySea
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nijo-luz@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270127T150000Z
+DTEND:20270127T153000Z
+SUMMARY:Consultar venda: Nijō iluminado\, noite de abertura
+DESCRIPTION:Fim de janeiro\, sem dia informado.\nO Kyoto Kōgen vai de 19
+ /03 a 18/04\, das 18h às 22h\, com última entrada às 21h. A pré-vend
+ a sai pelo EX Tabisaki\, serviço de quem tem conta SmartEX.\nhttps://ev
+ ents.p-e.jp/kyotokogen/
+URL:https://events.p-e.jp/kyotokogen/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Nijō iluminado\, noite de abertura
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Nijō iluminado\, noite de abertura
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sumo-torneio@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270205T210000Z
+DTEND:20270205T213000Z
+SUMMARY:Consultar venda: Grande Torneio de Sumô em vez do Kaminari
+DESCRIPTION:Venda geral em 06/02/2027 no Japão. Em Fortaleza\, confira o
+  horário em 05/02\, pois a venda pode começar à noite.\nEscolham Osak
+ a em 17/03\, quarto dia do torneio. Confiram o limite por pedido e combi
+ nem antes se aceitam sentar separados.\nPreço: ¥6.000 em 2026 por adul
+ to.\nhttps://sumo.pia.jp/en/sumo03.jsp
+URL:https://sumo.pia.jp/en/sumo03.jsp
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Grande Torneio de Sumô em vez do Kaminari
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Grande Torneio de Sumô em vez do Kaminari
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:kaiyukan@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270213T150000Z
+DTEND:20270213T153000Z
+SUMMARY:Consultar venda: Aquário Kaiyukan
+DESCRIPTION:A venda começa 30 dias antes\, em 14/02 no Japão. Consulte
+  o site a partir do meio-dia de 13/02 em Fortaleza. A hora de abertura d
+ epende do aquário.\nReserve a entrada de 16/03 às 13h30. Depois do alm
+ oço no Tempozan\, fiquem no aquário até as 16h para sair a tempo do U
+ meda Sky.\nPreço: até ¥3.500 por adulto.\nhttps://www.kaiyukan.com/in
+ fo/ticket/kaiyukan/
+URL:https://www.kaiyukan.com/info/ticket/kaiyukan/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Aquário Kaiyukan
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Aquário Kaiyukan
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:nijo-honmaru@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270216T150000Z
+DTEND:20270216T153000Z
+SUMMARY:Abre a venda: Palácio Honmaru do Castelo Nijō
+DESCRIPTION:Terça\, 16/02\, às 12h em Fortaleza (17/02 às 0h no Japão
+ ).\nO palácio interno\, reaberto em 2024 depois de 18 anos\, recebe vis
+ itas com hora marcada. A venda abre 30 dias antes\, pela internet.\nhttp
+ s://nijo-jocastle.city.kyoto.lg.jp/admission/honmaru/
+URL:https://nijo-jocastle.city.kyoto.lg.jp/admission/honmaru/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Palácio Honmaru do Castelo Nijō
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Palácio Honmaru do Castelo Nijō
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samurai@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270218T120000Z
+DTEND:20270218T123000Z
+SUMMARY:Consultar venda: Samurai Ninja Museum
+DESCRIPTION:Já à venda\; um mês antes basta.\nCombine quem vai entrar
+  e compre a visita das 12h30 de 18/03. O preço muda conforme a data. Qu
+ em não for fica nas lojas de Teramachi.\nhttps://mai-ko.com/samurai/
+URL:https://mai-ko.com/samurai/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Samurai Ninja Museum
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Samurai Ninja Museum
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mesa-pontocho@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270219T000000Z
+DTEND:20270219T003000Z
+SUMMARY:Abre a venda: Jantares para 13 em Kyoto
+DESCRIPTION:Quinta\, 18/02\, às 21h em Fortaleza (19/02 às 9h no Japão
+ ).\nPara 19/03\, em Pontocho\, procure salas reservadas para 13\, ou dua
+ s mesas vizinhas\, e informe três bebês com carrinhos dobráveis. Para
+  20/03\, às 19h15\, reserve o Ginza Lion do Avanti\, ao lado da Estaç
+ ão de Kyoto.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Jantares para 13 em Kyoto
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Jantares para 13 em Kyoto
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:shigetsu@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270220T000000Z
+DTEND:20270220T003000Z
+SUMMARY:Abre a venda: Almoço no Shigetsu\, em Arashiyama
+DESCRIPTION:Sexta\, 19/02\, às 21h em Fortaleza (20/02 às 9h no Japão)
+ .\nReserve pelo formulário do site. O restaurante fica dentro do Tenry
+ ū-ji\, serve no tatame e cobra também os ¥500 da entrada do jardim.\n
+ https://www.tenryuji.com/en/shigetsu/
+URL:https://www.tenryuji.com/en/shigetsu/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Almoço no Shigetsu\, em Arashiyama
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Almoço no Shigetsu\, em Arashiyama
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:onibus-fuji@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270221T150000Z
+DTEND:20270221T153000Z
+SUMMARY:Abre a venda: Ônibus de Mishima a Kawaguchiko
+DESCRIPTION:Domingo\, 21/02\, às 12h em Fortaleza (22/02 às 0h no Japã
+ o).\nReserve a saída das 10h20\, que encontra o Hikari 640 em Mishima.
+  São 11 no dia\, todas com assento marcado.\nPreço: ¥2.500 por adulto
+ .\nhttps://bus.fujikyu.co.jp/en/highway/mishima/
+URL:https://bus.fujikyu.co.jp/en/highway/mishima/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Ônibus de Mishima a Kawaguchiko
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Ônibus de Mishima a Kawaguchiko
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:onibus-toquio@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270222T150000Z
+DTEND:20270222T153000Z
+SUMMARY:Abre a venda: Ônibus de Kawaguchiko a Shinjuku
+DESCRIPTION:Segunda\, 22/02\, às 12h em Fortaleza (23/02 às 0h no Japã
+ o).\nReserve a saída das 14h30. São cerca de 55 partidas no dia\, e o
+  site vende até 10 minutos antes de cada uma.\nPreço: ¥2.000 por adul
+ to.\nhttps://bus.fujikyu.co.jp/en/highway/fujisan/shinjuku-kawaguchiko/
+URL:https://bus.fujikyu.co.jp/en/highway/fujisan/shinjuku-kawaguchiko/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Ônibus de Kawaguchiko a Shinjuku
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Ônibus de Kawaguchiko a Shinjuku
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mesas-toquio@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270225T120000Z
+DTEND:20270225T123000Z
+SUMMARY:Consultar venda: Mesas para 13 em Tóquio
+DESCRIPTION:Um mês antes\, a partir de 25/02.\nQuatro refeições do rot
+ eiro têm casa indicada para o grupo: 25/03 às 19h25\, em Shinjuku\; 26
+ /03 às 18h30\, no Solamachi\; 27/03 às 18h25\, no KITTE\; e 29/03 às
+  12h15\, na Sakura-tei. Telefones e lugares estão na página de cada di
+ a.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Mesas para 13 em Tóquio
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Mesas para 13 em Tóquio
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:mesa-dotonbori@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270227T130000Z
+DTEND:20270227T133000Z
+SUMMARY:Consultar venda: Jantar de despedida em Dotonbori
+DESCRIPTION:Consulte o restaurante no fim de fevereiro. Cada casa define
+  quando aceita reservas.\nReserve mesa para 13 em Dotonbori às 18h45 de
+  30/03. Peça cadeirões e espaço para os três carrinhos. Encontrem-se
+  na porta do restaurante depois das compras.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Jantar de despedida em Dotonbori
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consultar venda: Jantar de despedida em Dotonbori
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:shinkansen-osaka@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270301T010000Z
+DTEND:20270301T013000Z
+SUMMARY:Abre a venda: Shinkansen de Tóquio a Shin-Osaka
+DESCRIPTION:Domingo\, 28/02\, às 22h em Fortaleza (01/03 às 10h no Jap
+ ão).\nReserve o Nozomi por volta das 9h50 pela SmartEX. O assento E\,
+  à direita\, fica de frente para o Fuji.\nPreço: ¥14.920 por adulto.\
+ nhttps://smart-ex.jp/en/index.php
+URL:https://smart-ex.jp/en/index.php
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Shinkansen de Tóquio a Shin-Osaka
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Shinkansen de Tóquio a Shin-Osaka
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:shibuya-sky@japao-2027
+DTSTAMP:20261229T000000Z
+DTSTART:20270314T150000Z
+DTEND:20270314T153000Z
+SUMMARY:Abre a venda: Shibuya Sky
+DESCRIPTION:Domingo\, 14/03\, às 12h em Fortaleza (15/03 às 0h no Japã
+ o).\nA venda abre duas semanas antes. Peça a entrada das 17h\, ou a mai
+ s próxima: o sol se põe às 18h. Divida a compra em dois ou três pedi
+ dos.\nPreço: ¥3.400 por adulto.\nhttps://shibuyasky-ticket.triplabo.jp
+ /en/product/prod_agqchhbawn64ljait24jy4xvm4
+URL:https://shibuyasky-ticket.triplabo.jp/en/product/prod_agqchhbawn64lja
+ it24jy4xvm4
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Shibuya Sky
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Abre a venda: Shibuya Sky
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -768,6 +768,89 @@ details[open] > summary::after {
   margin-block: -8px;
 }
 
+#plano-osaka {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  scroll-margin-top: 120px;
+}
+
+.osaka-escolha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.osaka-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 350px);
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--surface-2);
+}
+
+.osaka-opcoes button {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  font: 650 14px/1.3 var(--sans);
+  text-wrap: balance;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.osaka-opcoes button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--surface);
+}
+
+.osaka-opcoes button[aria-pressed="false"]:hover {
+  background: var(--green-soft);
+}
+
+#plano-osaka p, .osaka-nota {
+  max-width: 76ch;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#plano-osaka small {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#plano-osaka a, .osaka-nota a {
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.osaka-nota {
+  border-left: 3px solid var(--green);
+  padding: 8px 12px;
+  background: var(--green-soft);
+  margin: 0 0 16px;
+}
+
+@media print {
+  #plano-osaka, .osaka-nota a { display: none; }
+}
+
 .day-list {
   display: grid;
   gap: 8px;

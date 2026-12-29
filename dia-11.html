@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Mapa do dia 11 da viagem ao Japão: Sakura no Gyoen, estúdio do Harry Potter e Shinjuku à noite.">
-<script>window.JP27_MAPAS={"mapas":[{"id":"geral","nome":"Japão inteiro","arquivo":"geral.pmtiles","versao":"952c37f208e3","bytes":3733445,"de":4,"ate":10,"area":[90.0,0.0,180.0,66.5133]},{"id":"osaka","nome":"Osaka e Kansai","arquivo":"osaka.pmtiles","versao":"61ab5e6299fb","bytes":5910520,"de":11,"ate":15,"area":[134.8242,34.1618,135.8789,35.03]},{"id":"kyoto","nome":"Kyoto","arquivo":"kyoto.pmtiles","versao":"ec08482576c2","bytes":6512425,"de":11,"ate":15,"area":[135.3516,34.7416,136.2305,35.3174]},{"id":"fuji","nome":"Kawaguchiko e Mishima","arquivo":"fuji.pmtiles","versao":"9e58f139b046","bytes":2919369,"de":11,"ate":15,"area":[138.3398,34.8859,139.3945,35.8891]},{"id":"tokyo","nome":"Tóquio","arquivo":"tokyo.pmtiles","versao":"d5da40a047f2","bytes":10449503,"de":11,"ate":15,"area":[139.2188,35.3174,140.2734,36.0313]}],"libs":{"app/lib/leaflet.css":"337bfca5cabd","app/lib/leaflet.js":"dc71f8a6880b","app/lib/pmtiles.js":"ca16879182f1","app/lib/protomaps-leaflet.js":"cad322526996","app/mapa.js":"df1110473cde"}};</script>
+<script>window.JP27_MAPAS={"mapas":[{"id":"geral","nome":"Japão inteiro","arquivo":"geral.pmtiles","versao":"14a03f8184de","bytes":3742504,"de":4,"ate":10,"area":[90.0,0.0,180.0,66.5133]},{"id":"osaka","nome":"Osaka e Kansai","arquivo":"osaka.pmtiles","versao":"efb94c3a0748","bytes":6603760,"de":11,"ate":15,"area":[134.8242,34.1618,135.8789,35.03]},{"id":"kyoto","nome":"Kyoto","arquivo":"kyoto.pmtiles","versao":"ec08482576c2","bytes":6512425,"de":11,"ate":15,"area":[135.3516,34.7416,136.2305,35.3174]},{"id":"fuji","nome":"Kawaguchiko e Mishima","arquivo":"fuji.pmtiles","versao":"9e58f139b046","bytes":2919369,"de":11,"ate":15,"area":[138.3398,34.8859,139.3945,35.8891]},{"id":"tokyo","nome":"Tóquio","arquivo":"tokyo.pmtiles","versao":"d5da40a047f2","bytes":10449503,"de":11,"ate":15,"area":[139.2188,35.3174,140.2734,36.0313]}],"libs":{"app/lib/leaflet.css":"337bfca5cabd","app/lib/leaflet.js":"dc71f8a6880b","app/lib/pmtiles.js":"ca16879182f1","app/lib/protomaps-leaflet.js":"cad322526996","app/mapa.js":"df1110473cde"}};</script>
 <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#172622" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -786,6 +786,89 @@ details[open] > summary::after {
 
 .stage-head .link-simples {
   margin-block: -8px;
+}
+
+#plano-osaka {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  scroll-margin-top: 120px;
+}
+
+.osaka-escolha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.osaka-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 350px);
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--surface-2);
+}
+
+.osaka-opcoes button {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  font: 650 14px/1.3 var(--sans);
+  text-wrap: balance;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.osaka-opcoes button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--surface);
+}
+
+.osaka-opcoes button[aria-pressed="false"]:hover {
+  background: var(--green-soft);
+}
+
+#plano-osaka p, .osaka-nota {
+  max-width: 76ch;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#plano-osaka small {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#plano-osaka a, .osaka-nota a {
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.osaka-nota {
+  border-left: 3px solid var(--green);
+  padding: 8px 12px;
+  background: var(--green-soft);
+  margin: 0 0 16px;
+}
+
+@media print {
+  #plano-osaka, .osaka-nota a { display: none; }
 }
 
 .day-list {
@@ -4221,7 +4304,7 @@ body {
 <a class="skip-link" href="#dia-roteiro">Ir para o programa do dia</a>
 <aside class="sidebar" aria-label="Navegação principal">
   <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">日</span>Japão 2027</a>
-  <nav class="sidebar-nav" aria-label="Seções do site"><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-6h4v6"/></svg><span>Visão geral</span></a><a href="roteiro.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></svg><span>Dia a dia</span><span class="nav-count">18<span class="visually-hidden"> dias</span></span></a><a href="ingressos.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a3.5 3.5 0 0 0 0 7v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-2a3.5 3.5 0 0 0 0-7ZM14 5v3m0 3v2m0 3v3"/></svg><span>Ingressos</span><span class="nav-count">12<span class="visually-hidden"> compras</span></span></a><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg><span>Voos e hospedagens</span></a><a href="mapa.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></svg><span>Mapa da viagem</span></a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg><span>Bate e volta a Seul</span></a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Comida e compras</span></a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg><span>Preparar a viagem</span></a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg><span>App no celular</span></a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Financeiro</span></a></nav>
+  <nav class="sidebar-nav" aria-label="Seções do site"><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-6h4v6"/></svg><span>Visão geral</span></a><a href="roteiro.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></svg><span>Dia a dia</span><span class="nav-count">18<span class="visually-hidden"> dias</span></span></a><a href="ingressos.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a3.5 3.5 0 0 0 0 7v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-2a3.5 3.5 0 0 0 0-7ZM14 5v3m0 3v2m0 3v3"/></svg><span>Ingressos</span><span class="nav-count" data-conta-usj="12">11<span class="visually-hidden"> compras</span></span></a><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg><span>Voos e hospedagens</span></a><a href="mapa.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></svg><span>Mapa da viagem</span></a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg><span>Bate e volta a Seul</span></a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Comida, compras e sumô</span></a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg><span>Preparar a viagem</span></a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg><span>App no celular</span></a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Financeiro</span></a></nav>
   <div class="sidebar-bottom">
     <button type="button" class="sidebar-theme-btn" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span data-theme-label>Tema escuro</span></button>
     <span class="side-date">15/03 a 01/04/2027</span>
@@ -4243,6 +4326,7 @@ body {
   <header class="day-hero">
     <h1>Sakura no Gyoen, estúdio do Harry Potter e Shinjuku à noite</h1>
     <p class="day-data" id="dayData"></p>
+
     <ul class="day-facts" id="dayFacts" aria-label="O dia em números"></ul>
     <p class="day-resumo" id="dayResumo"></p>
     <p class="day-lodging" id="dayLodging"></p>
@@ -4313,7 +4397,7 @@ body {
     <h2 id="moreDrawerTitle">Mais páginas</h2>
     <button type="button" class="more-drawer-close" id="moreDrawerClose" aria-label="Fechar menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <nav class="more-drawer-links" aria-label="Outras seções"><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg>Voos e hospedagens</a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>Preparar a viagem</a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Comida e compras</a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg>Bate e volta a Seul</a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg>App no celular</a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Financeiro</a></nav>
+  <nav class="more-drawer-links" aria-label="Outras seções"><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg>Voos e hospedagens</a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>Preparar a viagem</a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Comida, compras e sumô</a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg>Bate e volta a Seul</a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg>App no celular</a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Financeiro</a></nav>
   <div class="more-drawer-footer"><button type="button" class="sidebar-theme-btn" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span data-theme-label>Tema escuro</span></button></div>
 </div>
 
@@ -5399,6 +5483,136 @@ body {
     return api;
   }
 
+  // A escolha dos dois dias acontece antes de montar os mapas, cartões,
+  // contagens de ingressos e a navegação. Tudo já está no próprio HTML.
+  function programaOsaka(parque, dados, geo, fotos) {
+    const chave = 'jp27_osaka_2027';
+    const local = root.location.protocol === 'file:';
+    const parametro = new URL(root.location.href).searchParams.get('osaka');
+    const informado = parametro === 'universal' || parametro === 'padrao';
+    const plano = informado ? parametro : readStorage(chave) === 'universal' ? 'universal' : 'padrao';
+    const ativo = plano === 'universal';
+    if (informado) writeStorage(chave, plano);
+
+    function substituir(destino, origem) {
+      Object.keys(destino).forEach(k => { delete destino[k]; });
+      Object.assign(destino, origem);
+    }
+
+    if (ativo) {
+      if (parque.dia) {
+        substituir(dados, parque.dia);
+        substituir(geo, parque.geo);
+        substituir(fotos, parque.fotos);
+        document.title = geo.titulo;
+        document.querySelector('.day-hero h1').textContent = geo.titulo;
+        document.getElementById('day-map').setAttribute('aria-label', 'Mapa de ' + geo.titulo);
+      } else {
+        if (parque.main) document.getElementById('main').outerHTML = parque.main;
+        if (parque.creditos) document.querySelector('.rodape details p').innerHTML = parque.creditos;
+        if (parque.legado) dados.legado = parque.legado;
+        if (parque.chaves) dados.chaves = parque.chaves;
+        if (parque.dias) {
+          const dias = new Map(parque.dias.map(d => [d.data, d]));
+          dados.dias = dados.dias.map(d => dias.get(d.data) || d);
+        }
+      }
+      document.querySelectorAll('[data-conta-usj]').forEach(n => {
+        n.firstChild.nodeValue = n.dataset.contaUsj;
+      });
+      document.querySelectorAll('[data-titulo-usj]').forEach(a => {
+        const titulo = a.querySelector('strong');
+        const trocar = texto => texto.replace(a.dataset.tituloNormal, () => a.dataset.tituloUsj);
+        a.title = trocar(a.title);
+        titulo.textContent = trocar(titulo.textContent);
+      });
+      const agenda = document.querySelector('a[href="ingressos.ics"]');
+      if (agenda) {
+        agenda.href = 'ingressos-universal.ics';
+        agenda.download = 'japao-2027-ingressos-universal.ics';
+      }
+    }
+
+    const seletor = document.querySelector('[data-plano-osaka]');
+    if (seletor) {
+      const resumo = ativo
+        ? 'Em 30/03, o grupo visita o castelo, faz 1h30 de compras em Shinsaibashi e janta em Dotonbori. A Universal ocupa o dia 31. Saem Amerikamura, Den Den Town e Namba Parks.'
+        : 'Com a Universal em 31/03, o castelo e o jantar de despedida passam para 30/03. Sobram 1h30 para compras em Shinsaibashi.';
+      seletor.innerHTML =
+        '<div class="osaka-escolha"><strong id="osaka-titulo">Osaka em 30 e 31/03</strong>' +
+        '<div class="osaka-opcoes" role="group" aria-labelledby="osaka-titulo" aria-describedby="osaka-resumo">' +
+          '<button type="button" data-plano="padrao" aria-pressed="' + !ativo + '">Castelo e compras</button>' +
+          '<button type="button" data-plano="universal" aria-pressed="' + ativo + '">Universal em 31/03</button>' +
+        '</div></div>' +
+        '<p id="osaka-resumo">' + resumo + '</p>' +
+        '<small>A escolha vale neste navegador. ' +
+          (geo ? dados.data === '2027-03-30'
+            ? '<a href="dia-17.html">Ver 31/03</a>'
+            : '<a href="dia-16.html">Ver 30/03</a>' : '') +
+          (ativo ? ' <a href="ingressos.html#antes">Ver ingressos</a>' : '') + '</small>';
+      seletor.querySelectorAll('button').forEach(botao => {
+        botao.addEventListener('click', () => {
+          const novo = botao.dataset.plano;
+          if (novo === plano) return;
+          writeStorage(chave, novo);
+          // Um recarregamento local também encerra o mapa e os listeners
+          // antigos. A âncora mantém a escolha à vista na lista dos 18 dias.
+          const url = new URL(root.location.href);
+          url.hash = 'plano-osaka';
+          if (local || informado || readStorage(chave) !== novo) {
+            url.searchParams.set('osaka', novo);
+            root.location.replace(url.href);
+          } else {
+            root.history.replaceState(root.history.state, '', url.href);
+            root.location.reload();
+          }
+        });
+      });
+      if (root.location.hash === '#plano-osaka') {
+        root.addEventListener('DOMContentLoaded', () => {
+          seletor.querySelector('[aria-pressed="true"]').focus({preventScroll: true});
+        });
+      }
+    }
+
+    if (ativo) {
+      const alvo = document.querySelector('#numeros .intro, #main .pag-topo');
+      if (alvo && !seletor) {
+        let texto = 'O roteiro inclui a Universal em 31/03.';
+        if (document.getElementById('h-rotas')) texto = 'Quem for à Universal em 31/03 precisa abrir mão de Seul.';
+        if (document.getElementById('ingBarra') || document.getElementById('avCompras')) {
+          texto = 'O calendário inclui o roteiro com a Universal. Os avisos do app seguem o roteiro sem o parque.';
+        }
+        alvo.insertAdjacentHTML('afterend', '<p class="osaka-nota">' + texto +
+          ' <a href="roteiro.html#plano-osaka">Mudar o roteiro de Osaka</a></p>');
+      }
+    }
+
+    // Alguns navegadores isolam cada arquivo local ou bloqueiam a gravação.
+    // Nesse caso a escolha acompanha os links internos, inclusive os do mapa.
+    if (local || informado) {
+      function propagar(a) {
+        if (!a) return;
+        const href = a.getAttribute('href') || '';
+        if (!/^(?:dia-\d\d|index|ingressos|roteiro|logistica|preparacao|seul|guias|app|mapa)\.html(?:[?#]|$)/.test(href)) return;
+        const link = new URL(href, root.location.href);
+        link.searchParams.set('osaka', plano);
+        a.setAttribute('href', href.split(/[?#]/)[0] + link.search + link.hash);
+      }
+      if (dados.dias) dados.dias.forEach(d => {
+        if (d.url) d.url += '?osaka=' + plano;
+      });
+      document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('a[href]').forEach(propagar));
+      document.addEventListener('click', ev => propagar(ev.target.closest('a')), true);
+    } else {
+      const conferir = () => {
+        if ((readStorage(chave) === 'universal') !== ativo) root.location.reload();
+      };
+      root.addEventListener('storage', ev => { if (ev.key === chave || ev.key === null) conferir(); });
+      root.addEventListener('pageshow', ev => { if (ev.persisted) conferir(); });
+    }
+  }
+
   function autoInitChrome() {
     bindThemeToggle();
     initMoreDrawer();
@@ -5431,6 +5645,7 @@ body {
   }
 
   root.JP27Shared = {
+    programaOsaka: programaOsaka,
     THEME_KEY: THEME_KEY,
     getStoredTheme: getStoredTheme,
     getResolvedTheme: getResolvedTheme,
@@ -5453,6 +5668,8 @@ body {
 const DIA = {"data": "2027-03-25", "semana": "quinta", "base": "Tóquio / Ojima", "cidade": "tokyo", "transicao": false, "atividades": [{"periodo": "Manhã", "nome": "Hanami no Shinjuku Gyoen", "area": "Shinjuku", "de": "Hotel Oojima", "como": "5 min a pé, Toei Shinjuku (25 min) e 5 min a pé", "km": 12.0, "min": 25, "pe": 10, "transp": 272, "ingresso": 500.0, "horario": "9h–18h (última entrada 17h30)", "duracao": "1h50", "bebe": "CARRINHO OK", "terreno": "Parque plano, com gramado, caminhos largos e banheiro com fraldário.", "obs": "Cerca de mil cerejeiras de 65 espécies em 58 hectares, com floração em semanas diferentes. O grupo atravessa o parque do Portão Shinjuku ao Sendagaya, onde passa o metrô do estúdio. Adulto ¥500, ensino médio ¥250, até 15 anos grátis.\nÁlcool, bola e barraca são proibidos, e as bolsas passam por revista no portão.", "ingressoGratis": false}, {"area": "Toshimaen", "de": "Almoço no saguão do estúdio", "como": "no mesmo prédio", "ingresso": 7300, "horario": "entrada às 13h; percurso de 3 a 4 horas", "duracao": "3h45, com a loja", "bebe": "CARRINHO OK", "terreno": "Tudo coberto e plano. O carrinho entra; há trocador em todos os banheiros e duas salas de amamentação.", "obs": "Warner Bros. Studio Tour Tokyo – The Making of Harry Potter: cenários em tamanho real, figurinos e efeitos dos oito filmes, no lugar do antigo parque Toshimaen. Adulto ¥7.300; de 12 a 17 anos, ¥6.000; até 3 anos, grátis, com ingresso próprio.\nO percurso é de mão única e tem um café na metade, onde o grupo descansa por meia hora. A loja fica no fim.", "periodo": "Tarde", "nome": "Estúdio do Harry Potter", "km": 15.1, "min": 23, "pe": 19, "transp": 272, "ingressoGratis": false}, {"periodo": "Tarde", "nome": "Observatório do Governo (opcional)", "area": "Shinjuku", "de": "Estúdio do Harry Potter", "como": "7 min a pé, Toei Oedo (17 min) e 5 min a pé", "km": 11.2, "min": 17, "pe": 12, "transp": 272, "ingresso": 0, "horario": "Torre Sul 9h30–22h (última entrada 21h30)", "duracao": "55 min, com a fila", "bebe": "CARRINHO OK", "terreno": "Elevador amplo, carrinho montado e banheiro acessível no 45º andar.", "obs": "Salão envidraçado no 45º andar da prefeitura, a 202 m, com volta completa. O sol se põe às 17h56, e a fila do elevador leva de 20 a 30 minutos: chegando às 17h25, o grupo está lá em cima na hora.", "ingressoGratis": true}, {"periodo": "Noite", "nome": "Omoide Yokocho, de passagem", "area": "Shinjuku", "de": "Observatório do Governo (opcional)", "como": "20 min a pé", "km": 1.1, "min": 0, "pe": 20, "transp": 0, "ingresso": null, "horario": "casas a partir das 16h–17h", "duracao": "15 min", "bebe": "CANGURU", "terreno": "Os becos têm 1,5 m de largura: os carrinhos esperam na entrada.", "obs": "Dois becos com cerca de 60 casinhas de yakitori, como na Tóquio dos anos 1950. As casas têm cinco ou seis lugares, algumas com cigarro: passe para ver e jante em mesa. Dois ou três adultos podem comer um espeto no balcão enquanto os outros seguem.", "ingressoGratis": false}, {"area": "Shinjuku", "de": "Omoide Yokocho", "como": "8 min a pé", "ingresso": null, "horario": "letreiros acesos ao anoitecer", "duracao": "10 min", "bebe": "CARRINHO OK", "terreno": "Calçadas planas e cheias.", "obs": "A cabeça do Godzilla fica no terraço do prédio da Toho e se vê da rua, iluminada à noite.", "periodo": "Noite", "nome": "Kabukicho e a cabeça do Godzilla", "km": 13.2, "min": 24, "pe": 33, "transp": 272, "ingressoGratis": false}], "total": {"km": 52.6, "min": 89, "pe": 94, "transp": 1088, "ingresso": 7800.0, "nota": "Cerca de R$ 293 por adulto, entre transporte e ingressos.", "transportePendente": false, "km_pe": 5.1}, "livre": false, "etapaId": "tokyo", "etapaNome": "Tóquio", "hospedagemBase": {"nome": "Hotel Oojima", "aprox": true, "gmaps": "https://maps.app.goo.gl/3ZTGQBHgL7KTL246A", "endereco": "Edifício Hikariyama 2F-5F, 5-37-5 Oshima, Koto-ku, Tokyo 136-0072", "etapaNome": "Tóquio", "cidadeNome": "Tóquio"}, "sol": {"nasce": "05:38", "poe": "17:56"}, "compras": {"hp": [{"id": "harry-potter", "nome": "Estúdio do Harry Potter", "hora": "13:00", "tipo": "ingresso", "antes": true, "aberto": true, "quando": "Já aceita pedidos", "curto": "Agora", "prazo": ""}], "jt": [{"id": "mesas-toquio", "nome": "Mesas para 13 em Tóquio", "hora": "19:25", "tipo": "mesa", "antes": false, "aberto": false, "quando": "Um mês antes, a partir de 25/02", "curto": "25/02", "prazo": ""}]}};
 const GEO = {"titulo": "Sakura no Gyoen, estúdio do Harry Potter e Shinjuku à noite", "resumo": "Cerejeiras do Shinjuku Gyoen de manhã. Uma linha direta de metrô leva do parque ao estúdio do Harry Potter, com almoço no saguão e entrada às 13h. Na volta, pôr do sol no observatório gratuito da prefeitura, os becos do Omoide Yokocho, o Godzilla de Kabukicho e jantar em Shinjuku.", "centro": [35.708, 139.735], "zoom": 12, "paradas": [{"id": "base", "nome": "Hotel Oojima", "tipo": "base", "lat": 35.68799, "lng": 139.83535, "aprox": true, "hora": "08:40", "gmaps": "https://maps.app.goo.gl/3ZTGQBHgL7KTL246A", "alerta": "A saída às 8h40 escapa do pico do metrô, das 7h40 às 8h40. O estúdio não aceita comida de fora: leve só água e a comida dos bebês."}, {"id": "e1", "nome": "Estação Ojima (Toei Shinjuku)", "tipo": "estacao", "lat": 35.689769, "lng": 139.835076, "gmaps": "Ojima Station, Koto", "hora": "08:46"}, {"id": "e2", "nome": "Shinjuku-sanchome (Toei Shinjuku)", "tipo": "estacao", "lat": 35.69127, "lng": 139.70695, "gmaps": "Shinjuku-sanchome Station Exit C6", "hora": "09:11"}, {"id": "p1", "ativ": "Hanami no Shinjuku Gyoen", "tipo": "parque", "lat": 35.688334, "lng": 139.707524, "hora": "09:20", "fim": "11:10", "gmaps": "Shinjuku Gate, Shinjuku Gyoen National Garden", "foto": "Shinjuku Gyoen cherry blossom", "must": ["Gramado inglês, no meio do parque, com as cerejeiras maiores", "Jardim japonês, com ponte e a casa de chá Rakū-tei", "Estufa tropical, aberta a partir das 9h30"], "comidas": ["Matchá com doce na Rakū-tei, cerca de ¥800", "Café e sorvete nos quiosques, ¥300–900"], "alerta": "Na temporada da sakura o parque exige reserva em alguns dias. Em 2025 e 2026 foram só sábados e domingos, e hoje é quinta-feira. A lista de 2027 sai no começo de março.", "ai": 0}, {"id": "e3", "nome": "Kokuritsu-Kyogijo (Toei Oedo)", "tipo": "estacao", "lat": 35.67972, "lng": 139.71438, "gmaps": "Kokuritsu-Kyogijo Station Exit A2", "hora": "11:31"}, {"id": "e4", "nome": "Toshimaen (Toei Oedo)", "tipo": "estacao", "lat": 35.74255, "lng": 139.64903, "gmaps": "Toshimaen Station Toei Oedo Line", "hora": "11:54"}, {"id": "al", "nome": "Almoço no saguão do estúdio", "tipo": "comida", "lat": 35.7452, "lng": 139.6462, "aprox": true, "hora": "12:05", "fim": "12:55", "gmaps": "Warner Bros. Studio Tour Tokyo", "texto": "O saguão abre uma hora antes do ingresso, às 12h. O Food Hall fica antes da entrada e serve hambúrguer, massa, pizza e salada. De fora só entram papinha, lanche de criança pequena, comida para alergia e bebida com tampa."}, {"id": "hp", "ativ": "Estúdio do Harry Potter", "tipo": "museu", "lat": 35.74563, "lng": 139.64566, "hora": "13:00", "fim": "16:45", "gmaps": "Warner Bros. Studio Tour Tokyo", "alerta": "A entrada vale até as 13h30, e quem sai não volta. Saia da loja às 16h45: depois das 16h50, pule o observatório e vá direto ao jantar.", "must": ["Grande Salão de Hogwarts, Beco Diagonal e Plataforma 9¾ com o Expresso de Hogwarts", "Fotos em vassoura e gravação em quadro que se mexe"], "comidas": ["Backlot Café, na metade do percurso, por volta das 15h: cerveja amanteigada sem álcool e lanches"], "ai": 1}, {"id": "e5", "nome": "Toshimaen (Toei Oedo)", "tipo": "estacao", "lat": 35.74255, "lng": 139.64903, "gmaps": "Toshimaen Station Toei Oedo Line", "hora": "16:59"}, {"id": "e6", "nome": "Tochomae (Toei Oedo)", "tipo": "estacao", "lat": 35.690606, "lng": 139.692814, "gmaps": "Tochomae Station Exit A4", "hora": "17:16"}, {"id": "p3", "ativ": "Observatório do Governo (opcional)", "tipo": "monumento", "lat": 35.689501, "lng": 139.69171, "hora": "17:25", "fim": "18:20", "gmaps": "Tokyo Metropolitan Government Building No.1 Observatory", "foto": "File:Sunset @ North Observatory @ Tokyo Metropolitan Government Building @ Nishi Shinjuku (10593809854).jpg", "must": ["Fuji a sudoeste, se a tarde estiver limpa", "Skytree a leste", "Projeção gratuita na fachada, às 18h30 e a cada meia hora, vista da praça"], "alerta": "Use a Torre Sul: a Norte tem outro elevador.", "compras": ["Lembranças baratas na loja do 45º andar"], "destino": "a prefeitura, Torre Sul", "ai": 2}, {"id": "p4", "ativ": "Omoide Yokocho, de passagem", "tipo": "monumento", "lat": 35.693069, "lng": 139.699502, "hora": "18:40", "fim": "18:55", "gmaps": "Omoide Yokocho, Nishi-Shinjuku", "foto": "File:Omoide Yokocho (53146846607).jpg", "comidas": ["Yakitori no balcão, ¥150–300 o espeto, quase sempre em dinheiro"], "destino": "o Omoide Yokocho", "ai": 3}, {"id": "kb", "ativ": "Kabukicho e a cabeça do Godzilla", "tipo": "monumento", "lat": 35.6952, "lng": 139.7018, "hora": "19:05", "fim": "19:15", "gmaps": "Godzilla Head, Kabukicho, Shinjuku", "alerta": "Fique nas ruas principais e não siga quem oferece bar na calçada.", "destino": "a Godzilla Road", "ai": 4}, {"id": "jt", "nome": "Jantar no Mo-Mo-Paradise", "tipo": "comida", "lat": 35.69117, "lng": 139.70258, "aprox": true, "hora": "19:25", "fim": "20:30", "gmaps": "Mo-Mo-Paradise Shinjuku East", "texto": "Shabu-shabu à vontade no Mo-Mo-Paradise da saída leste: 136 lugares, cadeirão, berço e trocador, e o carrinho entra. Reserve para 13 pelo telefone 050-1807-6990. Na filial vizinha o jantar parte de ¥4.950, grátis até 3 anos.\nSe os bebês tiverem fome antes, a Zauo, a 350 m da torre, serve desde as 17h e tem menu infantil: telefone 03-3343-6622.", "compras": ["Onitsuka Tiger, a loja principal da marca, a 140 m do restaurante: fecha às 20h, passe antes de sentar"], "destino": "o Mo-Mo-Paradise", "fotonota": "Shabu-shabu de outra casa"}, {"id": "e7", "nome": "Shinjuku-sanchome (Toei Shinjuku)", "tipo": "estacao", "lat": 35.69127, "lng": 139.70695, "gmaps": "Shinjuku-sanchome Station Exit C6", "hora": "20:46"}, {"id": "e8", "nome": "Estação Ojima (Toei Shinjuku)", "tipo": "estacao", "lat": 35.689769, "lng": 139.835076, "gmaps": "Ojima Station, Koto", "hora": "21:10"}, {"id": "fim", "nome": "Hotel Oojima", "tipo": "base", "lat": 35.68799, "lng": 139.83535, "aprox": true, "hora": "21:15", "gmaps": "https://maps.app.goo.gl/3ZTGQBHgL7KTL246A"}], "pernas": [{"de": "base", "para": "e1", "modo": "pe", "km": 0.2, "min": 5, "custo": 0, "desc": "Entre pela A4, a saída com elevador."}, {"de": "e1", "para": "e2", "modo": "metro", "km": 11.5, "min": 25, "custo": 272, "linha": "Toei Shinjuku", "cor": "#6CBB5A", "desc": "Direto, sentido Shinjuku. A hora de pico vai das 7h40 às 8h40."}, {"de": "e2", "para": "p1", "modo": "pe", "km": 0.3, "min": 5, "custo": 0, "desc": "Saída C6, com elevador, e 270 m até o Portão Shinjuku."}, {"de": "p1", "para": "e3", "modo": "pe", "km": 0.7, "min": 12, "custo": 0, "desc": "Saia do parque pelo Portão Sendagaya. O elevador da estação fica na saída A2."}, {"de": "e3", "para": "e4", "modo": "metro", "km": 14.0, "min": 23, "custo": 272, "linha": "Toei Oedo", "cor": "#B6007A", "desc": "Direto, no trem das 11h31, a cada 6 minutos."}, {"de": "e4", "para": "al", "modo": "pe", "km": 0.4, "min": 7, "custo": 0, "desc": "Saída A2, com elevador."}, {"de": "al", "para": "hp", "modo": "pe", "km": 0, "min": 0, "custo": 0}, {"de": "hp", "para": "e5", "modo": "pe", "km": 0.4, "min": 7, "custo": 0}, {"de": "e5", "para": "e6", "modo": "metro", "km": 10.5, "min": 17, "custo": 272, "linha": "Toei Oedo", "cor": "#B6007A", "desc": "Direto, a cada 5 minutos."}, {"de": "e6", "para": "p3", "modo": "pe", "km": 0.3, "min": 5, "custo": 0, "desc": "Saída A4, com elevador, até a Torre Sul."}, {"de": "p3", "para": "p4", "modo": "pe", "km": 1.1, "min": 20, "custo": 0, "desc": "Calçada larga entre os arranha-céus até o beco, junto à saída oeste da estação."}, {"de": "p4", "para": "kb", "modo": "pe", "km": 0.4, "min": 8, "custo": 0, "desc": "Passe sob os trilhos e siga até o fim da Godzilla Road."}, {"de": "kb", "para": "jt", "modo": "pe", "km": 0.6, "min": 10, "custo": 0, "desc": "Rumo sul, até a Shinjuku-dori."}, {"de": "jt", "para": "e7", "modo": "pe", "km": 0.5, "min": 10, "custo": 0, "desc": "Pela Shinjuku-dori até a saída C6, com elevador."}, {"de": "e7", "para": "e8", "modo": "metro", "km": 11.5, "min": 24, "custo": 272, "linha": "Toei Shinjuku", "cor": "#6CBB5A", "desc": "Treze estações, sentido Motoyawata."}, {"de": "e8", "para": "fim", "modo": "pe", "km": 0.2, "min": 5, "custo": 0, "desc": "Saída A4, com elevador."}], "alternativas": [{"tipo": "troca", "titulo": "Se só houver ingresso de manhã", "refs": ["p1", "hp"], "texto": "Inverta a ordem. O estúdio vai das 10h às 14h, com almoço no Backlot Café, e o Gyoen das 14h50 às 16h30, entrando pelo Portão Sendagaya. A Oedo deixa o grupo no observatório às 17h05. São 20 minutos de trem a mais."}, {"tipo": "troca", "titulo": "Se 25/03 esgotar: estúdio em 27/03", "refs": ["hp"], "texto": "Depois do almoço no Tsukiji, a Oedo vai de Tsukijishijo a Toshimaen em 40 minutos, direto, por ¥325. Compre a entrada das 14h30. Saem Ginza e a Estação de Tóquio, que não têm ingresso. A tarde de hoje fica para Ikebukuro."}, {"tipo": "troca", "titulo": "Ikebukuro, se o estúdio mudar de dia", "refs": ["hp"], "texto": "De Shinjuku são 6 minutos pela JR, por ¥199. O Pokémon Center Mega Tokyo, no Sunshine City, abre das 10h às 20h; a animate, das 10h às 21h; e a Star Wars Store, no Parco, das 11h às 21h. O circuito a pé soma 1,8 km.", "ponto": {"nome": "Pokémon Center Mega Tokyo", "lat": 35.7289, "lng": 139.7193, "gmaps": "Pokemon Center Mega Tokyo"}}, {"tipo": "extra", "titulo": "Golden Gai, só para adultos", "texto": "Seis becos com mais de 200 bares, muitos com quatro a oito lugares e entrada de ¥500 a ¥1.500. Fica a 400 m do Godzilla e anima depois das 21h. Alguns só atendem clientes habituais: procure placa em inglês. Combine antes quem volta com as crianças.", "ponto": {"nome": "Shinjuku Golden Gai", "lat": 35.694222, "lng": 139.704639, "gmaps": "Shinjuku Golden Gai"}}, {"tipo": "planob", "titulo": "Se chover", "texto": "O estúdio é coberto, e a estufa do Gyoen abre às 9h30. Com nuvem baixa, pule o observatório: a mesma linha Oedo segue até Shinjuku, uma estação depois.", "refs": ["p1", "p3"]}], "passe": {"nome": "Passe diário da Toei, ¥700", "texto": "As quatro viagens de hoje são da Toei e somam ¥1.088 no cartão. O passe custa ¥700 e poupa ¥388 por adulto. Compre na máquina da estação Ojima, no próprio dia."}};
 const FOTOS = {"p1": {"termo": "Shinjuku Gyoen cherry blossom", "arq": "paradas/2027-03-25-p1.webp", "titulo": "Cherry Blossoms in Shinjuku Gyoen(Shinjuku Imperial Garden) - 新宿御苑の桜 - panoramio (5).jpg", "autor": "Carbonium", "lic": "CC BY 3.0", "licurl": "https://creativecommons.org/licenses/by/3.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ACherry_Blossoms_in_Shinjuku_Gyoen%28Shinjuku_Imperial_Garden%29_-_%E6%96%B0%E5%AE%BF%E5%BE%A1%E8%8B%91%E3%81%AE%E6%A1%9C_-_panoramio_%285%29.jpg", "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAwCdASoWAA8APulgqE0pJaQiMAgBIB0JZQAAPYN0Vj9mvCGrAAD+oj40vkXcRNI/9xEQANqt17JbBl+hGm1eXzDCbcpoAAA="}, "p3": {"termo": "File:Sunset @ North Observatory @ Tokyo Metropolitan Government Building @ Nishi Shinjuku (10593809854).jpg", "arq": "paradas/2027-03-25-p3.webp", "titulo": "Sunset @ North Observatory @ Tokyo Metropolitan Government Building @ Nishi Shinjuku (10593809854).jpg", "autor": "Guilhem Vellut from Annecy, France", "lic": "CC BY 2.0", "licurl": "https://creativecommons.org/licenses/by/2.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ASunset_%40_North_Observatory_%40_Tokyo_Metropolitan_Government_Building_%40_Nishi_Shinjuku_%2810593809854%29.jpg", "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoWABEAPuliqE0pJaOiMAgBIB0JZWZAU0AOsSjveP+BT3cAAP7tW+IlNPXbHsHD4f/0F1jNcBRr9q78vmxnYR28NAz280P05kKg7AAA", "luz": "tarde"}, "p4": {"termo": "File:Omoide Yokocho (53146846607).jpg", "arq": "paradas/2027-03-25-p4.webp", "titulo": "Omoide Yokocho (53146846607).jpg", "autor": "Dick Thomas Johnson from Tokyo, Japan", "lic": "CC BY 2.0", "licurl": "https://creativecommons.org/licenses/by/2.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AOmoide_Yokocho_%2853146846607%29.jpg", "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoWAA8APulep00pJSOiMAgBIB0JZgCdMoMYACo66Z1/FmcCWLgA/un1gT5dvpEQUZ5v2x6mNxT6ulaePSIIJJQ1VpyIeQTPIoy/Vu/P8CPMYJ9gXJIeWnqqKQAAAA==", "luz": "noite"}, "alt3": {"termo": "Shinjuku Golden Gai", "arq": "paradas/2027-03-25-alt1.webp", "titulo": "2024-10-20 Shinjuku Golden Gai at night.jpg", "autor": "Alexkom000", "lic": "CC BY 4.0", "licurl": "https://creativecommons.org/licenses/by/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3A2024-10-20_Shinjuku_Golden_Gai_at_night.jpg", "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoWAA8APulkqU4pJaQiMAgBIB0JZwC06BufYaezIaUKIAD+6PDhzsSn9axci8OAJB1r7BdbvwTIOKIw0eo4VgAA", "luz": "noite"}, "al": {"termo": "File:Warner Bros. Studio Tour Tokyo entrance (2) 2023-08-17.jpg", "arq": "paradas/estudio-saguao.webp", "titulo": "Warner Bros. Studio Tour Tokyo entrance (2) 2023-08-17.jpg", "autor": "Asanagi", "lic": "CC0", "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "pagina": "https://commons.wikimedia.org/wiki/File%3AWarner_Bros._Studio_Tour_Tokyo_entrance_%282%29_2023-08-17.jpg", "lqip": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACQAwCdASoWABEAPuliqU0pJaQiMAgBIB0JZQC9WAm15rCbvsoAAP7ppJb1m7++wbppILb18m/4p2O/l9n+adytydrdCa/LYeMA/eRBGEwsY0+JD/7seh0Paz2BoAAA", "luz": "dia"}, "hp": {"termo": "File:Warner Bros. Studio Tour Tokyo - The Making of Harry Potter.jpg", "arq": "paradas/estudio-expresso.webp", "titulo": "Warner Bros. Studio Tour Tokyo - The Making of Harry Potter.jpg", "autor": "Jeremy Thompson", "lic": "CC BY 2.0", "licurl": "https://creativecommons.org/licenses/by/2.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AWarner_Bros._Studio_Tour_Tokyo_-_The_Making_of_Harry_Potter.jpg", "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoWABEAPtlWpE0oKSOiN/qoASAbCWMAuDAgUwjtLvlFHB6PuMAA/ujwOpQdxNJuVhgOgi1lUramvtq69mM8BeTD2WGWHb0tEZErSyioJwSn84JNQAAAAA==", "luz": "interna"}, "kb": {"termo": "File:Central Road Kabukicho-Sinjyuku-Tokyo.jpg", "arq": "paradas/godzilla-road.webp", "titulo": "Central Road Kabukicho-Sinjyuku-Tokyo.jpg", "autor": "Kakidai", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ACentral_Road_Kabukicho-Sinjyuku-Tokyo.jpg", "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoWAA8APulkqU4pJaQiMAgBIB0JYwCnFB598OU3qtdVbPvQAP0hwvA8OOktl9eyrDF872e9urTkbsNHOhutYn4sm0qQPaNwlNfEhk2ODLdhk1jd6AA=", "luz": "noite"}, "jt": {"termo": "File:Shabu-shabu Sapporo.jpg", "arq": "paradas/shabu-shabu.webp", "titulo": "Shabu-shabu Sapporo.jpg", "autor": "漱石の猫", "lic": "CC0", "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "pagina": "https://commons.wikimedia.org/wiki/File%3AShabu-shabu_Sapporo.jpg", "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAwBQCdASoWABEAPulcpk2pJKMiMBgMASAdCWMAqPQQ6N9I6/EEk8CDrRU2hp7zG0ccAAD+6TlY0wlLoZNX+DO0ccxkSXnKinDq3sj5P0ijW4nnGdVSzhY3ODjhaZaXWJszfCvC5eVuZ+x2KVXrIQ0AAAA=", "luz": "interna"}, "alt2": {"termo": "File:Mega Tokyo Pokémon Center 1.jpg", "arq": "paradas/pokemon-ikebukuro.webp", "titulo": "Mega Tokyo Pokémon Center 1.jpg", "autor": "Maplestrip", "lic": "CC BY 3.0", "licurl": "https://creativecommons.org/licenses/by/3.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AMega_Tokyo_Pok%C3%A9mon_Center_1.jpg", "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoWABEAPtVWpE0oJKOiN/qoAQAaiWUAuwAh2lp5lFlYmY2Y+AD8bFyf9ju+I5/HVd11J8pNdmsnQe/u9oLCYJ59PfDY+qmPaRvZoHAFAI4cWyKkAAA=", "luz": "interna"}};   // por id de parada: arquivo, credito e placeholder
+const UNIVERSAL = {};
+window.JP27Shared.programaOsaka(UNIVERSAL, DIA, GEO, FOTOS);
 try { if (DIA && DIA.etapaId) localStorage.setItem("jp27_etapa", DIA.etapaId); } catch (e) {}
 const el = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -5547,6 +5764,9 @@ const comprado = (c) => !!marcadas["compra-" + c.id];
   if (faltam.length) frases.push(`Comprar antes: ${lista(faltam.map(c => `${elo(c)} (${esc(c.prazo || (c.aberto ? "venda aberta" : "venda em " + c.curto.toLowerCase()))})`))}.`);
   if (prontas.length) frases.push(`Comprado: ${lista(prontas.map(elo))}.`);
   if (vale.length) frases.push(`Vale reservar: ${lista(vale.map(elo))}.`);
+  if (["2027-03-17", "2027-03-27"].includes(DIA.data)) {
+    frases.push('<a href="guias.html#sumo">Compare os preços e as opções de sumô em Osaka e Tóquio</a>.');
+  }
   if (frases.length) {
     el("dayComprar").innerHTML = ic("ingresso") + `<span>${frases.join(" ")}</span>`;
     el("dayComprar").hidden = false;

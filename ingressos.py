@@ -32,8 +32,8 @@ CONFIANCA = {
 CIDADES = {'osaka': 'Osaka', 'kyoto': 'Kyoto', 'fuji': 'Fuji', 'tokyo': 'Tóquio'}
 
 
-def carregar(geo=None):
-    cfg = otimizacao.escolher(json.loads(io.open(ARQ, encoding='utf-8').read()))
+def carregar(geo=None, universal=False):
+    cfg = otimizacao.escolher(json.loads(io.open(ARQ, encoding='utf-8').read()), universal=universal)
     for lista in ('noDia', 'gratis'):
         cfg[lista].sort(key=lambda i: i['visita'])
     ids = [i['id'] for i in cfg['itens']]
@@ -275,8 +275,10 @@ def agenda(cfg):
         saida, atual = [], ''
         for c in linha:
             if len((atual + c).encode('utf-8')) > 73:
-                saida.append(atual)
-                atual = ' '
+                # Evita um espaço no fim da linha sem perder a separação das palavras.
+                corte = atual.rstrip(' ')
+                saida.append(corte)
+                atual = ' ' + atual[len(corte):]
             atual += c
         return '\r\n'.join(saida + [atual])
 

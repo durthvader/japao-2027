@@ -20,7 +20,7 @@ TEXTO = ('.html', '.js', '.css', '.json', '.txt', '.webmanifest')
 # o que uma página com mapa carrega, na ordem em que o core/shared.js pede
 LIBS = ['app/lib/leaflet.css', 'app/lib/leaflet.js', 'app/lib/pmtiles.js',
         'app/lib/protomaps-leaflet.js', 'app/mapa.js']
-FIXOS = ['ingressos.ics', 'manifest.webmanifest', 'app/app.js', 'app/avisos.js', 'app/avisos.json',
+FIXOS = ['ingressos.ics', 'ingressos-universal.ics', 'manifest.webmanifest', 'app/app.js', 'app/avisos.js', 'app/avisos.json',
          'app/icones/icone-192.png', 'app/icones/selo-96.png', 'app/lib/LICENCAS.txt'] + LIBS
 
 DESCRICAO = {

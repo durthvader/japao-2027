@@ -54,13 +54,20 @@ def paradas():
     pts = set()
     for f in sorted(glob.glob(os.path.join(BASE, 'dia-[0-9][0-9].html'))):
         with open(f, encoding='utf-8') as h:
-            m = re.search(r'const GEO\s*=\s*(\{.*?\});?\s*\n', h.read())
+            html = h.read()
+            m = re.search(r'const GEO\s*=\s*(\{.*?\});?\s*\n', html)
         if not m:
             sys.exit('%s nao tem o bloco GEO' % os.path.basename(f))
-        geo = json.loads(m.group(1))
-        pts |= {(p['lat'], p['lng']) for p in geo['paradas']}
-        pts |= {(a['ponto']['lat'], a['ponto']['lng'])
-                for a in geo.get('alternativas') or [] if a.get('ponto')}
+        programas = [json.loads(m.group(1))]
+        parque = re.search(r'const UNIVERSAL\s*=\s*(\{.*?\});?\s*\n', html)
+        if parque:
+            programa = json.loads(parque.group(1))
+            if 'geo' in programa:
+                programas.append(programa['geo'])
+        for geo in programas:
+            pts |= {(p['lat'], p['lng']) for p in geo['paradas']}
+            pts |= {(a['ponto']['lat'], a['ponto']['lng'])
+                    for a in geo.get('alternativas') or [] if a.get('ponto')}
     return pts
 
 

@@ -7,7 +7,7 @@ entre Osaka, Kyoto, Kawaguchiko e Tokyo, para 13 pessoas.
 
 O site tem 9 páginas gerais (`index.html`, `roteiro.html`, `ingressos.html`,
 `logistica.html`, `mapa.html`, `seul.html`, `guias.html`, `preparacao.html` e `app.html`),
-18 páginas diárias (`dia-01.html` a `dia-18.html`), o calendário de compras `ingressos.ics`
+18 páginas diárias (`dia-01.html` a `dia-18.html`), os calendários `ingressos.ics` e `ingressos-universal.ics`
 e o painel `financeiro/index.html` (Contas, Pix e Compras). O gerador embute os dados, o CSS
 e o JavaScript compartilhados no HTML; as fotos e os mapas ficam em arquivos locais. O site
 se instala no celular e abre sem internet, como explica [App no celular](#app-no-celular).
@@ -25,19 +25,36 @@ cinco etapas, o que falta resolver e o custo por adulto. Em `logistica.html` (�
 hospedagens”), as “Reservas canceladas” ficam recolhidas, para conferir cobranças e
 reembolsos. As planilhas mantêm sua formatação.
 
-## Programa de 27/12/2026
+## Programa de 29/12/2026
 
-Voos, hospedagens e cidades de cada noite são os mesmos de outubro de 2026. Em 25/12/2026,
-18/03 e 01/04, antes livres, ganharam programa, e o torneio de sumô de 17/03 deu lugar a uma
-sessão no Kaminari Ichimon, em que o visitante veste o mawashi e luta com ex-profissionais.
-Em 27/12/2026, as visitas ficaram com o tempo que pedem, os horários vagos receberam atrações
-do caminho e o estúdio do Harry Potter entrou em 25/03. 15/03 e 24/03 continuam iguais.
+O grupo fica em Tengachaya na primeira passagem por Osaka e em Bentencho na volta.
+Em 16/03, o aquário ocupa a tarde. Em 17/03, o sumô é opcional. O comparativo de
+`guias.html#sumo` inclui uma calculadora para os ingressos comuns e os de primeira fila.
+O dia 27/03 traz uma opção em Ginza para quem preferir o sumô em Tóquio.
 
-Sete visitas trocaram de dia, em dois pacotes que se desligam em separado:
+Em **Dia a dia → Osaka final**, a família pode escolher a Universal em 31/03 ou
+manter o castelo e as compras. A opção também aparece nas páginas de 30 e 31/03.
+Com o parque, o castelo e o jantar de despedida passam para 30/03. As compras em
+Shinsaibashi ficam das 17h às 18h30. Nos dois roteiros, o museu e o almoço na
+Tenjinbashi-suji ocupam a manhã do voo de 01/04.
+
+O gerador lê o programa padrão de `otimizacao.json` e monta o segundo com os dois dias de
+`universal.json`. Nas páginas gerais e nas compras, use `universal` para substituir campos,
+`universal: {"retirar": true}` para tirar um item ou `soUniversal: true` para incluí-lo
+apenas com o parque. As fotos dos dois dias alternativos ficam em `fotos/cartoes.json`,
+na seção `universal`. Depois de mudar coordenadas, gere os mapas para os dois cenários.
+
+O navegador guarda a escolha em `jp27_osaka_2027`. Os links locais usam `?osaka=universal`
+ou `?osaka=padrao`. As reservas dos dois jantares têm identificadores distintos.
+O calendário baixado acompanha a versão em uso. Os avisos automáticos pelo serviço
+do celular continuam seguindo a lista padrão. O Excel também segue a versão padrão.
+
+### Visitas que mudaram de dia
 
 | Pacote | Visita | Saiu de | Foi para |
 |---|---|---|---|
-| `osaka` | Kaiyukan e almoço no Tempozan | 16/03 | 01/04 |
+| `osaka` | Kaiyukan e almoço no Tempozan | 01/04 na versão de 27/12 | 16/03 |
+| `osaka` | Tenjinbashi-suji | 31/03 | 01/04 |
 | `osaka` | Castelo de Osaka | 17/03 | 31/03 |
 | `osaka` | Lojas de Shinsaibashi, antes em 30 e 31/03 | 31/03 | 30/03 |
 | `kyoto` | Nishiki Market | 19/03 | 18/03 |
@@ -50,8 +67,8 @@ sempre:
 
 | Pacote | Dia | Visitas novas |
 |---|---|---|
-| `osaka` | 16/03 | LUCUA SOUTH, parque Umekita e jantar no Takimi-koji; Dotonbori passa para o almoço |
-| `osaka` | 17/03 | Jardim Keitakuen, gramado Tenshiba, terraço do Abeno Harukas e sumô no Kaminari Ichimon; o Shinsekai passa para o jantar |
+| `osaka` | 16/03 | Mercado Kizu opcional, aquário à tarde e jantar no Takimi-koji |
+| `osaka` | 17/03 | Sumiyoshi Taisha, Shitennoji, pausa no Tenshiba e sumô opcional antes de Shinsekai |
 | `kyoto` | 18/03 | Samurai Ninja Museum, opcional |
 | `kyoto` | 19/03 | Kennin-ji, parque Maruyama e Kōdai-ji iluminado |
 | `kyoto` | 20/03 | Ninna-ji e jantar no Ginza Lion |
@@ -59,8 +76,9 @@ sempre:
 | — | 25/03 | Estúdio do Harry Potter; o Shinjuku Gyoen fica com a manhã |
 | — | 27/03 | Tokyo Character Street e terraço do KITTE |
 | — | 29/03 | Jardim interno do Meiji Jingu, no lugar do Yoyogi Park |
-| — | 30/03 | Amerikamura |
-| `osaka` | 31/03 | Jardim Nishinomaru e Namba Parks |
+| — | 30/03 | Compras em Shinsaibashi e Amerikamura opcional |
+| `osaka` | 31/03 | Jardim Nishinomaru, almoço em Morinomiya e Namba Parks |
+| `osaka` | 01/04 | Osaka Museum of Housing and Living |
 
 O motivo de cada troca está em `mudancas`, no `otimizacao.json`. Para voltar um pacote ao
 programa anterior, troque-o para `false` em `pacotes`, no mesmo arquivo, e gere o site. Os
@@ -125,7 +143,7 @@ custos, deslocamentos e alternativas abrem sem ela.
 | Voos e hospedagens | `logistica.html` | Voos via Doha, chegada e saída em Kansai, deslocamentos com mala, envio de bagagem e estadias |
 | Mapa da viagem | `mapa.html` | A viagem toda, uma cidade ou um dia no mesmo mapa, com a lista das paradas ao lado, filtros e alternativas. Endereços diretos: `#toquio`, `#toquio-26` e `#dia-12` |
 | Bate e volta a Seul | `seul.html` | Um ou dois dias: voos, horas úteis, programa, custo, documentos e o que sai do roteiro |
-| Comida e compras | `guias.html` | Onde comer e comprar em cada cidade, no dia em que o grupo passa, e regras do tax-free |
+| Comida, compras e sumô | `guias.html` | Restaurantes, lojas, regras do tax-free e opções de sumô |
 | Preparar a viagem | `preparacao.html` | Checklist com progresso e exportação JSON, tarefas por prazo e lista de bagagem |
 | App no celular | `app.html` | Como instalar no iPhone, no Android e no computador, avisos das compras, andamento do download e o que pede internet |
 | Financeiro | `financeiro/index.html` | Aplicação separada com acesso autenticado para o acerto entre famílias |

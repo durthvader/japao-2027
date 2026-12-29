@@ -12,7 +12,7 @@ blocos de HTML, que entram no template.html onde houver {{nome}}.
 Uso:  python gerar_site.py
 Reextrai a planilha sozinho se ela estiver mais nova que dados.json.
 """
-import os, io, json, subprocess, sys, re, argparse, math, datetime
+import os, io, json, subprocess, sys, re, argparse, math, datetime, copy
 from html import escape as html_esc
 if sys.stdout and hasattr(sys.stdout, 'reconfigure'):
     try:
@@ -58,9 +58,12 @@ fpar = json.loads(io.open(FPAR_F, encoding='utf-8').read()) if os.path.exists(FP
 # dados.json e o extrato cru da planilha e nunca e reescrito: as decisoes tomadas depois
 # vivem em ajustes.json e otimizacao.json e entram em memoria.
 import otimizacao
-djs, geo_bruto = otimizacao.montar(json.loads(dados), geo_bruto, fpar)
+geo_original, fpar_usj = geo_bruto, dict(fpar)
+djs, geo_bruto = otimizacao.montar(json.loads(dados), copy.deepcopy(geo_original), fpar)
+djs_usj, geo_usj_bruto = otimizacao.montar(json.loads(dados), geo_original, fpar_usj, universal=True)
 import ingressos
 compras = ingressos.carregar(geo_bruto)
+compras_usj = ingressos.carregar(geo_usj_bruto, universal=True)
 import paginas
 import viagem
 import aparelho
@@ -157,6 +160,12 @@ ETAPAS_DEF = [
 ]
 
 geo = podar(geo_bruto)
+geo_usj = podar(geo_usj_bruto)
+
+
+def embutir(objeto):
+    """Um único literal no script, mesmo quando o conteúdo traz trechos de HTML."""
+    return json.dumps(objeto, ensure_ascii=False).replace('<', r'\u003c')
 
 
 def sol(data_iso, lat, lng):
@@ -256,8 +265,8 @@ PAGINAS = [
         'desc': 'Seul em um ou dois dias a partir do roteiro: voos, horas de passeio, custos, documentos e prazos.',
     },
     {
-        'id': 'guias', 'arquivo': 'guias.html', 'label': 'Comida e compras',
-        'titulo': 'Comida e compras · Japão 2027',
+        'id': 'guias', 'arquivo': 'guias.html', 'label': 'Comida, compras e sumô',
+        'titulo': 'Comida, compras e sumô · Japão 2027',
         'desc': 'Onde comer e comprar em cada cidade, tax-free e telefones de emergência.',
     },
     {
@@ -350,7 +359,11 @@ def render_nav(active_id):
         if pid not in contagem:
             return ''
         n, nome = contagem[pid]
-        return f'<span class="nav-count">{n}<span class="visually-hidden"> {nome}</span></span>'
+        alternativo = ''
+        if pid == 'ingressos':
+            total = sum(1 for i in compras_usj['itens'] if i['obrigatorio'])
+            alternativo = f' data-conta-usj="{total}"'
+        return f'<span class="nav-count"{alternativo}>{n}<span class="visually-hidden"> {nome}</span></span>'
 
     side_links = ''.join(
         f'<a href="{p["arquivo"]}"{_ativo(p["id"] == active_id)}>{_nav_icon(p["id"])}'
@@ -395,13 +408,9 @@ def render_nav(active_id):
 mapeados = []
 
 
-def gerar_dias():
-    if not (geo and os.path.exists(DTPL)):
-        return
-    dtpl = io.open(DTPL, encoding='utf-8').read()
-    dias_list = djs['dias']
-    for n, dia in enumerate(dias_list, 1):
-        g = geo.get(dia['data'])
+def associar_atividades(dias, mapas):
+    for dia in dias:
+        g = mapas.get(dia['data'])
         if not g:
             continue
         # 'ativ' e um pedaco do nome da atividade; vira indice aqui, para o mapa
@@ -425,6 +434,31 @@ def gerar_dias():
                        ' | '.join(dia['atividades'][k]['nome'] for k in achou)))
             par['ai'] = achou[0]
 
+
+def dados_dia(dia, mapas, fotos, bilhetes):
+    """Os dois roteiros usam os mesmos filtros de privacidade e os mesmos cálculos."""
+    data = dia['data']
+    etapa = resolver_etapa(data)
+    base = mapas['_bases'][etapa['id']]
+    detalhes = dict(podar(dia), etapaId=etapa['id'], etapaNome=etapa['nome'],
+                    hospedagemBase=montar_hospedagem_base(etapa),
+                    sol=sol(data, base['lat'], base['lng']),
+                    compras=ingressos.por_parada(bilhetes, data))
+    cartoes = {k.split('-', 3)[3]: v for k, v in fotos.items() if k.startswith(data + '-')}
+    return {'dia': detalhes, 'geo': mapas[data], 'fotos': cartoes}
+
+
+def gerar_dias():
+    if not (geo and os.path.exists(DTPL)):
+        return
+    dtpl = io.open(DTPL, encoding='utf-8').read()
+    dias_list = djs['dias']
+    associar_atividades(dias_list, geo)
+    associar_atividades(djs_usj['dias'], geo_usj)
+    for n, dia in enumerate(dias_list, 1):
+        g = geo.get(dia['data'])
+        if not g:
+            continue
         # Navegacao dia anterior / proximo dia
         def _step_nav(idx, direcao, completo):
             is_prev = (direcao == 'prev')
@@ -453,8 +487,12 @@ def gerar_dias():
             cid_nome = CIDADE_NOMES[alvo_dia['cidade']]
             tit_esc = html_esc(tit, quote=True)
             rel = 'prev' if is_prev else 'next'
+            alternativo = ''
+            if alvo_data in otimizacao.DIAS_UNIVERSAL:
+                tit_usj = html_esc(geo_usj[alvo_data]['titulo'], quote=True)
+                alternativo = f' data-titulo-usj="{tit_usj}" data-titulo-normal="{tit_esc}"'
             return (
-                f'<a class="day-step {cls_dir}" rel="{rel}" href="{url}" title="{label}: {tit_esc}">'
+                f'<a class="day-step {cls_dir}" rel="{rel}" href="{url}" title="{label}: {tit_esc}"{alternativo}>'
                 f'<span><small>{label if completo else html_esc(cid_nome)}</small>'
                 f'<strong>{dm + ", " + tit_esc if completo else dm}</strong></span>{chev}'
                 f'</a>'
@@ -470,14 +508,10 @@ def gerar_dias():
             + _step_nav(n - 2, 'prev', True) + _step_nav(n, 'next', True) + '</nav>'
         )
 
-        et_dia = resolver_etapa(dia['data'])
-        dia_payload = podar(dia)
-        dia_payload['etapaId'] = et_dia['id']
-        dia_payload['etapaNome'] = et_dia['nome']
-        dia_payload['hospedagemBase'] = montar_hospedagem_base(et_dia)
-        base_geo = geo['_bases'][et_dia['id']]
-        dia_payload['sol'] = sol(dia['data'], base_geo['lat'], base_geo['lng'])
-        dia_payload['compras'] = ingressos.por_parada(compras, dia['data'])
+        principal = dados_dia(dia, geo, fpar, compras)
+        parque = {}
+        if dia['data'] in otimizacao.DIAS_UNIVERSAL:
+            parque = dados_dia(djs_usj['dias'][n - 1], geo_usj, fpar_usj, compras_usj)
         nav_sidebar, nav_mobile = render_nav('roteiro')
         topbar_html = render_topbar('roteiro', f'Dia {n}')
 
@@ -492,11 +526,11 @@ def gerar_dias():
                    .replace('<!-- __NAV_MOBILE__ -->', nav_mobile)
                    .replace('__TOPO_NAV__', topo_nav)
                    .replace('__FIM_DIA_NAV__', fim_dia_nav)
-                   .replace('__DIA__', json.dumps(dia_payload, ensure_ascii=False))
-                   .replace('__GEO__', json.dumps(g, ensure_ascii=False))
-                   .replace('__FOTOS__', json.dumps(
-                       {k.split('-', 3)[3]: v for k, v in fpar.items()
-                        if k.startswith(dia['data'] + '-')}, ensure_ascii=False)))
+                   .replace('__SELETOR_OSAKA__', '<div id="plano-osaka" data-plano-osaka></div>' if parque else '')
+                   .replace('__DIA__', embutir(principal['dia']))
+                   .replace('__GEO__', embutir(principal['geo']))
+                   .replace('__FOTOS__', embutir(principal['fotos']))
+                   .replace('__UNIVERSAL__', embutir(parque)))
         head = ('<meta name="description" content="Mapa do dia %d da viagem ao Japão: %s.">\n%s'
                 % (n, html_esc(g['titulo'], quote=True), aparelho.mapas_no_head()))
         alvo = os.path.join(BASE, 'dia-%02d.html' % n)
@@ -511,11 +545,19 @@ gerar_dias()
 
 blocos, creditos_pagina, checklist = paginas.blocos(
     djs, geo_bruto, fpar, creditos_fotos, montar_etapas(), compras)
-blocos.update(aparelho.blocos())
-creditos_pagina['mapa'] = 'O autor e a licença aparecem no balão de cada parada e na página do dia.'
+blocos_usj, creditos_usj, checklist_usj = paginas.blocos(
+    djs_usj, geo_usj_bruto, fpar_usj, creditos_fotos, montar_etapas(), compras_usj, universal=True)
+app = aparelho.blocos()
+# Ao importar o checklist, preserve as reservas de ambas as versões.
+chaves = list(dict.fromkeys(checklist['chaves'] + checklist_usj['chaves']))
+checklist['chaves'] = checklist_usj['chaves'] = chaves
+blocos.update(app)
+blocos_usj.update(app)
+creditos_pagina['mapa'] = creditos_usj['mapa'] = (
+    'O autor e a licença aparecem no balão de cada parada e na página do dia.')
 
 
-def obter_dados_pagina(pid):
+def obter_dados_pagina(pid, djs, geo, fpar, checklist):
     """Cada página leva só os dados que o próprio script lê."""
     if pid == 'inicio':
         return {'legado': checklist['legado'],
@@ -539,20 +581,36 @@ def so_desta(pid, html):
 usados = {'ingConferido'}
 
 
-def preencher(html):
+def preencher(html, fonte):
     """Troca {{nome}} pelo bloco pronto; um nome desconhecido para a geração."""
     def um(m):
-        if m.group(1) not in blocos:
+        if m.group(1) not in fonte:
             raise SystemExit('template.html pede o bloco {{%s}}, que o paginas.py não monta' % m.group(1))
         usados.add(m.group(1))
-        return blocos[m.group(1)]
+        return fonte[m.group(1)]
     return re.sub(r'\{\{(\w+)\}\}', um, html)
 
 
 assert '__DADOS__' in tpl, 'template.html perdeu o marcador __DADOS__'
-secoes = {}
+secoes, secoes_usj = {}, {}
 for m in re.finditer(r'<!-- SECAO:(\w+) -->([\s\S]*?)<!-- /SECAO:\1 -->', tpl):
-    secoes[m.group(1)] = preencher(m.group(2).strip())
+    secoes[m.group(1)] = preencher(m.group(2).strip(), blocos)
+    secoes_usj[m.group(1)] = preencher(m.group(2).strip(), blocos_usj)
+
+
+def programas(pid):
+    """O mapa usa só os dois dias que mudam. As demais páginas recebem
+    o HTML alternativo apenas se algum texto, cartão ou total mudar."""
+    principal = obter_dados_pagina(pid, djs, geo, fpar, checklist)
+    alternativa = obter_dados_pagina(pid, djs_usj, geo_usj, fpar_usj, checklist_usj)
+    parque = {k: v for k, v in alternativa.items() if v != principal.get(k)}
+    if 'dias' in alternativa:
+        parque['dias'] = [d for d in alternativa['dias'] if d['data'] in otimizacao.DIAS_UNIVERSAL]
+    if secoes[pid] != secoes_usj[pid]:
+        parque['main'] = re.search(r'<main\b.*?</main>', secoes_usj[pid], re.S)[0]
+    if creditos_usj.get(pid) != creditos_pagina.get(pid):
+        parque['creditos'] = creditos_usj[pid]
+    return embutir(principal), embutir(parque)
 
 for p in PAGINAS:
     assert p['id'] in secoes, f'Seção {p["id"]} não encontrada em template.html'
@@ -562,13 +620,15 @@ if sobrou:
 
 shell = re.sub(r'<!-- SECOES_INICIO -->[\s\S]*?<!-- SECOES_FIM -->', '__CONTEUDO__', tpl)
 
-ics = os.path.join(BASE, 'ingressos.ics')
-io.open(ics, 'w', encoding='utf-8', newline='').write(ingressos.agenda(compras))
-print('OK  %-15s %s bytes' % ('ingressos.ics', f'{os.path.getsize(ics):,}'.replace(',', '.')))
+for arquivo, bilhetes in [('ingressos.ics', compras), ('ingressos-universal.ics', compras_usj)]:
+    ics = os.path.join(BASE, arquivo)
+    io.open(ics, 'w', encoding='utf-8', newline='').write(ingressos.agenda(bilhetes))
+    print('OK  %-15s %s bytes' % (arquivo, f'{os.path.getsize(ics):,}'.replace(',', '.')))
 avisos.escrever(compras, _travar)
 
 feitas = ['dia-%02d.html' % n for n in mapeados]
 for pag in PAGINAS:
+    principal, parque = programas(pag['id'])
     nav_sidebar, nav_mobile = render_nav(pag['id'])
     topbar_html = '' if pag['id'] == 'inicio' else render_topbar(pag['id'], larga=pag['id'] == 'mapa')
     cred = creditos_pagina.get(pag['id'], '')
@@ -581,7 +641,8 @@ for pag in PAGINAS:
                     .replace('<!-- __NAV_SIDEBAR__ -->', nav_sidebar)
                     .replace('<!-- __TOPBAR__ -->', topbar_html)
                     .replace('<!-- __NAV_MOBILE__ -->', nav_mobile)
-                    .replace('__DADOS__', json.dumps(obter_dados_pagina(pag['id']), ensure_ascii=False)))
+                    .replace('__DADOS__', principal)
+                    .replace('__UNIVERSAL__', parque))
     head = (f'<meta name="description" content="{pag["desc"]}">\n'
             f'<meta property="og:type" content="website">\n'
             f'<meta property="og:title" content="{pag["titulo"]}">\n'

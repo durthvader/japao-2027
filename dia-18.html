@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Mapa do dia 18 da viagem ao Japão: Aquário Kaiyukan e voo de volta.">
-<script>window.JP27_MAPAS={"mapas":[{"id":"geral","nome":"Japão inteiro","arquivo":"geral.pmtiles","versao":"952c37f208e3","bytes":3733445,"de":4,"ate":10,"area":[90.0,0.0,180.0,66.5133]},{"id":"osaka","nome":"Osaka e Kansai","arquivo":"osaka.pmtiles","versao":"61ab5e6299fb","bytes":5910520,"de":11,"ate":15,"area":[134.8242,34.1618,135.8789,35.03]},{"id":"kyoto","nome":"Kyoto","arquivo":"kyoto.pmtiles","versao":"ec08482576c2","bytes":6512425,"de":11,"ate":15,"area":[135.3516,34.7416,136.2305,35.3174]},{"id":"fuji","nome":"Kawaguchiko e Mishima","arquivo":"fuji.pmtiles","versao":"9e58f139b046","bytes":2919369,"de":11,"ate":15,"area":[138.3398,34.8859,139.3945,35.8891]},{"id":"tokyo","nome":"Tóquio","arquivo":"tokyo.pmtiles","versao":"d5da40a047f2","bytes":10449503,"de":11,"ate":15,"area":[139.2188,35.3174,140.2734,36.0313]}],"libs":{"app/lib/leaflet.css":"337bfca5cabd","app/lib/leaflet.js":"dc71f8a6880b","app/lib/pmtiles.js":"ca16879182f1","app/lib/protomaps-leaflet.js":"cad322526996","app/mapa.js":"df1110473cde"}};</script>
+<meta name="description" content="Mapa do dia 18 da viagem ao Japão: A Osaka do século XIX e o voo de volta.">
+<script>window.JP27_MAPAS={"mapas":[{"id":"geral","nome":"Japão inteiro","arquivo":"geral.pmtiles","versao":"14a03f8184de","bytes":3742504,"de":4,"ate":10,"area":[90.0,0.0,180.0,66.5133]},{"id":"osaka","nome":"Osaka e Kansai","arquivo":"osaka.pmtiles","versao":"efb94c3a0748","bytes":6603760,"de":11,"ate":15,"area":[134.8242,34.1618,135.8789,35.03]},{"id":"kyoto","nome":"Kyoto","arquivo":"kyoto.pmtiles","versao":"ec08482576c2","bytes":6512425,"de":11,"ate":15,"area":[135.3516,34.7416,136.2305,35.3174]},{"id":"fuji","nome":"Kawaguchiko e Mishima","arquivo":"fuji.pmtiles","versao":"9e58f139b046","bytes":2919369,"de":11,"ate":15,"area":[138.3398,34.8859,139.3945,35.8891]},{"id":"tokyo","nome":"Tóquio","arquivo":"tokyo.pmtiles","versao":"d5da40a047f2","bytes":10449503,"de":11,"ate":15,"area":[139.2188,35.3174,140.2734,36.0313]}],"libs":{"app/lib/leaflet.css":"337bfca5cabd","app/lib/leaflet.js":"dc71f8a6880b","app/lib/pmtiles.js":"ca16879182f1","app/lib/protomaps-leaflet.js":"cad322526996","app/mapa.js":"df1110473cde"}};</script>
 <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#172622" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -16,7 +16,7 @@
 <script defer src="app/app.js?v=c9b9a70b190a"></script>
 <script defer src="app/avisos.js?v=b6dbb9d4c1d4"></script>
 <script>try{var _th=localStorage.getItem("jp27_theme")||localStorage.getItem("jp27tema")||localStorage.getItem("tema-japao");if(_th)document.documentElement.setAttribute("data-theme",_th);if(localStorage.getItem("jp27_convite")==="0")document.documentElement.classList.add("sem-convite");}catch(e){}</script>
-<title>Aquário Kaiyukan e voo de volta</title>
+<title>A Osaka do século XIX e o voo de volta</title>
 <style>
 /* ==========================================================================
    Japão 2027 — Shared Design Tokens, Disclosures, Compact Day List & Day View
@@ -786,6 +786,89 @@ details[open] > summary::after {
 
 .stage-head .link-simples {
   margin-block: -8px;
+}
+
+#plano-osaka {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  scroll-margin-top: 120px;
+}
+
+.osaka-escolha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.osaka-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 350px);
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--surface-2);
+}
+
+.osaka-opcoes button {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  font: 650 14px/1.3 var(--sans);
+  text-wrap: balance;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.osaka-opcoes button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--surface);
+}
+
+.osaka-opcoes button[aria-pressed="false"]:hover {
+  background: var(--green-soft);
+}
+
+#plano-osaka p, .osaka-nota {
+  max-width: 76ch;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#plano-osaka small {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#plano-osaka a, .osaka-nota a {
+  color: var(--green);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.osaka-nota {
+  border-left: 3px solid var(--green);
+  padding: 8px 12px;
+  background: var(--green-soft);
+  margin: 0 0 16px;
+}
+
+@media print {
+  #plano-osaka, .osaka-nota a { display: none; }
 }
 
 .day-list {
@@ -4221,7 +4304,7 @@ body {
 <a class="skip-link" href="#dia-roteiro">Ir para o programa do dia</a>
 <aside class="sidebar" aria-label="Navegação principal">
   <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">日</span>Japão 2027</a>
-  <nav class="sidebar-nav" aria-label="Seções do site"><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-6h4v6"/></svg><span>Visão geral</span></a><a href="roteiro.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></svg><span>Dia a dia</span><span class="nav-count">18<span class="visually-hidden"> dias</span></span></a><a href="ingressos.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a3.5 3.5 0 0 0 0 7v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-2a3.5 3.5 0 0 0 0-7ZM14 5v3m0 3v2m0 3v3"/></svg><span>Ingressos</span><span class="nav-count">12<span class="visually-hidden"> compras</span></span></a><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg><span>Voos e hospedagens</span></a><a href="mapa.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></svg><span>Mapa da viagem</span></a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg><span>Bate e volta a Seul</span></a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Comida e compras</span></a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg><span>Preparar a viagem</span></a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg><span>App no celular</span></a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Financeiro</span></a></nav>
+  <nav class="sidebar-nav" aria-label="Seções do site"><a href="index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8M10 20v-6h4v6"/></svg><span>Visão geral</span></a><a href="roteiro.html" class="active" aria-current="page"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></svg><span>Dia a dia</span><span class="nav-count">18<span class="visually-hidden"> dias</span></span></a><a href="ingressos.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v2a3.5 3.5 0 0 0 0 7v2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-2a3.5 3.5 0 0 0 0-7ZM14 5v3m0 3v2m0 3v3"/></svg><span>Ingressos</span><span class="nav-count" data-conta-usj="12">11<span class="visually-hidden"> compras</span></span></a><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg><span>Voos e hospedagens</span></a><a href="mapa.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6zm6-3v15m6-12v15"/></svg><span>Mapa da viagem</span></a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg><span>Bate e volta a Seul</span></a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><span>Comida, compras e sumô</span></a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg><span>Preparar a viagem</span></a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg><span>App no celular</span></a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Financeiro</span></a></nav>
   <div class="sidebar-bottom">
     <button type="button" class="sidebar-theme-btn" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span data-theme-label>Tema escuro</span></button>
     <span class="side-date">15/03 a 01/04/2027</span>
@@ -4238,11 +4321,12 @@ body {
   </div>
 </header>
 <main class="compact-day c-osaka">
-  <nav class="day-pagination day-pagination-top" aria-label="Navegar pelos dias"><a class="day-step prev previous" rel="prev" href="dia-17.html" title="Dia anterior: Castelo de Osaka na florada e jantar de despedida"><span><small>Osaka</small><strong>31/03</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta-e"/></svg></a><a class="day-atual" href="roteiro.html#dia18">Dia 18 de 18</a><span></span></nav>
+  <nav class="day-pagination day-pagination-top" aria-label="Navegar pelos dias"><a class="day-step prev previous" rel="prev" href="dia-17.html" title="Dia anterior: Castelo de Osaka, Den Den Town e despedida em Namba" data-titulo-usj="Dia na Universal Studios Japan" data-titulo-normal="Castelo de Osaka, Den Den Town e despedida em Namba"><span><small>Osaka</small><strong>31/03</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta-e"/></svg></a><a class="day-atual" href="roteiro.html#dia18">Dia 18 de 18</a><span></span></nav>
 
   <header class="day-hero">
-    <h1>Aquário Kaiyukan e voo de volta</h1>
+    <h1>A Osaka do século XIX e o voo de volta</h1>
     <p class="day-data" id="dayData"></p>
+
     <ul class="day-facts" id="dayFacts" aria-label="O dia em números"></ul>
     <p class="day-resumo" id="dayResumo"></p>
     <p class="day-lodging" id="dayLodging"></p>
@@ -4253,7 +4337,7 @@ body {
     <details class="day-panel day-map-disclosure" id="day-map-disclosure" data-print-ignore="true">
       <summary>Mapa</summary>
       <div class="day-map-content">
-        <div id="day-map" class="map-container" role="region" aria-label="Mapa de Aquário Kaiyukan e voo de volta"></div>
+        <div id="day-map" class="map-container" role="region" aria-label="Mapa de A Osaka do século XIX e o voo de volta"></div>
         <p class="map-legend">
           <span><i class="legend-dot" aria-hidden="true"></i>Parada, na ordem do programa</span>
           <span><i class="legend-dot lodging" aria-hidden="true"></i>Hospedagem e transporte</span>
@@ -4297,7 +4381,7 @@ body {
     <table class="contas" id="dayContas"></table>
   </section>
 
-  <nav class="day-pagination day-pagination-bottom" aria-label="Dia anterior e próximo dia"><a class="day-step prev previous" rel="prev" href="dia-17.html" title="Dia anterior: Castelo de Osaka na florada e jantar de despedida"><span><small>Dia anterior</small><strong>31/03, Castelo de Osaka na florada e jantar de despedida</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta-e"/></svg></a><span class="day-step next nav-disabled" aria-disabled="true"><span><small>Próximo dia</small><strong>Fim da viagem</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta"/></svg></span></nav>
+  <nav class="day-pagination day-pagination-bottom" aria-label="Dia anterior e próximo dia"><a class="day-step prev previous" rel="prev" href="dia-17.html" title="Dia anterior: Castelo de Osaka, Den Den Town e despedida em Namba" data-titulo-usj="Dia na Universal Studios Japan" data-titulo-normal="Castelo de Osaka, Den Den Town e despedida em Namba"><span><small>Dia anterior</small><strong>31/03, Castelo de Osaka, Den Den Town e despedida em Namba</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta-e"/></svg></a><span class="day-step next nav-disabled" aria-disabled="true"><span><small>Próximo dia</small><strong>Fim da viagem</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta"/></svg></span></nav>
 </main>
 <footer class="rodape">
   <p>Horários de trem e de funcionamento conferidos em dezembro. Confirme os do dia na véspera. Os traçados do mapa são aproximados. Mapa com dados do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
@@ -4313,7 +4397,7 @@ body {
     <h2 id="moreDrawerTitle">Mais páginas</h2>
     <button type="button" class="more-drawer-close" id="moreDrawerClose" aria-label="Fechar menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <nav class="more-drawer-links" aria-label="Outras seções"><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg>Voos e hospedagens</a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>Preparar a viagem</a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Comida e compras</a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg>Bate e volta a Seul</a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg>App no celular</a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Financeiro</a></nav>
+  <nav class="more-drawer-links" aria-label="Outras seções"><a href="logistica.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM11 13 22 2"/></svg>Voos e hospedagens</a><a href="preparacao.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12 3 3 7-7"/></svg>Preparar a viagem</a><a href="guias.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Comida, compras e sumô</a><a href="seul.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13m0 0-4-4m4 4-4 4M20 16H7m0 0 4-4m-4 4 4 4"/></svg>Bate e volta a Seul</a><a href="app.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.6h2"/></svg>App no celular</a><a href="financeiro/index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Financeiro</a></nav>
   <div class="more-drawer-footer"><button type="button" class="sidebar-theme-btn" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro"><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg><span data-theme-label>Tema escuro</span></button></div>
 </div>
 
@@ -5399,6 +5483,136 @@ body {
     return api;
   }
 
+  // A escolha dos dois dias acontece antes de montar os mapas, cartões,
+  // contagens de ingressos e a navegação. Tudo já está no próprio HTML.
+  function programaOsaka(parque, dados, geo, fotos) {
+    const chave = 'jp27_osaka_2027';
+    const local = root.location.protocol === 'file:';
+    const parametro = new URL(root.location.href).searchParams.get('osaka');
+    const informado = parametro === 'universal' || parametro === 'padrao';
+    const plano = informado ? parametro : readStorage(chave) === 'universal' ? 'universal' : 'padrao';
+    const ativo = plano === 'universal';
+    if (informado) writeStorage(chave, plano);
+
+    function substituir(destino, origem) {
+      Object.keys(destino).forEach(k => { delete destino[k]; });
+      Object.assign(destino, origem);
+    }
+
+    if (ativo) {
+      if (parque.dia) {
+        substituir(dados, parque.dia);
+        substituir(geo, parque.geo);
+        substituir(fotos, parque.fotos);
+        document.title = geo.titulo;
+        document.querySelector('.day-hero h1').textContent = geo.titulo;
+        document.getElementById('day-map').setAttribute('aria-label', 'Mapa de ' + geo.titulo);
+      } else {
+        if (parque.main) document.getElementById('main').outerHTML = parque.main;
+        if (parque.creditos) document.querySelector('.rodape details p').innerHTML = parque.creditos;
+        if (parque.legado) dados.legado = parque.legado;
+        if (parque.chaves) dados.chaves = parque.chaves;
+        if (parque.dias) {
+          const dias = new Map(parque.dias.map(d => [d.data, d]));
+          dados.dias = dados.dias.map(d => dias.get(d.data) || d);
+        }
+      }
+      document.querySelectorAll('[data-conta-usj]').forEach(n => {
+        n.firstChild.nodeValue = n.dataset.contaUsj;
+      });
+      document.querySelectorAll('[data-titulo-usj]').forEach(a => {
+        const titulo = a.querySelector('strong');
+        const trocar = texto => texto.replace(a.dataset.tituloNormal, () => a.dataset.tituloUsj);
+        a.title = trocar(a.title);
+        titulo.textContent = trocar(titulo.textContent);
+      });
+      const agenda = document.querySelector('a[href="ingressos.ics"]');
+      if (agenda) {
+        agenda.href = 'ingressos-universal.ics';
+        agenda.download = 'japao-2027-ingressos-universal.ics';
+      }
+    }
+
+    const seletor = document.querySelector('[data-plano-osaka]');
+    if (seletor) {
+      const resumo = ativo
+        ? 'Em 30/03, o grupo visita o castelo, faz 1h30 de compras em Shinsaibashi e janta em Dotonbori. A Universal ocupa o dia 31. Saem Amerikamura, Den Den Town e Namba Parks.'
+        : 'Com a Universal em 31/03, o castelo e o jantar de despedida passam para 30/03. Sobram 1h30 para compras em Shinsaibashi.';
+      seletor.innerHTML =
+        '<div class="osaka-escolha"><strong id="osaka-titulo">Osaka em 30 e 31/03</strong>' +
+        '<div class="osaka-opcoes" role="group" aria-labelledby="osaka-titulo" aria-describedby="osaka-resumo">' +
+          '<button type="button" data-plano="padrao" aria-pressed="' + !ativo + '">Castelo e compras</button>' +
+          '<button type="button" data-plano="universal" aria-pressed="' + ativo + '">Universal em 31/03</button>' +
+        '</div></div>' +
+        '<p id="osaka-resumo">' + resumo + '</p>' +
+        '<small>A escolha vale neste navegador. ' +
+          (geo ? dados.data === '2027-03-30'
+            ? '<a href="dia-17.html">Ver 31/03</a>'
+            : '<a href="dia-16.html">Ver 30/03</a>' : '') +
+          (ativo ? ' <a href="ingressos.html#antes">Ver ingressos</a>' : '') + '</small>';
+      seletor.querySelectorAll('button').forEach(botao => {
+        botao.addEventListener('click', () => {
+          const novo = botao.dataset.plano;
+          if (novo === plano) return;
+          writeStorage(chave, novo);
+          // Um recarregamento local também encerra o mapa e os listeners
+          // antigos. A âncora mantém a escolha à vista na lista dos 18 dias.
+          const url = new URL(root.location.href);
+          url.hash = 'plano-osaka';
+          if (local || informado || readStorage(chave) !== novo) {
+            url.searchParams.set('osaka', novo);
+            root.location.replace(url.href);
+          } else {
+            root.history.replaceState(root.history.state, '', url.href);
+            root.location.reload();
+          }
+        });
+      });
+      if (root.location.hash === '#plano-osaka') {
+        root.addEventListener('DOMContentLoaded', () => {
+          seletor.querySelector('[aria-pressed="true"]').focus({preventScroll: true});
+        });
+      }
+    }
+
+    if (ativo) {
+      const alvo = document.querySelector('#numeros .intro, #main .pag-topo');
+      if (alvo && !seletor) {
+        let texto = 'O roteiro inclui a Universal em 31/03.';
+        if (document.getElementById('h-rotas')) texto = 'Quem for à Universal em 31/03 precisa abrir mão de Seul.';
+        if (document.getElementById('ingBarra') || document.getElementById('avCompras')) {
+          texto = 'O calendário inclui o roteiro com a Universal. Os avisos do app seguem o roteiro sem o parque.';
+        }
+        alvo.insertAdjacentHTML('afterend', '<p class="osaka-nota">' + texto +
+          ' <a href="roteiro.html#plano-osaka">Mudar o roteiro de Osaka</a></p>');
+      }
+    }
+
+    // Alguns navegadores isolam cada arquivo local ou bloqueiam a gravação.
+    // Nesse caso a escolha acompanha os links internos, inclusive os do mapa.
+    if (local || informado) {
+      function propagar(a) {
+        if (!a) return;
+        const href = a.getAttribute('href') || '';
+        if (!/^(?:dia-\d\d|index|ingressos|roteiro|logistica|preparacao|seul|guias|app|mapa)\.html(?:[?#]|$)/.test(href)) return;
+        const link = new URL(href, root.location.href);
+        link.searchParams.set('osaka', plano);
+        a.setAttribute('href', href.split(/[?#]/)[0] + link.search + link.hash);
+      }
+      if (dados.dias) dados.dias.forEach(d => {
+        if (d.url) d.url += '?osaka=' + plano;
+      });
+      document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('a[href]').forEach(propagar));
+      document.addEventListener('click', ev => propagar(ev.target.closest('a')), true);
+    } else {
+      const conferir = () => {
+        if ((readStorage(chave) === 'universal') !== ativo) root.location.reload();
+      };
+      root.addEventListener('storage', ev => { if (ev.key === chave || ev.key === null) conferir(); });
+      root.addEventListener('pageshow', ev => { if (ev.persisted) conferir(); });
+    }
+  }
+
   function autoInitChrome() {
     bindThemeToggle();
     initMoreDrawer();
@@ -5431,6 +5645,7 @@ body {
   }
 
   root.JP27Shared = {
+    programaOsaka: programaOsaka,
     THEME_KEY: THEME_KEY,
     getStoredTheme: getStoredTheme,
     getResolvedTheme: getResolvedTheme,
@@ -5450,9 +5665,11 @@ body {
   };
 })(window);
 
-const DIA = {"data": "2027-04-01", "semana": "quinta", "base": "Osaka → voo de volta", "cidade": "osaka", "transicao": false, "atividades": [{"periodo": "Manhã", "nome": "Check-out do GRAND PIA 2", "area": "Bentencho / Minato", "de": "", "como": "", "km": 0.0, "min": 0, "pe": 0, "transp": 0, "ingresso": null, "horario": "até 10h", "duracao": "30 min", "bebe": "CARRINHO OK", "terreno": "—", "obs": "Sem recepção, a guarda das malas depende de combinação com o anfitrião: são US$ 5 por volume, mediante pedido. Quem despachar as malas grandes de Ojima para o KIX até 29/03, por ¥2.827 a ¥3.817 cada, não precisa voltar ao prédio.", "ingressoGratis": false}, {"periodo": "Manhã", "nome": "Aquário Kaiyukan", "area": "Osakako", "de": "Check-out do GRAND PIA 2", "como": "10 min a pé, Chuo (5 min) e 7 min a pé", "km": 4.2, "min": 5, "pe": 17, "transp": 240, "ingresso": 3500, "horario": "a partir das 10h em dia útil", "duracao": "2h", "bebe": "CARRINHO OK", "terreno": "Carrinhos de até 85 cm de largura entram e usam os elevadores indicados pela equipe. Malas grandes ficam de fora.", "obs": "Oito andares em espiral ao redor do tanque do tubarão-baleia, em cerca de duas horas. O orçamento usa o preço máximo, ¥3.500 por adulto.", "ingressoGratis": false}, {"periodo": "Manhã", "nome": "Almoço no Tempozan Marketplace", "area": "Osakako", "de": "Aquário Kaiyukan", "como": "5 min a pé", "km": 0.3, "min": 0, "pe": 5, "transp": 0, "ingresso": null, "horario": "11h–20h", "duracao": "50 min", "bebe": "CARRINHO OK", "terreno": "Shopping com elevador. Fraldário no piso 2.", "obs": "Naniwa Kuishinbo Yokocho, praça de alimentação com cenário dos anos 1960, no shopping ao lado do aquário. Acomoda 13 pessoas sem reserva.", "ingressoGratis": false}, {"area": "Bentencho", "de": "Almoço no Tempozan Marketplace", "como": "8 min a pé, Chuo (5 min) e 10 min a pé", "ingresso": null, "horario": "—", "duracao": "15 min", "bebe": "CARRINHO OK", "terreno": "—", "obs": "Dispensável para quem despachou as malas grandes para o KIX. Nesse caso, vá do metrô direto para a plataforma da JR.", "periodo": "Tarde", "nome": "Retirada das malas", "km": 4.2, "min": 5, "pe": 18, "transp": 240, "ingressoGratis": false}, {"periodo": "Tarde", "nome": "De Bentencho ao aeroporto KIX", "area": "KIX", "de": "Retirada das malas", "como": "JR Kansai Airport Rapid, direto", "km": 52.4, "min": 58, "pe": 10, "transp": 1180, "ingresso": null, "horario": "—", "duracao": "58 min", "bebe": "CARRINHO OK", "terreno": "Há elevador na estação Bentencho. Confira no painel se o carro segue para Kansai-airport.", "obs": "Direto, por ¥1.180, com saídas a cada 15 minutos em média. Embarque nos carros 1 a 4: a composição se divide no caminho e só essa parte segue para o aeroporto.", "ingressoGratis": false}, {"periodo": "Noite", "nome": "Voo LA 5306 para Doha, às 18h55", "area": "KIX", "de": "KIX, Terminal 1", "como": "Qatar Airways", "km": 0.4, "min": 0, "pe": 8, "transp": 0, "ingresso": null, "horario": "—", "duracao": "11h10", "bebe": "CARRINHO OK", "terreno": "—", "obs": "Chegada a Doha às 0h05 de 02/04, com conexão de 1h20. Depois, LA 5295 para Guarulhos, das 1h25 às 10h35, e LA 3320 para Fortaleza, das 13h30 às 16h55.", "ingressoGratis": false}], "total": {"km": 61.5, "min": 68, "pe": 58, "transp": 1660, "ingresso": 3500, "nota": "Cerca de R$ 170 por adulto, entre transporte e ingressos.", "transportePendente": false, "km_pe": 3.5}, "livre": false, "etapaId": "osaka_final", "etapaNome": "Osaka final", "hospedagemBase": {"nome": "GRAND PIA 2", "aprox": false, "gmaps": "https://maps.app.goo.gl/ptD5pAzRdtgZUeTG6", "endereco": "3-chōme-1-5 Ichioka Motomachi, Minato-ku, Osaka 552-0002", "etapaNome": "Osaka final", "cidadeNome": "Osaka"}, "sol": {"nasce": "05:46", "poe": "18:18"}, "compras": {"kk": [{"id": "kaiyukan", "nome": "Aquário Kaiyukan", "hora": "10:00", "tipo": "ingresso", "antes": true, "aberto": false, "quando": "segunda, 01/03, às 12h em Fortaleza (02/03 às 0h no Japão)", "curto": "01/03 às 12h", "prazo": ""}]}};
-const GEO = {"titulo": "Aquário Kaiyukan e voo de volta", "resumo": "Check-out até 10h, com as malas guardadas ou já no aeroporto. O Kaiyukan fica a 5 minutos de metrô de Bentencho, a mesma estação do trem direto para o KIX. Embarque por volta das 14h, chegada às 14h59 e voo às 18h55.", "centro": [34.6, 135.38], "zoom": 10, "paradas": [{"id": "base", "tipo": "base", "nome": "GRAND PIA 2", "lat": 34.6663976, "lng": 135.4656884, "aprox": false, "hora": "09:00", "gmaps": "https://maps.app.goo.gl/ptD5pAzRdtgZUeTG6"}, {"id": "p1", "ativ": "Check-out do GRAND PIA 2", "tipo": "evento", "lat": 34.6663976, "lng": 135.4656884, "aprox": false, "hora": "09:00", "alerta": "Resolva antes da viagem onde ficam as malas depois das 10h. Sem isso, corte o aquário.", "gmaps": "https://maps.app.goo.gl/ptD5pAzRdtgZUeTG6", "nome": "GRAND PIA 2", "fim": "09:30", "ai": 0}, {"id": "e0", "nome": "Bentencho (JR e metrô)", "tipo": "estacao", "lat": 34.6692, "lng": 135.4627, "gmaps": "Bentencho Station"}, {"id": "ok", "nome": "Osakako (Chuo)", "tipo": "estacao", "lat": 34.6539, "lng": 135.4344, "gmaps": "Osakako Station"}, {"id": "kk", "foto": "Osaka Aquarium Kaiyukan whale shark", "tipo": "passeio", "lat": 34.6545, "lng": 135.4289, "hora": "10:00", "fim": "12:00", "gmaps": "Osaka Aquarium Kaiyukan", "must": ["Tubarão-baleia do tanque central", "Túnel Aqua Gate"], "compras": ["Pelúcia de tubarão-baleia na loja"], "alerta": "Compre a primeira sessão do dia: não há reentrada. Em 01/04 de 2025 e de 2026 o aquário abriu às 9h. Se em 2027 abrir depois das 10h30, passe a visita para 16/03.", "ativ": "Aquário Kaiyukan", "destino": "o Aquário Kaiyukan", "ai": 1}, {"id": "tp", "foto": "File:Tempozan Market Place.jpg", "tipo": "comida", "lat": 34.656, "lng": 135.4303, "hora": "12:05", "fim": "12:55", "gmaps": "Tempozan Marketplace", "comidas": ["Takoyaki, okonomiyaki e kushikatsu, ¥600–1.100 o prato"], "ativ": "Almoço no Tempozan Marketplace", "ai": 2}, {"id": "mg", "ativ": "Retirada das malas", "tipo": "hospedagem", "lat": 34.6663976, "lng": 135.4656884, "hora": "13:25", "fim": "13:40", "gmaps": "https://maps.app.goo.gl/ptD5pAzRdtgZUeTG6", "destino": "o GRAND PIA 2", "ai": 3}, {"id": "p2", "ativ": "De Bentencho ao aeroporto KIX", "tipo": "estacao", "lat": 34.6692, "lng": 135.4627, "hora": "14:01", "alerta": "Horário de janeiro de 2027. Confira o de abril na véspera.", "gmaps": "JR Bentencho Station", "fim": "14:59", "sai": "kx", "destino": "a estação Bentencho", "foco": "30% 40%", "ai": 4}, {"id": "kx", "nome": "Estação Kansai Airport", "tipo": "estacao", "lat": 34.4358, "lng": 135.24354, "gmaps": "Kansai Airport Station", "hora": "14:59"}, {"id": "fim", "ativ": "Voo LA 5306 para Doha, às 18h55", "tipo": "evento", "lat": 34.43433, "lng": 135.2442, "hora": "18:55", "destino": "o piso de embarque", "ai": 5}], "pernas": [{"de": "p1", "para": "e0", "modo": "pe", "km": 0.6, "min": 10, "custo": 0}, {"de": "e0", "para": "ok", "modo": "metro", "km": 3.1, "min": 5, "custo": 240, "linha": "Chuo", "cor": "#019A66", "desc": "Duas estações, sentido Yumeshima."}, {"de": "ok", "para": "kk", "modo": "pe", "km": 0.5, "min": 7, "custo": 0, "desc": "Saída 1, reto até o prédio azul e vermelho na beira da água."}, {"de": "kk", "para": "tp", "modo": "pe", "km": 0.3, "min": 5, "custo": 0}, {"de": "tp", "para": "ok", "modo": "pe", "km": 0.5, "min": 8, "custo": 0}, {"de": "ok", "para": "e0", "modo": "metro", "km": 3.1, "min": 5, "custo": 240, "linha": "Chuo", "cor": "#019A66", "desc": "Duas estações de volta."}, {"de": "e0", "para": "mg", "modo": "pe", "km": 0.6, "min": 10, "custo": 0}, {"de": "mg", "para": "p2", "modo": "pe", "km": 0.6, "min": 10, "custo": 0}, {"de": "p2", "para": "kx", "modo": "trem", "km": 51.8, "min": 58, "custo": 1180, "linha": "JR Kansai Airport Rapid", "cor": "#0072BC", "desc": "Sem baldeação. Carros 1 a 4."}, {"de": "kx", "para": "fim", "modo": "pe", "km": 0.4, "min": 8, "custo": 0, "desc": "Terminal 1, piso de embarque."}], "alternativas": [{"tipo": "corte", "titulo": "Manhã sem ingresso", "texto": "Se as malas não estiverem resolvidas ou alguém acordar mal, use a hospedagem até as 10h e passe a manhã no Tempozan Marketplace, com elevador, fraldário e praça de alimentação. O trem para o KIX sai da mesma estação.", "refs": ["tp"]}, {"tipo": "troca", "titulo": "Aquário em 16/03", "texto": "Quem não quiser hora marcada no dia do voo visita o Kaiyukan em 16/03, das 13h40 às 15h45, no lugar de Nakazakicho e da LUCUA SOUTH.", "refs": ["kk"]}, {"tipo": "aviso", "titulo": "Produtos tax-free à mão", "texto": "Desde 01/11/2026 a loja cobra o preço cheio e devolve o imposto depois da saída. A alfândega confere os itens antes do despacho: leve passaportes, notas e mercadorias na mala de mão. Um item faltando anula o reembolso do recibo inteiro.", "refs": ["p2"]}, {"tipo": "planob", "titulo": "Se o transporte tiver problema", "texto": "Os trens da JR saem a cada 15 minutos, em média, e a Nankai parte de Namba para o KIX por outra linha. Se as duas pararem, chame táxis ainda em Bentencho e avise a companhia.", "refs": ["p2"]}]};
-const FOTOS = {"kk": {"termo": "Osaka Aquarium Kaiyukan whale shark", "arq": "paradas/2027-03-18-p3.webp", "titulo": "Star attraction of Osaka Aquarium Kaiyukan (6453172935).jpg", "autor": "Maarten Heerlien from Voorschoten, The Netherlands", "lic": "CC BY 2.0", "licurl": "https://creativecommons.org/licenses/by/2.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AStar_attraction_of_Osaka_Aquarium_Kaiyukan_%286453172935%29.jpg", "lqip": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAwCdASoWAA8APulgqE2pJaOiMAgBIB0JZgCxG1yB0cQpkogutUHcAP7Le12/dD592OxUyv3Q3X+VrKDaTu3XvW/rVjdbvsAAAA==", "luz": "interna"}, "tp": {"termo": "File:Tempozan Market Place.jpg", "arq": "paradas/2027-03-18-p4.webp", "titulo": "Tempozan Market Place.jpg", "autor": "Tokumeigakarinoaoshima", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ATempozan_Market_Place.jpg", "lqip": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAQBACdASoWABEAPuliqU0pJaQiMAgBIB0JaQDLpCHe6w7NgV9blZrwAAD+5xuCOTawKtaYC5GGkVQ7v8cQcd/63E62pKSuhDDKBy57YFgAAA=="}, "p1": {"termo": "File:Bentencho Station (JR) 20190130-2.jpg", "arq": "paradas/bentencho-manha.webp", "titulo": "Bentencho Station (JR) 20190130-2.jpg", "autor": "そらみみ", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ABentencho_Station_%28JR%29_20190130-2.jpg", "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoWABEAPuliqE0pJaQiMAgBIB0JZQC3uCEuOQ1pDshcXSd5UAD+1KigvLesNo6nuIEzr7TNtoKZMLhY0Bg5SgIzuIuppTTVNsA9V6bj7yms8aHOnILT6JC0IAA=", "luz": "dia"}, "mg": {"termo": "File:JR Bentenchō Station 2020.jpg", "arq": "paradas/bentencho-jr.webp", "titulo": "JR Bentenchō Station 2020.jpg", "autor": "切干大根", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AJR_Bentench%C5%8D_Station_2020.jpg", "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoWAA8APulep00pJSOiMAgBIB0JZQC7ACPoEDxxSeLdrM2AAP7rZFi6a+Izxm/RgxqitfV6mfZCvHT4GXgkmXn9JV0xaGxVgLcD9d/YAAA=", "luz": "dia"}, "p2": {"termo": "File:JRW 225-5000 Kansai Airport Rapid at Kansai Airport Station 2016-08-25.jpg", "arq": "paradas/trem-kix.webp", "titulo": "JRW 225-5000 Kansai Airport Rapid at Kansai Airport Station 2016-08-25.jpg", "autor": "pang yu liu from Taoyuan, TW", "lic": "CC BY-SA 2.0", "licurl": "https://creativecommons.org/licenses/by-sa/2.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AJRW_225-5000_Kansai_Airport_Rapid_at_Kansai_Airport_Station_2016-08-25.jpg", "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwBACdASoWAA8APulmq00pJiQiMAgBIB0JZQDE2CPpvOndFVS7HwLGhAAA/Sf9cwSBdXCH/ndZKqhT+SCvWlSw5ti19hxsvndrQ10LJiu1jEgAAAA=", "luz": "interna"}, "fim": {"termo": "File:Twilight take off at Osaka Kansai International Airport.jpg", "arq": "paradas/kix-anoitecer.webp", "titulo": "Twilight take off at Osaka Kansai International Airport.jpg", "autor": "Ken H.", "lic": "CC BY-SA 2.0", "licurl": "https://creativecommons.org/licenses/by-sa/2.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ATwilight_take_off_at_Osaka_Kansai_International_Airport.jpg", "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoWAA8APulgqE2pJaOiMAgBIB0JZgCdACFp3D1LNzLbAADK/283/hsWUQK30ycX9lOq8EtuSMafHVuF0IA1aa2jwlpjEGkQsiwFlAAA", "luz": "noite"}, "alt3": {"termo": "File:Kokusaikogyo-osaka-taxi.jpg", "arq": "paradas/taxi-osaka.webp", "titulo": "Kokusaikogyo-osaka-taxi.jpg", "autor": "Jr223", "lic": "CC BY-SA 3.0", "licurl": "https://creativecommons.org/licenses/by-sa/3.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AKokusaikogyo-osaka-taxi.jpg", "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoWABEAPuliqE0pJaQiMAgBIB0JYwCw7CHrNVG+h/dV2kcmJwAA/XM46MbjvTTTSAPbJBfQHT8EKOUIpte1Q7P2R7eNro/VauHwOkkmfuQ1D+b+3SiTvezxsw2AAA==", "luz": "dia"}, "alt2": {"termo": "File:JP 日本 Japan 關西國際 Kansai International Airport 05.jpg", "arq": "paradas/kix-embarque.webp", "titulo": "JP 日本 Japan 關西國際 Kansai International Airport 05.jpg", "autor": "TKdows 2026", "lic": "CC0", "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "pagina": "https://commons.wikimedia.org/wiki/File%3AJP_%E6%97%A5%E6%9C%AC_Japan_%E9%97%9C%E8%A5%BF%E5%9C%8B%E9%9A%9B_Kansai_International_Airport_05.jpg", "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwBACdASoWABEAPuliqk4pJaQiKA1RIB0JYwCdO//QPAfq4VDPKz37Dh+PwAD4S3RHNkUY7wDvN1HxVsL7FnQp3Xx3kfDuKNjUelfSF8FDEbn2QgqODM1bVrh48aE4UUAAAA==", "luz": "interna"}};   // por id de parada: arquivo, credito e placeholder
+const DIA = {"data": "2027-04-01", "semana": "quinta", "base": "Osaka → voo de volta", "cidade": "osaka", "transicao": false, "atividades": [{"periodo": "Manhã", "nome": "Check-out do GRAND PIA 2", "area": "Bentencho / Minato", "de": "", "como": "", "km": 0.0, "min": 0, "pe": 0, "transp": 0, "ingresso": null, "horario": "até 10h", "duracao": "25 min", "bebe": "CARRINHO OK", "terreno": "—", "obs": "Sem recepção, a guarda das malas depende de combinação com o anfitrião: são US$ 5 por volume, mediante pedido. Quem despachar as malas grandes de Ojima para o KIX até 29/03, por ¥2.827 a ¥3.817 cada, não precisa voltar ao prédio.", "ingressoGratis": false}, {"area": "Tenjinbashisuji 6-chome", "de": "Check-out do GRAND PIA 2", "como": "10 min a pé, JR Loop (14 min) e 16 min a pé", "ingresso": 600, "horario": "10h–17h, última entrada às 16h30", "duracao": "1h15", "bebe": "CARRINHO OK", "terreno": "Subam de elevador até a recepção no 8º andar. Perguntem onde guardar o carrinho antes de entrar nas casas.", "obs": "No 9º andar, andem por uma rua de Osaka dos anos 1830, em tamanho natural. Observem as fachadas e as lojas quando a luz muda do dia para a noite. Desçam ao 8º para ver a cidade moderna em maquetes. A exposição permanente custa ¥600 por adulto, ¥300 para estudantes do ensino médio e universitários com a carteirinha original. Até o fim do ensino fundamental, a entrada é livre.", "periodo": "Manhã", "nome": "Osaka Museum of Housing and Living", "km": 9.09, "min": 14, "pe": 26, "transp": 200, "ingressoGratis": false}, {"periodo": "Almoço", "nome": "Almoço na Tenjinbashi-suji", "area": "Kita", "de": "Osaka Museum of Housing and Living", "como": "10 min a pé", "km": 0.5, "min": 0, "pe": 10, "transp": 0, "ingresso": null, "horario": "almoço às 11h30", "duracao": "55 min", "bebe": "CARRINHO OK", "terreno": "Plana, reta e com espaço para carrinho.", "obs": "A galeria tem 2,6 km. Façam só o caminho do museu até a estação Temma. Almocem perto da estação e saiam até as 12h30.", "ingressoGratis": false}, {"area": "Bentencho", "de": "Almoço na Tenjinbashi-suji", "como": "5 min a pé, JR Loop (15 min) e 10 min a pé", "ingresso": null, "horario": "—", "duracao": "20 min", "bebe": "CARRINHO OK", "terreno": "—", "obs": "Quem enviou tudo ao KIX pode seguir direto à plataforma da JR em Bentencho. Os demais vão ao prédio, pegam as malas e saem até as 13h35.", "periodo": "Tarde", "nome": "Retirada das malas", "km": 8.55, "min": 15, "pe": 15, "transp": 200, "ingressoGratis": false}, {"periodo": "Tarde", "nome": "De Bentencho ao aeroporto KIX", "area": "KIX", "de": "Retirada das malas", "como": "JR Kansai Airport Rapid, direto", "km": 52.4, "min": 58, "pe": 10, "transp": 1180, "ingresso": null, "horario": "—", "duracao": "58 min", "bebe": "CARRINHO OK", "terreno": "Há elevador na estação Bentencho. Confira no painel se o carro segue para Kansai-airport.", "obs": "Direto, por ¥1.180, com saídas a cada 15 minutos em média. Embarque nos carros 1 a 4: a composição se divide no caminho e só essa parte segue para o aeroporto.", "ingressoGratis": false}, {"periodo": "Noite", "nome": "Voo LA 5306 para Doha, às 18h55", "area": "KIX", "de": "KIX, Terminal 1", "como": "Qatar Airways", "km": 0.4, "min": 0, "pe": 8, "transp": 0, "ingresso": null, "horario": "—", "duracao": "11h10", "bebe": "CARRINHO OK", "terreno": "—", "obs": "Chegada a Doha às 0h05 de 02/04, com conexão de 1h20. Depois, LA 5295 para Guarulhos, das 1h25 às 10h35, e LA 3320 para Fortaleza, das 13h30 às 16h55.", "ingressoGratis": false}], "total": {"km": 70.94, "min": 87, "pe": 69, "transp": 1580, "ingresso": 600, "nota": "Cerca de R$ 72 por adulto, entre transporte e ingressos.", "transportePendente": false, "km_pe": 3.7}, "livre": false, "etapaId": "osaka_final", "etapaNome": "Osaka final", "hospedagemBase": {"nome": "GRAND PIA 2", "aprox": false, "gmaps": "https://maps.app.goo.gl/ptD5pAzRdtgZUeTG6", "endereco": "3-chōme-1-5 Ichioka Motomachi, Minato-ku, Osaka 552-0002", "etapaNome": "Osaka final", "cidadeNome": "Osaka"}, "sol": {"nasce": "05:46", "poe": "18:18"}, "compras": {}};
+const GEO = {"titulo": "A Osaka do século XIX e o voo de volta", "resumo": "Guardem as malas antes de sair de Bentencho. Às 10h, entrem na reprodução de uma rua de Osaka do período Edo. Almocem na galeria Tenjinbashi-suji e saiam até as 12h30. O trem das 14h01 chega ao KIX por volta das 14h59, para o voo das 18h55.", "centro": [34.6, 135.38], "zoom": 10, "paradas": [{"id": "base", "tipo": "base", "nome": "GRAND PIA 2", "lat": 34.6663976, "lng": 135.4656884, "aprox": false, "hora": "08:45", "gmaps": "https://maps.app.goo.gl/ptD5pAzRdtgZUeTG6"}, {"id": "p1", "ativ": "Check-out do GRAND PIA 2", "tipo": "evento", "lat": 34.6663976, "lng": 135.4656884, "aprox": false, "hora": "08:45", "alerta": "Confirmem a guarda das malas com o anfitrião. Se houver dúvida, antecipem o museu para 31/03 no lugar de Den Den Town. Se escolheram a Universal, resolvam a guarda ou o envio das malas antes de Tóquio.", "gmaps": "https://maps.app.goo.gl/ptD5pAzRdtgZUeTG6", "nome": "GRAND PIA 2", "fim": "09:10", "ai": 0}, {"id": "e0", "nome": "Bentencho (JR e metrô)", "tipo": "estacao", "lat": 34.6692, "lng": 135.4627, "gmaps": "Bentencho Station"}, {"id": "tm", "nome": "Temma (JR)", "tipo": "estacao", "lat": 34.7048, "lng": 135.5122, "gmaps": "Temma Station, Osaka"}, {"id": "mu", "ativ": "Osaka Museum of Housing and Living", "tipo": "museu", "lat": 34.710466, "lng": 135.511433, "hora": "10:00", "fim": "11:15", "gmaps": "Osaka Museum of Housing and Living", "must": ["Fachadas e interiores das casas no 9º andar", "A rua à luz das lanternas", "Maquetes de Osaka no 8º andar"], "alerta": "O museu abre em 01/04. Entrem às 10h. Para sair às 11h15, priorizem a rua do século XIX e dispensem o aluguel de quimono.", "destino": "o Museu da Moradia", "foco": "center 52%", "ai": 1}, {"id": "tn", "ativ": "Almoço na Tenjinbashi-suji", "tipo": "comida", "lat": 34.7061, "lng": 135.5116, "hora": "11:30", "fim": "12:25", "gmaps": "Tenjinbashisuji 5-chome Shopping Street Osaka", "foto": "Tenjinbashisuji shopping street Osaka", "comidas": ["Udon ou soba em um dos balcões da galeria", "Takoyaki ou sanduíche para levar se houver fila"], "destino": "a galeria Tenjinbashi-suji", "ai": 2}, {"id": "mg", "ativ": "Retirada das malas", "tipo": "hospedagem", "lat": 34.6663976, "lng": 135.4656884, "hora": "13:15", "fim": "13:35", "gmaps": "https://maps.app.goo.gl/ptD5pAzRdtgZUeTG6", "destino": "o GRAND PIA 2", "ai": 3}, {"id": "p2", "ativ": "De Bentencho ao aeroporto KIX", "tipo": "estacao", "lat": 34.6692, "lng": 135.4627, "hora": "14:01", "alerta": "Horário de janeiro de 2027. Confira o de abril na véspera.", "gmaps": "JR Bentencho Station", "fim": "14:59", "sai": "kx", "destino": "a estação Bentencho", "foco": "30% 40%", "ai": 4}, {"id": "kx", "nome": "Estação Kansai Airport", "tipo": "estacao", "lat": 34.4358, "lng": 135.24354, "gmaps": "Kansai Airport Station", "hora": "14:59"}, {"id": "fim", "ativ": "Voo LA 5306 para Doha, às 18h55", "tipo": "evento", "lat": 34.43433, "lng": 135.2442, "hora": "18:55", "destino": "o piso de embarque", "ai": 5}], "pernas": [{"de": "p1", "para": "e0", "modo": "pe", "km": 0.6, "min": 10, "custo": 0}, {"de": "e0", "para": "tm", "modo": "trem", "km": 7.7, "min": 14, "custo": 200, "linha": "JR Loop", "cor": "#F15A22", "desc": "Trem local via Nishikujo e Osaka. Use um que continue até Temma."}, {"de": "tm", "para": "mu", "modo": "pe", "km": 0.79, "min": 16, "custo": 0, "desc": "Na galeria, siga para o norte até a estação Tenjinbashisuji 6-chome. O museu ocupa os andares superiores do prédio junto à saída 3."}, {"de": "mu", "para": "tn", "modo": "pe", "km": 0.5, "min": 10, "custo": 0, "desc": "Volte para o sul pela galeria e procure os restaurantes do trecho 5-chome."}, {"de": "tn", "para": "tm", "modo": "pe", "km": 0.25, "min": 5, "custo": 0, "desc": "Encerrem o almoço às 12h25, mesmo que o grupo precise se dividir."}, {"de": "tm", "para": "e0", "modo": "trem", "km": 7.7, "min": 15, "custo": 200, "linha": "JR Loop", "cor": "#F15A22", "desc": "Trem local no sentido de Osaka e Nishikujo. Desça em Bentencho."}, {"de": "e0", "para": "mg", "modo": "pe", "km": 0.6, "min": 10, "custo": 0}, {"de": "mg", "para": "p2", "modo": "pe", "km": 0.6, "min": 10, "custo": 0}, {"de": "p2", "para": "kx", "modo": "trem", "km": 51.8, "min": 58, "custo": 1180, "linha": "JR Kansai Airport Rapid", "cor": "#0072BC", "desc": "Sem baldeação. Carros 1 a 4."}, {"de": "kx", "para": "fim", "modo": "pe", "km": 0.4, "min": 8, "custo": 0, "desc": "Terminal 1, piso de embarque."}], "alternativas": [{"tipo": "corte", "titulo": "Se as malas ainda estiverem com o grupo", "refs": ["p1", "mu"], "texto": "Usem a hospedagem até o horário do check-out e sigam para o KIX. Há tempo para almoçar no aeroporto e organizar a documentação das compras."}, {"tipo": "aviso", "titulo": "Se a manhã atrasar", "refs": ["tn", "mg"], "texto": "O limite é 12h30 para sair da galeria em direção à estação Temma. Com fila nos restaurantes, comprem algo para levar. Confiram na véspera o trem para o aeroporto e deixem os passaportes à mão."}, {"tipo": "aviso", "titulo": "Produtos tax-free à mão", "texto": "Desde 01/11/2026 a loja cobra o preço cheio e devolve o imposto depois da saída. A alfândega confere os itens antes do despacho: leve passaportes, notas e mercadorias na mala de mão. Um item faltando anula o reembolso do recibo inteiro.", "refs": ["p2"]}, {"tipo": "planob", "titulo": "Se o transporte tiver problema", "texto": "Os trens da JR saem a cada 15 minutos, em média, e a Nankai parte de Namba para o KIX por outra linha. Se as duas pararem, chame táxis ainda em Bentencho e avise a companhia.", "refs": ["p2"]}]};
+const FOTOS = {"tn": {"termo": "Tenjinbashisuji shopping street Osaka", "arq": "paradas/2027-03-31-p2.webp", "titulo": "Tenjinbashisuji Shopping Street 2024 Dec 31 various.jpeg", "autor": "Nesnad", "lic": "CC BY 4.0", "licurl": "https://creativecommons.org/licenses/by/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ATenjinbashisuji_Shopping_Street_2024_Dec_31_various.jpeg", "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQBACdASoWABEAPuliqU2pJaQiMAgBIB0JZwDHMCG5uWCDn8zaFLu4HRPVcNGMgAD+V1bdxRnCbNBWNgoCFiQTMBlckOcgyHneHiKTldEgiZ389PFwmIAA"}, "p1": {"termo": "File:Bentencho Station (JR) 20190130-2.jpg", "arq": "paradas/bentencho-manha.webp", "titulo": "Bentencho Station (JR) 20190130-2.jpg", "autor": "そらみみ", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ABentencho_Station_%28JR%29_20190130-2.jpg", "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoWABEAPuliqE0pJaQiMAgBIB0JZQC3uCEuOQ1pDshcXSd5UAD+1KigvLesNo6nuIEzr7TNtoKZMLhY0Bg5SgIzuIuppTTVNsA9V6bj7yms8aHOnILT6JC0IAA=", "luz": "dia"}, "mg": {"termo": "File:JR Bentenchō Station 2020.jpg", "arq": "paradas/bentencho-jr.webp", "titulo": "JR Bentenchō Station 2020.jpg", "autor": "切干大根", "lic": "CC BY-SA 4.0", "licurl": "https://creativecommons.org/licenses/by-sa/4.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AJR_Bentench%C5%8D_Station_2020.jpg", "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoWAA8APulep00pJSOiMAgBIB0JZQC7ACPoEDxxSeLdrM2AAP7rZFi6a+Izxm/RgxqitfV6mfZCvHT4GXgkmXn9JV0xaGxVgLcD9d/YAAA=", "luz": "dia"}, "p2": {"termo": "File:JRW 225-5000 Kansai Airport Rapid at Kansai Airport Station 2016-08-25.jpg", "arq": "paradas/trem-kix.webp", "titulo": "JRW 225-5000 Kansai Airport Rapid at Kansai Airport Station 2016-08-25.jpg", "autor": "pang yu liu from Taoyuan, TW", "lic": "CC BY-SA 2.0", "licurl": "https://creativecommons.org/licenses/by-sa/2.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AJRW_225-5000_Kansai_Airport_Rapid_at_Kansai_Airport_Station_2016-08-25.jpg", "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwBACdASoWAA8APulmq00pJiQiMAgBIB0JZQDE2CPpvOndFVS7HwLGhAAA/Sf9cwSBdXCH/ndZKqhT+SCvWlSw5ti19hxsvndrQ10LJiu1jEgAAAA=", "luz": "interna"}, "fim": {"termo": "File:Twilight take off at Osaka Kansai International Airport.jpg", "arq": "paradas/kix-anoitecer.webp", "titulo": "Twilight take off at Osaka Kansai International Airport.jpg", "autor": "Ken H.", "lic": "CC BY-SA 2.0", "licurl": "https://creativecommons.org/licenses/by-sa/2.0", "pagina": "https://commons.wikimedia.org/wiki/File%3ATwilight_take_off_at_Osaka_Kansai_International_Airport.jpg", "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoWAA8APulgqE2pJaOiMAgBIB0JZgCdACFp3D1LNzLbAADK/283/hsWUQK30ycX9lOq8EtuSMafHVuF0IA1aa2jwlpjEGkQsiwFlAAA", "luz": "noite"}, "alt3": {"termo": "File:Kokusaikogyo-osaka-taxi.jpg", "arq": "paradas/taxi-osaka.webp", "titulo": "Kokusaikogyo-osaka-taxi.jpg", "autor": "Jr223", "lic": "CC BY-SA 3.0", "licurl": "https://creativecommons.org/licenses/by-sa/3.0", "pagina": "https://commons.wikimedia.org/wiki/File%3AKokusaikogyo-osaka-taxi.jpg", "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoWABEAPuliqE0pJaQiMAgBIB0JYwCw7CHrNVG+h/dV2kcmJwAA/XM46MbjvTTTSAPbJBfQHT8EKOUIpte1Q7P2R7eNro/VauHwOkkmfuQ1D+b+3SiTvezxsw2AAA==", "luz": "dia"}, "alt2": {"termo": "File:JP 日本 Japan 關西國際 Kansai International Airport 05.jpg", "arq": "paradas/kix-embarque.webp", "titulo": "JP 日本 Japan 關西國際 Kansai International Airport 05.jpg", "autor": "TKdows 2026", "lic": "CC0", "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "pagina": "https://commons.wikimedia.org/wiki/File%3AJP_%E6%97%A5%E6%9C%AC_Japan_%E9%97%9C%E8%A5%BF%E5%9C%8B%E9%9A%9B_Kansai_International_Airport_05.jpg", "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwBACdASoWABEAPuliqk4pJaQiKA1RIB0JYwCdO//QPAfq4VDPKz37Dh+PwAD4S3RHNkUY7wDvN1HxVsL7FnQp3Xx3kfDuKNjUelfSF8FDEbn2QgqODM1bVrh48aE4UUAAAA==", "luz": "interna"}, "mu": {"termo": "File:- panoramio - jetsun (64).jpg", "arq": "paradas/museu-osaka.webp", "titulo": "- panoramio - jetsun (64).jpg", "autor": "jetsun", "lic": "CC BY-SA 3.0", "licurl": "https://creativecommons.org/licenses/by-sa/3.0", "pagina": "https://commons.wikimedia.org/wiki/File%3A-_panoramio_-_jetsun_%2864%29.jpg", "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBQCdASoWACEAPtFUok0oJKMiOrmYAQAaCWcAyYgelK3D3RmW4Sq+VAPfVezffKH46cgAAP7rphC7YdZXAzkcpFhS9ooIqyeanXlS9llb4cF4xYCFopwcFJKeNK90AUdhzBsfdlbqNv4bSzx5wnLPua/A/u0Tk0yGyB7AAAA=", "luz": "interna"}};   // por id de parada: arquivo, credito e placeholder
+const UNIVERSAL = {};
+window.JP27Shared.programaOsaka(UNIVERSAL, DIA, GEO, FOTOS);
 try { if (DIA && DIA.etapaId) localStorage.setItem("jp27_etapa", DIA.etapaId); } catch (e) {}
 const el = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -5547,6 +5764,9 @@ const comprado = (c) => !!marcadas["compra-" + c.id];
   if (faltam.length) frases.push(`Comprar antes: ${lista(faltam.map(c => `${elo(c)} (${esc(c.prazo || (c.aberto ? "venda aberta" : "venda em " + c.curto.toLowerCase()))})`))}.`);
   if (prontas.length) frases.push(`Comprado: ${lista(prontas.map(elo))}.`);
   if (vale.length) frases.push(`Vale reservar: ${lista(vale.map(elo))}.`);
+  if (["2027-03-17", "2027-03-27"].includes(DIA.data)) {
+    frases.push('<a href="guias.html#sumo">Compare os preços e as opções de sumô em Osaka e Tóquio</a>.');
+  }
   if (frases.length) {
     el("dayComprar").innerHTML = ic("ingresso") + `<span>${frases.join(" ")}</span>`;
     el("dayComprar").hidden = false;

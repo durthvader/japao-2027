@@ -75,10 +75,10 @@ def link(url, texto, classe='link-simples'):
 class Contexto:
     """Dias, mapa e fotos já processados, com as buscas que os blocos repetem."""
 
-    def __init__(self, djs, geo, fpar, creditos, etapas, compras):
+    def __init__(self, djs, geo, fpar, creditos, etapas, compras, universal=False):
         self.djs, self.geo, self.fpar = djs, geo, fpar
         self.creditos, self.etapas, self.compras = creditos, etapas, compras
-        self.cfg = otimizacao.escolher(json.loads(io.open(ARQ, encoding='utf-8').read()))
+        self.cfg = otimizacao.escolher(json.loads(io.open(ARQ, encoding='utf-8').read()), universal=universal)
         self.dias = djs['dias']
         self.num = {d['data']: n for n, d in enumerate(self.dias, 1)}
         self.usadas = []
@@ -225,8 +225,9 @@ def cartoes(ctx):
             '<section class="stage-group c-%s" data-etapa="%s" aria-labelledby="etapa-%s">'
             '<div class="stage-head"><h2 id="etapa-%s">%s</h2><p>%s</p>'
             '<a class="link-simples" href="mapa.html#%s">Ver no mapa</a></div>'
-            '<ol class="day-list">%s</ol></section>'
-            % (et['cidade'], et['id'], et['id'], et['id'], e(et['nome']), e(et['resumo']), et['slug'], itens))
+            '%s<ol class="day-list">%s</ol></section>'
+            % (et['cidade'], et['id'], et['id'], et['id'], e(et['nome']), e(et['resumo']), et['slug'],
+               '<div id="plano-osaka" data-plano-osaka></div>' if et['id'] == 'osaka_final' else '', itens))
     return ''.join(abas), ''.join(partes)
 
 
@@ -593,9 +594,9 @@ def creditos(fotos):
     return 'Fotos do Wikimedia Commons: ' + '; '.join(partes) + '.' if partes else ''
 
 
-def blocos(djs, geo, fpar, cred, etapas, compras):
+def blocos(djs, geo, fpar, cred, etapas, compras, universal=False):
     """Monta tudo e devolve (blocos por nome, créditos por página, chaves do checklist)."""
-    ctx = Contexto(djs, geo, fpar, cred, etapas, compras)
+    ctx = Contexto(djs, geo, fpar, cred, etapas, compras, universal)
     km_pe = [d['total'].get('km_pe') or 0 for d in ctx.dias]
     pico = max(range(len(km_pe)), key=lambda k: km_pe[k])
     valores = {

@@ -1,5 +1,5 @@
 {
- "_doc": "Programa revisto em 27/12/2026. Ver otimizacao.py para o formato.",
+ "_doc": "Programa revisto em 29/12/2026. Ver otimizacao.py para o formato.",
  "pacotes": {
   "osaka": true,
   "kyoto": true
@@ -7,9 +7,10 @@
  "mudancas": [
   {
    "pacote": "osaka",
-   "dia": "16/03 → 01/04",
+   "dia": "16/03",
    "nome": "Aquário Kaiyukan e almoço no Tempozan",
-   "motivo": "01/04 estava vazio até o trem das 14h, e o aquário fica a duas estações do hotel."
+   "motivo": "O grupo visita o aquário com tempo e pode remarcar para 30/03 se os ingressos se esgotarem.",
+   "tipo": "trocar"
   },
   {
    "pacote": "osaka",
@@ -39,15 +40,15 @@
    "pacote": "osaka",
    "dia": "17/03",
    "tipo": "trocar",
-   "nome": "Passeio de sumô no lugar do torneio",
-   "motivo": "No Kaminari Ichimon, quem quiser veste o mawashi e luta com ex-profissionais. O torneio só tem arquibancada."
+   "nome": "Sumô opcional em Imamiya",
+   "motivo": "Quem quer lutar pode comprar o desafio. Quem prefere assistir pode escolher o torneio na EDION Arena. Os demais seguem a pé para Shinsekai."
   },
   {
    "pacote": "osaka",
    "dia": "16/03",
    "tipo": "trocar",
-   "nome": "Dotonbori no almoço e jantar no Takimi-koji",
-   "motivo": "O Takimi-koji fica no prédio do mirante. Dotonbori à noite continua em 30/03."
+   "nome": "Mercado Kizu para quem acordar cedo",
+   "motivo": "O grupo mantém o Kuromon e almoça ao lado do aquário. O jantar fica no Takimi-koji."
   },
   {
    "pacote": "kyoto",
@@ -57,10 +58,10 @@
   },
   {
    "pacote": "osaka",
-   "dia": "16 e 17/03",
-   "tipo": "acrescentar",
-   "nome": "LUCUA SOUTH, parque Umekita, jardim Keitakuen, gramado Tenshiba e terraço do Abeno Harukas",
-   "motivo": "Ocupam as horas livres entre as atrações, sem mudar de bairro."
+   "dia": "17/03",
+   "tipo": "trocar",
+   "nome": "Sumiyoshi Taisha e Shitennoji",
+   "motivo": "O grupo conhece um santuário xintoísta e um templo budista. O almoço no MIO e a pausa no Tenshiba ajudam quem está com os bebês."
   },
   {
    "pacote": "kyoto",
@@ -131,6 +132,13 @@
    "dia": "31/03 → 30/03",
    "nome": "Compras em Shinsaibashi",
    "motivo": "As lojas estavam nos dois dias. Ficaram em 30/03, com a Amerikamura, e 31/03 ganhou o jardim Nishinomaru e Namba Parks."
+  },
+  {
+   "pacote": "osaka",
+   "dia": "01/04",
+   "tipo": "acrescentar",
+   "nome": "Osaka Museum of Housing and Living",
+   "motivo": "O museu abre às 10h perto da galeria Tenjinbashi-suji. O grupo almoça na volta à estação Temma e segue para Bentencho às 12h30."
   },
   {
    "quando": "outubro de 2026",
@@ -284,63 +292,60 @@
      "usa": "2027-03-15/alt1",
      "texto": "Avise o anfitrião pelo Airbnb. O último trem da Nankai sai do aeroporto às 23h55. Depois disso, peça no balcão do desembarque veículos para 13 pessoas e informe os três bebês, as malas e os carrinhos."
     }
-   ]
+   ],
+   "base": "Osaka / Tengachaya"
   },
   "2027-03-16": {
    "pacote": "osaka",
-   "titulo": "Kuromon, Dotonbori e o pôr do sol em Umeda",
-   "resumo": "Café da manhã no mercado Kuromon e almoço em Dotonbori, com o leão de Namba Yasaka no caminho. À tarde, os cafés de Nakazakicho, as lojas da Nintendo e do Pokémon na LUCUA SOUTH, o parque Umekita e o Umeda Sky a tempo do pôr do sol, por volta das 18h05. O jantar é no subsolo do mesmo prédio.",
+   "titulo": "Kuromon, aquário Kaiyukan e pôr do sol em Umeda",
+   "resumo": "Quem acordar cedo começa no Kizu. O grupo se encontra no leão de Namba Yasaka e passeia pelo Kuromon. Depois do almoço em Tempozan, são duas horas e meia no aquário. O dia termina no Umeda Sky, com o pôr do sol por volta das 18h05 e jantar no próprio prédio.",
    "centro": [
-    34.673,
-    135.5
+    34.672,
+    135.475
    ],
-   "zoom": 12,
+   "zoom": 11,
    "atividades": [
     {
-     "usa": "2027-03-16/Kuromon"
+     "periodo": "Manhã",
+     "nome": "Mercado Kizu (opcional)",
+     "area": "Daikokucho",
+     "ingresso": 0,
+     "horario": "compras a partir das 08:30",
+     "duracao": "40 min",
+     "bebe": "CARRINHO C/ ESFORÇO",
+     "terreno": "Fique nas áreas de venda ao público. O piso pode estar molhado e os comerciantes passam com carrinhos de carga.",
+     "obs": "O Kizu abastece os restaurantes de Osaka. Passe pelas peixarias e escolha um lanche. Deixe as porções maiores para o Kuromon, onde o grupo se reúne. O mercado fecha em 17 e 31 de março."
     },
     {
      "usa": "2027-03-16/Namba Yasaka",
      "duracao": "25 min"
     },
     {
-     "periodo": "Manhã",
-     "nome": "Almoço em Dotonbori",
-     "area": "Dotonbori",
-     "horario": "restaurantes a partir das 11:00",
-     "duracao": "1h25",
-     "bebe": "CARRINHO OK",
-     "terreno": "Calçadão plano e largo junto à água, com rampas nas pontes.",
-     "obs": "O canal e as fachadas gigantes à luz do dia, antes do movimento da noite. O letreiro do Glico saiu em novembro de 2026, e um painel de arte ocupa o lugar até a estreia do novo, anunciada para a primavera de 2027 sem o dia. O grupo volta em 30/03, à noite."
+     "usa": "2027-03-16/Kuromon",
+     "duracao": "1h10",
+     "nome": "Mercado Kuromon Ichiba"
     },
     {
-     "usa": "2027-03-16/Nakazakicho",
-     "duracao": "1h05"
+     "usa": "2027-03-16/Tempozan Marketplace",
+     "nome": "Almoço no Tempozan Marketplace",
+     "periodo": "Almoço",
+     "duracao": "50 min",
+     "obs": "Almoço no shopping ao lado do aquário. O grupo se divide entre os balcões e se encontra na entrada do Kaiyukan às 13h20.",
+     "horario": "a partir das 11:00"
     },
     {
-     "periodo": "Tarde",
-     "nome": "Nintendo, Pokémon e Star Wars na LUCUA SOUTH",
-     "area": "Umeda",
-     "horario": "10:00–20:00",
-     "duracao": "1h05",
-     "bebe": "CARRINHO OK",
-     "terreno": "Loja de departamento colada à estação Osaka, com elevador e escada rolante.",
-     "ingresso": 0,
-     "obs": "A Nintendo OSAKA e o Pokémon Center ficam no 13º andar do prédio da Daimaru Umeda; a Star Wars Store abriu no 12º em novembro de 2026. Os andares 10 a 16 passaram da Daimaru para a LUCUA SOUTH."
+     "usa": "2027-03-16/Kaiyukan",
+     "nome": "Aquário Kaiyukan",
+     "ingresso": 3500,
+     "horario": "entrada prevista às 13:30",
+     "duracao": "2h30",
+     "obs": "O percurso desce em espiral em torno do tanque do Pacífico. Separe duas horas e meia para caminhar com os bebês. O preço varia por data. A conta usa ¥3.500 por adulto.",
+     "terreno": "Carrinhos de até 85 cm de largura podem entrar, com elevadores indicados pela equipe. Malas grandes não entram.",
+     "periodo": "Tarde"
     },
     {
-     "periodo": "Tarde",
-     "nome": "Parque Umekita",
-     "area": "Umeda",
-     "horario": "—",
-     "duracao": "40 min",
-     "bebe": "CARRINHO OK",
-     "terreno": "Gramado e caminhos planos, com acesso direto da estação Osaka.",
-     "ingresso": 0,
-     "obs": "Parque de 2024 entre a estação Osaka e o Umeda Sky, com gramado para os bebês brincarem fora do carrinho."
-    },
-    {
-     "usa": "2027-03-16/Umeda Sky"
+     "usa": "2027-03-16/Umeda Sky",
+     "duracao": "1h35"
     },
     {
      "periodo": "Noite",
@@ -356,51 +361,68 @@
    "paradas": [
     {
      "usa": "2027-03-16/base",
-     "hora": "08:40"
+     "hora": "08:25"
     },
     {
-     "usa": "2027-03-16/e8",
-     "nome": "Tengachaya (Sakaisuji)"
+     "id": "nk",
+     "nome": "Tengachaya (Nankai)",
+     "tipo": "estacao",
+     "lat": 34.63768,
+     "lng": 135.49713,
+     "gmaps": "Nankai Tengachaya Station"
+    },
+    {
+     "id": "ie",
+     "nome": "Imamiyaebisu (Nankai)",
+     "tipo": "estacao",
+     "lat": 34.65495,
+     "lng": 135.50156,
+     "gmaps": "Imamiyaebisu Station"
+    },
+    {
+     "id": "kz",
+     "ativ": "Mercado Kizu",
+     "tipo": "comida",
+     "lat": 34.657273,
+     "lng": 135.500012,
+     "hora": "08:50",
+     "fim": "09:30",
+     "gmaps": "Osaka Kizu Wholesale Market",
+     "alerta": "Quem quiser dormir mais pega a Nankai até Namba e vai a pé até o leão para as 9h50. Para ir direto ao Kuromon, siga pela Sakaisuji até Nippombashi."
+    },
+    {
+     "usa": "2027-03-16/p2",
+     "hora": "09:50",
+     "fim": "10:15"
+    },
+    {
+     "usa": "2027-03-16/p1",
+     "fim": "11:45",
+     "hora": "10:35"
     },
     {
      "usa": "2027-03-16/e9"
     },
     {
-     "usa": "2027-03-16/p1",
-     "fim": "10:30"
-    },
-    {
-     "usa": "2027-03-16/p2",
-     "hora": "10:50",
-     "fim": "11:15"
-    },
-    {
-     "id": "dt",
-     "ativ": "Almoço em Dotonbori",
-     "tipo": "comida",
-     "lat": 34.669,
-     "lng": 135.5013,
-     "hora": "11:35",
-     "fim": "13:00",
-     "gmaps": "Ebisubashi, Dotonbori, Osaka",
-     "fotoDe": "2027-03-16-dotonbori",
-     "must": [
-      "Ponte Ebisubashi, de frente para o canal",
-      "Caranguejo mecânico do Kani Doraku"
-     ],
-     "comidas": [
-      "Udon com caldo de Osaka no Imai, aberto desde as 11h30; fecha às quartas",
-      "Okonomiyaki, ¥900–1.400",
-      "Takoyaki, ¥500–700"
-     ]
-    },
-    {
-     "id": "nm",
-     "nome": "Namba (Midosuji)",
+     "id": "ok",
+     "nome": "Osakako (Chuo)",
      "tipo": "estacao",
-     "lat": 34.6662,
-     "lng": 135.5003,
-     "gmaps": "Namba Station Osaka Metro"
+     "lat": 34.6539,
+     "lng": 135.4344,
+     "gmaps": "Osakako Station"
+    },
+    {
+     "usa": "2027-03-16/p4",
+     "id": "tp",
+     "hora": "12:30",
+     "fim": "13:20"
+    },
+    {
+     "usa": "2027-03-16/p3",
+     "id": "kk",
+     "hora": "13:30",
+     "fim": "16:00",
+     "alerta": null
     },
     {
      "usa": "2027-03-16/e7",
@@ -408,43 +430,8 @@
      "hora": null
     },
     {
-     "usa": "2027-03-16/p7",
-     "hora": "13:35",
-     "fim": "14:40"
-    },
-    {
-     "id": "lc",
-     "ativ": "LUCUA SOUTH",
-     "tipo": "compras",
-     "lat": 34.7016,
-     "lng": 135.4959,
-     "hora": "15:00",
-     "fim": "16:05",
-     "gmaps": "LUCUA SOUTH, Osaka",
-     "alerta": "Em dia cheio, a entrada do 10º ao 13º andar pede uma senha grátis, liberada às 8h no site da LUCUA. No calendário de dezembro e janeiro, a entrada é livre às terças; confira o de março.",
-     "compras": [
-      "Nintendo OSAKA e Pokémon Center Osaka, no 13º andar",
-      "Star Wars Store, no 12º andar"
-     ]
-    },
-    {
-     "id": "uk",
-     "ativ": "Parque Umekita",
-     "tipo": "parque",
-     "lat": 34.7046,
-     "lng": 135.4937,
-     "hora": "16:20",
-     "fim": "17:00",
-     "gmaps": "Umekita Park, Osaka",
-     "fotoDe": "2027-03-16-umekita",
-     "must": [
-      "Bosque com lago e cascata, aberto em novembro de 2026",
-      "Cobertura branca e ondulada do escritório SANAA"
-     ]
-    },
-    {
      "usa": "2027-03-16/p6",
-     "hora": "17:10",
+     "hora": "17:05",
      "fim": "18:40"
     },
     {
@@ -473,112 +460,122 @@
      "gmaps": "Dobutsuen-mae Station"
     },
     {
+     "usa": "2027-03-16/e8",
+     "nome": "Tengachaya (Sakaisuji)"
+    },
+    {
      "usa": "2027-03-16/fim",
-     "hora": "20:45"
+     "hora": "20:55"
     }
    ],
    "pernas": [
     {
      "de": "base",
-     "para": "e8",
+     "para": "nk",
      "modo": "pe",
      "km": 0.2,
-     "min": 3,
-     "custo": 0,
-     "desc": "Duzentos metros até a boca do metrô."
-    },
-    {
-     "de": "e8",
-     "para": "e9",
-     "modo": "metro",
-     "km": 3.1,
-     "min": 8,
-     "custo": 240,
-     "linha": "Sakaisuji",
-     "cor": "#814721",
-     "desc": "Quatro estações, sentido Tenjinbashisuji 6-chome. O mercado fica na saída."
-    },
-    {
-     "de": "e9",
-     "para": "p1",
-     "modo": "pe",
-     "km": 0.3,
      "min": 4,
-     "custo": 0,
-     "desc": "A saída dá no portal do Kuromon."
-    },
-    {
-     "de": "p1",
-     "para": "p2",
-     "modo": "pe",
-     "km": 1.2,
-     "min": 18,
-     "custo": 0,
-     "desc": "Siga pela Sennichimae e desça a Motomachi."
-    },
-    {
-     "de": "p2",
-     "para": "dt",
-     "modo": "pe",
-     "km": 1.2,
-     "min": 17,
-     "custo": 0,
-     "desc": "Rumo norte, cruzando a Midosuji até o canal."
-    },
-    {
-     "de": "dt",
-     "para": "nm",
-     "modo": "pe",
-     "km": 0.4,
-     "min": 5,
      "custo": 0
     },
     {
-     "de": "nm",
+     "de": "nk",
+     "para": "ie",
+     "modo": "trem",
+     "km": 2.1,
+     "min": 5,
+     "custo": 180,
+     "linha": "Nankai Koya",
+     "cor": "#005CAB",
+     "desc": "Pegue o trem local para Namba. Só os locais da linha Koya param em Imamiyaebisu."
+    },
+    {
+     "de": "ie",
+     "para": "kz",
+     "modo": "pe",
+     "km": 0.45,
+     "min": 8,
+     "custo": 0,
+     "desc": "Use a saída oeste e siga para o mercado."
+    },
+    {
+     "de": "kz",
+     "para": "p2",
+     "modo": "pe",
+     "km": 0.92,
+     "min": 18,
+     "custo": 0
+    },
+    {
+     "de": "p2",
+     "para": "p1",
+     "modo": "pe",
+     "km": 1.18,
+     "min": 20,
+     "custo": 0
+    },
+    {
+     "de": "p1",
+     "para": "e9",
+     "modo": "pe",
+     "km": 0.22,
+     "min": 4,
+     "custo": 0
+    },
+    {
+     "de": "e9",
+     "para": "ok",
+     "modo": "metro",
+     "km": 10.1,
+     "min": 24,
+     "custo": 290,
+     "linha": "Sakaisuji + Chuo",
+     "cor": "#814721",
+     "desc": "Vá até Sakaisuji-Hommachi. Sem sair da área paga, mude para a Chuo no sentido de Yumeshima e desça em Osakako."
+    },
+    {
+     "de": "ok",
+     "para": "tp",
+     "modo": "pe",
+     "km": 0.65,
+     "min": 11,
+     "custo": 0
+    },
+    {
+     "de": "tp",
+     "para": "kk",
+     "modo": "pe",
+     "km": 0.2,
+     "min": 5,
+     "custo": 0,
+     "desc": "Saiam juntos do shopping. Deixem os códigos de entrada à mão."
+    },
+    {
+     "de": "kk",
+     "para": "ok",
+     "modo": "pe",
+     "km": 0.7,
+     "min": 12,
+     "custo": 0
+    },
+    {
+     "de": "ok",
      "para": "e7",
      "modo": "metro",
-     "km": 4.1,
-     "min": 8,
-     "custo": 240,
-     "linha": "Midosuji",
-     "cor": "#E5171F",
-     "desc": "Quatro estações, sem trocar de trem."
+     "km": 11.4,
+     "min": 25,
+     "custo": 290,
+     "linha": "Chuo + Midosuji",
+     "cor": "#019A66",
+     "desc": "Siga para Hommachi no sentido de Nagata. Troque para a Midosuji em direção a Umeda."
     },
     {
      "de": "e7",
-     "para": "p7",
-     "modo": "pe",
-     "km": 1.0,
-     "min": 15,
-     "custo": 0,
-     "desc": "Rumo nordeste, para o lado oposto ao do Umeda Sky."
-    },
-    {
-     "de": "p7",
-     "para": "lc",
-     "modo": "pe",
-     "km": 1.2,
-     "min": 18,
-     "custo": 0,
-     "desc": "Volte rumo sudoeste, passando pela estação Hankyu, até o prédio da Daimaru."
-    },
-    {
-     "de": "lc",
-     "para": "uk",
-     "modo": "pe",
-     "km": 0.9,
-     "min": 14,
-     "custo": 0,
-     "desc": "Cruze a estação Osaka pela passarela e saia no Grand Front."
-    },
-    {
-     "de": "uk",
      "para": "p6",
      "modo": "pe",
-     "km": 0.6,
-     "min": 9,
+     "km": 1.15,
+     "min": 20,
      "custo": 0,
-     "desc": "O parque termina em frente ao edifício."
+     "desc": "Atravesse a estação Osaka em direção ao Grand Front e siga pelo parque Umekita."
     },
     {
      "de": "p6",
@@ -593,9 +590,9 @@
      "para": "e7",
      "modo": "pe",
      "km": 0.9,
-     "min": 13,
+     "min": 18,
      "custo": 0,
-     "desc": "Atravesse o parque de volta até a estação."
+     "desc": "Volte pelo parque Umekita até a estação de metrô."
     },
     {
      "de": "e7",
@@ -630,111 +627,85 @@
    ],
    "alternativas": [
     {
-     "tipo": "troca",
-     "titulo": "Jantar em Dotonbori, com o canal aceso",
+     "tipo": "corte",
+     "titulo": "Depois da viagem longa, comece pelo Kuromon",
      "refs": [
-      "tk"
+      "kz",
+      "p2",
+      "p1"
      ],
-     "texto": "Do Umeda Sky, a linha Midosuji volta a Namba em 8 minutos, por ¥240. O jantar começa por volta das 19h20, e a chegada à hospedagem passa para as 21h15. A noite em Dotonbori também está em 30/03."
+     "texto": "Para dormir mais, saia de Tengachaya às 10h pela linha Sakaisuji. Desça em Nippombashi e encontre o grupo às 10h35 na entrada norte do mercado. Para ver o leão também, vá de Nankai até Namba e chegue ao santuário às 9h50."
     },
     {
      "tipo": "troca",
-     "titulo": "Aquário hoje, se 01/04 não servir",
-     "texto": "O Kaiyukan está em 01/04, a 5 minutos de metrô da última hospedagem. Quem preferir a última manhã sem ingresso marcado pode visitá-lo hoje das 13h40 às 15h45, no lugar de Nakazakicho e da LUCUA SOUTH. De Namba a Osakako são 18 minutos e, de lá a Umeda, 25: cada trecho tem uma troca em Hommachi e custa ¥290.",
-     "fotoDe": "2027-03-16-p3",
-     "ponto": {
-      "nome": "Kaiyukan",
-      "lat": 34.6545,
-      "lng": 135.4289,
-      "gmaps": "Osaka Aquarium Kaiyukan"
-     }
-    },
-    {
-     "tipo": "extra",
-     "titulo": "Roda-gigante HEP Five",
-     "texto": "Roda-gigante vermelha no alto de um shopping, no caminho entre Nakazakicho e a LUCUA SOUTH. ¥800 por pessoa.",
-     "fotoDe": "2027-03-16-alt1",
-     "ponto": {
-      "nome": "HEP Five",
-      "lat": 34.7041,
-      "lng": 135.5004,
-      "gmaps": "HEP FIVE, Osaka"
-     }
-    },
-    {
-     "usa": "2027-03-16/alt3",
-     "texto": "Passeio de 20 minutos pelo canal, por ¥2.000. Sai a cada meia hora, das 11h às 21h, do píer do Don Quijote. Cabe depois do almoço, no lugar da volta a pé."
+     "titulo": "Se o aquário estiver fechado ou esgotado em 16/03",
+     "refs": [
+      "kk"
+     ],
+     "texto": "Tente outra sessão da tarde e ajuste Umeda. Se o dia esgotar, reserve 30/03 às 14h15. São duas estações de Bentencho a Osakako. Saia do aquário às 16h45 e siga para Shinsaibashi às 17h30. Mantenha o castelo em 31/03. Se já compraram a Universal, o aquário substitui o castelo na tarde de 30/03."
     },
     {
      "tipo": "planob",
-     "titulo": "Se chover",
-     "texto": "O Kuromon é coberto, e a galeria Ebisubashi-suji leva de Namba a Dotonbori sem guarda-chuva. No lugar de Nakazakicho e do parque, fique mais tempo na LUCUA SOUTH e no Grand Front Osaka, ligados à estação por passarela coberta. Com o céu fechado, deixe o Umeda Sky para 31/03: da Tenjinbashi-suji à estação Osaka são 2 minutos de trem.",
-     "ponto": {
-      "nome": "Grand Front Osaka",
-      "lat": 34.704,
-      "lng": 135.4947,
-      "gmaps": "Grand Front Osaka"
-     }
+     "titulo": "Se chover ou o céu fechar",
+     "refs": [
+      "p1",
+      "tp",
+      "kk",
+      "p6"
+     ],
+     "texto": "O mercado, a praça de alimentação e o aquário são cobertos. Antes de subir em Umeda, confira a visibilidade. Com nuvens baixas, jante no Takimi-koji e guarde o mirante para a tarde de 31/03 se esse dia continuar livre do parque."
     }
-   ]
+   ],
+   "base": "Osaka / Tengachaya"
   },
   "2027-03-17": {
    "pacote": "osaka",
-   "titulo": "Shitennoji, o ringue de sumô e o Shinsekai aceso",
-   "resumo": "Manhã no Shitennoji, fundado em 593, e almoço em Tennoji. À tarde, o jardim Keitakuen, o gramado Tenshiba e o terraço do Abeno Harukas, com entrada grátis e vista da cidade. Às 16h, a sessão do Kaminari Ichimon, em que quem quiser veste o mawashi e luta com ex-profissionais. De lá é uma estação de trem até o Shinsekai, com o neon aceso e jantar de kushikatsu.",
+   "titulo": "Sumiyoshi Taisha, Shitennoji e jantar em Shinsekai",
+   "resumo": "Comecem pelo santuário xintoísta de Sumiyoshi. Depois do almoço na estação Tennoji, visitem o templo budista Shitennoji. Na pausa do Tenshiba, o grupo pode se dividir entre o sumô e uma tarde livre em Shinsekai. Encontro às 18h para o kushikatsu.",
    "centro": [
-    34.654,
-    135.503
+    34.637,
+    135.505
    ],
-   "zoom": 14,
+   "zoom": 12,
    "atividades": [
     {
+     "periodo": "Manhã",
+     "nome": "Sumiyoshi Taisha",
+     "area": "Sumiyoshi",
+     "ingresso": 0,
+     "horario": "visita pela manhã",
+     "duracao": "1h15",
+     "bebe": "CARRINHO OK",
+     "terreno": "A ponte Sorihashi tem degraus muito íngremes. Com carrinho, contorne o canal por uma passagem lateral. Há trechos de cascalho.",
+     "obs": "Quatro santuários com telhados retos guardam a tradição dos viajantes e de quem vivia do mar. Fotografe a ponte vermelha de perfil e procure no Goshogozen as pedrinhas marcadas com os símbolos de “cinco”, “grande” e “força”."
+    },
+    {
      "usa": "2027-03-17/Shitennoji",
-     "periodo": "Manhã"
+     "periodo": "Tarde",
+     "duracao": "1h05",
+     "ingresso": 500
     },
     {
      "periodo": "Tarde",
-     "nome": "Jardim Keitakuen",
-     "area": "Tennoji",
-     "horario": "09:30–17:00 (última entrada 16:30)",
-     "duracao": "50 min",
-     "bebe": "CARRINHO C/ ESFORÇO",
-     "terreno": "Com carrinho, siga as margens sul e oeste do lago. O resto da volta tem degraus.",
-     "ingresso": 300,
-     "obs": "Jardim terminado em 1918 para a casa da família Sumitomo, que o doou à cidade em 1926. O autor, Ogawa Jihei VII, fez também o parque Maruyama, em Kyoto, parada de 19/03. A volta no lago leva 40 minutos. Adulto ¥300, grátis até 15 anos. A bilheteria só aceita dinheiro."
-    },
-    {
-     "periodo": "Tarde",
-     "nome": "Gramado Tenshiba",
+     "nome": "Pausa no Tenshiba",
      "area": "Tennoji",
      "horario": "07:00–22:00",
-     "duracao": "35 min",
+     "duracao": "40 min",
      "bebe": "CARRINHO OK",
      "terreno": "Caminhos planos e largos em volta da grama.",
      "ingresso": 0,
-     "obs": "Gramado de 7.000 m² na entrada do parque Tennoji, com vista para o Abeno Harukas. Em volta há cafés, loja de conveniência, banheiro com trocador, sala de amamentação e um pátio em que as crianças desenham com água. O parque cerca trechos da grama para replantio, e a placa da entrada mostra quais estão abertos."
+     "obs": "O gramado fica junto à estação. Há cafés, trocador e sala de amamentação. Aproveitem para dar comida aos bebês e combinar a divisão do grupo. Com chuva, façam a pausa no MIO."
     },
     {
      "periodo": "Tarde",
-     "nome": "Terraço do Abeno Harukas",
-     "area": "Tennoji",
-     "horario": "varia com a estação do ano",
-     "duracao": "35 min",
-     "bebe": "CARRINHO OK",
-     "terreno": "O elevador Harukas Shuttle sai do subsolo e do 2º andar e para no 16º, onde há banheiro com trocador.",
-     "ingresso": 0,
-     "obs": "Jardim ao ar livre no 16º andar de um prédio de 300 m, com vista da Tsūtenkaku e do Shinsekai, onde o dia termina. A entrada é grátis. O elevador fica ao lado da estação do trem das 15h27."
-    },
-    {
-     "periodo": "Tarde",
-     "nome": "Sumô no Kaminari Ichimon",
+     "nome": "Sumô no Kaminari Ichimon (opcional)",
      "area": "Imamiya",
-     "horario": "sessão das 16:00",
-     "duracao": "1h30",
+     "horario": "chegada às 15:40 para a sessão das 16:00",
+     "duracao": "1h50 com a chegada",
      "bebe": "—",
      "terreno": "Pergunte na reserva onde ficam os três carrinhos.",
-     "ingresso": 14000,
-     "obs": "Arena aberta em abril de 2026 por ex-lutadores profissionais. Em 90 minutos, com apresentação em inglês, eles mostram os golpes e os rituais e lutam entre si. Depois chamam o público: quem quiser veste um mawashi, o cinto dos lutadores, e enfrenta um deles no dohyō.\nA tabela marca US$ 88 por pessoa, com bebida, foto, camiseta e short. O orçamento usa ¥14.000."
+     "ingresso": null,
+     "obs": "Ex-profissionais mostram os rituais e lutam. Para enfrentar um deles de mawashi sobre a roupa, procure o ingresso de primeira fila que garante a participação. A casa anuncia US$ 88 e há ofertas a partir de US$ 46 com desafio. O ingresso fica fora da conta do dia."
     },
     {
      "usa": "2027-03-17/Shinsekai",
@@ -746,81 +717,46 @@
    "paradas": [
     {
      "usa": "2027-03-17/base",
-     "hora": "09:30"
+     "hora": "09:00"
     },
     {
      "id": "e1",
-     "nome": "Tengachaya (Sakaisuji)",
+     "nome": "Tengachaya (Nankai)",
      "tipo": "estacao",
      "lat": 34.63768,
      "lng": 135.49713,
      "gmaps": "Tengachaya Station, Osaka"
     },
     {
-     "usa": "2027-03-17/e6",
-     "nome": "Dobutsuen-mae"
-    },
-    {
-     "id": "d2",
-     "nome": "Tennoji (Midosuji)",
+     "id": "ss",
+     "nome": "Sumiyoshitaisha (Nankai)",
      "tipo": "estacao",
-     "lat": 34.6474,
-     "lng": 135.5142,
-     "gmaps": "Tennoji Station Osaka Metro"
+     "lat": 34.612897,
+     "lng": 135.49031,
+     "gmaps": "Sumiyoshitaisha Station, Osaka"
     },
     {
-     "usa": "2027-03-17/p2",
-     "hora": "10:00",
-     "fim": "11:15"
-    },
-    {
-     "id": "al",
-     "nome": "Almoço no Tennoji MIO",
-     "tipo": "comida",
-     "lat": 34.646727,
-     "lng": 135.514539,
-     "hora": "11:30",
-     "fim": "12:45",
-     "gmaps": "Tennoji MIO, Osaka",
-     "texto": "Shopping colado à estação Tennoji, no caminho entre o templo e o jardim. Os restaurantes ficam no 10º e no 11º andar e abrem às 11h: chegando às 11h30, o grupo escolhe antes da fila do almoço."
-    },
-    {
-     "id": "kt",
-     "ativ": "Jardim Keitakuen",
-     "tipo": "parque",
-     "lat": 34.64951,
-     "lng": 135.51059,
-     "hora": "12:55",
-     "fim": "13:45",
-     "gmaps": "Keitakuen Garden",
-     "fotoDe": "2027-03-17-keitakuen",
+     "id": "su",
+     "ativ": "Sumiyoshi Taisha",
+     "tipo": "templo",
+     "lat": 34.613003,
+     "lng": 135.4931,
+     "hora": "09:25",
+     "fim": "10:40",
+     "gmaps": "Sumiyoshi Taisha, Osaka",
      "must": [
-      "Pavilhão sobre a água, na margem sul, com vista do jardim inteiro",
-      "Pedras que atravessam o lago até a ilhota ao lado do pavilhão",
-      "Reflexo do museu de 1936 na água"
-     ]
+      "Ponte Sorihashi vista da margem",
+      "Os quatro santuários principais e as lanternas de pedra"
+     ],
+     "alerta": "Em 17 de março, o Kinensai reúne os sacerdotes para pedir uma boa colheita. Verifiquem no local quais áreas estarão abertas durante a cerimônia. Quem quiser ir de bonde ao almoço pode pegar o Hankai em Sumiyoshitorii-mae, em frente ao santuário. São cerca de 18 minutos até Tennoji-ekimae, por ¥240. A plataforma é estreita e há degrau."
     },
     {
-     "id": "tb",
-     "ativ": "Gramado Tenshiba",
-     "tipo": "parque",
-     "lat": 34.6486,
-     "lng": 135.5108,
-     "hora": "13:50",
-     "fim": "14:25",
-     "gmaps": "Tenshiba, Tennoji Park",
-     "fotoDe": "2027-03-17-tenshiba"
-    },
-    {
-     "id": "hk",
-     "ativ": "Terraço do Abeno Harukas",
-     "tipo": "mirante",
-     "lat": 34.645768,
-     "lng": 135.514006,
-     "hora": "14:40",
-     "fim": "15:15",
-     "gmaps": "Abeno Harukas",
-     "alerta": "Saia às 15h15: o trem da JR parte às 15h27."
+     "id": "si",
+     "nome": "Shin-Imamiya (Nankai e JR)",
+     "tipo": "estacao",
+     "lat": 34.64998,
+     "lng": 135.501,
+     "gmaps": "Shin-Imamiya Station"
     },
     {
      "id": "jt",
@@ -829,6 +765,34 @@
      "lat": 34.6476,
      "lng": 135.51375,
      "gmaps": "JR Tennoji Station"
+    },
+    {
+     "id": "al",
+     "nome": "Almoço no Tennoji MIO",
+     "tipo": "comida",
+     "lat": 34.646727,
+     "lng": 135.514539,
+     "hora": "11:30",
+     "fim": "12:40",
+     "gmaps": "Tennoji MIO, Osaka",
+     "texto": "O MIO fica na estação Tennoji. Vão direto aos restaurantes do 10º e do 11º andar do prédio principal. Cheguem antes do movimento do meio-dia e dividam-se por mesas vizinhas."
+    },
+    {
+     "usa": "2027-03-17/p2",
+     "hora": "13:00",
+     "fim": "14:05"
+    },
+    {
+     "id": "tb",
+     "ativ": "Tenshiba",
+     "tipo": "parque",
+     "lat": 34.6486,
+     "lng": 135.5108,
+     "hora": "14:25",
+     "fim": "15:05",
+     "gmaps": "Tenshiba, Tennoji Park",
+     "fotoDe": "2027-03-17-tenshiba",
+     "alerta": "Os próximos trens são só para quem vai ao sumô. Os demais podem atravessar o parque a pé, passear pela Janjan Yokocho e encontrar o grupo às 18h na frente da Yokozuna, unidade Tsūtenkaku."
     },
     {
      "id": "j1",
@@ -849,10 +813,10 @@
      "gmaps": "Osaka Sumo Show Kaminari Ichimon",
      "fotoDe": "2027-03-17-sumo",
      "fotonota": "Treino de sumô em Tóquio",
-     "alerta": "A arena é pequena: reserve as 13 pessoas na mesma sessão e avise dos bebês e dos carrinhos.",
+     "alerta": "Reserve apenas para os interessados. Confirme o tipo de ingresso, a idade mínima e o espaço para carrinhos. Quem quiser só assistir ao torneio profissional precisa ir à EDION Arena, em Namba.",
      "must": [
-      "Luta de demonstração entre os ex-profissionais",
-      "A sua vez no dohyō, de mawashi",
+      "Demonstração de técnica por ex-lutadores",
+      "Desafio no dohyō para quem tiver vaga",
       "Foto com os lutadores"
      ]
     },
@@ -919,79 +883,87 @@
     },
     {
      "de": "e1",
-     "para": "e6",
-     "modo": "metro",
-     "km": 1.6,
-     "min": 2,
-     "custo": 190,
-     "linha": "Sakaisuji",
-     "cor": "#814721",
-     "desc": "Uma estação; troque para a Midosuji."
+     "para": "ss",
+     "modo": "trem",
+     "km": 2.7,
+     "min": 6,
+     "custo": 180,
+     "linha": "Nankai",
+     "cor": "#005CAB",
+     "desc": "Embarque no trem local da linha principal no sentido de Sakai. Desça em Sumiyoshitaisha."
     },
     {
-     "de": "e6",
-     "para": "d2",
-     "modo": "metro",
-     "km": 0.9,
-     "min": 2,
-     "custo": 0,
-     "linha": "Midosuji",
-     "cor": "#E5171F",
-     "desc": "Uma estação, na mesma tarifa."
-    },
-    {
-     "de": "d2",
-     "para": "p2",
+     "de": "ss",
+     "para": "su",
      "modo": "pe",
-     "km": 1.0,
-     "min": 14,
-     "custo": 0,
-     "desc": "Suba a Tanimachi-suji rumo norte, com calçada plana."
+     "km": 0.35,
+     "min": 7,
+     "custo": 0
     },
     {
-     "de": "p2",
+     "de": "su",
+     "para": "ss",
+     "modo": "pe",
+     "km": 0.35,
+     "min": 7,
+     "custo": 0,
+     "desc": "Para ir de trem, voltem à estação Sumiyoshitaisha. Quem escolher o bonde Hankai deve embarcar na parada em frente ao santuário, no sentido de Tennoji-ekimae. Encontro às 11h30 na entrada dos restaurantes do 10º andar do MIO."
+    },
+    {
+     "de": "ss",
+     "para": "si",
+     "modo": "trem",
+     "km": 4.3,
+     "min": 8,
+     "custo": 240,
+     "linha": "Nankai",
+     "cor": "#005CAB",
+     "desc": "Trem local para Namba. Desça em Shin-Imamiya e siga as placas da JR."
+    },
+    {
+     "de": "si",
+     "para": "jt",
+     "modo": "trem",
+     "km": 1.0,
+     "min": 8,
+     "custo": 150,
+     "linha": "JR Loop",
+     "cor": "#F15A22",
+     "desc": "Reserve cinco minutos para ir da Nankai à JR. No trem, são três minutos até Tennoji, a próxima estação."
+    },
+    {
+     "de": "jt",
      "para": "al",
      "modo": "pe",
-     "km": 0.8,
-     "min": 12,
-     "custo": 0,
-     "desc": "Desça a mesma avenida até a estação."
+     "km": 0.2,
+     "min": 5,
+     "custo": 0
     },
     {
      "de": "al",
-     "para": "kt",
+     "para": "p2",
      "modo": "pe",
-     "km": 0.7,
-     "min": 10,
+     "km": 1.0,
+     "min": 18,
      "custo": 0,
-     "desc": "Atravesse a avenida e siga pela alameda do parque Tennoji até o portão do jardim."
+     "desc": "Saia pelo lado norte e siga a avenida até o portão sul."
     },
     {
-     "de": "kt",
+     "de": "p2",
      "para": "tb",
      "modo": "pe",
-     "km": 0.2,
-     "min": 3,
-     "custo": 0,
-     "desc": "Saia pelo mesmo portão e siga rumo sul."
+     "km": 1.05,
+     "min": 19,
+     "custo": 0
     },
     {
      "de": "tb",
-     "para": "hk",
-     "modo": "pe",
-     "km": 0.6,
-     "min": 9,
-     "custo": 0,
-     "desc": "Atravesse a avenida pela passarela de pedestres até a base do prédio."
-    },
-    {
-     "de": "hk",
      "para": "jt",
      "modo": "pe",
-     "km": 0.3,
-     "min": 5,
+     "km": 0.5,
+     "min": 10,
      "custo": 0,
-     "desc": "A entrada da JR é a Kōen-guchi, em frente ao parque."
+     "desc": "Só quem escolheu o sumô precisa voltar à estação. Para ir a pé a Shinsekai, atravesse o parque rumo à torre."
     },
     {
      "de": "jt",
@@ -1002,7 +974,7 @@
      "custo": 150,
      "linha": "JR Loop",
      "cor": "#F15A22",
-     "desc": "Duas estações, no trem das 15h27. Às 15h29 há outro, da linha Yamatoji. Os rápidos não param em Imamiya.",
+     "desc": "Use o trem local da linha circular em direção a Shin-Imamiya. Imamiya é a segunda parada.",
      "unico": true
     },
     {
@@ -1073,75 +1045,42 @@
    ],
    "alternativas": [
     {
-     "tipo": "troca",
-     "titulo": "Se a sessão das 16h lotar",
-     "refs": [
-      "sm"
-     ],
-     "texto": "O Kaminari Ichimon também abre às 13h30 e às 18h. Na primeira, o jardim fica para depois, com entrada até as 16h30; na segunda, o jantar no Shinsekai começa por volta das 20h15. O plano B é o Osaka Sumo Shinsekai, a 5 minutos a pé da estação Dobutsuen-mae, com shows às 18h e às 20h. O apresentador escolhe voluntários, que lutam com uma roupa acolchoada. Custa ¥12.000 por adulto e ¥6.000 de 3 a 13 anos.",
-     "ponto": {
-      "nome": "Osaka Sumo Shinsekai",
-      "lat": 34.6511,
-      "lng": 135.5024,
-      "gmaps": "Osaka Sumo Shinsekai"
-     }
-    },
-    {
-     "tipo": "troca",
-     "titulo": "Castelo hoje cedo, para quem vai a Seul",
-     "texto": "Quem trocar 31/03 por Seul perde a manhã do castelo. Hoje ele cabe das 9h às 11h, no lugar do Shitennoji: de Osakajokoen, a JR Loop vai direto a Tennoji, a tempo do almoço. As cerejeiras ainda estarão em botão: a previsão marca a abertura em Osaka para 24/03.",
-     "fotoDe": "2027-03-17-p1",
-     "ponto": {
-      "nome": "Castelo de Osaka",
-      "lat": 34.68749,
-      "lng": 135.52589,
-      "gmaps": "Osaka Castle Main Tower"
-     }
-    },
-    {
-     "usa": "2027-03-17/alt4",
-     "titulo": "Mirante do Abeno Harukas no lugar do gramado",
+     "tipo": "corte",
+     "titulo": "Tarde livre sem ingresso de sumô",
      "refs": [
       "tb",
-      "hk"
-     ],
-     "texto": "Mirante a 300 m de altura, por ¥2.000. A bilheteria fica no 16º andar, o mesmo do terraço. O roteiro já tem Umeda Sky em 16/03 e Skytree em 26/03."
-    },
-    {
-     "usa": "2027-03-17/alt0",
-     "titulo": "Subir à Tsūtenkaku",
-     "refs": [
+      "sm",
       "p3"
      ],
-     "texto": "Mirante no centro do Shinsekai, por ¥1.500, aberto das 9h às 22h. A torre tem 103 m e fica a poucos passos do jantar."
+     "texto": "Depois da pausa, atravessem o parque até Shinsekai. Percorram a galeria Janjan Yokocho, experimentem um fliperama ou parem para um café. Às 18h, encontro na Yokozuna junto à Tsūtenkaku. Quem for a pé economiza os dois trens da JR, ¥300 por pessoa."
+    },
+    {
+     "tipo": "troca",
+     "titulo": "Só assistir ao torneio profissional",
+     "refs": [
+      "p2",
+      "tb",
+      "sm"
+     ],
+     "texto": "Dia 17 é o quarto dia do Grande Torneio de Março. Para chegar à EDION Arena às 14h30, saia do almoço no MIO e pegue a Midosuji até Namba. Isso ocupa o horário do Shitennoji e do sumô em Imamiya. Quem assistir até o fim das lutas encontra os demais no jantar por volta das 18h45. A venda começa em 06/02.",
+     "ponto": {
+      "nome": "EDION Arena Osaka",
+      "lat": 34.66165,
+      "lng": 135.49885,
+      "gmaps": "EDION Arena Osaka"
+     }
     },
     {
      "tipo": "planob",
      "titulo": "Se chover",
      "refs": [
       "p2",
-      "kt",
-      "tb",
-      "hk"
+      "tb"
      ],
-     "texto": "A arena de sumô e a Janjan Yokocho são cobertas. Do templo a Tennoji, use o metrô: uma estação desde Shitennoji-mae Yuhigaoka, por ¥190. No lugar do jardim, do gramado e do terraço, fique no MIO e na loja Kintetsu, na base do Abeno Harukas, com salas de amamentação no 8º andar."
-    },
-    {
-     "tipo": "troca",
-     "titulo": "Jantar em Dotonbori no lugar do Shinsekai",
-     "refs": [
-      "p3"
-     ],
-     "texto": "Da arena, a JR vai de Imamiya a JR Namba em 2 minutos, por ¥150, e o canal fica 1,1 km a leste. A volta é pela Nankai, de Namba a Tengachaya, em 4 minutos. A noite em Dotonbori também está em 30/03.",
-     "fotoDe": "2027-03-17-p5",
-     "ponto": {
-      "nome": "Dotonbori",
-      "lat": 34.669,
-      "lng": 135.5013,
-      "gmaps": "Dotonbori, Osaka"
-     }
+     "texto": "Use o pátio coberto do templo e faça a pausa no MIO. Se a chuva apertar, a estação Shitennoji-mae Yuhigaoka fica a uma parada de Tennoji na linha Tanimachi."
     }
-   ]
+   ],
+   "base": "Osaka / Tengachaya"
   },
   "2027-03-18": {
    "pacote": "kyoto",
@@ -3196,8 +3135,8 @@
    ]
   },
   "2027-03-30": {
-   "titulo": "Shinkansen para Osaka e noite em Dotonbori",
-   "resumo": "Nozomi das 9h50, com almoço de ekiben a bordo, e trem da JR até Bentencho, perto da última hospedagem. As malas ficam no GRAND PIA 2 às 13h10, e o grupo segue leve para as lojas de Shinsaibashi e da Amerikamura. Jantar em Dotonbori às 18h e passeio pelo canal com os letreiros acesos.",
+   "titulo": "De Tóquio a Osaka, compras e noite em Dotonbori",
+   "resumo": "Almocem um ekiben a bordo do Shinkansen. Deixem as malas no GRAND PIA 2 e reservem duas horas e meia para Shinsaibashi. Quem gosta de moda de rua e brechós pode ir à Amerikamura. Às 18h, encontro na ponte Ebisubashi para jantar e ver o canal iluminado.",
    "centro": [
     35.05,
     137.6
@@ -3235,7 +3174,7 @@
     },
     {
      "periodo": "Tarde",
-     "nome": "Amerikamura",
+     "nome": "Amerikamura (opcional)",
      "area": "Shinsaibashi",
      "horario": "lojas 11:00–20:00",
      "duracao": "55 min",
@@ -3305,7 +3244,7 @@
      "lat": 34.6752,
      "lng": 135.5008,
      "gmaps": "Shinsaibashi Station",
-     "hora": "14:07"
+     "hora": "14:05"
     },
     {
      "usa": "2027-03-30/p4",
@@ -3328,15 +3267,11 @@
      ],
      "comidas": [
       "Takoyaki nas barracas em volta da praça"
-     ]
+     ],
+     "alerta": "Quem preferir continuar na galeria de Shinsaibashi segue em frente até o canal. Às 18h, os dois grupos se encontram na ponte Ebisubashi."
     },
     {
      "usa": "2027-03-30/p5",
-     "must": [
-      "Fotografem o letreiro do Glico, aceso desde 1935 na ponte Ebisubashi. Usem a ponte como ponto de encontro do grupo.",
-      "A fachada do Kani Doraku, com o caranguejo mecânico",
-      "Tonbori River Walk, calçadão plano e largo junto ao canal, para os carrinhos"
-     ],
      "hora": "18:00",
      "fim": "20:00"
     },
@@ -3438,11 +3373,11 @@
      "para": "e4",
      "modo": "metro",
      "km": 4.9,
-     "min": 20,
+     "min": 18,
      "custo": 240,
      "linha": "Chuo + Midosuji",
      "cor": "#019A66",
-     "desc": "Trem das 13h47, com troca em Hommachi."
+     "desc": "Pegue a Chuo em Bentencho e troque em Hommachi para a Midosuji."
     },
     {
      "de": "e4",
@@ -3526,8 +3461,8 @@
   },
   "2027-03-31": {
    "pacote": "osaka",
-   "titulo": "Castelo de Osaka na florada e jantar de despedida",
-   "resumo": "Castelo de Osaka na abertura: a previsão de 17/12/2026 põe a floração plena da cidade justamente em 31/03. O grupo entra pelo oeste, com o jardim Nishinomaru no caminho, e sai pelo leste. Almoço na Tenjinbashi-suji, games em Den Den Town e fim de tarde em Namba Parks, com jardim suspenso, lojas e o jantar de despedida. À noite, feche as malas: amanhã o check-out é às 9h.",
+   "titulo": "Castelo de Osaka, Den Den Town e despedida em Namba",
+   "resumo": "De manhã, vejam o castelo entre as cerejeiras do Nishinomaru e sigam até a muralha. O almoço fica perto da saída de Morinomiya. À tarde, quem procura jogos passa por Den Den Town. Encontro no Namba Parks para as últimas compras e o jantar das 18h. Deixem as malas prontas hoje.",
    "centro": [
     34.68,
     135.505
@@ -3547,24 +3482,29 @@
     },
     {
      "usa": "2027-03-17/Castelo de Osaka",
-     "nome": "Torre do Castelo de Osaka",
-     "horario": "torre 09:00–18:00 (última entrada 17:30)",
+     "nome": "Castelo de Osaka e muralhas",
+     "horario": "parque com acesso livre",
      "duracao": "1h20",
-     "obs": "O parque tem 3.000 cerejeiras e entrada gratuita. A torre custa ¥1.200; até 15 anos não paga, com passaporte. O jardim Nishinomaru, com 300 cerejeiras e a torre ao fundo, cobra ingresso à parte de até ¥350 na florada.",
-     "terreno": "Parque asfaltado, com subida leve. O elevador vai até o 5º andar e a descida é por escada. A equipe guarda os carrinhos na entrada, sem custo."
+     "obs": "Caminhe até a praça da torre e veja o fosso, as muralhas e o portão Sakuramon. O museu dentro da torre cobra ingresso separado.",
+     "terreno": "Parque asfaltado, com subida leve. O elevador vai até o 5º andar e a descida é por escada. A equipe guarda os carrinhos na entrada, sem custo.",
+     "ingresso": 0
     },
     {
-     "usa": "2027-03-31/Tenjin-bashi-suji",
      "periodo": "Almoço",
-     "nome": "Almoço na Tenjinbashi-suji",
-     "duracao": "1h30",
-     "obs": "Galeria coberta de 2,6 km frequentada por moradores, com restaurantes simples, brechós e papelarias. A estação Temma fica no meio dela."
+     "nome": "Almoço no Morinomiya Q’s Mall BASE",
+     "area": "Morinomiya",
+     "ingresso": null,
+     "horario": "almoço às 12:00",
+     "duracao": "1h15",
+     "bebe": "CARRINHO OK",
+     "terreno": "Há elevadores e sala de amamentação.",
+     "obs": "A praça de alimentação Q’s Kitchen fica no 2º andar do shopping. Há mesas infantis e opções para cada família pedir em um balcão. Combinem a saída junto ao elevador."
     },
     {
      "usa": "2027-03-31/Almoço de despedida",
      "periodo": "Tarde",
      "nome": "Den Den Town",
-     "duracao": "1h30",
+     "duracao": "1h40",
      "obs": "Eletrônicos, games e figuras na avenida Nipponbashi, com lojas até 20:00."
     },
     {
@@ -3576,7 +3516,7 @@
      "bebe": "CARRINHO OK",
      "terreno": "Elevador em todos os andares, trocador no 2º e duas salas de amamentação no 5º.",
      "ingresso": 0,
-     "obs": "Shopping com um jardim em degraus que sobe do 2º ao 9º andar, gratuito. No 9º há gramado e brinquedos para as crianças pequenas; no 1º ficam a Toys\"R\"Us e a Babies\"R\"Us, no 4º a Tower Records e no 6º um fliperama da Namco. O jantar é no mesmo prédio."
+     "obs": "Depois das compras, subam de elevador ao jardim para uma pausa. Há lojas de brinquedos no 1º andar, discos no 4º e jogos no 6º. O jantar é no mesmo prédio."
     }
    ],
    "paradas": [
@@ -3612,8 +3552,8 @@
      "fim": "09:55",
      "gmaps": "Osaka Castle Nishinomaru Garden",
      "must": [
-      "Torre emoldurada pelas cerejeiras",
-      "Torres de guarda Tamon e Sengan, abertas de 27/03 a 11/04 a partir das 10h: com o jardim, ¥900"
+      "Cerejeiras diante da torre do castelo",
+      "Torres de guarda Tamon e Sengan vistas do jardim"
      ]
     },
     {
@@ -3621,41 +3561,28 @@
      "id": "cs",
      "hora": "10:10",
      "fim": "11:30",
-     "alerta": "Compre pela internet e pule a fila da bilheteria: na florada, o pico vai das 11h às 15h.",
-     "ativ": "Torre do Castelo"
+     "alerta": "A visita prevista é por fora. Se quiser conhecer o museu da torre, confira a fila e saia até as 11h30. O grupo segue para o almoço pela saída de Morinomiya.",
+     "ativ": "Castelo de Osaka",
+     "compras": null
     },
     {
-     "id": "c1",
-     "nome": "Osakajokoen (JR)",
+     "id": "mo",
+     "ativ": "Morinomiya Q",
+     "tipo": "comida",
+     "lat": 34.681019,
+     "lng": 135.530407,
+     "hora": "12:00",
+     "fim": "13:15",
+     "gmaps": "Morinomiya Q’s Mall BASE",
+     "alerta": "Quem já comprou jogos em Akihabara pode ir direto a Namba. Pegue a Chuo até Hommachi e a Midosuji até Namba. Encontro às 15h55 na entrada da Toys“R”Us no 1º andar do Namba Parks."
+    },
+    {
+     "id": "mr",
+     "nome": "Morinomiya (metrô Chuo)",
      "tipo": "estacao",
-     "lat": 34.6884,
-     "lng": 135.5345,
-     "gmaps": "Osakajokoen Station",
-     "hora": "11:57"
-    },
-    {
-     "id": "tm",
-     "nome": "Temma (JR)",
-     "tipo": "estacao",
-     "lat": 34.7048,
-     "lng": 135.5122,
-     "gmaps": "Temma Station, Osaka",
-     "hora": "12:04"
-    },
-    {
-     "usa": "2027-03-31/p2",
-     "ativ": "Tenjinbashi-suji",
-     "hora": "12:15",
-     "fim": "13:45"
-    },
-    {
-     "id": "og",
-     "nome": "Ogimachi (Sakaisuji)",
-     "tipo": "estacao",
-     "lat": 34.705,
-     "lng": 135.5117,
-     "gmaps": "Ogimachi Station, Osaka",
-     "hora": "13:54"
+     "lat": 34.681477,
+     "lng": 135.532035,
+     "gmaps": "Morinomiya Station, Osaka Metro"
     },
     {
      "id": "e4",
@@ -3664,13 +3591,14 @@
      "lat": 34.655598,
      "lng": 135.505664,
      "gmaps": "Ebisucho Station Osaka",
-     "hora": "14:04"
+     "hora": "13:47"
     },
     {
      "usa": "2027-03-31/p4",
      "ativ": "Den Den Town",
-     "hora": "14:15",
-     "fim": "15:45"
+     "hora": "14:00",
+     "fim": "15:40",
+     "tipo": "compras"
     },
     {
      "id": "np",
@@ -3682,8 +3610,9 @@
      "fim": "17:50",
      "gmaps": "Namba Parks, Osaka",
      "must": [
-      "Parks Garden, o jardim suspenso, do 2º ao 9º andar",
-      "Vista do 8º andar"
+      "Lojas infantis no 1º andar",
+      "Tower Records no 4º andar",
+      "Pausa entre as árvores do Parks Garden"
      ]
     },
     {
@@ -3759,51 +3688,31 @@
     },
     {
      "de": "cs",
-     "para": "c1",
+     "para": "mo",
      "modo": "pe",
-     "km": 1.5,
-     "min": 23,
+     "km": 1.45,
+     "min": 27,
      "custo": 0,
-     "desc": "Desça pelo lado leste do parque."
+     "desc": "Siga pelo portão Sakuramon e desça pelo lado sudeste do parque em direção a Morinomiya."
     },
     {
-     "de": "c1",
-     "para": "tm",
-     "modo": "trem",
-     "km": 3.4,
-     "min": 7,
-     "custo": 180,
-     "linha": "JR Loop",
-     "cor": "#F15A22",
-     "desc": "Três estações, sentido Osaka, a cada 5 minutos."
-    },
-    {
-     "de": "tm",
-     "para": "p2",
+     "de": "mo",
+     "para": "mr",
      "modo": "pe",
-     "km": 0.7,
-     "min": 10,
-     "custo": 0,
-     "desc": "A galeria passa ao lado da estação; suba rumo norte."
-    },
-    {
-     "de": "p2",
-     "para": "og",
-     "modo": "pe",
-     "km": 0.6,
-     "min": 8,
+     "km": 0.24,
+     "min": 5,
      "custo": 0
     },
     {
-     "de": "og",
+     "de": "mr",
      "para": "e4",
      "modo": "metro",
-     "km": 5.4,
-     "min": 10,
+     "km": 5.3,
+     "min": 21,
      "custo": 240,
-     "linha": "Sakaisuji",
-     "cor": "#814721",
-     "desc": "Direto, sentido Tengachaya, no trem das 13h54."
+     "linha": "Chuo + Sakaisuji",
+     "cor": "#019A66",
+     "desc": "Siga até Sakaisuji-Hommachi. Troque para a Sakaisuji em direção a Tengachaya e desça em Ebisucho."
     },
     {
      "de": "e4",
@@ -3819,7 +3728,7 @@
      "para": "np",
      "modo": "pe",
      "km": 0.6,
-     "min": 9,
+     "min": 13,
      "custo": 0
     },
     {
@@ -3862,7 +3771,7 @@
     {
      "tipo": "troca",
      "titulo": "Bate e volta a Seul",
-     "texto": "Este é o dia que menos perde para quem quiser conhecer Seul: sai do KIX de manhã e volta à noite, com o voo para casa só no dia seguinte. A página Seul compara as opções, os documentos e os prazos.",
+     "texto": "Quem optar por Seul abre mão do castelo, de Den Den Town e do jantar em Namba Parks. Reserve a noite de 30/03 para reunir a família. Confira os voos e os documentos na página de Seul.",
      "refs": [
       "base"
      ]
@@ -3871,15 +3780,15 @@
      "tipo": "troca",
      "titulo": "Mais lojas em Shinsaibashi",
      "refs": [
-      "np"
+      "p4"
      ],
-     "texto": "Se faltar alguma compra de 30/03, a galeria fica a 1,6 km de Den Den Town, por ruas cobertas depois de Dotonbori, e as lojas vão até as 21h. Entra no lugar de Namba Parks, com jantar em Namba.",
+     "texto": "Se faltou alguma compra, substitua Den Den Town pela galeria coberta. De Morinomiya a Shinsaibashi, use a linha Nagahori Tsurumi-ryokuchi. Volte pelo canal até Namba Parks a tempo do jantar das 18h.",
      "fotoDe": "2027-03-31-p3"
     },
     {
      "tipo": "extra",
-     "titulo": "Barco pelo fosso e pelos canais",
-     "texto": "O Osaka Castle Gozabune circula 20 minutos pelo fosso interno, sob as cerejeiras. A venda é no local, por ordem de chegada; confira o preço no guichê. Cabe no lugar do jardim Nishinomaru.",
+     "titulo": "Barco pelo fosso do castelo",
+     "texto": "O Osaka Castle Gozabune circula por 20 minutos no fosso interno. A venda é no local, por ordem de chegada. Confira o preço e o horário antes de trocar a visita ao Nishinomaru pelo barco.",
      "ponto": {
       "nome": "Osaka Castle Gozabune",
       "lat": 34.6886,
@@ -3893,17 +3802,17 @@
     {
      "tipo": "planob",
      "titulo": "Se chover",
-     "texto": "A torre do castelo é um museu coberto; pule o jardim. Do almoço em diante, o roteiro segue por galerias com teto e termina dentro de um shopping.",
+     "texto": "Com chuva, troque o jardim pelo museu da torre se as escadas forem viáveis. Depois do almoço, o grupo pode ir direto ao Namba Parks. As lojas de Den Den Town ficam em ruas abertas.",
      "refs": [
       "nm",
       "cs",
-      "p2"
+      "mo"
      ]
     },
     {
      "tipo": "aviso",
-     "titulo": "Se a florada atrasar",
-     "texto": "A próxima previsão sai em 05/01/2027 e as atualizações seguem até março. A data do castelo não muda com o clima: a torre e o parque valem a visita sem flores.",
+     "titulo": "Se as cerejeiras ainda estiverem em botão",
+     "texto": "A florada varia de ano para ano. Se houver poucas flores, encurte o jardim e use o tempo para ver as pedras do portão Sakura e o fosso interno.",
      "refs": [
       "cs"
      ]
@@ -3915,7 +3824,7 @@
       "p4",
       "np"
      ],
-     "texto": "De Temma, a dois passos do almoço, a JR chega a Osaka em 2 minutos, por ¥150. O pôr do sol é às 18h18. Jante em Umeda e volte a Bentencho pela JR, direto, em 9 minutos.",
+     "texto": "Se o céu fechou no dia 16, troque as compras da tarde pelo Umeda Sky. A linha circular da JR leva de Morinomiya à estação Osaka. Volte pela Midosuji até Namba para o jantar ou mude a reserva antes de sair.",
      "fotoDe": "2027-03-16-p6",
      "ponto": {
       "nome": "Umeda Sky Building",
@@ -3923,14 +3832,30 @@
       "lng": 135.490534,
       "gmaps": "Umeda Sky Building"
      }
+    },
+    {
+     "tipo": "troca",
+     "titulo": "Antecipar o museu se houver dúvida sobre as malas",
+     "refs": [
+      "mo",
+      "p4"
+     ],
+     "texto": "Para deixar a manhã do voo livre, saia do castelo por Osakajokoen. Vá de JR até Temma, almoce na Tenjinbashi-suji e visite o Museu da Moradia das 14h às 15h15. A Sakaisuji liga Tenjinbashisuji 6-chome a Nippombashi. De lá, siga a pé até Namba Parks.",
+     "ponto": {
+      "nome": "Osaka Museum of Housing and Living",
+      "lat": 34.710466,
+      "lng": 135.511433,
+      "gmaps": "Osaka Museum of Housing and Living"
+     }
     }
-   ]
+   ],
+   "base": "Osaka / Bentencho"
   },
   "2027-04-01": {
    "pacote": "osaka",
    "base": "Osaka → voo de volta",
-   "titulo": "Aquário Kaiyukan e voo de volta",
-   "resumo": "Checkout até 10h, com as malas guardadas ou já no aeroporto. O Kaiyukan fica a 5 minutos de metrô de Bentencho, a mesma estação do trem direto para o KIX. Embarque por volta das 14h, chegada às 14h59 e voo às 18h55.",
+   "titulo": "A Osaka do século XIX e o voo de volta",
+   "resumo": "Guardem as malas antes de sair de Bentencho. Às 10h, entrem na reprodução de uma rua de Osaka do período Edo. Almocem na galeria Tenjinbashi-suji e saiam até as 12h30. O trem das 14h01 chega ao KIX por volta das 14h59, para o voo das 18h55.",
    "centro": [
     34.6,
     135.38
@@ -3941,35 +3866,38 @@
      "usa": "2027-04-01/Check-out",
      "nome": "Check-out do GRAND PIA 2",
      "horario": "até 10:00",
-     "duracao": "30 min",
+     "duracao": "25 min",
      "terreno": "Self check-in, sem recepção: combine a guarda das malas com o anfitrião antes da viagem.",
      "obs": "O anfitrião oferece guarda-volumes por US$ 5 por volume, mediante pedido. A alternativa que dispensa a volta ao prédio é despachar as malas grandes de Ojima para o KIX até 29/03, por ¥2.827 a ¥3.817 cada."
     },
     {
-     "usa": "2027-03-16/Kaiyukan",
-     "nome": "Aquário Kaiyukan",
-     "ingresso": 3500,
-     "horario": "a partir das 10:00 em dia útil",
-     "duracao": "2h",
-     "obs": "Oito andares em espiral ao redor do tanque do tubarão-baleia. O ingresso tem hora marcada e preço por data: adulto ¥2.700 a ¥3.500, de 7 a 15 anos ¥1.400 a ¥1.800, de 3 a 6 ¥700 a ¥900, até 2 anos grátis. O orçamento usa o teto. A venda abre cerca de 30 dias antes, por volta de 02/03.",
-     "terreno": "Carrinhos de até 85 cm de largura podem entrar, com elevadores indicados pela equipe. Malas grandes não entram."
+     "periodo": "Manhã",
+     "nome": "Osaka Museum of Housing and Living",
+     "area": "Tenjinbashisuji 6-chome",
+     "ingresso": 600,
+     "horario": "10:00–17:00, última entrada às 16:30",
+     "duracao": "1h15",
+     "bebe": "CARRINHO OK",
+     "terreno": "Subam de elevador até a recepção no 8º andar. Perguntem onde guardar o carrinho antes de entrar nas casas.",
+     "obs": "No 9º andar, andem por uma rua de Osaka dos anos 1830, em tamanho natural. Observem as fachadas e as lojas quando a luz muda do dia para a noite. Desçam ao 8º para ver a cidade moderna em maquetes. A exposição permanente custa ¥600 por adulto, ¥300 para estudantes do ensino médio e universitários com a carteirinha original. Até o fim do ensino fundamental, a entrada é livre."
     },
     {
-     "usa": "2027-03-16/Tempozan Marketplace",
-     "nome": "Almoço no Tempozan Marketplace",
-     "periodo": "Manhã",
-     "duracao": "50 min",
-     "obs": "Praça de alimentação cenográfica dos anos 1960, ao lado do aquário. Abre às 11h."
+     "usa": "2027-03-31/Tenjin-bashi-suji",
+     "periodo": "Almoço",
+     "nome": "Almoço na Tenjinbashi-suji",
+     "duracao": "55 min",
+     "obs": "Galeria coberta de 2,6 km frequentada por moradores, com restaurantes simples, brechós e papelarias. A estação Temma fica no meio dela.",
+     "horario": "almoço às 11:30"
     },
     {
      "periodo": "Tarde",
      "nome": "Retirada das malas",
      "area": "Bentencho",
-     "horario": "13:25",
-     "duracao": "15 min",
+     "horario": "13:15",
+     "duracao": "20 min",
      "bebe": "CARRINHO OK",
      "terreno": "—",
-     "obs": "Dispensável para quem despachou as malas grandes para o KIX. Nesse caso, vá do metrô direto para a plataforma da JR."
+     "obs": "Quem enviou tudo ao KIX pode seguir direto à plataforma da JR em Bentencho. Os demais vão ao prédio, pegam as malas e saem até as 13h35."
     },
     {
      "usa": "2027-04-01/TRANSFER",
@@ -3991,14 +3919,14 @@
    "paradas": [
     {
      "usa": "2027-04-01/base",
-     "hora": "09:00"
+     "hora": "08:45"
     },
     {
      "usa": "2027-04-01/p1",
      "ativ": "Check-out do GRAND PIA 2",
-     "hora": "09:00",
-     "fim": "09:30",
-     "alerta": "Resolva antes da viagem onde ficam as malas depois das 10h. Sem isso, corte o aquário."
+     "hora": "08:45",
+     "fim": "09:10",
+     "alerta": "Confirmem a guarda das malas com o anfitrião. Se houver dúvida, antecipem o museu para 31/03 no lugar de Den Den Town. Se escolheram a Universal, resolvam a guarda ou o envio das malas antes de Tóquio."
     },
     {
      "id": "e0",
@@ -4009,25 +3937,39 @@
      "gmaps": "Bentencho Station"
     },
     {
-     "id": "ok",
-     "nome": "Osakako (Chuo)",
+     "id": "tm",
+     "nome": "Temma (JR)",
      "tipo": "estacao",
-     "lat": 34.6539,
-     "lng": 135.4344,
-     "gmaps": "Osakako Station"
+     "lat": 34.7048,
+     "lng": 135.5122,
+     "gmaps": "Temma Station, Osaka"
     },
     {
-     "usa": "2027-03-16/p3",
-     "id": "kk",
+     "id": "mu",
+     "ativ": "Museum of Housing",
+     "tipo": "museu",
+     "lat": 34.710466,
+     "lng": 135.511433,
      "hora": "10:00",
-     "fim": "12:00",
-     "alerta": "Compre a primeira sessão do dia. Sem reentrada. Se o calendário de abril abrir depois das 10h30, passe a visita para 16/03."
+     "fim": "11:15",
+     "gmaps": "Osaka Museum of Housing and Living",
+     "must": [
+      "Fachadas e interiores das casas no 9º andar",
+      "A rua à luz das lanternas",
+      "Maquetes de Osaka no 8º andar"
+     ],
+     "alerta": "O museu abre em 01/04. Entrem às 10h. Para sair às 11h15, priorizem a rua do século XIX e dispensem o aluguel de quimono."
     },
     {
-     "usa": "2027-03-16/p4",
-     "id": "tp",
-     "hora": "12:05",
-     "fim": "12:55"
+     "usa": "2027-03-31/p2",
+     "ativ": "Tenjinbashi-suji",
+     "hora": "11:30",
+     "fim": "12:25",
+     "id": "tn",
+     "lat": 34.7061,
+     "lng": 135.5116,
+     "gmaps": "Tenjinbashisuji 5-chome Shopping Street Osaka",
+     "tipo": "comida"
     },
     {
      "id": "mg",
@@ -4035,8 +3977,8 @@
      "tipo": "hospedagem",
      "lat": 34.6663976,
      "lng": 135.4656884,
-     "hora": "13:25",
-     "fim": "13:40",
+     "hora": "13:15",
+     "fim": "13:35",
      "gmaps": "https://maps.app.goo.gl/ptD5pAzRdtgZUeTG6"
     },
     {
@@ -4075,50 +4017,52 @@
     },
     {
      "de": "e0",
-     "para": "ok",
-     "modo": "metro",
-     "km": 3.1,
-     "min": 5,
-     "custo": 240,
-     "linha": "Chuo",
-     "cor": "#019A66",
-     "desc": "Duas estações, sentido Yumeshima."
+     "para": "tm",
+     "modo": "trem",
+     "km": 7.7,
+     "min": 14,
+     "custo": 200,
+     "linha": "JR Loop",
+     "cor": "#F15A22",
+     "desc": "Trem local via Nishikujo e Osaka. Use um que continue até Temma."
     },
     {
-     "de": "ok",
-     "para": "kk",
+     "de": "tm",
+     "para": "mu",
      "modo": "pe",
-     "km": 0.5,
-     "min": 7,
+     "km": 0.79,
+     "min": 16,
      "custo": 0,
-     "desc": "Saída 1, reto até o prédio azul e vermelho na beira da água."
+     "desc": "Na galeria, siga para o norte até a estação Tenjinbashisuji 6-chome. O museu ocupa os andares superiores do prédio junto à saída 3."
     },
     {
-     "de": "kk",
-     "para": "tp",
-     "modo": "pe",
-     "km": 0.3,
-     "min": 5,
-     "custo": 0
-    },
-    {
-     "de": "tp",
-     "para": "ok",
+     "de": "mu",
+     "para": "tn",
      "modo": "pe",
      "km": 0.5,
-     "min": 8,
-     "custo": 0
+     "min": 10,
+     "custo": 0,
+     "desc": "Volte para o sul pela galeria e procure os restaurantes do trecho 5-chome."
     },
     {
-     "de": "ok",
-     "para": "e0",
-     "modo": "metro",
-     "km": 3.1,
+     "de": "tn",
+     "para": "tm",
+     "modo": "pe",
+     "km": 0.25,
      "min": 5,
-     "custo": 240,
-     "linha": "Chuo",
-     "cor": "#019A66",
-     "desc": "Duas estações de volta."
+     "custo": 0,
+     "desc": "Encerrem o almoço às 12h25, mesmo que o grupo precise se dividir."
+    },
+    {
+     "de": "tm",
+     "para": "e0",
+     "modo": "trem",
+     "km": 7.7,
+     "min": 15,
+     "custo": 200,
+     "linha": "JR Loop",
+     "cor": "#F15A22",
+     "desc": "Trem local no sentido de Osaka e Nishikujo. Desça em Bentencho."
     },
     {
      "de": "e0",
@@ -4160,19 +4104,21 @@
    "alternativas": [
     {
      "tipo": "corte",
-     "titulo": "Manhã sem ingresso",
-     "texto": "Se as malas não estiverem resolvidas ou alguém acordar mal, use a hospedagem até as 10h e passe a manhã no Tempozan Marketplace, com elevador, fraldário e praça de alimentação. O trem para o KIX sai da mesma estação.",
+     "titulo": "Se as malas ainda estiverem com o grupo",
      "refs": [
-      "tp"
-     ]
+      "p1",
+      "mu"
+     ],
+     "texto": "Usem a hospedagem até o horário do check-out e sigam para o KIX. Há tempo para almoçar no aeroporto e organizar a documentação das compras."
     },
     {
-     "tipo": "troca",
-     "titulo": "Aquário em 16/03",
-     "texto": "Quem não quiser hora marcada no dia do voo visita o Kaiyukan em 16/03, das 13h40 às 15h45, no lugar de Nakazakicho e da LUCUA SOUTH.",
+     "tipo": "aviso",
+     "titulo": "Se a manhã atrasar",
      "refs": [
-      "kk"
-     ]
+      "tn",
+      "mg"
+     ],
+     "texto": "O limite é 12h30 para sair da galeria em direção à estação Temma. Com fila nos restaurantes, comprem algo para levar. Confiram na véspera o trem para o aeroporto e deixem os passaportes à mão."
     },
     {
      "usa": "2027-04-01/alt0",
@@ -5690,6 +5636,23 @@
       "cs"
      ],
      "texto": "Jardim de 1654, com lago ligado à maré e casa de chá na ilha, a 1,2 km de Ginza. ¥300, também para os adolescentes. Fecha às 17h, com última entrada às 16h30. Terreno plano, bom para carrinho."
+    },
+    {
+     "tipo": "troca",
+     "titulo": "Sumô em Ginza, se o grupo preferir Tóquio",
+     "refs": [
+      "p5",
+      "cs"
+     ],
+     "texto": "No Ginza Inz 1, subsolo B1, o Tokyo Sumo Festival oferece show às 15h30 ou treino às 16h. Saia das lojas meia hora antes da sessão e deixe a Character Street para outro dia. Os dois programas acabam às 17h. Reencontro às 17h45 na praça Marunouchi, diante da Estação de Tóquio. No treino, todos praticam os movimentos e até dez pessoas podem ser escolhidas para enfrentar um lutador.",
+     "fotoDe": "2027-03-17-sumo",
+     "fotonota": "Treino de sumô em Tóquio",
+     "ponto": {
+      "nome": "Tokyo Sumo Festival",
+      "lat": 35.6744,
+      "lng": 139.765,
+      "gmaps": "Tokyo Sumo Festival, Ginza Inz 1, Tokyo"
+     }
     }
    ]
   },
@@ -6463,10 +6426,10 @@
   },
   "2027-03-16": {
    "p1": {
-    "obs": "Mercado coberto de 580 m, que serve de café da manhã. O almoço é às 11h35, em Dotonbori.",
+    "obs": "O Kuromon tem 580 m de galeria coberta. Comecem pelo lado da estação Nippombashi e combinem a volta ao mesmo ponto às 11h45. Escolham duas ou três bancas para provar frutos do mar e frutas.",
     "horario": "09:00–18:00; muitas bancas fecham às 17:00",
-    "terreno": "Coberto e plano. Até as 10h os carrinhos passam sem aperto; depois, o corredor enche de gente comendo em pé.",
-    "alerta": null,
+    "terreno": "O corredor fica cheio perto do almoço. Dividam-se em grupos pequenos e comam junto à banca que serviu a porção.",
+    "alerta": "Encontro às 10h35 na entrada norte da galeria, perto da saída 10 de Nippombashi. Usem o elevador da estação com os carrinhos.",
     "must": null,
     "comidas": [
      "Ostra grelhada na hora, ¥500–800",
@@ -6481,15 +6444,8 @@
     "alerta": null,
     "must": null
    },
-   "p7": {
-    "terreno": "Ruas estreitas, sem calçada e com passagem de carros. Nos cafés, veja se o carrinho cabe antes de entrar.",
-    "obs": "Quarteirão de casas de madeira que escaparam dos bombardeios de 1945 e viraram cafés, brechós e ateliês, a 10 minutos a pé dos arranha-céus de Umeda. Às terças fecham a Green Pepe e a Guignol; abrem o Salon de AManTo, o OSA Coffee e o Taiyo no To.",
-    "alerta": null,
-    "must": null,
-    "comidas": null
-   },
    "p6": {
-    "obs": "Mirante aberto em anel entre duas torres, a 173 m. O sol se põe por volta das 18h05, com o grupo já lá em cima. Adulto ¥2.000; de 4 anos ao fim do primário, ¥500. Com dez pagantes e reserva, a tarifa de grupo é ¥1.800: os 8 adultos e os 2 adolescentes somam dez.",
+    "obs": "Mirante aberto em anel entre duas torres, a 173 m. Para ver o pôr do sol por volta das 18h05, entre na fila assim que chegar. Adulto ¥2.000; de 4 anos ao fim do primário, ¥500. Com dez pagantes e reserva, a tarifa de grupo é ¥1.800: os 8 adultos e os 2 adolescentes somam dez.",
     "horario": "09:30–22:30 (última entrada 22:00)",
     "terreno": "Elevador até o 35º andar. Dali ao mirante, a escada rolante é suspensa: dobre o carrinho e leve o bebê no canguru.",
     "alerta": null,
@@ -6500,17 +6456,42 @@
    },
    "base": {
     "alerta": "À noite, volte de metrô ou trem até Tengachaya e siga pela avenida, com a galeria e o comércio abertos. O bairro de Kamagasaki, ao norte, entre Shin-Imamiya e Dobutsuen-mae, não é caminho a pé."
+   },
+   "kk": {
+    "obs": "O percurso desce em espiral, do túnel Aqua Gate ao tanque do Pacífico. Procure o tubarão-baleia em mais de um andar. Reserve tempo para as pausas dos bebês. O preço varia por data e a estimativa usa ¥3.500 por adulto.",
+    "terreno": "Carrinhos de até 85 cm de largura, com cinto e trava nas rodas, podem entrar. Sigam os elevadores indicados pela equipe ou estacionem o carrinho à esquerda da bilheteria.",
+    "alerta": "Reserve a entrada das 13h30 para 16/03. Confirme o calendário a partir de 14/02 no Japão. Façam o almoço antes de entrar, pois o ingresso vale para uma entrada.",
+    "must": [
+     "Tubarão-baleia do tanque central",
+     "Túnel Aqua Gate"
+    ],
+    "compras": [
+     "Pelúcia de tubarão-baleia na loja"
+    ]
+   },
+   "tp": {
+    "obs": "No Tempozan Marketplace, a praça Naniwa Kuishinbo Yokocho recria as ruas de Osaka dos anos 1960. Dividam os pedidos entre os balcões. Às 13h20, todos seguem para o aquário.",
+    "terreno": "Shopping com elevador e sala para bebês no 3º andar.",
+    "alerta": null,
+    "must": null,
+    "comidas": [
+     "Takoyaki, okonomiyaki e kushikatsu, ¥600–1.100 o prato"
+    ]
    }
   },
   "2027-03-17": {
    "p2": {
-    "obs": "Fundado em 593, é um dos templos mais antigos do Japão, reconstruído no traçado original. O pátio externo é gratuito. O recinto central, com o pagode, custa ¥500; o jardim, à parte, ¥300.",
+    "obs": "Segundo a tradição, o príncipe Shōtoku fundou o Shitennoji em 593. Do portão sul, veja como o pagode e o salão principal ficam alinhados dentro do corredor coberto. O pátio externo é livre. A visita inclui o recinto central, por ¥500, e dispensa o jardim.",
     "terreno": "Pátio amplo e plano, de terra batida. O pagode tem escadas e, dentro dos prédios, tiram-se os sapatos.",
     "alerta": null,
-    "horario": "08:30–16:00"
+    "horario": "08:30–16:00",
+    "must": [
+     "Portão sul e pagode de cinco andares",
+     "Galeria que cerca o salão principal"
+    ]
    },
    "p3": {
-    "obs": "Bairro de letreiros aos pés da Tsūtenkaku, torre de 103 m, com o neon aceso depois do pôr do sol, às 18h05. No kushikatsu, o molho é comunitário: mergulhe cada espeto uma vez só, antes de morder.",
+    "obs": "Comecem pelos letreiros acesos e pela vista da Tsūtenkaku a partir da rua. O encontro é às 18h na Yokozuna, unidade Tsūtenkaku. Peçam os espetos de kushikatsu em rodadas para provar recheios diferentes.",
     "terreno": "Ruas planas e largas. As casas antigas têm balcão e poucas mesas: para as 13 pessoas juntas, prefira a Yokozuna, ou divida o grupo em três.",
     "alerta": null
    },
@@ -7006,18 +6987,16 @@
     ]
    },
    "p3": {
-    "obs": "Rua de 800 m com cerca de 170 lojas que abastecem os restaurantes de Tóquio: facas, panelas, louças e réplicas de comida. A cabeça de chef no alto do prédio da Niimi marca a entrada, na esquina sul.",
+    "obs": "Nesta rua de 800 m, cerca de 170 lojas abastecem os restaurantes de Tóquio. Compare facas, louças e utensílios de cozinha. A cabeça de chef no alto do prédio da Niimi marca a entrada pelo sul.",
     "horario": "lojas 10:00–17:00; muitas fecham aos domingos",
     "terreno": "Calçada plana. As lojas são pequenas, algumas com degrau e corredor de menos de um metro: reveze na porta.",
     "alerta": "Entre na loja de facas até as 16:00: a gravação do nome leva de 20 a 30 minutos. Facas viajam na mala despachada, com a embalagem lacrada e a nota.",
     "must": [
-     "Réplicas de comida na Maizuru e na Ganso Sample, ¥800–5.000 a peça",
      "Estátua do Kappa Kawataro, o duende do rio que dá nome ao bairro"
     ],
     "compras": [
      "Facas na Kamata, na Tsubaya e na Union Commerce: santoku por ¥8.000–15.000, gravação grátis ou até ¥1.000",
-     "Tigela de ramen, ¥600–1.500, panela de ferro, forma de takoyaki e moldes de bentô",
-     "Chaveiro de sushi, ¥500–900, e ímã, ¥600"
+     "Tigela de ramen, ¥600–1.500, panela de ferro, forma de takoyaki e moldes de bentô"
     ]
    },
    "p4": {
@@ -7331,40 +7310,30 @@
      "Hozenji Yokocho, com lanternas e a estátua coberta de musgo"
     ],
     "comidas": [
-     "Kushikatsu: um mergulho por espeto no molho comunitário",
+     "Kushikatsu, espetinhos fritos de legumes ou carne",
      "Okonomiyaki e takoyaki, criados em Osaka",
      "Ramen do Kinryu, com o dragão verde na fachada"
     ],
-    "obs": "Jantar às 18h, antes do pico, e depois o canal: o sol se põe às 18h17. A viela de pedra do Hozenji Yokocho fica a 3 minutos a pé. A volta leva 20 minutos de metrô.\nO letreiro do Glico saiu em novembro de 2026; o novo está anunciado para a primavera de 2027, sem o dia."
+    "obs": "Jantem perto da ponte Ebisubashi e passeiem pelo canal depois que os letreiros acenderem. A viela de pedra de Hozenji Yokocho fica a poucos minutos a pé. Combinem o encontro na ponte, pois a data de volta do letreiro do Glico ainda depende da obra."
    }
   },
   "2027-03-31": {
    "cs": {
-    "obs": "O parque tem 3.000 cerejeiras e entrada gratuita. A torre custa ¥1.200; até 15 anos não paga, com passaporte. Os andares contam a história do castelo, e o 8º é um mirante aberto.",
+    "obs": "Entre no parque pelo lado do jardim Nishinomaru. Contorne o fosso até a praça da torre e procure as pedras gigantes do portão Sakura. O parque é gratuito. Para quem quiser ver as peças e os painéis sobre a história do castelo, o museu da torre custa ¥1.200 por adulto.",
     "terreno": "Parque asfaltado, com subida leve. A equipe guarda os carrinhos na entrada da torre, sem custo. O elevador vai até o 5º andar e a descida é por escada.",
     "must": [
-     "Mirante no 8º andar da torre",
      "Tako-ishi, a pedra de 130 toneladas do portão Sakura",
      "Fosso interno e muralha de 32 m, a mais alta do Japão"
     ]
    },
-   "p2": {
-    "obs": "Galeria coberta de 2,6 km frequentada por moradores, com restaurantes simples, brechós e papelarias. A estação Temma fica no meio dela: percorra só um trecho.",
-    "terreno": "Plana, reta e com espaço para carrinho.",
-    "must": null,
-    "comidas": [
-     "Kissaten antigos, com café e torrada grossa",
-     "Takoyaki e doces de bairro, pela metade do preço de Dotonbori"
-    ]
-   },
    "p4": {
-    "obs": "Eletrônicos, games e figuras na avenida Nipponbashi, percorrida de sul a norte. A Suruga-ya vende jogos antigos, das 12h às 21h. Parte das lojas começa a fechar às 18h.",
+    "obs": "Comece ao sul, em Ebisucho, e siga para o norte. Use a lista do que faltou em Akihabara para procurar jogos usados na Suruga-ya, consoles ou figuras de coleção. Saiam das lojas às 15h40 para encontrar os demais no Namba Parks.",
     "terreno": "Lojas apertadas, em vários andares de escada estreita: reveze na porta com os carrinhos.",
     "must": null,
     "comidas": null
    },
    "jd": {
-    "obs": "Última noite no Japão, com o jantar no 6º ou no 7º andar do mesmo prédio. Reserve a mesa para as 13 pessoas.",
+    "obs": "Peçam uma sala para 13 na An-bai, no 7º andar. Confiram na reserva se os três carrinhos podem ficar perto da sala e quantos cadeirões a casa tem.",
     "comidas": [
      "An-bai, no 7º andar: cozinha japonesa em salas reservadas",
      "Hana mo Mi mo, no 6º: bufê, com cadeirão e louça infantil",
@@ -7376,27 +7345,6 @@
    "p1": {
     "obs": "Sem recepção, a guarda das malas depende de combinação com o anfitrião: são US$ 5 por volume, mediante pedido. Quem despachar as malas grandes de Ojima para o KIX até 29/03, por ¥2.827 a ¥3.817 cada, não precisa voltar ao prédio.",
     "terreno": null
-   },
-   "kk": {
-    "obs": "Oito andares em espiral ao redor do tanque do tubarão-baleia, em cerca de duas horas. O orçamento usa o preço máximo, ¥3.500 por adulto.",
-    "terreno": "Carrinhos de até 85 cm de largura entram e usam os elevadores indicados pela equipe. Malas grandes ficam de fora.",
-    "alerta": "Compre a primeira sessão do dia: não há reentrada. Em 01/04 de 2025 e de 2026 o aquário abriu às 9h. Se em 2027 abrir depois das 10h30, passe a visita para 16/03.",
-    "must": [
-     "Tubarão-baleia do tanque central",
-     "Túnel Aqua Gate"
-    ],
-    "compras": [
-     "Pelúcia de tubarão-baleia na loja"
-    ]
-   },
-   "tp": {
-    "obs": "Naniwa Kuishinbo Yokocho, praça de alimentação com cenário dos anos 1960, no shopping ao lado do aquário. Acomoda 13 pessoas sem reserva.",
-    "terreno": "Shopping com elevador. Fraldário no piso 2.",
-    "alerta": null,
-    "must": null,
-    "comidas": [
-     "Takoyaki, okonomiyaki e kushikatsu, ¥600–1.100 o prato"
-    ]
    },
    "mg": {
     "horario": null
@@ -7411,6 +7359,15 @@
     "horario": null,
     "terreno": null,
     "must": null
+   },
+   "tn": {
+    "obs": "A galeria tem 2,6 km. Façam só o caminho do museu até a estação Temma. Almocem perto da estação e saiam até as 12h30.",
+    "terreno": "Plana, reta e com espaço para carrinho.",
+    "must": null,
+    "comidas": [
+     "Udon ou soba em um dos balcões da galeria",
+     "Takoyaki ou sanduíche para levar se houver fila"
+    ]
    }
   }
  },
@@ -7448,18 +7405,18 @@
   "2027-03-16": {
    "p1": "o mercado Kuromon",
    "p2": "o santuário Namba Yasaka",
-   "p7": "Nakazakicho",
-   "lc": "a LUCUA SOUTH",
-   "uk": "o parque Umekita",
-   "p6": "o Umeda Sky"
+   "p6": "o Umeda Sky",
+   "kz": "o mercado Kizu",
+   "kk": "o Kaiyukan",
+   "tp": "o Tempozan Marketplace"
   },
   "2027-03-17": {
    "p2": "o Shitennoji",
-   "kt": "o jardim Keitakuen",
    "tb": "o gramado Tenshiba",
-   "hk": "o Abeno Harukas",
    "sm": "a arena do Kaminari Ichimon",
-   "p3": "o Shinsekai"
+   "p3": "o Shinsekai",
+   "su": "o Sumiyoshi Taisha",
+   "al": "o Tennoji MIO"
   },
   "2027-03-18": {
    "p2": "a estação Tengachaya",
@@ -7578,14 +7535,16 @@
   },
   "2027-03-31": {
    "nm": "o jardim Nishinomaru",
-   "cs": "a torre do castelo",
-   "np": "o Namba Parks"
+   "cs": "a praça do castelo",
+   "np": "o Namba Parks",
+   "mo": "o Morinomiya Q’s Mall BASE"
   },
   "2027-04-01": {
-   "kk": "o Aquário Kaiyukan",
    "mg": "o GRAND PIA 2",
    "p2": "a estação Bentencho",
-   "fim": "o piso de embarque"
+   "fim": "o piso de embarque",
+   "mu": "o Museu da Moradia",
+   "tn": "a galeria Tenjinbashi-suji"
   }
  },
  "textosAlternativas": {
@@ -7837,15 +7796,18 @@
    "pacotes": [
     "osaka"
    ],
-   "titulo": "Osaka: sumô em 17/03 e castelo na florada",
-   "texto": "Em 16/03, Kuromon, Dotonbori, Nakazakicho, LUCUA SOUTH e Umeda Sky. Em 17/03, Shitennoji, jardim Keitakuen, sumô e jantar no Shinsekai. O castelo fica em 31/03, data prevista para a floração plena, e o Kaiyukan em 01/04, a duas estações da última hospedagem."
+   "titulo": "Osaka em duas estadias",
+   "texto": "Em 16/03, o grupo visita o Kuromon, o aquário e o Umeda Sky. Em 17/03, o santuário, o templo e o almoço em Tennoji deixam o fim da tarde livre para o sumô. As compras de Shinsaibashi ficam em 30/03 e o castelo em 31/03. No dia do voo, o Museu da Moradia abre às 10h.",
+   "universal": {
+    "texto": "Kuromon, aquário e Umeda Sky em 16/03. Sumiyoshi, Shitennoji e sumô opcional em 17/03. Em 30/03, visitem o castelo, façam compras em Shinsaibashi e jantem em Dotonbori. A Universal ocupa 31/03. O museu abre às 10h no dia do voo."
+   }
   },
   "4": {
    "pacotes": [
     "osaka"
    ],
-   "titulo": "O Osaka Amazing Pass não encaixa neste roteiro",
-   "texto": "As atrações do passe ficam espalhadas: Umeda Sky em 16/03, Shitennoji e Keitakuen em 17/03 e castelo em 31/03. Entradas e transporte somam ¥2.770 em 16/03 e, sem o sumô, ¥1.480 em 17/03. Compare com o preço vigente do passe de um dia antes de comprar."
+   "titulo": "Transporte em Osaka",
+   "texto": "Usem o cartão de transporte e comprem as entradas de cada visita. O Umeda Sky fica no primeiro dia, o Shitennoji no seguinte e o castelo na segunda estadia. Antes de comprar um passe, confiram quais horários e atrações ele cobre no mesmo dia."
   },
   "5": {
    "titulo": "Dois teamLab na mesma viagem",
@@ -7872,14 +7834,17 @@
     "kyoto"
    ],
    "titulo": "Pontos de reencontro para 13 pessoas",
-   "texto": "Antes de se separar, defina ponto, horário e quem fica com cada criança. Os lugares em que o grupo mais se espalha: Nishiki em 18/03, Nakamise em 26/03, Akihabara em 28/03, Shinsaibashi em 30/03, Den Den Town e Namba Parks em 31/03. Salve contatos e endereços no celular, para funcionar sem internet."
+   "texto": "Antes de se separar, defina ponto, horário e quem fica com cada criança. Os lugares em que o grupo mais se espalha: Nishiki em 18/03, Nakamise em 26/03, Akihabara em 28/03, Shinsaibashi em 30/03, Den Den Town e Namba Parks em 31/03. Salve contatos e endereços no celular, para funcionar sem internet.",
+   "universal": {
+    "texto": "Antes de se separar, combinem o reencontro e quem fica com cada criança. Na Universal, salvem os horários e os ingressos no celular. Usem o globo como referência na chegada e o CityWalk na saída."
+   }
   },
   "13": {
    "pacotes": [
     "osaka"
    ],
    "titulo": "Sakura: previsão de 17/12/2026",
-   "texto": "A Japan Meteorological Corporation prevê abertura em Tóquio em 19/03, com floração plena em 27/03; em Osaka, abertura em 24/03 e plena em 31/03; em Kyoto, 24/03 e 01/04. O roteiro acompanha essas datas: Gyoen em 25/03, Sumida em 26/03, Ueno em 28/03 e Castelo de Osaka em 31/03. A próxima atualização sai em 05/01/2027."
+   "texto": "A previsão de 17/12 aponta o auge da florada em Tóquio em 27/03, em Osaka em 31/03 e em Kyoto em 01/04. Confiram as atualizações em março. O castelo fica na segunda estadia em Osaka, perto da data prevista."
   }
  },
  "paradasNovas": [
