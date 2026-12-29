@@ -454,8 +454,12 @@
      "gmaps": "Star Wars Store by Benelic Osaka Lucua South",
      "links": [
       [
-       "Calendário e senha da LUCUA",
-       "https://www.lucua.jp/south-entry_en/"
+       "Calendário de entrada da LUCUA",
+       "https://www.lucua.jp/south-entry_en/#lp-characters-calendar"
+      ],
+      [
+       "Fila virtual da LUCUA no AirWAIT",
+       "https://airwait.jp/WCSP/storeDetail?storeNo=AKR5096436128&langType=KeyENG"
       ],
       [
        "Star Wars Store",
@@ -470,7 +474,7 @@
        "https://www.pokemon.co.jp/sp/osaka_2027/"
       ]
      ],
-     "alerta": "Confiram se a LUCUA SOUTH exige senha em 16/03. Se exigir, peçam a senha geral pelo AirWAIT às 8h, no horário do Japão. Quando chamarem o número, mostrem a senha no 14º andar, mesmo se chegarem à tarde. Algumas lojas têm fila própria.",
+     "alerta": "Se houver controle de entrada, esperem a chamada de todas as senhas antes de subir ao 14º andar. Vocês podem entrar juntos à tarde mesmo que a chamada tenha sido de manhã. Algumas lojas pedem uma senha própria.",
      "compras": [
       "Na Star Wars Store, no 12º andar, procurem o emblema do TIE Fighter. Ele é exclusivo de Osaka e depende do estoque.",
       "Na Nintendo OSAKA, no 13º andar, confiram os produtos que querem ver antes da visita a Shibuya.",
@@ -6629,7 +6633,7 @@
     ]
    },
    "base": {
-    "alerta": "Às 8h, confiram se a LUCUA SOUTH exige senha para entrar nas lojas à tarde."
+    "alerta": null
    },
    "kk": {
     "obs": "Desçam em espiral do túnel Aqua Gate até o tanque do Pacífico. Procurem o tubarão-baleia em andares diferentes e façam pausas com os bebês. O ingresso varia conforme a data. Para o orçamento, estimamos ¥3.500 por adulto.",

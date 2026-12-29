@@ -94,7 +94,7 @@ def aquario(ids, r):
                                     r.pe('naka',destino,1.85,35,'Voltem pelo Grand Front e sigam pelo parque Umekita.')])
         base['alerta'] = 'Levem água e um lanche para a saída do aquário.'
     else:
-        r.p('lc')['alerta'] = r.p('lc')['alerta'].split('Encontro')[0].strip() + ' Desçam ao térreo para sair às ' + fim.replace(':','h') + '.'
+        r.p('lc')['alerta'] += ' Desçam ao térreo para sair às ' + fim.replace(':','h') + '.'
     local = 'Nakazakicho' if bairro else 'LUCUA SOUTH'
     refeicao = '11h30' if tarde else '10h30'
     sessao = '13h30' if tarde else '12h15'

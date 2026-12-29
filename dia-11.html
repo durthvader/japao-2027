@@ -2968,6 +2968,18 @@ body {
   color: var(--ink);
   font-weight: 650;
 }
+.entrada-lucua {
+  margin-top: 10px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: .93rem;
+  line-height: 1.5;
+  scroll-margin-top: 90px;
+}
+.entrada-lucua summary { padding: 12px 0; cursor: pointer; font-weight: 650; }
+.compact-day .entrada-lucua p { margin: 0 0 12px; max-width: 75ch; }
+.entrada-lucua a { color: var(--green); font-weight: 650; text-decoration: underline; }
 
 /* ============ LINHA DO TEMPO ============ */
 .compact-day .timeline {
@@ -6082,8 +6094,28 @@ const comprado = (c) => !!marcadas["compra-" + c.id];
   if (["2027-03-17", "2027-03-27"].includes(DIA.data)) {
     frases.push('<a href="guias.html#sumo">Compare os preços e as opções de sumô em Osaka e Tóquio</a>.');
   }
-  if (GEO.paradas.some(p => p.id === "lc" && p.ativ?.includes("LUCUA SOUTH"))) {
-    frases.push('Às 8h, confiram se a <a href="https://www.lucua.jp/south-entry_en/" target="_blank" rel="noopener">LUCUA SOUTH exige senha para hoje</a>.');
+  const lucua = GEO.paradas.find(p => p.id === "lc" && p.ativ?.includes("LUCUA SOUTH"));
+  if (lucua) {
+    const externo = (url, texto) => `<a href="${esc(url)}" target="_blank" rel="noopener">${texto} ${ic("externo")}</a>`;
+    const calendario = lucua.links.find(([, url]) => url.includes("/south-entry_en/"))[1];
+    const fila = lucua.links.find(([, url]) => url.startsWith("https://airwait.jp/"))[1];
+    el("dayComprar").insertAdjacentHTML("afterend", `
+      <details id="entrada-lucua" class="entrada-lucua">
+        <summary>LUCUA SOUTH · Precisamos pegar senha às 8h?</summary>
+        <p><strong>Na véspera,</strong> escolham 16 de março no ${externo(calendario, "calendário da LUCUA")}. Procurem <b>LUCUA CHARACTERS WORLD Entry Pass</b>. É a senha geral dos andares 10 a 13.</p>
+        <p><strong>Se só aparecerem outras lojas,</strong> podem ir direto às ${horaTxt(lucua.hora)}. Se aparecer o nome de uma das lojas que vocês querem visitar, confiram as regras dela.</p>
+        <p><strong>Se pedirem a senha geral,</strong> abram o ${externo(fila, "AirWAIT da LUCUA")} no celular às <b>8h de 16/03</b>, ainda no apartamento. Toquem em <b>Language</b> para mudar o idioma e escolham a opção de entrar na fila por e-mail.</p>
+        <p><strong>Quantas senhas?</strong> Confiram o limite na tela. Em ${externo("https://x.com/lucuasouth/status/2124997138245726438", "novembro de 2026")}, cada senha cobria quatro pessoas, sem contar os bebês. Se a regra continuar, três adultos pedem uma senha cada, para 4, 4 e 2 pessoas.</p>
+        <p><strong>Abram o link do primeiro e-mail,</strong> informem o número de pessoas e confirmem. Guardem o segundo e-mail para acompanhar a fila. ${externo("https://faq.airwait.jp/hc/ja/articles/360053254834", "Ver as telas do AirWAIT")}</p>
+        <p><strong>À tarde,</strong> depois que chamarem todos os números, entrem juntos pelo 14º andar. Mesmo que chamem de manhã, podem terminar a visita ao aquário com calma.</p>
+      </details>`);
+    const abrirEntrada = () => {
+      if (location.hash !== "#entrada-lucua") return;
+      el("entrada-lucua").open = true;
+      el("entrada-lucua").scrollIntoView({block: "start"});
+    };
+    window.addEventListener("hashchange", abrirEntrada);
+    abrirEntrada();
   }
   if (frases.length) {
     el("dayComprar").innerHTML = ic("ingresso") + `<span>${frases.join(" ")}</span>`;
