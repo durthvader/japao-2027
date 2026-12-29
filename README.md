@@ -53,7 +53,7 @@ do celular continuam seguindo a lista padrão. O Excel também segue a versão p
 
 | Pacote | Visita | Saiu de | Foi para |
 |---|---|---|---|
-| `osaka` | Kaiyukan e almoço no Tempozan | 01/04 na versão de 27/12 | 16/03 |
+| `osaka` | Kaiyukan | 01/04 na versão de 27/12 | 16/03, depois do almoço no Kuromon |
 | `osaka` | Tenjinbashi-suji | 31/03 | 01/04 |
 | `osaka` | Castelo de Osaka | 17/03 | 31/03 |
 | `osaka` | Lojas de Shinsaibashi, antes em 30 e 31/03 | 31/03 | 30/03 |
@@ -67,17 +67,17 @@ sempre:
 
 | Pacote | Dia | Visitas novas |
 |---|---|---|
-| `osaka` | 16/03 | Mercado Kizu opcional, aquário à tarde e jantar no Takimi-koji |
+| `osaka` | 16/03 | Kizu opcional, almoço no Kuromon, Kaiyukan às 12h15, LUCUA SOUTH e Umeda Sky. O Tempozan fica como apoio |
 | `osaka` | 17/03 | Sumiyoshi Taisha, Shitennoji, pausa no Tenshiba e sumô opcional antes de Shinsekai |
 | `kyoto` | 18/03 | Samurai Ninja Museum, opcional |
 | `kyoto` | 19/03 | Kennin-ji, parque Maruyama e Kōdai-ji iluminado |
 | `kyoto` | 20/03 | Ninna-ji e jantar no Ginza Lion |
 | `kyoto` | 21/03 | Tōfuku-ji, Heian Jingu, portão Sanmon do Chion-in e as galerias Teramachi e Shinkyogoku |
-| — | 25/03 | Estúdio do Harry Potter; o Shinjuku Gyoen fica com a manhã |
+| — | 25/03 | Shinjuku Gyoen de manhã e estúdio do Harry Potter à tarde. A Star Wars Store de Ikebukuro é uma alternativa ao observatório |
 | — | 27/03 | Tokyo Character Street e terraço do KITTE |
-| — | 29/03 | Jardim interno do Meiji Jingu, no lugar do Yoyogi Park |
-| — | 30/03 | Compras em Shinsaibashi e Amerikamura opcional |
-| `osaka` | 31/03 | Jardim Nishinomaru, almoço em Morinomiya e Namba Parks |
+| — | 29/03 | Jardim interno do Meiji Jingu e 2h15 nas lojas do Shibuya Parco |
+| — | 30/03 | Compras em Shinsaibashi e escolha entre Amerikamura e o cruzeiro em Dotonbori |
+| `osaka` | 31/03 | Jardim Nishinomaru, almoço em Morinomiya ou Dotonbori e Namba Parks |
 | `osaka` | 01/04 | Osaka Museum of Housing and Living |
 
 O motivo de cada troca está em `mudancas`, no `otimizacao.json`. Para voltar um pacote ao

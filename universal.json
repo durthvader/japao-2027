@@ -211,6 +211,16 @@
      "Kushikatsu, espetinhos fritos de legumes ou carne",
      "Okonomiyaki e takoyaki, criados em Osaka",
      "Ramen do Kinryu, com o dragão verde na fachada"
+    ],
+    "links": [
+     [
+      "Horários e reserva do Tombori",
+      "https://www.ipponmatsu.co.jp/cruise/tombori.html"
+     ],
+     [
+      "Barco com banheiro e cobertura",
+      "https://wondercruise.jp/en/wondercruise/"
+     ]
     ]
    },
    {
@@ -419,6 +429,26 @@
      "cs"
     ],
     "texto": "A partir das 15h, saiam de Bentencho pela Chuo até Morinomiya para ver o castelo por fora. Se o grupo ainda estiver no apartamento às 16h, sigam direto para Shinsaibashi. Confirmem o jantar antes das compras."
+   },
+   {
+    "usa": "2027-03-16/alt3",
+    "tipo": "troca",
+    "titulo": "Cruzeiro Tombori antes do jantar",
+    "refs": [
+     "p4",
+     "p5"
+    ],
+    "texto": "Para pegar o barco das 18h, saiam das lojas às 17h25 e cheguem com o ingresso às 17h45 ao píer Tazaemonbashi, diante da roda amarela. A volta é às 18h20. Para 13 pessoas, enviem o formulário de grupo por fax e confirmem onde guardar os carrinhos. Para manter os 90 minutos de compras, sigam direto para o jantar das 18h45.",
+    "links": [
+     [
+      "Horários e reserva do Tombori",
+      "https://www.ipponmatsu.co.jp/cruise/tombori.html"
+     ],
+     [
+      "Barco com banheiro e cobertura",
+      "https://wondercruise.jp/en/wondercruise/"
+     ]
+    ]
    }
   ]
  },

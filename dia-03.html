@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Mapa do dia 3 da viagem ao Japão: Sumiyoshi Taisha, Shitennoji e jantar em Shinsekai.">
-<script>window.JP27_MAPAS={"mapas":[{"id":"geral","nome":"Japão inteiro","arquivo":"geral.pmtiles","versao":"14a03f8184de","bytes":3742504,"de":4,"ate":10,"area":[90.0,0.0,180.0,66.5133]},{"id":"osaka","nome":"Osaka e Kansai","arquivo":"osaka.pmtiles","versao":"efb94c3a0748","bytes":6603760,"de":11,"ate":15,"area":[134.8242,34.1618,135.8789,35.03]},{"id":"kyoto","nome":"Kyoto","arquivo":"kyoto.pmtiles","versao":"ec08482576c2","bytes":6512425,"de":11,"ate":15,"area":[135.3516,34.7416,136.2305,35.3174]},{"id":"fuji","nome":"Kawaguchiko e Mishima","arquivo":"fuji.pmtiles","versao":"9e58f139b046","bytes":2919369,"de":11,"ate":15,"area":[138.3398,34.8859,139.3945,35.8891]},{"id":"tokyo","nome":"Tóquio","arquivo":"tokyo.pmtiles","versao":"d5da40a047f2","bytes":10449503,"de":11,"ate":15,"area":[139.2188,35.3174,140.2734,36.0313]}],"libs":{"app/lib/leaflet.css":"337bfca5cabd","app/lib/leaflet.js":"dc71f8a6880b","app/lib/pmtiles.js":"ca16879182f1","app/lib/protomaps-leaflet.js":"cad322526996","app/mapa.js":"df1110473cde"}};</script>
+<script>window.JP27_MAPAS={"mapas":[{"id":"geral","nome":"Japão inteiro","arquivo":"geral.pmtiles","versao":"14a03f8184de","bytes":3742504,"de":4,"ate":10,"area":[90.0,0.0,180.0,66.5133]},{"id":"osaka","nome":"Osaka e Kansai","arquivo":"osaka.pmtiles","versao":"efb94c3a0748","bytes":6603760,"de":11,"ate":15,"area":[134.8242,34.1618,135.8789,35.03]},{"id":"kyoto","nome":"Kyoto","arquivo":"kyoto.pmtiles","versao":"ec08482576c2","bytes":6512425,"de":11,"ate":15,"area":[135.3516,34.7416,136.2305,35.3174]},{"id":"fuji","nome":"Kawaguchiko e Mishima","arquivo":"fuji.pmtiles","versao":"9e58f139b046","bytes":2919369,"de":11,"ate":15,"area":[138.3398,34.8859,139.3945,35.8891]},{"id":"tokyo","nome":"Tóquio","arquivo":"tokyo.pmtiles","versao":"d65f75726080","bytes":10522736,"de":11,"ate":15,"area":[139.2188,35.3174,140.2734,36.0313]}],"libs":{"app/lib/leaflet.css":"337bfca5cabd","app/lib/leaflet.js":"dc71f8a6880b","app/lib/pmtiles.js":"ca16879182f1","app/lib/protomaps-leaflet.js":"cad322526996","app/mapa.js":"df1110473cde"}};</script>
 <meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#172622" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
@@ -3526,6 +3526,21 @@ body {
   text-underline-offset: 3px;
 }
 
+.links-visita {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.links-visita a {
+  display: inline-block;
+  padding: 7px 0;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.links-visita .ic { width: 13px; height: 13px; }
+
 .aviso-parada {
   display: flex;
   gap: 10px;
@@ -4321,7 +4336,7 @@ body {
   </div>
 </header>
 <main class="compact-day c-osaka">
-  <nav class="day-pagination day-pagination-top" aria-label="Navegar pelos dias"><a class="day-step prev previous" rel="prev" href="dia-02.html" title="Dia anterior: Kuromon, aquário Kaiyukan e pôr do sol em Umeda"><span><small>Osaka</small><strong>16/03</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta-e"/></svg></a><a class="day-atual" href="roteiro.html#dia3">Dia 3 de 18</a><a class="day-step next" rel="next" href="dia-04.html" title="Próximo dia: Chegada a Kyoto: Nishiki, samurais e Kiyomizu"><span><small>Kyoto</small><strong>18/03</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta"/></svg></a></nav>
+  <nav class="day-pagination day-pagination-top" aria-label="Navegar pelos dias"><a class="day-step prev previous" rel="prev" href="dia-02.html" title="Dia anterior: Kuromon, aquário Kaiyukan, LUCUA SOUTH e Umeda Sky"><span><small>Osaka</small><strong>16/03</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta-e"/></svg></a><a class="day-atual" href="roteiro.html#dia3">Dia 3 de 18</a><a class="day-step next" rel="next" href="dia-04.html" title="Próximo dia: Chegada a Kyoto: Nishiki, samurais e Kiyomizu"><span><small>Kyoto</small><strong>18/03</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta"/></svg></a></nav>
 
   <header class="day-hero">
     <h1>Sumiyoshi Taisha, Shitennoji e jantar em Shinsekai</h1>
@@ -4381,7 +4396,7 @@ body {
     <table class="contas" id="dayContas"></table>
   </section>
 
-  <nav class="day-pagination day-pagination-bottom" aria-label="Dia anterior e próximo dia"><a class="day-step prev previous" rel="prev" href="dia-02.html" title="Dia anterior: Kuromon, aquário Kaiyukan e pôr do sol em Umeda"><span><small>Dia anterior</small><strong>16/03, Kuromon, aquário Kaiyukan e pôr do sol em Umeda</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta-e"/></svg></a><a class="day-step next" rel="next" href="dia-04.html" title="Próximo dia: Chegada a Kyoto: Nishiki, samurais e Kiyomizu"><span><small>Próximo dia</small><strong>18/03, Chegada a Kyoto: Nishiki, samurais e Kiyomizu</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta"/></svg></a></nav>
+  <nav class="day-pagination day-pagination-bottom" aria-label="Dia anterior e próximo dia"><a class="day-step prev previous" rel="prev" href="dia-02.html" title="Dia anterior: Kuromon, aquário Kaiyukan, LUCUA SOUTH e Umeda Sky"><span><small>Dia anterior</small><strong>16/03, Kuromon, aquário Kaiyukan, LUCUA SOUTH e Umeda Sky</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta-e"/></svg></a><a class="day-step next" rel="next" href="dia-04.html" title="Próximo dia: Chegada a Kyoto: Nishiki, samurais e Kiyomizu"><span><small>Próximo dia</small><strong>18/03, Chegada a Kyoto: Nishiki, samurais e Kiyomizu</strong></span><svg class="ic day-step-chevron" aria-hidden="true"><use href="#i-seta"/></svg></a></nav>
 </main>
 <footer class="rodape">
   <p>Horários de trem e de funcionamento conferidos em dezembro. Confirme os do dia na véspera. Os traçados do mapa são aproximados. Mapa com dados do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</p>
@@ -5767,6 +5782,9 @@ const comprado = (c) => !!marcadas["compra-" + c.id];
   if (["2027-03-17", "2027-03-27"].includes(DIA.data)) {
     frases.push('<a href="guias.html#sumo">Compare os preços e as opções de sumô em Osaka e Tóquio</a>.');
   }
+  if (GEO.paradas.some(p => p.id === "lc" && p.ativ?.includes("LUCUA SOUTH"))) {
+    frases.push('Às 8h, confiram se a <a href="https://www.lucua.jp/south-entry_en/" target="_blank" rel="noopener">LUCUA SOUTH exige senha para hoje</a>.');
+  }
   if (frases.length) {
     el("dayComprar").innerHTML = ic("ingresso") + `<span>${frases.join(" ")}</span>`;
     el("dayComprar").hidden = false;
@@ -6176,6 +6194,13 @@ function foto(p, titulo) {
 }
 
 /* ---- complementos de algumas paradas ---- */
+function linksVisita(item) {
+  const links = (item.links || []).filter(([, url]) => /^https:\/\//i.test(url));
+  if (!links.length) return "";
+  return '<p class="links-visita">' + links.map(([nome, url]) =>
+    `<a target="_blank" rel="noopener" href="${esc(url)}">${esc(nome)} ${ic("externo")}</a>`
+  ).join(" ") + "</p>";
+}
 const maps = (q, txt) => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${esc(txt)}</a>`;
 const COMPLEMENTOS = {
   "2027-03-26:p1": `<h4>Percurso e compras</h4>
@@ -6244,7 +6269,7 @@ function linhaParada(p, i) {
 
   const texto = paragrafos(a ? a.obs : p.texto) + (fatos.length ? `<dl class="stop-fatos">${fatos.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl>` : "");
   const listas = itens("O que ver", p.must) + itens("Comer", p.comidas) + itens("Comprar", p.compras);
-  const extra = COMPLEMENTOS[DIA.data + ":" + p.id] || "";
+  const extra = (COMPLEMENTOS[DIA.data + ":" + p.id] || "") + linksVisita(p);
   const ant = i > 0 ? stops[i - 1] : null;
 
   const no = p.n ? `<span class="tl-no">${p.n}</span>`
@@ -6426,6 +6451,7 @@ if (!altsList.length) {
         <h3>${esc(x.titulo)}</h3>
         <p class="alt-tipo">${esc(LBL[x.tipo] || x.tipo || "Alternativa")}</p>
         <p>${esc(x.texto)}</p>
+        ${linksVisita(x)}
         ${temMapa ? `<div class="alt-pe">
           <button type="button" class="link-simples js-focus-alt" data-alt="${i}">Ver no mapa</button>
           ${x.ponto ? `<a class="link-simples" target="_blank" rel="noopener" href="${gm(x.ponto.gmaps || x.ponto.nome, x.ponto)}">Google Maps ${ic("externo")}</a>` : ""}

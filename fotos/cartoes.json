@@ -70,7 +70,7 @@
   "estudio-expresso": {"arquivo": "Warner Bros. Studio Tour Tokyo - The Making of Harry Potter.jpg", "luz": "interna"},
   "godzilla-road": {"arquivo": "Central Road Kabukicho-Sinjyuku-Tokyo.jpg", "luz": "noite"},
   "shabu-shabu": {"arquivo": "Shabu-shabu Sapporo.jpg", "luz": "interna", "nota": "Shabu-shabu de outra casa"},
-  "pokemon-ikebukuro": {"arquivo": "Mega Tokyo Pokémon Center 1.jpg", "luz": "interna"},
+  "pokemon-ikebukuro": {"arquivo": "Mega Tokyo Pokémon Center 1.jpg", "luz": "interna", "nota": "Pokémon Center Mega Tokyo, no Sunshine City"},
   "asakusa-mesas": {"arquivo": "Asakusa 26 (15144927704).jpg", "luz": "dia"},
   "solamachi-lojas": {"arquivo": "3F イーストヤード 8番地 ファッションゾーン.jpg", "luz": "interna"},
   "character-street": {"arquivo": "Pokemon store in Tokyo Station 01.jpg", "luz": "interna", "foco": "center top"},
@@ -93,11 +93,13 @@
   "usj-potter": {"arquivo": "Harry Potter and the Forbidden Journey USJ.JPG", "luz": "dia", "foco": "center 30%"},
   "usj-almoco": {"arquivo": "Lunch at Kinopio's Cafe.jpg", "luz": "interna", "foco": "center 45%", "nota": "Almoço no Kinopio’s Cafe, em Super Nintendo World"},
   "usj-atracoes": {"arquivo": "Hollywood Dream – The Ride 06.jpg", "luz": "dia", "foco": "center 44%"},
-  "morinomiya": {"arquivo": "Morinomiya Q's MALL BASE (1).jpg", "luz": "dia", "foco": "center 52%"}
+  "morinomiya": {"arquivo": "Morinomiya Q's MALL BASE (1).jpg", "luz": "dia", "foco": "center 52%"},
+  "lucua-south": {"arquivo": "大阪駅中央南口.jpg", "luz": "dia", "foco": "center 80%"},
+  "dotonbori-dia": {"arquivo": "Dotonbori Osaka Japan01-r.jpg", "luz": "dia"}
  },
  "cartoes": {
   "2027-03-15": {"p1": "kix-plataforma", "alt0": "rapit", "alt1": "kix-pista-noite"},
-  "2027-03-16": {"kz": "kizu"},
+  "2027-03-16": {"alt0": "kizu", "lc": "lucua-south"},
   "2027-03-17": {"su": "sumiyoshi", "al": "tennoji-mio", "p3": "shinsekai-noite"},
   "2027-03-18": {"p1": "tengachaya-manha", "p2": "keihan", "lg": "nawate-dori", "p3": "ponte-yamato", "jt": "kawaramachi-noite", "sk": "ponte-tatsumi", "alt0": "nishiki-conservas", "sj": "samurai-museu"},
   "2027-03-19": {"al": "estacao-kyoto", "e9": "pontocho-sexta", "alt0": "nijo-noite", "alt1": "nishi-honganji-karamon", "kd": "kodaiji-noite", "p7": "hanamikoji-dia", "alt4": "kodaiji-dia", "alt5": "otani-sobyo"},
@@ -112,7 +114,7 @@
   "2027-03-28": {"p5": "yodobashi-tarde", "jt": "yodobashi-noite", "alt4": "yamato-furgao", "alt1": "yakiniku"},
   "2027-03-29": {"jt": "shibuya-noite", "alt4": "shibuya-center-gai", "gy": "meiji-casa-de-cha", "al": "okonomiyaki-chapa", "alt5": "nakameguro-noite"},
   "2027-03-30": {"p1": "estacao-toquio", "p3": "bentencho-tarde", "alt1": "yamato-caminhao", "alt2": "seul-palacio", "am": "amerikamura", "p5": "dotonbori-canal-noite"},
-  "2027-03-31": {"jd": "okonomiyaki", "alt0": "seul-bukchon", "alt2": "gozabune", "alt4": "castelo-sem-flor", "nm": "nishinomaru", "np": "namba-parks", "mo": "morinomiya", "alt6": "museu-osaka"},
+  "2027-03-31": {"jd": "okonomiyaki", "alt0": "seul-bukchon", "alt2": "gozabune", "alt4": "castelo-sem-flor", "nm": "nishinomaru", "np": "namba-parks", "mo": "morinomiya", "alt6": "museu-osaka", "alt7": "dotonbori-dia"},
   "2027-04-01": {"p1": "bentencho-manha", "mg": "bentencho-jr", "p2": "trem-kix", "fim": "kix-anoitecer", "alt3": "taxi-osaka", "alt2": "kix-embarque", "mu": "museu-osaka"}
  },
  "luz": {

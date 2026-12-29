@@ -8,8 +8,8 @@
   {
    "pacote": "osaka",
    "dia": "16/03",
-   "nome": "Aquário Kaiyukan e almoço no Tempozan",
-   "motivo": "O grupo visita o aquário com tempo e pode remarcar para 30/03 se os ingressos se esgotarem.",
+   "nome": "Aquário Kaiyukan e LUCUA SOUTH",
+   "motivo": "Com o almoço no Kuromon e o aquário às 12h15, o grupo tem uma hora e meia para as lojas antes do mirante.",
    "tipo": "trocar"
   },
   {
@@ -47,8 +47,15 @@
    "pacote": "osaka",
    "dia": "16/03",
    "tipo": "trocar",
-   "nome": "Mercado Kizu para quem acordar cedo",
-   "motivo": "O grupo mantém o Kuromon e almoça ao lado do aquário. O jantar fica no Takimi-koji."
+   "nome": "Almoço no Kuromon e visita opcional ao Kizu",
+   "motivo": "O grupo almoça no próprio mercado. Quem quiser conhecer o atacado começa pelo Kizu e encontra os demais no santuário."
+  },
+  {
+   "pacote": "osaka",
+   "dia": "30/03",
+   "tipo": "acrescentar",
+   "nome": "Cruzeiro em Dotonbori",
+   "motivo": "No lugar da Amerikamura, o grupo pode ver o canal de dia e embarcar às 17h30 para um passeio de 20 minutos antes do jantar."
   },
   {
    "pacote": "kyoto",
@@ -297,8 +304,8 @@
   },
   "2027-03-16": {
    "pacote": "osaka",
-   "titulo": "Kuromon, aquário Kaiyukan e pôr do sol em Umeda",
-   "resumo": "Quem acordar cedo começa no Kizu. O grupo se encontra no leão de Namba Yasaka e passeia pelo Kuromon. Depois do almoço em Tempozan, são duas horas e meia no aquário. O dia termina no Umeda Sky, com o pôr do sol por volta das 18h05 e jantar no próprio prédio.",
+   "titulo": "Kuromon, aquário Kaiyukan, LUCUA SOUTH e Umeda Sky",
+   "resumo": "Visitem o leão de Namba Yasaka e almocem cedo no Kuromon. Reservem o aquário para as 12h15. Em Umeda, a família tem uma hora e meia para a Star Wars Store e a Nintendo antes de subir ao mirante. Quem quiser conhecer o mercado Kizu pode sair mais cedo e encontrar o grupo no leão.",
    "centro": [
     34.672,
     135.475
@@ -306,46 +313,39 @@
    "zoom": 11,
    "atividades": [
     {
-     "periodo": "Manhã",
-     "nome": "Mercado Kizu (opcional)",
-     "area": "Daikokucho",
-     "ingresso": 0,
-     "horario": "compras a partir das 08:30",
-     "duracao": "40 min",
-     "bebe": "CARRINHO C/ ESFORÇO",
-     "terreno": "Fique nas áreas de venda ao público. O piso pode estar molhado e os comerciantes passam com carrinhos de carga.",
-     "obs": "O Kizu abastece os restaurantes de Osaka. Passe pelas peixarias e escolha um lanche. Deixe as porções maiores para o Kuromon, onde o grupo se reúne. O mercado fecha em 17 e 31 de março."
-    },
-    {
      "usa": "2027-03-16/Namba Yasaka",
-     "duracao": "25 min"
+     "duracao": "20 min"
     },
     {
      "usa": "2027-03-16/Kuromon",
-     "duracao": "1h10",
-     "nome": "Mercado Kuromon Ichiba"
-    },
-    {
-     "usa": "2027-03-16/Tempozan Marketplace",
-     "nome": "Almoço no Tempozan Marketplace",
-     "periodo": "Almoço",
-     "duracao": "50 min",
-     "obs": "Almoço no shopping ao lado do aquário. O grupo se divide entre os balcões e se encontra na entrada do Kaiyukan às 13h20.",
-     "horario": "a partir das 11:00"
+     "duracao": "1h20",
+     "nome": "Passeio e almoço no Kuromon Ichiba",
+     "periodo": "Almoço"
     },
     {
      "usa": "2027-03-16/Kaiyukan",
      "nome": "Aquário Kaiyukan",
      "ingresso": 3500,
-     "horario": "entrada prevista às 13:30",
+     "horario": "entrada prevista às 12:15",
      "duracao": "2h30",
      "obs": "O percurso desce em espiral em torno do tanque do Pacífico. Separe duas horas e meia para caminhar com os bebês. O preço varia por data. A conta usa ¥3.500 por adulto.",
      "terreno": "Carrinhos de até 85 cm de largura podem entrar, com elevadores indicados pela equipe. Malas grandes não entram.",
      "periodo": "Tarde"
     },
     {
+     "periodo": "Tarde",
+     "nome": "LUCUA SOUTH • Star Wars Store, Nintendo e Pokémon",
+     "area": "Umeda",
+     "ingresso": 0,
+     "horario": "Star Wars e Nintendo das 10:00 às 20:00",
+     "duracao": "1h30",
+     "bebe": "CARRINHO OK",
+     "terreno": "Peçam à equipe o acesso por elevador. Com três carrinhos, combinem o reencontro antes de se dividir.",
+     "obs": "Comecem pela Star Wars Store no 12º andar. A loja tem quatro ambientes inspirados nos filmes e uma bancada para personalizar bolsas. A Nintendo OSAKA fica no 13º. O Pokémon Center prevê reabrir no 12º por volta de março. Confiram a data antes de ir. Se estiver fechado, o grupo terá outras duas oportunidades em Tóquio, em 26 e 29/03."
+    },
+    {
      "usa": "2027-03-16/Umeda Sky",
-     "duracao": "1h35"
+     "duracao": "1h15"
     },
     {
      "periodo": "Noite",
@@ -361,7 +361,7 @@
    "paradas": [
     {
      "usa": "2027-03-16/base",
-     "hora": "08:25"
+     "hora": "08:40"
     },
     {
      "id": "nk",
@@ -372,33 +372,36 @@
      "gmaps": "Nankai Tengachaya Station"
     },
     {
-     "id": "ie",
-     "nome": "Imamiyaebisu (Nankai)",
+     "id": "nb",
      "tipo": "estacao",
-     "lat": 34.65495,
-     "lng": 135.50156,
-     "gmaps": "Imamiyaebisu Station"
-    },
-    {
-     "id": "kz",
-     "ativ": "Mercado Kizu",
-     "tipo": "comida",
-     "lat": 34.657273,
-     "lng": 135.500012,
-     "hora": "08:50",
-     "fim": "09:30",
-     "gmaps": "Osaka Kizu Wholesale Market",
-     "alerta": "Quem quiser dormir mais pega a Nankai até Namba e vai a pé até o leão para as 9h50. Para ir direto ao Kuromon, siga pela Sakaisuji até Nippombashi."
+     "nome": "Namba (Nankai)",
+     "lat": 34.66362,
+     "lng": 135.50184,
+     "gmaps": "Nankai Namba Station, Osaka"
     },
     {
      "usa": "2027-03-16/p2",
-     "hora": "09:50",
-     "fim": "10:15"
+     "hora": "09:15",
+     "fim": "09:35"
     },
     {
      "usa": "2027-03-16/p1",
-     "fim": "11:45",
-     "hora": "10:35"
+     "fim": "11:15",
+     "hora": "09:55",
+     "links": [
+      [
+       "Onde comer e trocar o bebê",
+       "https://kuromon.com/en/information-center/"
+      ],
+      [
+       "Reservar mesa no Kuromon Sanpei",
+       "https://kuromon-sanpei.co.jp/en/3472-2/"
+      ],
+      [
+       "Mapa do mercado",
+       "https://kuromon.com/jp/cms/wp-content/uploads/2026/11/kuromonmap261106.pdf"
+      ]
+     ]
     },
     {
      "usa": "2027-03-16/e9"
@@ -412,17 +415,17 @@
      "gmaps": "Osakako Station"
     },
     {
-     "usa": "2027-03-16/p4",
-     "id": "tp",
-     "hora": "12:30",
-     "fim": "13:20"
-    },
-    {
      "usa": "2027-03-16/p3",
      "id": "kk",
-     "hora": "13:30",
-     "fim": "16:00",
-     "alerta": null
+     "hora": "12:15",
+     "fim": "14:45",
+     "alerta": null,
+     "links": [
+      [
+       "Mapa e serviços do Tempozan",
+       "https://www.kaiyukan.com/thv/marketplace/floor.html"
+      ]
+     ]
     },
     {
      "usa": "2027-03-16/e7",
@@ -430,8 +433,42 @@
      "hora": null
     },
     {
+     "id": "lc",
+     "ativ": "LUCUA SOUTH",
+     "tipo": "compras",
+     "lat": 34.70168,
+     "lng": 135.49683,
+     "hora": "15:35",
+     "fim": "17:05",
+     "gmaps": "Star Wars Store by Benelic Osaka Lucua South",
+     "links": [
+      [
+       "Calendário e senha da LUCUA",
+       "https://www.lucua.jp/south-entry_en/"
+      ],
+      [
+       "Star Wars Store",
+       "https://www.lucua.jp/shopguide/id2045.html"
+      ],
+      [
+       "Nintendo OSAKA",
+       "https://www.lucua.jp/shopguide/id2065.html"
+      ],
+      [
+       "Reabertura do Pokémon Center",
+       "https://www.pokemon.co.jp/sp/osaka_2027/"
+      ]
+     ],
+     "alerta": "Confiram o calendário para 16/03. Se houver controle, peçam a senha geral pelo AirWAIT às 8h do Japão. Depois da chamada, mostrem a senha no 14º andar, mesmo que cheguem à tarde. Algumas lojas têm fila própria. Encontro às 17h05 no térreo, antes de seguir para o mirante.",
+     "compras": [
+      "12º andar, Star Wars Store. Procurem o emblema do TIE Fighter, exclusivo de Osaka, se ainda houver estoque.",
+      "13º andar, Nintendo OSAKA. Priorizem os produtos que querem ver antes de Shibuya.",
+      "12º andar, Pokémon Center Osaka, se a loja já tiver reaberto."
+     ]
+    },
+    {
      "usa": "2027-03-16/p6",
-     "hora": "17:05",
+     "hora": "17:25",
      "fim": "18:40"
     },
     {
@@ -479,31 +516,23 @@
     },
     {
      "de": "nk",
-     "para": "ie",
+     "para": "nb",
      "modo": "trem",
-     "km": 2.1,
-     "min": 5,
+     "km": 3.0,
+     "min": 6,
      "custo": 180,
-     "linha": "Nankai Koya",
+     "linha": "Nankai",
      "cor": "#005CAB",
-     "desc": "Pegue o trem local para Namba. Só os locais da linha Koya param em Imamiyaebisu."
+     "desc": "Peguem um trem comum para Namba e desçam na estação final."
     },
     {
-     "de": "ie",
-     "para": "kz",
-     "modo": "pe",
-     "km": 0.45,
-     "min": 8,
-     "custo": 0,
-     "desc": "Use a saída oeste e siga para o mercado."
-    },
-    {
-     "de": "kz",
+     "de": "nb",
      "para": "p2",
      "modo": "pe",
-     "km": 0.92,
-     "min": 18,
-     "custo": 0
+     "km": 0.8,
+     "min": 15,
+     "custo": 0,
+     "desc": "Sigam para oeste até o santuário. O encontro com quem saiu mais cedo é diante do leão."
     },
     {
      "de": "p2",
@@ -517,16 +546,17 @@
      "de": "p1",
      "para": "e9",
      "modo": "pe",
-     "km": 0.22,
-     "min": 4,
-     "custo": 0
+     "km": 0.4,
+     "min": 7,
+     "custo": 0,
+     "desc": "Às 11h15, saiam pelo lado norte do mercado em direção à estação Nippombashi."
     },
     {
      "de": "e9",
      "para": "ok",
      "modo": "metro",
      "km": 10.1,
-     "min": 24,
+     "min": 25,
      "custo": 290,
      "linha": "Sakaisuji + Chuo",
      "cor": "#814721",
@@ -534,20 +564,12 @@
     },
     {
      "de": "ok",
-     "para": "tp",
-     "modo": "pe",
-     "km": 0.65,
-     "min": 11,
-     "custo": 0
-    },
-    {
-     "de": "tp",
      "para": "kk",
      "modo": "pe",
-     "km": 0.2,
-     "min": 5,
+     "km": 0.7,
+     "min": 12,
      "custo": 0,
-     "desc": "Saiam juntos do shopping. Deixem os códigos de entrada à mão."
+     "desc": "Sigam pela saída 1 até o aquário. Contem com a espera pelos elevadores e deixem os ingressos à mão."
     },
     {
      "de": "kk",
@@ -561,7 +583,7 @@
      "de": "ok",
      "para": "e7",
      "modo": "metro",
-     "km": 11.4,
+     "km": 9.2,
      "min": 25,
      "custo": 290,
      "linha": "Chuo + Midosuji",
@@ -570,12 +592,21 @@
     },
     {
      "de": "e7",
+     "para": "lc",
+     "modo": "pe",
+     "km": 0.45,
+     "min": 10,
+     "custo": 0,
+     "desc": "Sigam as placas para a estação JR Osaka e procurem a ala SOUTH, no edifício South Gate. Usem o elevador indicado pela equipe."
+    },
+    {
+     "de": "lc",
      "para": "p6",
      "modo": "pe",
      "km": 1.15,
      "min": 20,
      "custo": 0,
-     "desc": "Atravesse a estação Osaka em direção ao Grand Front e siga pelo parque Umekita."
+     "desc": "Atravessem a estação Osaka em direção ao Grand Front. Sigam pelo parque Umekita até o Umeda Sky Building."
     },
     {
      "de": "p6",
@@ -627,33 +658,70 @@
    ],
    "alternativas": [
     {
-     "tipo": "corte",
-     "titulo": "Depois da viagem longa, comece pelo Kuromon",
+     "tipo": "extra",
+     "titulo": "Mercado Kizu para quem acordar cedo",
      "refs": [
-      "kz",
-      "p2",
+      "p2"
+     ],
+     "texto": "Para conhecer o atacado, saiam de Tengachaya às 8h05 pela Nankai Koya. Só o trem local para em Imamiyaebisu. Caminhem 8 minutos e visitem as peixarias das 8h30 às 8h55. Depois são 18 minutos a pé até o leão de Namba Yasaka, onde o grupo se reúne às 9h15. O piso pode estar molhado. A maioria das bancas de atacado fecha por volta das 11h. Para almoçar com o grupo, sigam do santuário ao Kuromon.",
+     "ponto": {
+      "nome": "Mercado Kizu",
+      "lat": 34.657273,
+      "lng": 135.500012,
+      "gmaps": "Osaka Kizu Wholesale Market"
+     },
+     "links": [
+      [
+       "Calendário do Kizu",
+       "https://kizu-ichiba.com/calendar/"
+      ],
+      [
+       "Restaurantes do mercado Kizu",
+       "https://kizu-ichiba.com/restaurant/"
+      ]
+     ]
+    },
+    {
+     "tipo": "corte",
+     "titulo": "Se os bebês precisarem de mais sono",
+     "refs": [
       "p1"
      ],
-     "texto": "Para dormir mais, saia de Tengachaya às 10h pela linha Sakaisuji. Desça em Nippombashi e encontre o grupo às 10h35 na entrada norte do mercado. Para ver o leão também, vá de Nankai até Namba e chegue ao santuário às 9h50."
+     "texto": "Peguem a Sakaisuji em Tengachaya por volta das 9h30. Desçam em Nippombashi e encontrem o grupo na entrada norte do Kuromon às 9h55."
     },
     {
      "tipo": "troca",
-     "titulo": "Se o aquário estiver fechado ou esgotado em 16/03",
+     "titulo": "Nakazakicho para quem prefere cafés às lojas",
+     "refs": [
+      "lc"
+     ],
+     "texto": "De Umeda, caminhem até as casas de madeira de Nakazakicho. Há cafés pequenos, brechós e lojas de cerâmica nas vielas. Voltem à LUCUA SOUTH para o encontro das 17h05 no térreo. As ruas são estreitas e alguns cafés têm pouco espaço para carrinhos.",
+     "fotoDe": "2027-03-16-p7",
+     "ponto": {
+      "nome": "Nakazakicho",
+      "lat": 34.7072,
+      "lng": 135.5056,
+      "gmaps": "Nakazakicho, Osaka"
+     }
+    },
+    {
+     "tipo": "troca",
+     "titulo": "Se preferirem almoçar mais tarde ou a sessão das 12h15 esgotar",
      "refs": [
       "kk"
      ],
-     "texto": "Tente outra sessão da tarde e ajuste Umeda. Se o dia esgotar, reserve 30/03 às 14h15. São duas estações de Bentencho a Osakako. Saia do aquário às 16h45 e siga para Shinsaibashi às 17h30. Mantenha o castelo em 31/03. Se já compraram a Universal, o aquário substitui o castelo na tarde de 30/03."
+     "texto": "Com entrada às 12h30, reduzam as lojas em 15 minutos. Para almoçar às 11h30, reservem o aquário às 13h30 e saiam do Kuromon até as 12h20. Visitem a LUCUA das 16h50 às 18h20 e subam ao Umeda Sky já de noite. Se o dia todo esgotar, tentem 30/03 às 14h15, no lugar da primeira parte das compras ou do castelo para quem vai à Universal."
     },
     {
      "tipo": "planob",
      "titulo": "Se chover ou o céu fechar",
      "refs": [
       "p1",
-      "tp",
       "kk",
+      "lc",
       "p6"
      ],
-     "texto": "O mercado, a praça de alimentação e o aquário são cobertos. Antes de subir em Umeda, confira a visibilidade. Com nuvens baixas, jante no Takimi-koji e guarde o mirante para a tarde de 31/03 se esse dia continuar livre do parque."
+     "texto": "O mercado, o aquário e as lojas são cobertos. Com chuva forte, dispensem o Kizu. Antes de subir no Umeda Sky, confiram a visibilidade. Com nuvens baixas, dá para ficar mais tempo nas lojas e jantar no Takimi-koji."
     }
    ],
    "base": "Osaka / Tengachaya"
@@ -3136,7 +3204,7 @@
   },
   "2027-03-30": {
    "titulo": "De Tóquio a Osaka, compras e noite em Dotonbori",
-   "resumo": "Almocem um ekiben a bordo do Shinkansen. Deixem as malas no GRAND PIA 2 e reservem duas horas e meia para Shinsaibashi. Quem gosta de moda de rua e brechós pode ir à Amerikamura. Às 18h, encontro na ponte Ebisubashi para jantar e ver o canal iluminado.",
+   "resumo": "No Shinkansen para Osaka, almocem um ekiben. Deixem as malas em Bentencho e façam compras em Shinsaibashi das 14h10 às 16h40. Depois, escolham entre os brechós da Amerikamura e o canal de Dotonbori ainda de dia, com cruzeiro opcional. Encontro às 18h na ponte Ebisubashi para jantar e ver os letreiros acesos.",
    "centro": [
     35.05,
     137.6
@@ -3181,7 +3249,7 @@
      "bebe": "CARRINHO OK",
      "terreno": "Ruas planas e estreitas, com pouco carro. O Big Step tem elevador.",
      "ingresso": 0,
-     "obs": "Quarteirões de brechós, discos e moda de rua a oeste da galeria, em volta da praça Triangle Park. O shopping Big Step tem fliperama no subsolo, pinball no 3º andar e o brechó Kinji no 2º."
+     "obs": "Quarteirões de brechós, discos e moda de rua a oeste da galeria, em volta da praça Triangle Park. O shopping Big Step tem fliperama no subsolo, pinball no 3º andar e o brechó Kinji no 2º. Para ver o canal de dia, troquem os brechós por uma caminhada até Dotonbori e, se houver reserva, pelo cruzeiro das 17h30."
     },
     {
      "usa": "2027-03-30/Dotonbori",
@@ -3268,12 +3336,32 @@
      "comidas": [
       "Takoyaki nas barracas em volta da praça"
      ],
-     "alerta": "Quem preferir continuar na galeria de Shinsaibashi segue em frente até o canal. Às 18h, os dois grupos se encontram na ponte Ebisubashi."
+     "alerta": "Quem quiser ver Dotonbori de dia pode seguir pela galeria até o canal às 16h40. Para o cruzeiro das 17h30, cheguem ao píer às 17h15 com o ingresso. Os dois grupos se encontram na ponte Ebisubashi às 18h.",
+     "links": [
+      [
+       "Horários e reserva do Tombori",
+       "https://www.ipponmatsu.co.jp/cruise/tombori.html"
+      ],
+      [
+       "Barco com banheiro e cobertura",
+       "https://wondercruise.jp/en/wondercruise/"
+      ]
+     ]
     },
     {
      "usa": "2027-03-30/p5",
      "hora": "18:00",
-     "fim": "20:00"
+     "fim": "20:00",
+     "links": [
+      [
+       "Horários e reserva do Tombori",
+       "https://www.ipponmatsu.co.jp/cruise/tombori.html"
+      ],
+      [
+       "Barco com banheiro e cobertura",
+       "https://wondercruise.jp/en/wondercruise/"
+      ]
+     ]
     },
     {
      "id": "e5",
@@ -3456,6 +3544,26 @@
       "p5"
      ],
      "texto": "A Shinsaibashi-suji e a Ebisubashi-suji são galerias cobertas que chegam até a beira do canal. Pule a Amerikamura, jante em uma casa da própria galeria e deixe a caminhada junto à água para 31/03, depois do jantar em Namba."
+    },
+    {
+     "usa": "2027-03-16/alt3",
+     "tipo": "troca",
+     "titulo": "Dotonbori de dia e cruzeiro Tombori às 17h30",
+     "refs": [
+      "am",
+      "p5"
+     ],
+     "texto": "No lugar da Amerikamura, caminhem até o canal às 16h40. Com ingresso em mãos, cheguem às 17h15 ao píer Tazaemonbashi, diante da roda amarela do Don Quijote. O barco das 17h30 volta às 17h50. Para 13 pessoas, enviem o formulário de grupo por fax e confirmem onde guardar os carrinhos. A operadora recebe pedidos com três meses de antecedência. Adulto ¥2.000 e um bebê grátis por adulto. Para pagar a tarifa estudantil de ¥1.000 em grupo, consultem a operadora sobre o formulário escolar. Sem barco, sigam a pé até a ponte Ebisubashi.",
+     "links": [
+      [
+       "Horários e reserva do Tombori",
+       "https://www.ipponmatsu.co.jp/cruise/tombori.html"
+      ],
+      [
+       "Barco com banheiro e cobertura",
+       "https://wondercruise.jp/en/wondercruise/"
+      ]
+     ]
     }
    ]
   },
@@ -3846,6 +3954,21 @@
       "lat": 34.710466,
       "lng": 135.511433,
       "gmaps": "Osaka Museum of Housing and Living"
+     }
+    },
+    {
+     "tipo": "troca",
+     "titulo": "Almoço em Dotonbori depois do castelo",
+     "refs": [
+      "mo",
+      "p4"
+     ],
+     "texto": "Para almoçar no canal em vez do shopping de Morinomiya, saiam da praça do castelo às 11h30. De Morinomiya, peguem a Chuo até Hommachi e a Midosuji até Namba. Perto da ponte Ebisubashi, provem udon ou okonomiyaki das 12h35 às 13h35. Sigam a pé para Den Den Town e voltem a Namba Parks até as 15h55.",
+     "ponto": {
+      "nome": "Ponte Ebisubashi",
+      "lat": 34.669,
+      "lng": 135.5013,
+      "gmaps": "Ebisubashi, Dotonbori, Osaka"
      }
     }
    ],
@@ -4578,13 +4701,23 @@
      "hora": "13:00",
      "fim": "16:45",
      "gmaps": "Warner Bros. Studio Tour Tokyo",
-     "alerta": "A entrada vale até as 13h30, e quem sai não volta. Saia da loja às 16h45: depois das 16h50, pule o observatório e vá direto ao jantar.",
+     "alerta": "A entrada vale até as 13h30. Quem sai do estúdio não pode voltar. Às 16h45, escolham a Oedo para o observatório ou a Seibu para a Star Wars Store de Ikebukuro. Se atrasarem, sigam direto para o jantar em Shinjuku.",
      "must": [
       "Grande Salão de Hogwarts, Beco Diagonal e Plataforma 9¾ com o Expresso de Hogwarts",
       "Fotos em vassoura e gravação em quadro que se mexe"
      ],
      "comidas": [
       "Backlot Café, na metade do percurso, por volta das 15h: cerveja amanteigada sem álcool e lanches"
+     ],
+     "links": [
+      [
+       "Star Wars no PARCO de Ikebukuro",
+       "https://en.ikebukuro.parco.jp/shop/detail/?cd=031543"
+      ],
+      [
+       "Acesso ao estúdio pela Seibu",
+       "https://www.wbstudiotour.jp/en/plan-your-visit/location/"
+      ]
      ]
     },
     {
@@ -4844,17 +4977,28 @@
     },
     {
      "tipo": "troca",
-     "titulo": "Ikebukuro, se o estúdio mudar de dia",
+     "titulo": "Star Wars Store de Ikebukuro depois do Harry Potter",
      "refs": [
-      "hp"
+      "hp",
+      "p3"
      ],
-     "texto": "De Shinjuku são 6 minutos pela JR, por ¥199. O Pokémon Center Mega Tokyo, no Sunshine City, abre das 10h às 20h; a animate, das 10h às 21h; e a Star Wars Store, no Parco, das 11h às 21h. O circuito a pé soma 1,8 km.",
+     "texto": "Quem quiser conhecer a segunda Star Wars Store pode trocar o observatório e a caminhada por Shinjuku pela loja. Saiam do estúdio às 16h45 e peguem o trem direto da Seibu em Toshimaen para Ikebukuro. A viagem leva cerca de 17 minutos. Visitem o 6º andar do prédio principal do PARCO das 17h40 às 18h30. Procurem o emblema da Millennium Falcon, exclusivo desta filial e sujeito a estoque. Às 18h30, sigam pela JR Yamanote até Shinjuku. Usem a saída leste e encontrem a família no Mo-Mo-Paradise às 19h25. Se o estúdio passar para 27/03, aproveitem a tarde livre em Ikebukuro para visitar também a animate e o Pokémon Center Mega Tokyo, no Sunshine City.",
      "ponto": {
-      "nome": "Pokémon Center Mega Tokyo",
-      "lat": 35.7289,
-      "lng": 139.7193,
-      "gmaps": "Pokemon Center Mega Tokyo"
-     }
+      "nome": "STAR WARS STORE by BENELIC, Ikebukuro PARCO",
+      "lat": 35.73064,
+      "lng": 139.71227,
+      "gmaps": "STAR WARS STORE by BENELIC Ikebukuro PARCO"
+     },
+     "links": [
+      [
+       "Star Wars no PARCO de Ikebukuro",
+       "https://en.ikebukuro.parco.jp/shop/detail/?cd=031543"
+      ],
+      [
+       "Acesso ao estúdio pela Seibu",
+       "https://www.wbstudiotour.jp/en/plan-your-visit/location/"
+      ]
+     ]
     },
     {
      "usa": "2027-03-25/alt1",
@@ -5943,8 +6087,8 @@
    ]
   },
   "2027-03-29": {
-   "titulo": "Meiji Jingu, Harajuku e Shibuya do alto",
-   "resumo": "Bosque e jardim do Meiji Jingu, Takeshita, okonomiyaki no almoço e a descida da Omotesando até o Parco e o cruzamento de Shibuya. Do bosque a Shibuya são 4 km a pé, no mesmo sentido. O Shibuya Sky fecha a tarde, com o pôr do sol às 18h.",
+   "titulo": "Meiji Jingu, Harajuku e as lojas de Shibuya",
+   "resumo": "Saiam de Ojima às 8h para conhecer o Meiji Jingu e a Takeshita-dori. Depois do almoço na Sakura-tei, desçam de Omotesando até Shibuya. Das 14h às 16h15, o grupo tem tempo para Nintendo, Pokémon, Jump Shop e Capcom no Parco. Quem gosta de discos pode ir à Tower Records. Encontro no Hachiko às 16h25 e Shibuya Sky às 17h.",
    "centro": [
     35.6664,
     139.701
@@ -5954,14 +6098,14 @@
     {
      "usa": "2027-03-29/Meiji Jingu",
      "nome": "Santuário Meiji Jingu",
-     "duracao": "40 min"
+     "duracao": "35 min"
     },
     {
      "periodo": "Manhã",
      "nome": "Jardim interno do Meiji Jingu",
      "area": "Harajuku",
      "horario": "09:00–16:30",
-     "duracao": "40 min",
+     "duracao": "35 min",
      "bebe": "CARRINHO C/ ESFORÇO",
      "terreno": "Trilhas estreitas de terra: use canguru ou reveze o carrinho na alameda do santuário.",
      "ingresso": 500,
@@ -5970,34 +6114,35 @@
     {
      "usa": "2027-03-29/Takeshita-dori",
      "periodo": "Manhã",
-     "duracao": "40 min"
+     "duracao": "35 min"
     },
     {
      "usa": "2027-03-29/Omotesando",
      "periodo": "Tarde",
      "nome": "Omotesando, Kiddy Land e Fender",
-     "duracao": "1h10"
+     "duracao": "1h"
     },
     {
      "usa": "2027-03-29/Shibuya Parco",
      "periodo": "Tarde",
-     "duracao": "1h25"
+     "duracao": "2h15",
+     "nome": "Shibuya Parco, Nintendo TOKYO e Pokémon Center"
     },
     {
      "usa": "2027-03-29/Shibuya Crossing",
      "periodo": "Tarde",
-     "duracao": "20 min"
+     "duracao": "10 min"
     },
     {
      "usa": "2027-03-29/SHIBUYA SKY",
      "periodo": "Tarde",
-     "duracao": "1h30"
+     "duracao": "1h40"
     }
    ],
    "paradas": [
     {
      "usa": "2027-03-29/base",
-     "hora": "08:45"
+     "hora": "08:00"
     },
     {
      "id": "e1",
@@ -6006,7 +6151,7 @@
      "lat": 35.689769,
      "lng": 139.835076,
      "gmaps": "Ojima Station, Koto",
-     "hora": "08:51"
+     "hora": "08:06"
     },
     {
      "id": "e2",
@@ -6024,14 +6169,14 @@
      "lat": 35.67,
      "lng": 139.703,
      "gmaps": "Meiji-jingumae Station Exit 2",
-     "hora": "09:29",
+     "hora": "08:44",
      "aprox": true
     },
     {
      "usa": "2027-03-29/p1",
      "ativ": "Santuário Meiji",
-     "hora": "09:45",
-     "fim": "10:25"
+     "hora": "09:00",
+     "fim": "09:35"
     },
     {
      "id": "gy",
@@ -6039,8 +6184,8 @@
      "tipo": "parque",
      "lat": 35.673791,
      "lng": 139.700291,
-     "hora": "10:30",
-     "fim": "11:10",
+     "hora": "09:40",
+     "fim": "10:15",
      "gmaps": "Meiji Jingu Gyoen",
      "must": [
       "Lago sul e a casa de chá",
@@ -6049,8 +6194,8 @@
     },
     {
      "usa": "2027-03-29/p2",
-     "hora": "11:30",
-     "fim": "12:10"
+     "hora": "10:35",
+     "fim": "11:10"
     },
     {
      "id": "al",
@@ -6058,30 +6203,30 @@
      "tipo": "comida",
      "lat": 35.6707,
      "lng": 139.7076,
-     "hora": "12:15",
-     "fim": "13:25",
+     "hora": "11:15",
+     "fim": "12:25",
      "gmaps": "Sakura-tei, Harajuku",
-     "texto": "Okonomiyaki feito na chapa da mesa, em uma casa de 210 lugares com paredes pintadas por artistas. O rodízio do almoço dura 90 minutos e custa ¥2.200, com uma bebida. Recebe bebês e tem trocador; reserve pela internet para sentar o grupo junto."
+     "texto": "Reservem a mesa para 13 às 11h15 e avisem dos bebês. Peçam o okonomiyaki à la carte para fazer na chapa da mesa. O rodízio leva 90 minutos e o grupo terá 70 minutos para almoçar. A casa tem trocador. Telefone +81 3 3479 0039."
     },
     {
      "usa": "2027-03-29/p3",
      "ativ": "Omotesando, Kiddy Land",
-     "hora": "13:35",
-     "fim": "14:45"
+     "hora": "12:35",
+     "fim": "13:35"
     },
     {
      "usa": "2027-03-29/p4",
-     "hora": "15:05",
-     "fim": "16:30"
+     "hora": "14:00",
+     "fim": "16:15"
     },
     {
      "usa": "2027-03-29/p5",
-     "hora": "16:40",
-     "fim": "17:00"
+     "hora": "16:25",
+     "fim": "16:35"
     },
     {
      "usa": "2027-03-29/p6",
-     "hora": "17:10",
+     "hora": "17:00",
      "fim": "18:40"
     },
     {
@@ -6212,27 +6357,27 @@
      "para": "p4",
      "modo": "pe",
      "km": 1.4,
-     "min": 20,
+     "min": 25,
      "custo": 0,
-     "desc": "Descida pela Cat Street, arborizada e sem carros."
+     "desc": "Sigam pela Cat Street em direção a Shibuya. Entrem no Parco e subam de elevador ao 6º andar."
     },
     {
      "de": "p4",
      "para": "p5",
      "modo": "pe",
      "km": 0.5,
-     "min": 8,
+     "min": 10,
      "custo": 0,
-     "desc": "A Tower Records fica no caminho."
+     "desc": "Do Parco ou da Tower Records, desçam para o cruzamento e atravessem em direção à estátua do Hachiko."
     },
     {
      "de": "p5",
      "para": "p6",
      "modo": "pe",
      "km": 0.3,
-     "min": 4,
+     "min": 10,
      "custo": 0,
-     "desc": "O Scramble Square é o prédio colado à estação."
+     "desc": "Sigam as placas do Shibuya Scramble Square. O elevador leva à entrada do mirante, no 14º andar."
     },
     {
      "de": "p6",
@@ -6304,7 +6449,7 @@
      "refs": [
       "p2"
      ],
-     "texto": "A rua de 350 m não comporta carrinho. Do Meiji Jingu, siga direto para o almoço pela Meiji-dori: poupa 40 minutos e o trecho mais cheio do dia."
+     "texto": "Se a rua estiver cheia, contornem a Takeshita-dori pelo lado da Meiji-dori e aproveitem para fazer uma pausa com os bebês. Mantenham a reserva da Sakura-tei às 11h15."
     },
     {
      "usa": "2027-03-29/alt3",
@@ -6426,16 +6571,15 @@
   },
   "2027-03-16": {
    "p1": {
-    "obs": "O Kuromon tem 580 m de galeria coberta. Comecem pelo lado da estação Nippombashi e combinem a volta ao mesmo ponto às 11h45. Escolham duas ou três bancas para provar frutos do mar e frutas.",
+    "obs": "Percorram a galeria das 9h55 às 10h25. Para almoçarem juntos, consultem o Kuromon Sanpei com antecedência sobre uma mesa às 10h30 para 13 pessoas, incluindo três bebês. O restaurante tem cinco cadeirões por ordem de chegada. Quem montar o almoço nas bancas pode comer na área gratuita do Information Center, na rua do polvo.",
     "horario": "09:00–18:00; muitas bancas fecham às 17:00",
-    "terreno": "O corredor fica cheio perto do almoço. Dividam-se em grupos pequenos e comam junto à banca que serviu a porção.",
-    "alerta": "Encontro às 10h35 na entrada norte da galeria, perto da saída 10 de Nippombashi. Usem o elevador da estação com os carrinhos.",
+    "terreno": "Corredor coberto e plano. Há banheiro e trocador no feminino do Information Center. Revezem as mesas se o grupo precisar se dividir.",
+    "alerta": "Às 11h10, todos na entrada norte do mercado, perto da estação Nippombashi. Saiam até as 11h15 para chegar ao aquário com folga.",
     "must": null,
     "comidas": [
-     "Ostra grelhada na hora, ¥500–800",
-     "Espeto de wagyu na brasa, ¥800–1.500",
-     "Sashimi de atum, ¥600–1.200",
-     "Melão fatiado, ¥500"
+     "Kuromon Sanpei, com tigelas de arroz e peixe, sushi e pratos prontos",
+     "Bentôs e acompanhamentos no Nakagawa",
+     "Carne de Matsusaka no Nikuhoshi e frutas nas bancas"
     ]
    },
    "p2": {
@@ -6455,27 +6599,18 @@
     ]
    },
    "base": {
-    "alerta": "À noite, volte de metrô ou trem até Tengachaya e siga pela avenida, com a galeria e o comércio abertos. O bairro de Kamagasaki, ao norte, entre Shin-Imamiya e Dobutsuen-mae, não é caminho a pé."
+    "alerta": "Às 8h, confiram a senha da LUCUA SOUTH para a tarde. Quem escolheu passar no Kizu sai por volta das 8h05. Os demais saem às 8h40 e vão direto a Namba."
    },
    "kk": {
     "obs": "O percurso desce em espiral, do túnel Aqua Gate ao tanque do Pacífico. Procure o tubarão-baleia em mais de um andar. Reserve tempo para as pausas dos bebês. O preço varia por data e a estimativa usa ¥3.500 por adulto.",
     "terreno": "Carrinhos de até 85 cm de largura, com cinto e trava nas rodas, podem entrar. Sigam os elevadores indicados pela equipe ou estacionem o carrinho à esquerda da bilheteria.",
-    "alerta": "Reserve a entrada das 13h30 para 16/03. Confirme o calendário a partir de 14/02 no Japão. Façam o almoço antes de entrar, pois o ingresso vale para uma entrada.",
+    "alerta": "A partir de 14/02 no Japão, procurem ingressos para 16/03 às 12h15. Levem um lanche para a saída do aquário. O shopping Tempozan Marketplace, ao lado, tem praça de alimentação. A sala para bebês fica no 3º andar.",
     "must": [
      "Tubarão-baleia do tanque central",
      "Túnel Aqua Gate"
     ],
     "compras": [
      "Pelúcia de tubarão-baleia na loja"
-    ]
-   },
-   "tp": {
-    "obs": "No Tempozan Marketplace, a praça Naniwa Kuishinbo Yokocho recria as ruas de Osaka dos anos 1960. Dividam os pedidos entre os balcões. Às 13h20, todos seguem para o aquário.",
-    "terreno": "Shopping com elevador e sala para bebês no 3º andar.",
-    "alerta": null,
-    "must": null,
-    "comidas": [
-     "Takoyaki, okonomiyaki e kushikatsu, ¥600–1.100 o prato"
     ]
    }
   },
@@ -7189,10 +7324,10 @@
   },
   "2027-03-29": {
    "base": {
-    "alerta": "Leve os passaportes: a entrada do Shibuya Sky confere os documentos de quem comprou no site para estrangeiros."
+    "alerta": "A saída coincide com o movimento de segunda-feira no metrô. Combinem o reencontro em Meiji-jingumae se precisarem usar vagões ou trens diferentes. Levem os passaportes para o Shibuya Sky."
    },
    "p1": {
-    "obs": "Santuário no meio de um bosque de 100.000 árvores, plantadas à mão em 1920 com doações de todo o Japão. A visita pede cerca de 40 minutos, fora a caminhada pelo bosque.",
+    "obs": "O santuário fica no meio de um bosque plantado em 1920 com árvores doadas por todo o Japão. Reservem 35 minutos para o pátio e os portões. A caminhada pelo bosque já está prevista no trajeto.",
     "horario": "em março, 05:40–17:20",
     "terreno": "Caminho de 1 km sob as árvores. Siga as lajes de pedra das bordas e evite o cascalho do centro.",
     "must": [
@@ -7202,11 +7337,12 @@
     "comidas": null
    },
    "p2": {
-    "obs": "Rua de 350 m de moda jovem e papelaria kawaii, com crepes. As lojas abrem às 11h.",
-    "horario": "lojas 11:00–20:00",
-    "terreno": "São 3 m de largura, sem espaço para carrinho em nenhum horário. Use canguru, ou contorne pela Meiji-dori, paralela e larga.",
+    "obs": "Comecem pelas fotos nas cabines da Purikura Land NOA, no subsolo junto à entrada da rua. Sigam pelas vitrines de moda jovem e papelaria. Muitas lojas abrem às 11h. Para o almoço, saiam pela outra ponta às 11h10.",
+    "horario": "Purikura Land NOA a partir das 08:00. Lojas por volta das 11:00.",
+    "terreno": "A rua é estreita. Usem o canguru ou contornem o trecho mais cheio para chegar ao restaurante.",
     "must": [
-     "Purikura, cabines de foto com efeitos, no subsolo do prédio da entrada"
+     "Cabines de purikura com efeitos de foto",
+     "Lojas de moda e papelaria kawaii"
     ],
     "comidas": [
      "Crepe de morango com chantilly, em cone de papel",
@@ -7214,7 +7350,7 @@
     ]
    },
    "p3": {
-    "obs": "Avenida arborizada de grifes e arquitetura. A Kiddy Land e a Fender Flagship Tokyo, com quatro andares e café, ficam a 5 minutos uma da outra. Depois, a Cat Street desce até Shibuya, sem carros e com lojas pequenas.",
+    "obs": "A Kiddy Land e a Fender Flagship Tokyo ficam a cerca de cinco minutos uma da outra. Para aproveitar a hora em Omotesando, dividam-se entre brinquedos e instrumentos. Às 13h35, encontrem-se na entrada da Kiddy Land para descer pela Cat Street.",
     "terreno": "Calçada larga. A Kiddy Land tem elevador.",
     "must": [
      "Kiddy Land: cinco andares de brinquedos, com Snoopy, Studio Ghibli, Sanrio e Rilakkuma",
@@ -7227,29 +7363,34 @@
     "horario": "lojas 11:00–20:00; Kiddy Land até 21:00"
    },
    "p4": {
-    "obs": "No 6º andar do Parco ficam Nintendo TOKYO, Pokémon Center Shibuya, Jump Shop e Capcom Store. Ao chegar, retire a senha do andar e use a espera para visitar a Tower Records, a 300 m, com nove andares de CD e vinil. A fila do Pokémon Center pode chegar a duas horas.",
-    "horario": "Parco 11:00–21:00 · Nintendo e Pokémon 10:00–21:00",
+    "obs": "Reservem as 2h15 para o 6º andar do Shibuya Parco. Ao chegar, confiram as filas da Nintendo TOKYO e do Pokémon Center Shibuya. Se uma loja distribuir senhas, peguem a de vocês e usem a espera para a Jump Shop e a Capcom Store. Quem prefere CDs e vinis pode fazer a Tower Records em paralelo, a cerca de 300 m.",
+    "horario": "Nintendo, Pokémon, Jump Shop e Capcom das 10:00 às 21:00",
     "terreno": "O Parco tem elevador em todos os andares e fraldário. Na Tower Records, há elevador e corredores apertados.",
     "must": [
-     "Terraço gratuito no último andar do Parco, com vista da cidade"
+     "Nintendo TOKYO e Pokémon Center Shibuya, no 6º andar",
+     "Jump Shop e Capcom Store no mesmo andar",
+     "Se sobrar tempo, terraço gratuito no alto do Parco"
     ],
     "comidas": [
-     "Restaurantes do 10º andar do Parco",
-     "Café do 8º andar da Tower Records, com mesa grande e vista da rua"
+     "Na pausa, procurem um café no Parco ou perto da Tower Records."
+    ],
+    "alerta": "Às 16h, terminem as compras e sigam aos caixas. Saiam das lojas até as 16h15. Os dois grupos se encontram junto à estátua do Hachiko às 16h25.",
+    "compras": [
+     "Para personalizar uma camiseta no Pokémon Design Lab, consultem a equipe logo na chegada. Confirmem se há vaga e se dá para retirar a peça antes das 16h."
     ]
    },
    "p5": {
-    "obs": "Encontro das 13 pessoas na estátua do Hachiko, o cão que esperou o dono por nove anos, e travessia do cruzamento. Do alto, ele aparece inteiro no Shibuya Sky, em seguida.",
+    "obs": "Atravessem o cruzamento em direção à estação. Reencontro às 16h25 junto à estátua do Hachiko. Se a fila para a foto estiver longa, fotografem de lado e saiam às 16h35 em direção ao Shibuya Scramble Square.",
     "horario": "aberto 24 horas",
-    "terreno": "Cruzamento plano. Espere o sinal e atravesse com os três carrinhos juntos.",
+    "terreno": "Esperem o sinal e sigam em grupos pequenos com os carrinhos. Se alguém se atrasar, o próximo encontro é às 16h45 na entrada do Shibuya Sky, no 14º andar.",
     "must": null,
     "comidas": null
    },
    "p6": {
-    "obs": "Terraço aberto a 229 m. Entrando às 17:10, o grupo vê a luz do dia, o pôr do sol às 18:00 e a cidade acesa. A partir de 12 anos paga-se como adulto: são dez ingressos, e os três bebês não pagam.",
+    "obs": "A entrada prevista é às 17h. Do terraço a 229 m, procurem o cruzamento que acabaram de atravessar. O sol se põe por volta das 18h. A partir de 12 anos, a tarifa é de adulto. Os três bebês entram de graça.",
     "horario": "10:00–22:30 (última entrada 21:20)",
-    "terreno": "Carrinho não sobe ao terraço nem circula no prédio: a casa empresta um para o andar envidraçado. No terraço, colo ou canguru.",
-    "alerta": "Bolsa, mochila, tripé, guarda-chuva e chapéu ficam nos armários do 46º andar, com moeda de ¥100 devolvida. O celular sobe com alça. Com chuva ou vento forte o terraço fecha e resta o mirante interno. Chegue 15 minutos antes.",
+    "terreno": "Os carrinhos da família ficam fora do terraço. Levem os cangurus. O mirante empresta poucos carrinhos próprios para crianças de até 18 kg que já se sentam sozinhas. Com eles, o acesso a certas áreas do terraço é limitado.",
+    "alerta": "Cheguem à entrada do 14º andar às 16h45, 15 minutos antes do horário previsto. Guardem bolsas, mochilas, tripés, guarda-chuvas e chapéus nos armários do 46º andar. A moeda de ¥100 é devolvida. Com chuva ou vento forte, o mirante interno pode ser a única área aberta.",
     "must": [
      "SKY EDGE, o canto sobre o cruzamento: vá primeiro, porque a fila da foto cresce"
     ],
@@ -7314,7 +7455,7 @@
      "Okonomiyaki e takoyaki, criados em Osaka",
      "Ramen do Kinryu, com o dragão verde na fachada"
     ],
-    "obs": "Jantem perto da ponte Ebisubashi e passeiem pelo canal depois que os letreiros acenderem. A viela de pedra de Hozenji Yokocho fica a poucos minutos a pé. Combinem o encontro na ponte, pois a data de volta do letreiro do Glico ainda depende da obra."
+    "obs": "Com luz do dia, procurem o caranguejo do Kani Doraku e as fachadas da rua de restaurantes. Depois do jantar, voltem à margem do canal para os reflexos dos letreiros. Se o Glico ainda estiver em obras, usem a ponte Ebisubashi como referência. A viela de pedra de Hozenji Yokocho fica a poucos minutos a pé."
    }
   },
   "2027-03-31": {
@@ -7406,9 +7547,8 @@
    "p1": "o mercado Kuromon",
    "p2": "o santuário Namba Yasaka",
    "p6": "o Umeda Sky",
-   "kz": "o mercado Kizu",
    "kk": "o Kaiyukan",
-   "tp": "o Tempozan Marketplace"
+   "lc": "a LUCUA SOUTH"
   },
   "2027-03-17": {
    "p2": "o Shitennoji",
@@ -7797,9 +7937,9 @@
     "osaka"
    ],
    "titulo": "Osaka em duas estadias",
-   "texto": "Em 16/03, o grupo visita o Kuromon, o aquário e o Umeda Sky. Em 17/03, o santuário, o templo e o almoço em Tennoji deixam o fim da tarde livre para o sumô. As compras de Shinsaibashi ficam em 30/03 e o castelo em 31/03. No dia do voo, o Museu da Moradia abre às 10h.",
+   "texto": "Em 16/03, o grupo visita o Kuromon, o aquário, a LUCUA SOUTH e o Umeda Sky. Em 17/03, o santuário, o templo e o almoço em Tennoji deixam o fim da tarde livre para o sumô. As compras de Shinsaibashi ficam em 30/03 e o castelo em 31/03. No dia do voo, o Museu da Moradia abre às 10h.",
    "universal": {
-    "texto": "Kuromon, aquário e Umeda Sky em 16/03. Sumiyoshi, Shitennoji e sumô opcional em 17/03. Em 30/03, visitem o castelo, façam compras em Shinsaibashi e jantem em Dotonbori. A Universal ocupa 31/03. O museu abre às 10h no dia do voo."
+    "texto": "Kuromon, aquário, LUCUA SOUTH e Umeda Sky em 16/03. Sumiyoshi, Shitennoji e sumô opcional em 17/03. Em 30/03, visitem o castelo, façam compras em Shinsaibashi e jantem em Dotonbori. A Universal ocupa 31/03. O museu abre às 10h no dia do voo."
    }
   },
   "4": {
@@ -7819,7 +7959,7 @@
     "kyoto"
    ],
    "titulo": "Onde o carrinho não entra",
-   "texto": "Canguru obrigatório no Monkey Park, nos dois teamLab, no Shibuya Sky e no Sannenzaka. Pontocho e Omoide Yokocho são becos sem espaço para carrinho. O estúdio do Harry Potter e o Kaiyukan aceitam carrinho, este de até 85 cm de largura. O Castelo de Osaka guarda os carrinhos na entrada da torre."
+   "texto": "Levem os cangurus ao Monkey Park, aos dois teamLab, ao Shibuya Sky e à Sannenzaka. Os carrinhos da família ficam fora do terraço do Shibuya Sky. Pontocho e Omoide Yokocho são becos sem espaço para carrinho. O estúdio do Harry Potter e o Kaiyukan aceitam carrinho, este de até 85 cm de largura. O Castelo de Osaka guarda os carrinhos na entrada da torre."
   },
   "8": {
    "pacotes": [

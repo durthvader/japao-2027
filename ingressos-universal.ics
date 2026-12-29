@@ -174,10 +174,10 @@ DTEND:20270213T153000Z
 SUMMARY:Consultar venda: Aquário Kaiyukan
 DESCRIPTION:A venda começa 30 dias antes\, em 14/02 no Japão. Consulte
   o site a partir do meio-dia de 13/02 em Fortaleza. A hora de abertura d
- epende do aquário.\nReserve a entrada de 16/03 às 13h30. Depois do alm
- oço no Tempozan\, fiquem no aquário até as 16h para sair a tempo do U
- meda Sky.\nPreço: até ¥3.500 por adulto.\nhttps://www.kaiyukan.com/in
- fo/ticket/kaiyukan/
+ epende do aquário.\nReservem o Kaiyukan para 16/03 às 12h15. Saiam do
+  Kuromon às 11h15. A visita vai até as 14h45\, com tempo para as lojas
+  da LUCUA SOUTH e o pôr do sol no Umeda Sky.\nPreço: até ¥3.500 por
+  adulto.\nhttps://www.kaiyukan.com/info/ticket/kaiyukan/
 URL:https://www.kaiyukan.com/info/ticket/kaiyukan/
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -330,7 +330,7 @@ SUMMARY:Consultar venda: Mesas para 13 em Tóquio
 DESCRIPTION:Um mês antes\, a partir de 25/02.\nQuatro refeições do rot
  eiro têm casa indicada para o grupo: 25/03 às 19h25\, em Shinjuku\; 26
  /03 às 18h30\, no Solamachi\; 27/03 às 18h25\, no KITTE\; e 29/03 às
-  12h15\, na Sakura-tei. Telefones e lugares estão na página de cada di
+  11h15\, na Sakura-tei. Telefones e lugares estão na página de cada di
  a.
 BEGIN:VALARM
 ACTION:DISPLAY
