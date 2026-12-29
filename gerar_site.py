@@ -435,6 +435,7 @@ def associar_atividades(dias, mapas):
                     % (dia['data'], par['ativ'],
                        ' | '.join(dia['atividades'][k]['nome'] for k in achou)))
             par['ai'] = achou[0]
+        viagem.numerar(g['paradas'])
 
 
 def dados_dia(dia, mapas, fotos, bilhetes):

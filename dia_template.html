@@ -205,12 +205,6 @@ body {
   box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 55%, var(--line)), 0 0 0 4px var(--bg);
 }
 
-.tl-no.ponto {
-  width: 12px;
-  height: 12px;
-  margin-top: 19px;
-}
-
 @media screen {
   :root[data-theme="dark"] .tl-no:not(.menor) { color: #14231f; background: var(--c); }
   :root[data-theme="dark"] .tl-ponta .tl-no { color: var(--t); background: var(--surface); }
@@ -1155,7 +1149,7 @@ __SELETOR_OSAKA__
       <div class="day-map-content">
         <div id="day-map" class="map-container" role="region" aria-label="Mapa de __TITULO__"></div>
         <p class="map-legend">
-          <span><i class="legend-dot" aria-hidden="true"></i>Parada, na ordem do programa</span>
+          <span><i class="legend-dot" aria-hidden="true"></i>Visitas e refeições na ordem do dia</span>
           <span><i class="legend-dot lodging" aria-hidden="true"></i>Hospedagem e transporte</span>
           <span id="legendStationItem" hidden><b class="station-legend-symbol" aria-hidden="true"></b>Estação</span>
           <span id="legendAltItem" hidden><i class="legend-dot alternative" aria-hidden="true"></i>Alternativa</span>
@@ -1236,10 +1230,8 @@ const ehEscuro = () => window.JP27Shared
 /* ---- indice das paradas: passeios recebem número, transporte e hospedagem recebem ícone ---- */
 const P = {};
 GEO.paradas.forEach(p => { P[p.id] = p; });
-const SEM_NUMERO = { base: 1, hospedagem: 1, evento: 1, estacao: 1 };
 const at = (p) => p && p.ai != null ? DIA.atividades[p.ai] : null;
 const nomeDe = (p) => !p ? "" : (p.nome || (at(p) ? at(p).nome : p.id));
-GEO.paradas.filter(p => p.ai != null && !SEM_NUMERO[p.tipo]).forEach((p, i) => { p.n = i + 1; });
 const ic = (nome, cls) => `<svg class="ic${cls ? " " + cls : ""}" aria-hidden="true"><use href="#i-${nome}"/></svg>`;
 
 function iconeParada(p) {
@@ -1347,13 +1339,30 @@ if (GEO.passe) {
 }
 
 {
-  const seq = GEO.paradas.filter(p => p.ai != null && p.tipo !== "base").map(p => co(p) || p.gmaps || nomeDe(p));
-  if (seq.length >= 2) {
-    el("gdia").href = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(seq[0]) +
-      "&destination=" + encodeURIComponent(seq[seq.length - 1]) +
-      "&waypoints=" + seq.slice(1, -1).map(encodeURIComponent).join("%7C") + "&travelmode=driving";
-  } else {
-    el("gdia").hidden = true;
+  const seq = GEO.paradas.filter(p => p.tipo !== "base" && (p.n || p.ai != null));
+  // O Google Maps aceita 3 locais intermediários no navegador móvel e 9 no computador.
+  // O destino de cada trecho é a origem do próximo.
+  const passo = matchMedia("(pointer: coarse)").matches || innerWidth <= 760 ? 4 : 10;
+  const partes = Math.ceil((seq.length - 1) / passo);
+  const primeiro = el("gdia");
+  primeiro.hidden = partes < 1;
+  let anterior = primeiro;
+  for (let i = 0; i < partes; i++) {
+    const pontos = seq.slice(i * passo, i * passo + passo + 1);
+    const locais = pontos.map(p => encodeURIComponent(co(p) || p.gmaps || nomeDe(p)));
+    const link = i ? primeiro.cloneNode(true) : primeiro;
+    if (i) {
+      link.removeAttribute("id");
+      anterior.after(link);
+    }
+    link.href = "https://www.google.com/maps/dir/?api=1&origin=" + locais[0] +
+      "&destination=" + locais.at(-1) +
+      (locais.length > 2 ? "&waypoints=" + locais.slice(1, -1).join("%7C") : "") + "&travelmode=driving";
+    if (partes > 1) {
+      link.firstChild.nodeValue = `Google Maps · trecho ${i + 1} de ${partes} `;
+      link.title = nomeDe(pontos[0]) + " → " + nomeDe(pontos.at(-1));
+    }
+    anterior = link;
   }
 }
 
@@ -1797,7 +1806,7 @@ function linhaParada(p, i) {
   const titulo = bruto.replace(/\s*\(opcional\)/i, "");
   const seg = segments[i] || null;
   const dentro = seg ? comTrecho(seg.dentro) : [];
-  const apoio = !!SEM_NUMERO[p.tipo] || !a;
+  const apoio = !p.n;
 
   const meta = [duracaoParada(p, a), a && a.area !== titulo ? a.area : "",
     a && a.ingresso > 0 ? iene(a.ingresso) : (a && a.ingressoGratis ? "grátis" : ""), opcional ? "opcional" : ""].filter(Boolean);
@@ -1824,8 +1833,7 @@ function linhaParada(p, i) {
   const ant = i > 0 ? stops[i - 1] : null;
 
   const no = p.n ? `<span class="tl-no">${p.n}</span>`
-    : a ? `<span class="tl-no menor">${ic(iconeParada(p))}</span>`
-    : `<span class="tl-no ponto"></span>`;
+    : `<span class="tl-no menor">${ic(iconeParada(p))}</span>`;
 
   return `<li class="tl-row tl-stop stop-card${apoio ? " is-apoio" : ""}" id="c-${esc(p.id)}" data-id="${esc(p.id)}">
     <p class="tl-time">${horario}</p>
@@ -2130,10 +2138,8 @@ async function initLeafletMap() {
   }
 
   GEO.paradas.forEach(p => {
-    if (p.id === "fim") return;
-    const apoio = p.ai == null && p.tipo !== "base";
-
-    if (apoio && p.tipo === "estacao") {
+    if (p.id === "fim" && p.tipo === "base") return;
+    if (ehEstacao(p)) {
       const stInfo = stationLinesInfo(p);
       const ico = L.divIcon({
         className: "",
@@ -2159,12 +2165,14 @@ async function initLeafletMap() {
     }
 
     const ico = L.divIcon({
-      className: apoio ? "" : "pin-marca",
-      html: `<div class="pin${apoio ? " apoio" : ""}${p.n || apoio ? "" : " via"}" data-id="${esc(p.id)}">${apoio ? "" : (p.n || ic(iconeParada(p)))}</div>`,
-      iconSize: apoio ? [14, 14] : [28, 28],
-      iconAnchor: apoio ? [7, 7] : [14, 14]
+      className: "pin-marca",
+      html: `<div class="pin${p.n ? "" : " via"}" data-id="${esc(p.id)}">${p.n || ic(iconeParada(p))}</div>`,
+      iconSize: [28, 28],
+      iconAnchor: [14, 14]
     });
-    const m = L.marker([p.lat, p.lng], { icon: ico, zIndexOffset: apoio ? 0 : 400 }).addTo(map);
+    const titulo = [p.n, horaTxt(p.hora), nomeDe(p)].filter(Boolean).join(" · ");
+    const m = L.marker([p.lat, p.lng], { icon: ico, zIndexOffset: 400, title: titulo }).addTo(map);
+    m.getElement().setAttribute("aria-label", titulo);
     const a = at(p);
     const fp = FOTOS[p.id];
     const popImg = fp
@@ -2178,9 +2186,9 @@ async function initLeafletMap() {
     const horarioHtml = (a && a.horario && a.horario !== "—")
       ? `<strong class="pop-hours">Funcionamento: ${esc(a.horario)}</strong>`
       : "";
-    const descTxt = resumoCurtoPopup((a && a.obs && a.obs !== "—") ? a.obs : ((p.must && p.must[0]) || ""));
+    const descTxt = resumoCurtoPopup((a && a.obs && a.obs !== "—") ? a.obs : (p.texto || p.must?.[0] || ""));
     const descHtml = descTxt ? `<p class="pop-desc">${esc(descTxt)}</p>` : "";
-    const temCard = !apoio && !!el("c-" + p.id);
+    const temCard = !!el("c-" + p.id);
     const irCardBtn = temCard
       ? `<button type="button" class="popup-link js-go-stop" data-id="${esc(p.id)}">Ver no programa do dia</button>`
       : "";
@@ -2200,14 +2208,11 @@ async function initLeafletMap() {
       `</div>`,
       { maxWidth: 310 }
     );
-    if (!apoio) {
-      m.on("click", () => {
-        document.querySelectorAll(".pin.sel").forEach(n => n.classList.remove("sel"));
-        const pin = document.querySelector(`.pin[data-id="${p.id}"]`);
-        if (pin) pin.classList.add("sel");
-      });
-      soltos.push({ m, raio: 14, peso: p.n ? 1 : p.tipo === "base" ? 0 : 2 });
-    }
+    m.on("click", () => {
+      document.querySelectorAll(".pin.sel").forEach(n => n.classList.remove("sel"));
+      m.getElement().querySelector(".pin").classList.add("sel");
+    });
+    soltos.push({ m, raio: 14, peso: p.n ? 1 : p.tipo === "base" ? 0 : 2 });
     marcas[p.id] = m;
   });
 

@@ -245,10 +245,20 @@ function verificarAncoras(arq, html) {
 
 /* O mapa da viagem repete os 18 dias. O numero de cada parada, a foto e o endereco do card
  * precisam ser os mesmos da pagina do dia, porque o balao leva de um para o outro. */
+const SEM_NUMERO = new Set(['base', 'hospedagem', 'evento', 'estacao']);
+
+function conferirNumeros(onde, pontos) {
+  let n = 0;
+  for (const p of pontos) {
+    const esperado = SEM_NUMERO.has(p.tipo) ? undefined : ++n;
+    if (p.n !== esperado) aviso(onde, 'numeração incorreta em ' + p.id + ', esperado ' + (esperado || 'ícone'));
+  }
+  return n;
+}
+
 function verificarMapaDaViagem(parque = false) {
   const mapa = constante(fs.readFileSync(path.join(BASE, 'mapa.html'), 'utf8'), parque ? 'UNIVERSAL' : 'DADOS');
   if (!mapa || mapa.__erro) { aviso('mapa.html', 'dados do mapa ausentes ou invalidos'); return; }
-  const SEM_NUMERO = ['base', 'hospedagem', 'evento', 'estacao'];
   let paradas = 0;
   if (mapa.dias.length !== (parque ? 2 : 18)) aviso('mapa.html', 'o mapa tem ' + mapa.dias.length + ' dias');
   for (const d of mapa.dias) {
@@ -256,19 +266,15 @@ function verificarMapaDaViagem(parque = false) {
     const plano = parque ? constante(pagina, 'UNIVERSAL') : null;
     const geo = plano ? plano.geo : constante(pagina, 'GEO');
     const fotos = plano ? plano.fotos : constante(pagina, 'FOTOS');
-    const numero = {}, doDia = {};
-    let n = 0;
-    for (const p of geo.paradas) {
-      doDia[p.id] = p;
-      if (p.ai != null && !SEM_NUMERO.includes(p.tipo)) numero[p.id] = ++n;
-    }
+    const doDia = Object.fromEntries(geo.paradas.map(p => [p.id, p]));
+    const n = geo.paradas.filter(p => p.n).length;
     const onde = (id) => 'dia ' + d.n + ', parada ' + id;
     if (!d.cidades.length) aviso('mapa.html', 'dia ' + d.n + ' sem cidade');
     if (d.paradas.filter(p => p.n).length !== n) aviso('mapa.html', 'dia ' + d.n + ' com outra quantidade de paradas numeradas');
     for (const p of d.paradas) {
       paradas++;
       if (!doDia[p.id]) aviso('mapa.html', onde(p.id) + ' nao existe na pagina do dia');
-      else if ((p.n || 0) !== (numero[p.id] || 0)) aviso('mapa.html', onde(p.id) + ' tem outro numero na pagina do dia');
+      else if (p.n !== doDia[p.id].n) aviso('mapa.html', onde(p.id) + ' tem outro numero na pagina do dia');
       if (!p.foto && !p.galeria && !p.ponta) aviso('mapa.html', onde(p.id) + ' sem foto');
       if (p.foto?.arq !== fotos[p.id]?.arq || p.galeria !== doDia[p.id]?.galeria) {
         aviso('mapa.html', onde(p.id) + ' com foto ou galeria diferente da página do dia');
@@ -879,12 +885,14 @@ function verificarEscolhas(arq, html, dia) {
             paradas.find(x => x.id === 'p3')?.hora !== (outro ? '18:00' : '19:15') || paradas.some(x => x.id === 'jan') === outro)
           aviso(onde, 'confira o sumô, a compra e o jantar em Shinsekai');
       }
+      const visitas = conferirNumeros(onde, paradas);
+      if (resumo.planos[id].visitas.length !== visitas) aviso(onde, 'faltam visitas no resumo do roteiro');
       const ids = new Set(paradas.map(x => x.id));
       const exibidas = mapa.paradas.map(i => m.banco[i]);
       const estacoes = new Set(mapa.estacoes.map(i => m.banco[i][0]));
       const lista = paradas.filter(x => !estacoes.has(x.id));
       if (ids.size !== paradas.length || exibidas.length !== lista.length || exibidas.some((x,i) =>
-          x.id !== lista[i].id || x.lat !== lista[i].lat || x.lng !== lista[i].lng)) aviso(onde, 'pinos divergentes');
+          x.id !== lista[i].id || x.n !== lista[i].n || x.lat !== lista[i].lat || x.lng !== lista[i].lng)) aviso(onde, 'pinos divergentes');
       if (mapa.pernas.length !== pernas.length || pernas.some((l, i) => {
         const [a, b] = m.banco[mapa.pernas[i]];
         return a !== l.de || b !== l.para || !ids.has(a) || !ids.has(b);
@@ -1028,11 +1036,10 @@ function verificarDia(arq, geo, fotos, dia) {
   const cards = verificarFotos(arq, dia.data, geo, fotos);
   verificarRitmo(arq, dia.data, geo, dia.atividades || []);
 
-  // a saida e o "0"; as paradas de verdade tem que numerar sem buraco
-  const reais = geo.paradas.filter(p => p.ai != null && p.tipo !== 'base').length;
+  const reais = conferirNumeros(arq, geo.paradas);
 
   console.log(arq.padEnd(13) + ' paradas=' + String(geo.paradas.length).padEnd(3)
-    + ' pinos=0..' + String(reais).padEnd(2)
+    + ' numeradas=' + String(reais).padEnd(2)
     + ' pernas=' + String(geo.pernas.length).padEnd(3)
     + ' alternativas=' + String((geo.alternativas || []).length).padEnd(2)
     + ' cards=' + String(cards).padEnd(3) + ' fotos=' + arqs.length);

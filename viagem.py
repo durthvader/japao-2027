@@ -1,15 +1,25 @@
 # -*- coding: utf-8 -*-
 """Dados do mapa da viagem (mapa.html): as cidades, os 18 dias, as paradas e os trechos.
 
-O número de cada parada é o mesmo da página do dia: passeio e refeição do programa recebem
-número; hotel, trem, voo e mala recebem ícone, e a refeição fora do programa, um garfo.
+Visitas e refeições têm o mesmo número no programa e nos mapas.
+Os ícones identificam hospedagens, deslocamentos e retirada de malas.
 """
 import re
 
 import paginas
 from trajetos import caminho, estacao, listadas, trajetos
 
-SEM_NUMERO = {'base', 'hospedagem', 'evento', 'estacao'}
+
+def numerar(paradas):
+    """Numera na ordem do roteiro, inclusive refeições e visitas descritas no próprio ponto."""
+    ordem = 0
+    for p in paradas:
+        if p['tipo'] in paginas.PASSEIO:
+            ordem += 1
+            p['n'] = ordem
+        else:
+            p.pop('n', None)
+
 
 # Estações do Tokaido, de Tóquio a Osaka. O trem-bala desce pela costa: uma reta entre
 # Tóquio e Osaka atravessaria os Alpes japoneses no mapa.
@@ -34,8 +44,6 @@ def limpo(d):
 
 def icone(p, nome):
     k = nome.lower()
-    if p.get('ai') is None and p['tipo'] != 'base':
-        return 'comida' if p['tipo'] == 'comida' else 'pino'
     if re.search(r'\bvoo\b', k):
         return 'aviao'
     if re.match(r'malas|retirada', k):
@@ -69,17 +77,15 @@ def dia(n, d, g, etapa, fpar):
     t, por_id = d['total'], {p['id']: p for p in g['paradas']}
     lista = listadas(g)
     donos = trajetos(g, [p['id'] for p in lista])
-    numero, paradas = 0, []
+    paradas = []
     for p in lista:
         a = d['atividades'][p['ai']] if p.get('ai') is not None else {}
         nome = a.get('nome') or p['nome']
         if p.get('cafe'):
             nome += ' · Café da manhã às ' + paginas.hora(p['cafe'])
-        conta = bool(a) and p['tipo'] not in SEM_NUMERO
-        numero += conta
         hotel = p['id'] in ('base', 'fim') and not a
         paradas.append(limpo({
-            'id': p['id'], 'n': numero if conta else None, 'ic': None if conta else icone(p, nome),
+            'id': p['id'], 'n': p.get('n'), 'ic': None if p.get('n') else icone(p, nome),
             'nome': nome, 'tipo': p['tipo'], 'lat': p['lat'], 'lng': p['lng'],
             'cidade': cidade_do_ponto(p['lat'], p['lng']),
             'hora': paginas.hora(p.get('hora')), 'fim': paginas.hora(p.get('fim')),
@@ -97,7 +103,7 @@ def dia(n, d, g, etapa, fpar):
         fatos.append('%s por adulto' % paginas.iene(gasto))
     if t.get('sumoPendente'):
         fatos.append('ingresso do sumô à parte')
-    visitas = [p['cidade'] for p in paradas if p['tipo'] not in SEM_NUMERO]
+    visitas = [p['cidade'] for p in paradas if p.get('n')]
     return {
         'n': n, 'data': d['data'], 'semana': d['semana'], 'titulo': g['titulo'], 'url': 'dia-%02d.html' % n,
         'fatos': ', '.join(fatos), 'pe': '%s km' % paginas.km(t['km_pe']) if t.get('km_pe') else '', 'cidade': etapa['cidade'], 'noite': d['cidade'],

@@ -40,14 +40,6 @@
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, var(--green)) 32%, transparent);
 }
 
-:root .pin.apoio {
-  width: 14px;
-  height: 14px;
-  background: var(--muted);
-  border-width: 2px;
-  font-size: 0;
-}
-
 :root .pin.base,
 :root .pin.via {
   background: var(--surface);

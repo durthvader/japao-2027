@@ -49,6 +49,11 @@ Ao mudar coordenadas, gere o site, atualize os recortes com `mapas.py` e gere
 novamente. Confira os horários e os trajetos com `node checar.js`.
 O Excel exporta o programa inicial.
 
+`viagem.numerar` atribui o mesmo número a cada visita ou refeição no programa e
+nos mapas. O gerador refaz a contagem para cada combinação de passeios, inclusive
+quando a parada traz o próprio texto. O campo `ai` serve para buscar a ficha de uma
+atividade. Hospedagens e deslocamentos mantêm seus ícones.
+
 Em **Dia a dia → Osaka final**, a família pode escolher a Universal em 31/03 ou
 manter o castelo e as compras. A opção também aparece nas páginas de 30 e 31/03.
 Com o parque, o castelo e o jantar de despedida passam para 30/03. As compras em

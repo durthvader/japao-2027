@@ -187,7 +187,7 @@ def _castelo(ativas, r):
             r.pe('my', 'p8', 0.4, 8), r.pe('p8', 'p7', 0.5, 10), r.pe('p7', 'e9', 0.5, 10)])
         noite = 'Kōdai-ji às 16h25, parque Maruyama, Yasaka e Hanami-koji'
     if 'nijo' in ativas:
-        luz = r.visita('luz', 0, 'Kyoto Kōgen no Castelo Nijō', '18:00', '19:10', 'evento',
+        luz = r.visita('luz', 0, 'Kyoto Kōgen no Castelo Nijō', '18:00', '19:10', 'espetaculo',
                        ponto=r.p('nj'), area='Nijō', ingresso=None, horario='18h às 22h',
                        obs='O ingresso da manhã vale apenas para a visita diurna. Confiram a venda no fim de janeiro. O preço da noite ainda fica fora do total.')
         r.trecho('my', 'e9', [r.estacao('san', 'Sanjo Keihan', 35.0092, 135.7723),
@@ -214,7 +214,7 @@ def _arashiyama(ativas, r):
     manha = 'lojas da rua principal de Arashiyama'
     tarde = 'Ninna-ji, Ryōan-ji e Kinkaku-ji'
     if 'sagano' in ativas:
-        trem = r.visita('sagano', 1, 'Trem Romântico de Sagano', '09:40', '10:56', 'evento',
+        trem = r.visita('sagano', 1, 'Trem Romântico de Sagano', '09:40', '10:56', 'passeio',
                         area='Arashiyama', ingresso=3000, horario='ida às 10h02 e volta às 10h30',
                         bebe='CANGURU', terreno='Dobrem os carrinhos antes do embarque. Há cinco minutos para a troca em Kameoka.',
                         obs='Saiam de Torokko Saga no Sagano 3 e voltem de Torokko Kameoka no Sagano 4. Comprem os bilhetes separados e tentem escolher os mesmos lugares. Em março de 2027, cada trecho custa ¥880 mais ¥620 pelo assento marcado. Confiram os horários ao reservar.')
@@ -418,7 +418,7 @@ def _partida(ativas, r):
         nome = 'Barco Appare no lago Kawaguchi' if barco else 'Lago Kawaguchi e píer Funatsu'
         texto = ('O passeio de barco leva 20 minutos. O tempo previsto inclui a espera pelo embarque. A bilheteria informa a próxima saída e como embarcar com os carrinhos.'
                  if barco else 'Perto do píer Funatsu, vocês podem caminhar à beira do lago e fotografar os barcos. Se os bebês precisarem de um lanche, dá tempo antes da volta a pé à estação.')
-        lago = r.visita('lago', None, nome, '10:20', '11:40', 'evento' if barco else 'parque',
+        lago = r.visita('lago', None, nome, '10:20', '11:40', 'passeio' if barco else 'parque',
                         ponto=dict(lat=35.5036, lng=138.7698, gmaps='Kawaguchiko Sightseeing Boat Appare'),
                         foto='lago-kawaguchi', area='Funatsu', ingresso=1000 if barco else 0, obs=texto)
         lago['fotonota'] = 'Margem do lago Kawaguchi'

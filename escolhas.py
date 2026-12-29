@@ -121,6 +121,7 @@ class Rota:
             atividades.append(a)
             if not self.f.get(pid) and not p.get('galeria'):
                 raise ValueError('Falta foto de ' + pid)
+        viagem.numerar(ps)
         self.d['atividades'] = atividades
         self.d['compras'] = {k: v for k, v in self.d.get('compras', {}).items() if k in ids}
         otimizacao._distribuir_pernas(atividades, ps, ls)
@@ -229,10 +230,8 @@ def preparar(n, origem, universal):
             passe=g.get('passe'))
         mapa.planos[chave] = {k: mapa.lista(v[k]) for k in ('paradas', 'pernas', 'estacoes', 'alternativas')}
         mapa.planos[chave].update({k: v[k] for k in ('titulo', 'fatos', 'pe', 'cidades')})
-        visitas = [p['ativ'].split(',')[0] for p in g['paradas']
-                   if p.get('ativ') and p['tipo'] not in viagem.SEM_NUMERO]
-        capa = next((r.f[p['id']]['arq'] for p in g['paradas'] if p.get('ativ')
-                     and p['tipo'] not in viagem.SEM_NUMERO and r.f.get(p['id'])), None)
+        visitas = [p['nome'].split(',')[0] for p in v['paradas'] if p.get('n')]
+        capa = next((p['foto']['arq'] for p in v['paradas'] if p.get('n') and p.get('foto')), None)
         fotos = [r.f[p['id']]['arq'] for p in g['paradas'] if r.f.get(p['id'])]
         resumos[chave] = dict(titulo=g['titulo'], inicio=paginas.hora(g['paradas'][0].get('cafe'))
                               or v['paradas'][0]['hora'], fim=v['paradas'][-1]['hora'],

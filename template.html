@@ -4256,7 +4256,7 @@ function montarViagem() {
     d.lugar = {};
     d.estacoes.forEach((s) => { d.lugar[s[0]] = {k: d.n + "-" + s[0], d, nome: s[1], lat: s[2], lng: s[3], gm: "Estação " + s[1], ic: "estacao"}; });
     d.paradas.forEach((p) => {
-      Object.assign(p, {k: d.n + "-" + p.id, d, visita: !!p.n || p.ic === "comida" || p.ic === "pino"});
+      Object.assign(p, {k: d.n + "-" + p.id, d, visita: !!p.n});
       const tipo = TIPOS.find((t) => t.tem.indexOf(p.tipo) >= 0), carrinho = CARRINHO.find((c) => c.tem.indexOf(p.bebe) >= 0);
       p.filtro = {tipo: tipo ? tipo.id : "", carrinho: carrinho ? carrinho.id : ""};
       p.carrinho = carrinho ? carrinho.frase : "";
@@ -4396,8 +4396,7 @@ function montarViagem() {
     const n = dia ? "3" : "26", num = `<b class="vg-legenda-n ${dia ? cor(dia) : "c-tokyo"}" aria-hidden="true">`;
     const itens = !dia && !cidade ? ["Cada linha é uma viagem entre cidades, na cor do destino."]
       : dia ? [
-        `${num}${n}</b>Parada, na ordem do programa`,
-        `<i class="vg-legenda-ic" aria-hidden="true">${ic("comida")}</i>Refeição`,
+        `${num}${n}</b>Visitas e refeições na ordem do dia`,
         `<i class="vg-legenda-ic" aria-hidden="true">${ic("casa")}</i>Hospedagem e transporte`,
         `<i class="vg-traco ${cor(dia)}" aria-hidden="true"></i>A pé`,
         `<i class="vg-traco pontos" aria-hidden="true"></i>Trem, metrô ou ônibus`]
@@ -4592,7 +4591,7 @@ function montarViagem() {
     });
     juntos.forEach((itens) => {
       const p = itens[0];
-      novoPino(p, itens, c, p.n || ic(p.ic), 15, p.n ? 1 : p.ic === "casa" ? 0 : 2, [p.hora, p.nome].filter(Boolean).join(", "), p.n ? "" : "via");
+      novoPino(p, itens, c, p.n || ic(p.ic), 15, p.n ? 1 : p.ic === "casa" ? 0 : 2, [p.n, p.hora, p.nome].filter(Boolean).join(", "), p.n ? "" : "via");
     });
     if (mostrarAlt()) dia.alternativas.forEach((a) => novoPino(a, [a], c, a.alt.charAt(0), 15, 3, "Alternativa: " + a.titulo, "alt-pin"));
   }
